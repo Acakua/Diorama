@@ -86,3 +86,32 @@ ban đêm** (AFK). Kế hoạch và trạng thái: `production/plans/game-v1.md`
   - Bench dài trong khung ẩn đôi khi ra khung đen (GL 1286); tải lại trang.
   - Đóng tab 3D sau mỗi lần duyệt, vì nó ngốn RAM.
   - Khung ẩn không chạy rAF: đẩy khung bằng `__dao.bench(n)` (n khung, mỗi khung 1/60 s), rồi vẽ `canvas.toDataURL` đè lên trang để chụp đúng thời điểm.
+
+## 6. Đảo trống (30/11/2026): đã xong E1–E4
+
+Người dùng muốn ván mới bắt đầu từ đảo trống và tự xây từng thứ. Kế hoạch: `production/plans/E-dao-trong.md`.
+Ảnh và ghi chú: `production/qa/evidence/E1`–`E4`.
+
+- **E1:**
+  - Bậc 0 của mười vùng công trình là nền trống (`siteMarker`: cọc, dây, đống ván).
+  - Công trình chỉ hiện từ bậc 1. Hình đổ nát cũ đã xoá.
+  - Hook thử: `__dao.growArt.allTo(t)`.
+- **E2:**
+  - Trại của Linh (lều chữ A, bếp lửa có vạc, khúc gỗ ngồi, thùng thuốc) là band `house` 0–1.
+  - `fitAct` đổi lịch ngày của Linh theo những gì đã xây.
+  - Dựng nhà xong thì Linh dọn vào ở. Hook thử: `__dao.auditAt(t)`.
+- **E3:**
+  - `Grow.has(z)` chặn trứng, cá, bí, đơn hàng, món, chợ và mục tiêu.
+  - Bậc 1 đổi thành "Dựng …" với cấp và giá mới.
+  - Ván mới có 10 xu, 6 củi. Hook thử: `__dao.simStart(10)`.
+- **E4:**
+  - Cài đặt có nút "Chơi lại từ đầu…", xác nhận hai bước và gõ "CHƠI LẠI".
+  - Bản lưu cũ được sao lưu vào `dao-world-before-reset`.
+  - Bản lưu đám mây bị ghi đè bằng đảo mới, đánh dấu `{"reset":1}`.
+  - Tab sổ đổi tên thành "Xây đảo".
+- **Artifact:** bản 4 (1795974629-f6f4), capability db+user được giữ.
+- **Còn mở:**
+  - Đường lưu đám mây thật của nút reset mới chỉ thử bằng harness giả, chưa thử trên artifact.
+  - maxWalk ở bậc 0 đôi khi khoảng 47 s.
+  - Cấp đảo lên nhanh (cấp 3 vào ngày 2).
+- **Worker:** BytePlus hết hạn mức tháng đến 2026-12-17. Dùng `free-builder free-coder reserve`.
