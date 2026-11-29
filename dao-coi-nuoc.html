@@ -855,9 +855,8 @@ function buildLife2(){const g=anim.houseG,F=.3,std=(c,o={})=>new THREE.MeshStand
    B.add(lathe([[0,0],[.05,0],[.07,.03],[.075,.06],[.06,.09],[.03,.1],[0,.105]],16),'#3d6a8f',M(-.35,.03,-.25));B.add(lathe([[0,0],[.025,0],[.034,.04],[0,.04]],12),'#e8e0cc',M(-.22,.03,-.2));for(let k=0;k<4;k++)B.add(SPH,pick(['#b8382c','#d9a441']),M(.15+k*.05,.06,.2,0,0,0,.03));B.build(p);p.visible=false;Ev.picnic=p}
   // extra cups for the creatures' tea party
   {const[x,z]=Place.teaTable,y=hAt(x,z),p=new THREE.Group();p.position.set(x,y+.64,z);island.add(p);const B=new Batch(plainMat);[[.22,-.05,'#5e7f8a'],[-.22,-.12,'#c4704a'],[.05,.24,'#e8e0cc'],[.2,.18,'#5e7f8a']].forEach(([cx,cz,c])=>B.add(lathe([[0,0],[.022,0],[.03,.035],[0,.035]],10),c,M(cx,0,cz)));B.add(new THREE.CylinderGeometry(.088,.088,.006,20),'#e8e0cc',M(-.13,.003,.19));B.add(new THREE.CylinderGeometry(.068,.068,.055,20),'#b97a44',M(-.13,.034,.19));B.add(new THREE.CylinderGeometry(.07,.07,.014,20),'#f2e6d2',M(-.13,.066,.19));for(let k=0;k<6;k++){const a=k/6*6.283;B.add(SPH,'#b8282c',M(-.13+Math.cos(a)*.045,.078,.19+Math.sin(a)*.045,0,0,0,.011))}B.build(p);p.visible=false;Ev.party=p}
-  // a golden koi for the day a new fish turns up in the lake
-  {const k=Crit.koi[0],g2=k.g.clone(true);g2.traverse(o=>{if(o.isMesh&&o.material===Crit.koiM[0])o.material=new THREE.MeshStandardMaterial({color:'#ffcf4a',emissive:'#ff9a20',emissiveIntensity:.5,roughness:.3,metalness:.3})});g2.visible=!!W.goldKoi;island.add(g2);const tp=g2.children.find(o=>o.isGroup);
-   Crit.koi.push({g:g2,tp,th:rand(6),sp:.3,a:.85,b:.6,k:1,ph:rand(6),c:k.c,A:k.A,P:k.P,px:0,pz:0});Ev.gold=g2}
+  // the golden koi is built into the pond at index 4; the "new fish" day just notes its arrival
+  Ev.gold={set visible(v){if(!!v!==!!Ev.goldSeen){Ev.goldSeen=!!v;GrowArt.hooks.dock(Grow.tier('dock'))}},get visible(){return !!Ev.goldSeen}};
   Ev.shroomC=anim.shroomM?anim.shroomM.emissive.clone():null;Ev.moon0M=Place.moonM.clone();
   // a red light that blinks far below the clouds on rare nights
   {const s=new THREE.Sprite(new THREE.SpriteMaterial({map:Place.glowT,color:new THREE.Color(4,.6,.5),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0}));s.position.set(-34,-30,24);s.scale.setScalar(5);scene.add(s);Ev.signal=s}
@@ -1232,14 +1231,62 @@ function buildHouse(){
     {const bx=2.25,bz=2.2;P.add(new THREE.CylinderGeometry(.22,.19,.55,18),'#7a5232',M(bx,.3,bz));for(const y of[.12,.48])IR.add(new THREE.TorusGeometry(.215,.012,6,24),'#2a2522',M(bx,y,bz,Math.PI/2,0,0));P.add(new THREE.CylinderGeometry(.2,.2,.02,18),'#2c4a52',M(bx,.55,bz))}
     W.add(new THREE.CylinderGeometry(.014,.016,1.1,8),'#7a5a3a',M(.68,FLO+.52,hz+.12,-.12,0,-.08));P.add(new THREE.ConeGeometry(.12,.3,10),'#c29a58',M(.7,FLO+.1,hz+.18,-.12,0,-.08))}
 
-  // ---- the waterwheel on the west wall
+  // ---- the waterwheel on the west wall: the intact paddle and the stuck-wheel wear live in bands
   {const wh=new THREE.Group();wh.position.set(HOUSE.wheel[0],.61,HOUSE.wheel[1]);g.add(wh);anim.wheel=wh;const WB=new Batch(woodMat),wr=.95,wd=.22;
+   const paddle=(B,i,tilt)=>{const a=i/18*6.283+.1;return B.add(rbox(wd*2+.04,.04,.24,.006),jitter('#8f5f3a',.12),M(0,Math.sin(a)*(wr+.02),Math.cos(a)*(wr+.02),-a+.3+tilt,0,0))};
    for(const sx of[-wd,wd]){WB.add(new THREE.TorusGeometry(wr,.038,8,64),'#7d4f30',M(sx,0,0,0,Math.PI/2,0));WB.add(new THREE.TorusGeometry(wr*.62,.026,6,40),'#6b4228',M(sx,0,0,0,Math.PI/2,0));
      for(let i=0;i<8;i++){const a=i/8*6.283;WB.add(rbox(.04,.05,wr,.008),jitter('#6f4629',.12),M(sx,Math.sin(a)*wr/2,Math.cos(a)*wr/2,-a,0,0))}}
-   for(let i=0;i<18;i++){const a=i/18*6.283+.1;WB.add(rbox(wd*2+.04,.04,.24,.006),jitter('#8f5f3a',.12),M(0,Math.sin(a)*(wr+.02),Math.cos(a)*(wr+.02),-a+.3,0,0))}
+   for(let i=1;i<18;i++)paddle(WB,i,0);
    WB.add(new THREE.CylinderGeometry(.08,.08,.52,14),'#3f2c1f',M(0,0,0,0,0,Math.PI/2));WB.build(wh);
+   const intact=growBand('wheel',1,Infinity,wh),stuck=growBand('wheel',0,1,wh);
+   paddle(intact.W,0,0);paddle(stuck.W,0,25*Math.PI/180);
+   for(let i=0;i<10;i++){const a=(i+.5)/10*6.283;stuck.W.add(BX(.05,.012,.1),i%2?'#8a6a3a':'#a07a40',M((i%3-1)*.08,Math.sin(a)*wr*.92,Math.cos(a)*wr*.92,-a,rand(-.2,.2),0))}
+   stuck.build();intact.build();
    const ax0=HOUSE.wheel[0],az=HOUSE.wheel[1];DK.add(new THREE.CylinderGeometry(.045,.045,(-hx-ax0)+.14,12),'#2f2218',M((ax0-hx)/2+.06,.61,az,0,0,Math.PI/2));
-   DK.add(rbox(.2,.24,.24,.02),cD(),M(-hx-.12,.61,az));DK.add(rbox(.12,1.2,.12,.015),cD(),M(ax0-.36,.05,az-.1,0,0,.08));DK.add(rbox(.12,1.2,.12,.015),cD(),M(ax0-.36,.05,az+.1,0,0,.08));DK.add(rbox(.12,.12,.4,.015),cD(),M(ax0-.34,.6,az))}
+   DK.add(rbox(.2,.24,.24,.02),cD(),M(-hx-.12,.61,az));DK.add(rbox(.12,1.2,.12,.015),cD(),M(ax0-.36,.05,az-.1,0,0,.08));DK.add(rbox(.12,1.2,.12,.015),cD(),M(ax0-.36,.05,az+.1,0,0,.08));DK.add(rbox(.12,.12,.4,.015),cD(),M(ax0-.34,.6,az))
+   // tier 2+: a short flume on X trestles to a round cistern tub by the west corner
+   {const flume=growBand('wheel',2,Infinity,g),[twx,twz]=hl(-2.85,-1.9),ty=(hAt(twx,twz)-H.y)/HS;
+     const p0=new V3(-3.05,1.5,az),p1=new V3(-2.9,ty+.55,-1.9);
+     flume.W.add(taperTube([p0,p1],[.09,.09],6),'#7a5232');
+     for(let i=1;i<=3;i++){const t=i/4,x=lerp(p0.x,p1.x,t),y=lerp(p0.y,p1.y,t),z=lerp(p0.z,p1.z,t);
+       flume.W.add(rbox(.05,.65,.05,.008),'#6b4a30',M(x,y-.32,z));flume.W.add(rbox(.5,.04,.04,.006),'#7a5232',M(x,y-.45,z,0,0,.5));flume.W.add(rbox(.5,.04,.04,.006),'#7a5232',M(x,y-.45,z,0,0,-.5))}
+     flume.P.add(new THREE.CylinderGeometry(.24,.20,.42,18),'#7a5232',M(-2.9,ty+.21,-1.9));
+     for(const y of[ty+.08,ty+.34])flume.P.add(new THREE.TorusGeometry(.22,.012,6,20),'#2a2522',M(-2.9,y,-1.9,Math.PI/2,0,0));
+     flume.P.add(new THREE.CylinderGeometry(.22,.22,.02,18),'#2c4a52',M(-2.9,ty+.42,-1.9));
+     flume.P.add(BX(.02,.012,.3),'#a9cdd4',M(-2.9,ty+.6,-1.72,.2,0,0));flume.build();
+     WaterPieces.push(['wheel-flume',twx,twz,.3])}
+   // tier 3+: rounded bank stones, paper lanterns on bamboo poles, and water lilies
+   {const bank=growBand('wheel',3,Infinity,island),segD=(x,z,a,b)=>{const dx=b[0]-a[0],dz=b[1]-a[1],L=dx*dx+dz*dz,t=L?clamp(((x-a[0])*dx+(z-a[1])*dz)/L,0,1):0;return Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t)};
+     const nearWalk=(x,z,m)=>{for(const e of E)if(segD(x,z,N[e[0]],N[e[1]])<m)return true;return segD(x,z,N.dbank,N.dockEnd)<m+.75};
+     const normal=i=>{const a=STREAM[Math.max(0,i-1)],b=STREAM[Math.min(STREAM.length-1,i+1)],nx=-(b.z-a.z),nz=b.x-a.x,L=Math.hypot(nx,nz)||1;return[nx/L,nz/L]};
+     let last=-1e9;
+     for(let i=0;i<STREAM.length;i++){const s=STREAM[i];if(s.z<-2.5||s.w>1.2||s.arc-last<.35)continue;last=s.arc;const[nx,nz]=normal(i);
+       for(const sd of[-1,1]){const x=s.x+sd*nx*(s.w+.08),z=s.z+sd*nz*(s.w+.08);if(nearWalk(x,z,.25))continue;
+         bank.S.add(pick(ROCKS),jitter('#a39783',.1),M(x,hAt(x,z)+.05,z,rand(3),rand(3),rand(3),.1,.09,.085));WaterPieces.push(['bank-stone',x,z,.1])}}
+     for(const[target,sd]of[[-.5,1],[2,-1],[4.5,1],[8,-1]]){let best=null,bd=1e9;
+       for(const s of STREAM){const d=Math.abs(s.z-target);if(d<bd&&s.w<1.2){bd=d;best=s}}
+       if(!best)continue;const i=STREAM.indexOf(best),[nx,nz]=normal(i);let x=best.x+sd*nx*(best.w+.5),z=best.z+sd*nz*(best.w+.5);
+       if(nearWalk(x,z,.4)){x=best.x-sd*nx*(best.w+.5);z=best.z-sd*nz*(best.w+.5)}
+       if(nearWalk(x,z,.4))continue;const gy=hAt(x,z);
+       bank.P.add(new THREE.CylinderGeometry(.025,.03,1.1,7),'#7a5a3a',M(x,gy+.55,z));bank.L.add(BX(.11,.15,.11),'#f2d9a6',M(x,gy+1.16,z));WaterPieces.push(['stream-lantern',x,z,.15])}
+     for(const target of[-1.2,1.2,3.3,6.3,9.2]){let best=null,bd=1e9;
+       for(let i=1;i<STREAM.length-1;i++){const s=STREAM[i],sl=Math.abs(s.y-STREAM[i+1].y);const d=Math.abs(s.z-target)+sl*3;if(d<bd&&s.w<1.1){bd=d;best=s}}
+       if(!best||nearWalk(best.x,best.z,.15))continue;
+       bank.P.add(new THREE.CircleGeometry(.12,12),'#4f7433',M(best.x,best.y+.014,best.z,-Math.PI/2,0,0));
+       bank.P.add(SPH,'#d98aa6',M(best.x,best.y+.035,best.z,0,0,0,.035,.02,.035));WaterPieces.push(['lily',best.x,best.z,.12])}
+     bank.build()}
+   // tier 4+: a second, smaller wheel on the stream near the rim
+   {const w2=growBand('wheel',4,Infinity,island),wx=5.5,wz=9.3,wy=hAt(wx,wz);
+     const g2=new THREE.Group();g2.position.set(wx,wy+.6,wz);g2.scale.setScalar(.6);w2.grp.add(g2);anim.wheel2=g2;
+     const B2=new Batch(woodMat),wr2=.95,wd2=.22;
+     for(const sx of[-wd2,wd2]){B2.add(new THREE.TorusGeometry(wr2,.038,8,64),'#7d4f30',M(sx,0,0,0,Math.PI/2,0));B2.add(new THREE.TorusGeometry(wr2*.62,.026,6,40),'#6b4228',M(sx,0,0,0,Math.PI/2,0));
+       for(let i=0;i<8;i++){const a=i/8*6.283;B2.add(rbox(.04,.05,wr2,.008),jitter('#6f4629',.12),M(sx,Math.sin(a)*wr2/2,Math.cos(a)*wr2/2,-a,0,0))}}
+     for(let i=0;i<18;i++){const a=i/18*6.283+.1;B2.add(rbox(wd2*2+.04,.04,.24,.006),jitter('#8f5f3a',.12),M(0,Math.sin(a)*(wr2+.02),Math.cos(a)*(wr2+.02),-a+.3,0,0))}
+     B2.add(new THREE.CylinderGeometry(.08,.08,.52,14),'#3f2c1f',M(0,0,0,0,0,Math.PI/2));B2.build(g2,false);
+     w2.W.add(rbox(.12,1.2,.12,.015),'#4d3221',M(wx-.3,wy+.6,wz));
+     const lp=hl(-3.48,.55);w2.W.add(rbox(.06,1.05,.06,.008),'#6b4a30',M(lp[0],1.0,lp[1]));w2.L.add(BX(.09,.13,.09),'#f2d9a6',M(lp[0],1.62,lp[1]));
+     w2.W.add(rbox(.06,1.05,.06,.008),'#6b4a30',M(wx-.3,wy+.95,wz));w2.L.add(BX(.09,.13,.09),'#f2d9a6',M(wx-.3,wy+1.57,wz));
+     w2.build();WaterPieces.push(['wheel-two',wx,wz,.7])}}
 
    // tier 4+: a glass herb lean-to on the east gable; depth 0.7 keeps every island path clear
    {const x0=hx,x1=hx+.7,z0=0,z1=1.8,wy=x=>2.0-.65*(x-x0)/.7;
@@ -1713,17 +1760,72 @@ const furn={pumpkins:[]};
 function buildYard(){
   const Y=new Batch(woodMat),S=new Batch(stoneMat),P=new Batch(plainMat),Cl=new Batch(clothMat);const dk=()=>jitter('#5b3d27',.14),md=()=>jitter('#8d6743',.14);
   const at=(x,z)=>hAt(x,z);
-  // bridge across the stream
+  /** one thin shingled gable slope, using the house roof's plank substrate and brown mossy shingles */
+  const shingleSlope=(B,base,cx,cy,cz,len,run,rise,sd)=>{
+    const sl=Math.hypot(run,rise),A=Math.atan2(rise,run),rows=Math.ceil(sl/.18),add=(geo,c,m)=>B.add(geo,c,base?base.clone().multiply(m):m);
+    add(slopedBox(len,.05,.05,sl),'#3e2a1b',M(cx,cy-rise/2,cz+sd*run/2,sd*A,0,0));
+    for(let r=0;r<rows;r++)for(let x=-len/2+.1;x<=len/2-.05;x+=.2){const d=(r+.5)*sl/rows;
+      let c=col(pick(['#5a3a2a','#644230','#523426','#6c4732','#5e3c2a'])).multiplyScalar(rand(.86,1.12));if(rand()<.12)c.lerp(col('#5f6c34'),.5);
+      add(BX(.195,.022,.18),c,M(cx+x+rand(-.012,.012),cy-d*Math.sin(A)+.035,cz+sd*d*Math.cos(A),sd*(A+.075),rand(-.03,.03),rand(-.015,.015)))}
+  };
+  // bridge across the stream: 0 fallen trunk, 1 planks, 2 today's arch, 3 roofed
   BRY=Math.min(hAt(BRX-1.05,BRZ),hAt(BRX+1.05,BRZ))-.05;const by=x=>BRY+.36*(1-Math.pow((x-BRX)/1.05,2));
   const stone=()=>jitter(pick(['#b5a892','#a39783','#c2b6a1','#8f8675']),.1);
-  for(let x=BRX-1.05;x<=BRX+1.05;x+=.09){const yy=by(x);S.add(BOX,'#6d665a',M(x,yy-.08,BRZ,0,0,0,.1,.16,.72));
-    for(const sd of[-.38,.38]){S.add(pick(ROCKS),stone(),M(x,yy+.03,BRZ+sd,rand(3),rand(3),rand(3),.075,.07,.065));S.add(pick(ROCKS),stone(),M(x+.04,yy-.1,BRZ+sd,rand(3),rand(3),rand(3),.08,.07,.06));const u=Math.abs(x-BRX)/1.05;if(u>.42)S.add(pick(ROCKS),stone().multiplyScalar(.85),M(x,yy-.23,BRZ+sd,rand(3),rand(3),rand(3),.085,.08,.065));if(u>.72)S.add(pick(ROCKS),stone().multiplyScalar(.75),M(x,yy-.36,BRZ+sd,rand(3),rand(3),rand(3),.09,.08,.07))}}
-  // dock
+  const trunk=growBand('bridge',0,1,island),planksB=growBand('bridge',1,2,island),arch=growBand('bridge',2,Infinity,island),roofed=growBand('bridge',3,Infinity,island);
+  {const pts=[];for(let x=BRX-1.05;x<=BRX+1.05;x+=.09)pts.push(new V3(x,by(x)-.17,BRZ));
+   trunk.W.add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),24,.17,8,false),'#5a4330');
+   for(let i=0;i<7;i++){const x=BRX-1+i*.35,z=BRZ+rand(-.15,.15);trunk.P.add(SPH,'#5f6c34',M(x,by(x)-.02,z,rand(3),rand(3),rand(3),.12,.03,.1))}
+   const sx=BRX-1.25;trunk.W.add(new THREE.CylinderGeometry(.17,.2,.5,9),'#5a4330',M(sx,hAt(sx,BRZ)+.25,BRZ));
+   for(const sd of[-1,1])for(let i=0;i<3;i++){const x=BRX-1.05+i*1.05,z=BRZ+sd*.5;trunk.P.add(new THREE.ConeGeometry(.07,.28,6),'#4f7433',M(x+rand(-.06,.06),hAt(x,z)+.14,z,rand(-.2,.2),0,sd*.2))}
+   trunk.build();WaterPieces.push(['bridge-trunk',BRX,BRZ,1.2,'bridge'])}
+  {for(let x=BRX-1.05;x<=BRX+1.05;x+=.16)planksB.W.add(rbox(.145,.07,.72,.006),md(),M(x,by(x)-.035,BRZ));
+   for(const sd of[-.3,.3]){const pts=[];for(let x=BRX-1.05;x<=BRX+1.05;x+=.1)pts.push(new V3(x,by(x)-.11,BRZ+sd));planksB.W.add(taperTube(pts,pts.map(()=>.045),5),'#6b4a30')}
+   planksB.build();WaterPieces.push(['bridge-planks',BRX,BRZ,1.2,'bridge'])}
+  {for(let x=BRX-1.05;x<=BRX+1.05;x+=.09){const yy=by(x);arch.S.add(BOX,'#6d665a',M(x,yy-.08,BRZ,0,0,0,.1,.16,.72));
+    for(const sd of[-.38,.38]){arch.S.add(pick(ROCKS),stone(),M(x,yy+.03,BRZ+sd,rand(3),rand(3),rand(3),.075,.07,.065));arch.S.add(pick(ROCKS),stone(),M(x+.04,yy-.1,BRZ+sd,rand(3),rand(3),rand(3),.08,.07,.06));const u=Math.abs(x-BRX)/1.05;if(u>.42)arch.S.add(pick(ROCKS),stone().multiplyScalar(.85),M(x,yy-.23,BRZ+sd,rand(3),rand(3),rand(3),.085,.08,.065));if(u>.72)arch.S.add(pick(ROCKS),stone().multiplyScalar(.75),M(x,yy-.36,BRZ+sd,rand(3),rand(3),rand(3),.09,.08,.07))}}
+   arch.build()}
+   {for(const dx of[-1.05,1.05])for(const dz of[-.42,.42]){const x=BRX+dx,y=by(BRX+dx);roofed.W.add(rbox(.08,.84,.08,.01),'#6b4a30',M(x,y+.42,BRZ+dz))}
+     for(const sd of[-1,1])shingleSlope(roofed.W,null,BRX,BRY+1.02,BRZ,2.4,.62,.28,sd);
+     roofed.W.add(new THREE.CylinderGeometry(.04,.04,2.45,8),'#4b3220',M(BRX,BRY+1.04,BRZ,0,0,Math.PI/2));
+    for(const dx of[-.9,.9])roofed.L.add(BX(.1,.14,.1),'#f2d9a6',M(BRX+dx,by(BRX+dx)+.88,BRZ));
+   for(const dx of[-1.05,1.05])for(let i=0;i<5;i++){const x=BRX+dx,y=by(BRX+dx)+.15+i*.19,z=BRZ-.42;
+     roofed.P.add(SPH,'#4f7433',M(x,y,z,0,0,0,.045,.03,.045));if(i%2)roofed.P.add(SPH,'#d98aa6',M(x+.02,y+.03,z,0,0,0,.025))}
+   roofed.build();WaterPieces.push(['bridge-roof',BRX,BRZ,1.2,'bridge'])}
+  // dock: 0 three rough planks, 1 today's deck and basket, 2 longer deck, 3 stool, 4 boathouse
   const da=N.dbank,db=N.dockEnd,dx=db[0]-da[0],dz=db[1]-da[1],dl=Math.hypot(dx,dz),rot=Math.atan2(dx,dz);furn.dockY=.68;
   const ex=[db[0]+dx/dl*.28,db[1]+dz/dl*.28],sa=[da[0]-dx/dl*.2,da[1]-dz/dl*.2];
-  for(let t=0;t<=1.001;t+=.082){const x=lerp(sa[0],ex[0],t),z=lerp(sa[1],ex[1],t);Y.add(BOX,md(),M(x,furn.dockY,z,0,rot,0,.72+rand(-.04,.04),.04,.115))}
-  for(const t of[.3,.65,1])for(const sd of[-1,1]){const x=lerp(sa[0],ex[0],t)+sd*Math.cos(rot)*.34,z=lerp(sa[1],ex[1],t)-sd*Math.sin(rot)*.34;Y.add(new THREE.CylinderGeometry(.04,.045,.9,8),dk(),M(x,furn.dockY-.28,z))}
-  P.add(new THREE.CylinderGeometry(.13,.1,.16,10),'#b89664',M(ex[0]-dz/dl*.25,furn.dockY+.1,ex[1]+dx/dl*.25));furn.basket=new V3(ex[0]-dz/dl*.25,furn.dockY+.1,ex[1]+dx/dl*.25);
+  const planks=growBand('dock',0,1,island),deck=growBand('dock',1,Infinity,island),longer=growBand('dock',2,Infinity,island);
+  // the nested dock bands share one wood mesh; the hook switches its draw range by tier
+  const dockWood=new Batch(woodMat),dn=()=>{let n=0;for(const q of dockWood.g)n+=q.attributes.position.count;return n};dockWoodArt.r=[0];
+  for(let k=0;k<3;k++){const off=(k-1)*.24,tEnd=k==2?.78:1.02;
+    for(let t=0;t<=tEnd;t+=.14){const tt=Math.min(t,tEnd),x=lerp(sa[0],ex[0],tt)+Math.cos(rot)*off,z=lerp(sa[1],ex[1],tt)-Math.sin(rot)*off;
+      planks.W.add(BOX,'#7a6a55',M(x,furn.dockY,z,0,rot,0,.215,.055,.16+rand(-.01,.01)))}}
+  for(const t of[.3,.65])for(const sd of[-1,1]){const x=lerp(sa[0],ex[0],t)+sd*Math.cos(rot)*.34,z=lerp(sa[1],ex[1],t)-sd*Math.sin(rot)*.34;planks.W.add(new THREE.CylinderGeometry(.04,.045,.9,8),dk(),M(x,furn.dockY-.28,z))}
+  planks.build();WaterPieces.push(['dock-planks',db[0],db[1],.75,'dbank-dockEnd']);
+  for(let t=0;t<=1.001;t+=.082){const x=lerp(sa[0],ex[0],t),z=lerp(sa[1],ex[1],t);dockWood.add(BOX,md(),M(x,furn.dockY,z,0,rot,0,.72+rand(-.04,.04),.04,.115))}
+  for(const t of[.3,.65,1])for(const sd of[-1,1]){const x=lerp(sa[0],ex[0],t)+sd*Math.cos(rot)*.34,z=lerp(sa[1],ex[1],t)-sd*Math.sin(rot)*.34;dockWood.add(new THREE.CylinderGeometry(.04,.045,.9,8),dk(),M(x,furn.dockY-.28,z))}
+  deck.P.add(new THREE.CylinderGeometry(.13,.1,.16,10),'#b89664',M(ex[0]-dz/dl*.25,furn.dockY+.1,ex[1]+dx/dl*.25));furn.basket=new V3(ex[0]-dz/dl*.25,furn.dockY+.1,ex[1]+dx/dl*.25);deck.build();dockWoodArt.r.push(dn());
+   {const ex2=[db[0]+dx/dl*1.18,db[1]+dz/dl*1.18];
+    for(let t=0;t<=1.001;t+=.12){const x=lerp(ex[0],ex2[0],t),z=lerp(ex[1],ex2[1],t);dockWood.add(BOX,md(),M(x,furn.dockY,z,0,rot,0,.72,.04,.115))}
+    dockWood.add(new THREE.CylinderGeometry(.04,.045,1.1,8),dk(),M(ex2[0],furn.dockY-.05,ex2[1]));longer.L.add(BX(.1,.14,.1),'#f2d9a6',M(ex2[0],furn.dockY+.52,ex2[1]));
+    const rx=4,rz=4.2,ry=hAt(rx,rz);
+    dockWood.add(rbox(.5,.05,.05,.008),'#6b4a30',M(rx,ry+.55,rz));for(const sd of[-1,1])dockWood.add(CYL,dk(),M(rx+sd*.22,ry+.28,rz,0,0,0,.035,.56,.035));
+    for(const sd of[-1,1])longer.MT.add(CYL,'#c8ccd2',M(rx+sd*.08,ry+.62,rz,1.15,0,0,.012,.7,.012));
+    longer.build();dockWoodArt.r.push(dn());WaterPieces.push(['dock-lantern',ex2[0],ex2[1],.15,'dbank-dockEnd']);WaterPieces.push(['rod-rack',rx,rz,.35])}
+   {const third=growBand('dock',3,Infinity,island),sx=5.65,sz=6.22,sy=hAt(sx,sz);
+    for(const[ax,az]of[[-.13,-.1],[.13,-.1],[0,.13]])dockWood.add(CYL,dk(),M(sx+ax,sy+.17,sz+az,0,0,0,.02,.34,.02));
+    dockWood.add(new THREE.CylinderGeometry(.19,.19,.035,14),'#8d6743',M(sx,sy+.36,sz));
+    const fx=6.3,fz=6.4,fy=hAt(fx,fz);dockWood.add(CYL,dk(),M(fx,fy+.22,fz,0,0,0,.04,.44,.04));
+    dockWood.add(SPH,'#8f9a6a',M(fx,fy+.47,fz,0,0,0,.1,.07,.085));for(const sd of[-1,1])dockWood.add(SPH,'#9aa47a',M(fx+sd*.05,fy+.53,fz+.05,0,0,0,.03));
+    third.build();dockWoodArt.r.push(dn());WaterPieces.push(['stool',sx,sz,.3]);WaterPieces.push(['stone-frog',fx,fz,.25])}
+   {const fourth=growBand('dock',4,Infinity,island),bx=2,bz=7.4,by=hAt(bx,bz),bhM=M(bx,by,bz,0,2.3,0);
+    const BP=new Batch(plasterMat),put=(geo,c,m)=>dockWood.add(geo,c,bhM.clone().multiply(m));
+    for(const[x,z]of[[-.7,-.6],[.7,-.6],[-.7,.6],[.7,.6]])put(rbox(.09,1.15,.09,.01),'#6b4a30',M(x,.575,z));
+    BP.add(BOX,'#e4d8bf',bhM.clone().multiply(M(0,.6,-.6,0,0,0,1.4,1.05,.07)));for(const x of[-.7,.7])BP.add(BOX,'#e4d8bf',bhM.clone().multiply(M(x,.6,0,0,0,0,.07,1.05,1.2)));
+    for(const sd of[-1,1])shingleSlope(dockWood,bhM,0,1.42,0,1.7,.78,.3,sd);
+    put(rbox(1,.18,.34,.08),'#8a6a40',M(0,.12,0));for(const x of[-.25,.25])put(BX(.3,.03,.3),'#a07a40',M(x,.22,0));put(BX(.006,.01,.3),'#b8a888',M(.45,.5,.2));
+    BP.build(fourth.grp,false);fourth.build();dockWoodArt.r.push(dn());WaterPieces.push(['boathouse',bx,bz,1])}
+  GrowArt.add('dock',0,Infinity,dockWoodArt.mesh=dockWood.build(island,false));
   // chop block + wood pile
   const cb=CHOP;Y.add(new THREE.CylinderGeometry(.24,.28,.34,14),'#6f4c30',M(cb[0],at(cb[0],cb[1])+.15,cb[1]));Y.add(new THREE.CylinderGeometry(.23,.23,.01,14),'#c5a071',M(cb[0],at(cb[0],cb[1])+.325,cb[1]));Y.add(new THREE.CylinderGeometry(.09,.09,.22,8),'#b48e62',M(cb[0],at(cb[0],cb[1])+.43,cb[1]));
   furn.chop=new V3(cb[0],at(cb[0],cb[1])+.45,cb[1]);
@@ -1758,8 +1860,10 @@ function buildYard(){
   // cobbled paths
   const cg=rockGeo(5,1,.22),pts=[];const put=(x,y,z)=>pts.push([x,y,z]);
   for(const[a,b]of PATHS){const dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz),ux=dx/L,uz=dz/L;for(let t=0;t<L;t+=.125)for(let v=-.25;v<=.25;v+=.125){const x=a[0]+ux*t-uz*v+rand(-.03,.03),z=a[1]+uz*t+ux*v+rand(-.03,.03);if(isBlocked(x,z,-.2))continue;put(x,hAt(x,z)+.012,z)}}
+  const bankN=pts.length;
   for(let x=BRX-1.05;x<=BRX+1.05;x+=.1)for(let v=-.3;v<=.3;v+=.1)put(x+rand(-.02,.02),by(x)+.018,BRZ+v+rand(-.02,.02));
   const ci=new THREE.InstancedMesh(cg,new THREE.MeshStandardMaterial({roughness:.8,map:stoneMat.map}),pts.length),co=new THREE.Object3D();pts.forEach((q,i)=>{co.position.set(q[0],q[1],q[2]);co.rotation.set(rand(.25),rand(6.28),rand(.25));const s=rand(.052,.082);co.scale.set(s,s*.6,s*rand(.85,1.15));co.updateMatrix();ci.setMatrixAt(i,co.matrix);ci.setColorAt(i,jitter(pick(['#c9bda6','#b8ab94','#d6cbb6','#a3977f']),.1))});ci.castShadow=false;ci.receiveShadow=true;ci.frustumCulled=false;island.add(ci);
+  anim.bridgeCobble={mesh:ci,bank:bankN,bridge:pts.length-bankN};
 }
 
 /* ---------- new corners of the island: stone circle, mushroom ring, star deck ---------- */
@@ -2599,7 +2703,33 @@ const GrowArt={bands:{},hooks:{},
     for(const[a,b]of E){const A=N[a],B=N[b],L=Math.hypot(B[0]-A[0],B[1]-A[1]);for(let t=0;t<=L;t+=.05)if(hit(lerp(A[0],B[0],t/L),lerp(A[1],B[1],t/L))){bad.push('edge:'+a+'-'+b);break}}
     for(const s of SPOTS)if(hit(s.p0.x,s.p0.z)||hit(s.p1.x,s.p1.z))bad.push('spot:'+s.a);
     return bad}};
+const lanternMat=new THREE.MeshStandardMaterial({emissive:'#ffb15a',emissiveIntensity:0,roughness:.35,vertexColors:true});
+const WaterPieces=[],dockWoodArt={};
+/** a GrowArt band with its own batches on the shared materials; call b.build() at the end of the builder */
+const growBand=(zone,from,to,parent)=>{
+  const grp=new THREE.Group();(parent||island).add(grp);GrowArt.add(zone,from,to,grp);
+  const b={grp,W:new Batch(woodMat),S:new Batch(stoneMat),P:new Batch(plainMat),IR:new Batch(ironMat),MT:new Batch(metalMat),L:new Batch(lanternMat)};
+  b.build=(cast=false)=>{for(const k of['W','S','P','IR','MT','L'])b[k].build(grp,cast)};return b;
+};
+/** one-off console check: new water pieces against walkable edges, paths and the fishing spot */
+GrowArt.waterPathCheck=()=>{
+  const bad=[];
+  for(const q of WaterPieces){const[name,x,z,r,skip]=q;
+    for(const k in N){if(skip==='bridge'&&(k==='bE'||k==='bW')||skip==='dbank-dockEnd'&&k==='dockEnd')continue;
+      if(Math.hypot(x-N[k][0],z-N[k][1])<r+.12)bad.push(name+':node:'+k)}
+    for(const e of E){const tag=e[0]+'-'+e[1];if(tag===skip||skip==='bridge'&&(e[0]==='bE'||e[0]==='bW'||e[1]==='bE'||e[1]==='bW'))continue;
+      const A=N[e[0]],B=N[e[1]],L=Math.hypot(B[0]-A[0],B[1]-A[1]);
+      for(let t=0;t<=L;t+=.05)if(Math.hypot(x-lerp(A[0],B[0],t/L),z-lerp(A[1],B[1],t/L))<r+.12){bad.push(name+':edge:'+tag);break}}
+    if(skip!=='dbank-dockEnd'&&skip!=='bridge')for(const s of SPOTS){const A=s.p0,B=s.p1,L=Math.hypot(B.x-A.x,B.z-A.z);
+      for(let t=0;t<=L;t+=.05)if(Math.hypot(x-lerp(A.x,B.x,t/L),z-lerp(A.z,B.z,t/L))<r+s.r){bad.push(name+':spot:'+s.a);break}}
+  }
+  return bad;
+};
 /** keep the shared world points and the movable parts in step with the shown tier */
+GrowArt.hooks.wheel=t=>{anim.wheelSpin=t>=1};
+GrowArt.hooks.dock=t=>{const n=[2,4,4,6,8][Math.min(t,4)];for(let i=0;i<Crit.koi.length;i++)Crit.koi[i].g.visible=i<n||(i===4&&!!W.goldKoi);
+  const A=dockWoodArt;if(A.mesh){const k=Math.max(0,Math.min(t,4)),end=A.r[k]||0;A.mesh.geometry.setDrawRange(0,end)}};
+GrowArt.hooks.bridge=t=>{const C=anim.bridgeCobble;if(C)C.mesh.count=C.bank+(t>=2?C.bridge:0)};
 GrowArt.hooks.house=t=>{
   anim.houseApplied=true;
   if(anim.chimneyTop&&anim.chimneyLow)anim.chimneyTop.copy(t>=2?anim.chimneyHigh:anim.chimneyLow);
@@ -3370,10 +3500,11 @@ function buildCreatures(){const T=critTextures();Crit.T=T;
   {const kg=lathe([[0,0],[.022,.015],[.036,.05],[.042,.09],[.038,.14],[.026,.19],[.012,.225],[0,.24]],14);kg.rotateX(-Math.PI/2);kg.translate(0,0,.12);kg.scale(.72,1,1);
    const tailG=tri([[0,0,0],[0,.045,-.075],[0,0,-.05],[0,-.045,-.075]],[0,1,2,0,2,3]),finG=tri([[0,0,0],[.045,-.012,-.03],[0,-.006,-.045]],[0,1,2]),dorG=tri([[0,0,.04],[0,.03,-.03],[0,0,-.07]],[0,1,2]);
    const km=std('#ffffff',{map:T.koi,emissiveMap:T.koi,emissive:'#ffffff',emissiveIntensity:.3,roughness:.35}),fm=std('#fff0e0',{emissive:'#ffb070',emissiveIntensity:.5,transparent:true,opacity:.6,side:THREE.DoubleSide,forceSinglePass:true,roughness:.4});Crit.koiM=[km,fm];
-   const c=new V3(3.25,0,6.29),A=new V3(.757,0,.653),Pp=new V3(-.653,0,.757);Crit.koi=[];
-   for(let i=0;i<4;i++){const g=new THREE.Group();g.scale.setScalar(1.45);part(g,kg,km,0,0,0).castShadow=false;g.renderOrder=0;const tp=new THREE.Group();tp.position.z=-.115;g.add(tp);part(tp,tailG,fm,0,0,0).castShadow=false;
-     for(const sd of[-1,1])part(g,finG,fm,sd*.028,-.012,.06,sd,1,1).castShadow=false;part(g,dorG,fm,0,.03,0).castShadow=false;g.traverse(o=>{if(o.isMesh)o.renderOrder=-1});island.add(g);
-     Crit.koi.push({g,tp,th:rand(6),sp:(i%2?1:-1)*rand(.22,.34),a:rand(.65,1.05),b:rand(.45,.8),k:i==3?2:1,ph:rand(6),c,A,P:Pp,px:0,pz:0})}}
+    const c=new V3(3.25,0,6.29),A=new V3(.757,0,.653),Pp=new V3(-.653,0,.757);Crit.koi=[];
+    const gm=km.clone();gm.color.set('#e8b23a');gm.emissive.set('#ffae2a');Object.defineProperty(gm,'emissiveIntensity',{get:()=>km.emissiveIntensity,set:()=>{},configurable:true});Crit.koiM[2]=gm;
+    for(let i=0;i<8;i++){const g=new THREE.Group();g.scale.setScalar(1.45);part(g,kg,i===4?gm:km,0,0,0).castShadow=false;g.renderOrder=0;const tp=new THREE.Group();tp.position.z=-.115;g.add(tp);part(tp,tailG,fm,0,0,0).castShadow=false;
+      for(const sd of[-1,1])part(g,finG,fm,sd*.028,-.012,.06,sd,1,1).castShadow=false;part(g,dorG,fm,0,.03,0).castShadow=false;g.traverse(o=>{if(o.isMesh)o.renderOrder=-1});g.visible=i<4;island.add(g);
+      Crit.koi.push({g,tp,th:rand(6),sp:(i%2?1:-1)*rand(.22,.34),a:rand(.65,1.05),b:rand(.45,.8),k:i==3?2:1,ph:rand(6),c,A,P:Pp,px:0,pz:0})}}
 
   // ---- mosslings: shy moss spirits that hop about the grove and the old maple
   {const bg=new THREE.SphereGeometry(1,22,16);{const q=bg.attributes.position;for(let i=0;i<q.count;i++){const v=new V3().fromBufferAttribute(q,i),n=fbm3(v.x*2.6,v.y*2.6,v.z*2.6,3);v.multiplyScalar(1+(n-.5)*.22);if(v.y<-.5)v.y=-.5-(v.y+.5)*.3;q.setXYZ(i,v.x,v.y,v.z)}bg.computeVertexNormals()}
@@ -3425,7 +3556,7 @@ function buildCreatures(){const T=critTextures();Crit.T=T;
 
 function stepCreatures(dt,sdt,h){const t=U.time.value,night=clamp(1-sstep(5.2,6.6,h)+sstep(17.8,19,h)),dusk=sstep(17,18.6,h)*(1-sstep(19.6,20.4,h)),C=Magic.C;
   // koi: loops and figure-eights under the surface; now and then one noses up and leaves a spark
-  for(const k of Crit.koi){k.th+=sdt*k.sp;const ca=k.a*Math.cos(k.th),sb=k.b*Math.sin(k.k*k.th+k.ph),x=k.c.x+k.A.x*ca+k.P.x*sb,z=k.c.z+k.A.z*ca+k.P.z*sb;
+  for(const k of Crit.koi){if(!k.g.visible)continue;k.th+=sdt*k.sp;const ca=k.a*Math.cos(k.th),sb=k.b*Math.sin(k.k*k.th+k.ph),x=k.c.x+k.A.x*ca+k.P.x*sb,z=k.c.z+k.A.z*ca+k.P.z*sb;
     const up=sstep(.94,1,Math.sin(t*.11+k.ph*3));k.g.position.set(x,.385+.016*Math.sin(t*.8+k.ph)+up*.045,z);if(Math.hypot(x-k.px,z-k.pz)>1e-5)k.g.rotation.y=Math.atan2(x-k.px,z-k.pz);k.px=x;k.pz=z;
     k.tp.rotation.y=Math.sin(t*5+k.ph)*.45;k.g.rotation.z=Math.sin(t*5+k.ph+1)*.06;if(up>.5&&rng()<dt*1.5)Magic.emit(tmpV.set(x,.45,z),new V3(0,.25,0),night>.5?C.aqua:C.white,1.1,.03,-.05,.97)}
   Crit.koiM[0].emissiveIntensity=.25+.9*night;Crit.koiM[1].emissiveIntensity=.4+1.1*night;
@@ -3978,7 +4109,7 @@ function frame(now,manual){if(!manual){requestAnimationFrame(frame);if(Bench.on|
   const dd=Math.hypot(AG.x-N.doorIn[0],AG.z-N.doorIn[1]);doorOpen=damp(doorOpen,(AG.walking&&dd<1.3)?1:0,6,dt);anim.door.rotation.y=-1.75*doorOpen;
   const wantRoof=roofManual||((follow||Cine.on)&&AG.inside);roofLift=damp(roofLift,wantRoof?1:0,3.2,dt);anim.roof.position.set(0,roofLift*4.2,-roofLift*1.7);anim.roof.rotation.x=-roofLift*.3;anim.roof.rotation.z=roofLift*.05;for(const m of anim.roofMeshes)m.castShadow=roofLift<.1;
   // wheel, floaters, island bob
-  anim.wheel.rotation.x-=dt*.55;
+  anim.wheelSpeed=damp(anim.wheelSpeed||0,anim.wheelSpin?.55:0,1.7,dt);anim.wheel.rotation.x-=dt*anim.wheelSpeed;if(anim.wheel2)anim.wheel2.rotation.x-=dt*anim.wheelSpeed;
   island.position.y=Math.sin(U.time.value*.31)*.06;
   for(const f of anim.floaters){f.a+=dt*f.sp;f.mesh.position.set(Math.cos(f.a)*f.r,f.y+Math.sin(U.time.value*.4+f.ph)*.25,Math.sin(f.a)*f.r);f.mesh.rotation.y+=dt*.04}
   for(const c of anim.clouds){c.a+=dt*c.sp*.5;c.g.position.set(Math.cos(c.a)*c.r,c.base.y+Math.sin(U.time.value*.1+c.a)*.2,Math.sin(c.a)*c.r);const up=camera.position.y>c.g.position.y;c.top.renderOrder=up?3.01:3;c.bot.renderOrder=up?3:3.01}
@@ -3989,7 +4120,7 @@ function frame(now,manual){if(!manual){requestAnimationFrame(frame);if(Bench.on|
   const inside=(fireOn?1:0)*flick*(.55+.45*night)+(inhab&&night>.3?.5:0),win=Math.max(inside,awake?.65*sstep(.15,.55,night):0);
   anim.glass.emissiveIntensity=damp(anim.glass.emissiveIntensity,win*2.4*Math.max(night,.04),3,dt);
   inLight.intensity=damp(inLight.intensity,(win*14*Math.max(night,.08))+(roofLift>.1?9*roofLift:0),4,dt);
-  const pOn=awake?sstep(.3,.6,night):0;anim.lamp.material.emissiveIntensity=damp(anim.lamp.material.emissiveIntensity,pOn*7,3,dt);porch.intensity=damp(porch.intensity,pOn*3.2*flick,3,dt);
+  const pOn=awake?sstep(.3,.6,night):0;anim.lamp.material.emissiveIntensity=damp(anim.lamp.material.emissiveIntensity,pOn*7,3,dt);lanternMat.emissiveIntensity=anim.lamp.material.emissiveIntensity;porch.intensity=damp(porch.intensity,pOn*3.2*flick,3,dt);
   if(anim.runeM)anim.runeM.opacity=damp(anim.runeM.opacity,((AG.cur=='practice'||AG.cur=='wards')&&!AG.walking)?.95:.14*night,3,dt);if(anim.shroomM)anim.shroomM.emissiveIntensity=night*1.3;
   pool.fire.s.material.opacity=damp(pool.fire.s.material.opacity,fireOn?.9*flick:0,4,dt);pool.fire.s.scale.setScalar(.26+.05*Math.sin(U.time.value*13));
   // embers, candles, the lantern over the table, the cauldron and the potion shelf
