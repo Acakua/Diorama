@@ -278,7 +278,7 @@ body.viewMode .day{display:block}
     <button id="lTab-today" class="lTab" role="tab" data-tab="today" aria-selected="true" aria-controls="lPanel-today">Hôm nay</button>
     <button id="lTab-trade" class="lTab" role="tab" data-tab="trade" aria-selected="false" aria-controls="lPanel-trade">Buôn bán</button>
     <button id="lTab-kitchen" class="lTab" role="tab" data-tab="kitchen" aria-selected="false" aria-controls="lPanel-kitchen">Bếp</button>
-    <button id="lTab-upg" class="lTab" role="tab" data-tab="upg" aria-selected="false" aria-controls="lPanel-upg">Nâng cấp</button>
+    <button id="lTab-upg" class="lTab" role="tab" data-tab="upg" aria-selected="false" aria-controls="lPanel-upg">Sửa đảo</button>
     <button id="lTab-def" class="lTab" role="tab" data-tab="def" aria-selected="false" aria-controls="lPanel-def">Phòng thủ</button>
   </div>
   <div id="lPanel-today" role="tabpanel" aria-labelledby="lTab-today">
@@ -302,7 +302,7 @@ body.viewMode .day{display:block}
     <details class="how"><summary>Cách tính</summary><p>Linh nấu lần lượt từng món trong hàng. Nguyên liệu trừ ngay khi dặn nấu; chọn bữa tối trước đêm để được thêm sức.</p></details>
   </div>
   <div id="lPanel-upg" role="tabpanel" aria-labelledby="lTab-upg" hidden>
-    <h3>Nâng cấp</h3><ul id="lUpg"></ul>
+    <h3>Sửa đảo</h3><ul id="lUpg"></ul><p class="pNote" id="lGrowNote"></p>
   </div>
   <div id="lPanel-def" role="tabpanel" aria-labelledby="lTab-def" hidden>
     <h3>Phòng thủ</h3><div id="lDef"></div>
@@ -2091,14 +2091,14 @@ function stepActs(dt,t,here,air,T,fwd){const C=Magic.C,id=AG.cur,on=here&&!air,[
   // brewing: bubbles, then the brew turns and is bottled
   if(id=='brew'&&on&&AG.spot>=1){const c=anim.houseG.localToWorld(q1.copy(anim.cauldron));if(k<.05)anim.brewM.uniforms.uC.value.setRGB(.35,1.5,.7);
     if(Math.random()<dt*14)Magic.emit(q2.set(c.x+rand(-.22,.22),c.y+.02,c.z+rand(-.22,.22)),q3.set(0,rand(.15,.35),0),Math.random()<.7?C.green:C.violet,rand(.8,1.6),.05,-.05,.97);
-    if(k>20&&!AG.ev){AG.ev=1;const n=has('kettle')?2:1,P=AG.pots||(AG.pots=[{n:'thuốc ngủ ngon',col:'màu tím oải hương',c:new THREE.Color(.9,.5,1.6),k:C.violet},{n:'thuốc mọc rễ cho vườn bí',col:'màu xanh lá non',c:new THREE.Color(.4,1.6,.5),k:C.green},{n:'thuốc chống mưa',col:'màu xanh biển',c:new THREE.Color(.35,.9,1.8),k:C.aqua},{n:'thuốc phát sáng',col:'màu vàng mật ong',c:new THREE.Color(1.8,1.3,.3),k:C.gold}]),p=pick(P);
+    if(k>20&&!AG.ev){AG.ev=1;let n=1+Grow.fx('potion.batch');W.grow.acc.p+=Grow.fx('potion.rate');while(W.grow.acc.p>=1){W.grow.acc.p--;n++}const P=AG.pots||(AG.pots=[{n:'thuốc ngủ ngon',col:'màu tím oải hương',c:new THREE.Color(.9,.5,1.6),k:C.violet},{n:'thuốc mọc rễ cho vườn bí',col:'màu xanh lá non',c:new THREE.Color(.4,1.6,.5),k:C.green},{n:'thuốc chống mưa',col:'màu xanh biển',c:new THREE.Color(.35,.9,1.8),k:C.aqua},{n:'thuốc phát sáng',col:'màu vàng mật ong',c:new THREE.Color(1.8,1.3,.3),k:C.gold}]),p=pick(P);
       anim.brewM.uniforms.uC.value.copy(p.c);c.y+=.25;burst(c,p.k,46,1.1);W.potions=(W.potions||0)+n;moodAdd(.2);note('Vạc thuốc chuyển sang '+p.col+': mẻ '+p.n+' đã xong, Linh rót vào chai.',6);Mun.got('brew',n);saveW()}}
   // gathering: herbs and mushrooms float up into the basket; the mosslings come to watch
   if(id=='gather'&&on){if(Math.random()<dt*.4){const a=rand(6.28),x=AG.x+Math.cos(a)*.6,z=AG.z+Math.sin(a)*.6;q1.set(x,hAt(x,z)+.05,z);for(let i=0;i<10;i++)Magic.emit(q1,q2.set(T.x-x,T.y-q1.y+.3,T.z-z).multiplyScalar(rand(.8,1.1)),C.gold,1,.04,.3,.97)}
     if(k>18&&!AG.ev){AG.ev=1;note(pick(['Giỏ đã đầy nấm hương và lá ngải. Một bé rêu tặng Linh cây nấm đỏ.','Linh hái được bó cỏ xạ hương; mấy bé rêu nhảy theo đến tận bìa rừng.','Hái đủ nấm cho nồi súp tối nay. Bé rêu đội nấm cứ bám gót không rời.']),6)}}
   // ember eggs: one by one they float into her basket
   if(id=='eggs'&&on){const left=Crit.eggs.filter(e=>e.visible);if(left.length&&k>2.5+(3-left.length)*2.6){const e=left[0];e.getWorldPosition(q1);e.visible=false;for(let i=0;i<14;i++)Magic.emit(q1,q2.set(T.x-q1.x,T.y-q1.y+.4,T.z-q1.z).multiplyScalar(rand(.9,1.1)),C.ember,.9,.05,.6,.97);
-    if(left.length==1){const n=has('coop')?5:3;W.eggs=(W.eggs||0)+n;moodAdd(.1);note('Nhặt được '+(n==5?'năm':'ba')+' quả trứng than hồng, còn ấm nóng như than lò.',6);Mun.got('eggs',n);saveW()}}}
+    if(left.length==1){const n=3+Grow.fx('eggs.morning');W.eggs=(W.eggs||0)+n;moodAdd(.1);note('Nhặt được '+n+' quả trứng than hồng, còn ấm nóng như than lò.',6);Mun.got('eggs',n);saveW()}}}
   // knitting, writing: small sparks from needles and quill
   if(id=='knit'&&on){if(Math.random()<dt*.9)Magic.emit(T,q2.set(rand(-.1,.1),.2,rand(-.1,.1)),C.violet,.9,.03);if(k>22&&!AG.ev){AG.ev=1;note('Chiếc khăn len dài thêm một gang tay; Mun đã kịp cuộn tròn trong đống len.',6)}}
   if((id=='study'||id=='reply')&&on&&Math.random()<dt*6)Magic.emit(T,q2.set(rand(-.05,.05),.12,rand(-.05,.05)),C.gold,.7,.025);
@@ -2203,9 +2203,163 @@ async function takeFile(file){if(!file)return;if(!/\.vrm$/i.test(file.name)){mod
   try{await loadVRM(await file.arrayBuffer(),true)}catch(e){console.error(e);modelMsg('Không đọc được file này. Hãy xuất lại từ VRoid Studio dưới dạng VRM rồi thử lại.')}}
 
 /* ---------- life: days differ, the world remembers ---------- */
-const W={day:1,wood:5,stock:1,fish:0,pump:null,plan:null,rain:null,journal:[],coins:0,tasks:[],orders:[],orderN:0,upg:{},def:{tw:[1,0,0],ward:1,charm:'bolt',charms:['bolt'],cry:0,core:0,nights:0,lvl:0,calm:0,ate:0,ateK:''},dish:{soup:0,pie:0,omelet:0,tea:0},dishEver:{},cookQ:[],meal:null,sent:0,mkt:{day:1,n:0},goals:[]};
-function has(k){return!!W.upg[k]}
-function woodMax(){return has('rack')?30:18}
+const W={day:1,wood:5,stock:1,fish:0,pump:null,plan:null,rain:null,journal:[],coins:0,tasks:[],orders:[],orderN:0,upg:{},grow:{v:1,t:{},lv:1,pal:0,acc:{w:0,p:0},bought:0},def:{tw:[1,0,0],ward:1,charm:'bolt',charms:['bolt'],cry:0,core:0,nights:0,lvl:0,calm:0,ate:0,ateK:''},dish:{soup:0,pie:0,omelet:0,tea:0},dishEver:{},cookQ:[],meal:null,sent:0,mkt:{day:1,n:0},goals:[]};
+function has(k){return k=='rack'?Grow.tier('wood')>=2:k=='coop'?Grow.tier('coop')>=2:k=='patch'?Grow.tier('garden')>=2:k=='rod'?Grow.tier('dock')>=2:k=='kettle'?Grow.tier('house')>=3:false}
+function woodMax(){return 18+Grow.fx('wood.cap')}
+const GROW={
+  levels:[0,8,22,40,62,90,122,160,205,255],
+  /** effect kinds, in the order the "Đảo đang giúp" summary lists them */
+  kinds:{yield:'Sản lượng',room:'Kho và chỗ',trade:'Giá và khách',kitchen:'Bếp',guard:'Phòng thủ'},
+  /** effect key -> kind and how the summary shows a total v */
+  keys:{
+    'wood.cap':{k:'room',t:v=>'Kho củi +'+v+' khúc'},
+    'wood.rate':{k:'yield',t:v=>'Chẻ củi nhanh hơn '+Math.round(v*100)+'%'},
+    'wood.morning':{k:'yield',t:v=>'+'+v+' củi mỗi sáng'},
+    'stock.rate':{k:'yield',t:v=>'Bí lớn nhanh hơn '+Math.round(v*100)+'%'},
+    'fish.rate':{k:'yield',t:v=>'Cá cắn câu nhanh hơn '+Math.round(v*100)+'%'},
+    'eggs.morning':{k:'yield',t:v=>'+'+v+' trứng mỗi sáng'},
+    'potion.batch':{k:'yield',t:v=>'Mỗi mẻ thuốc thêm '+v+' chai'},
+    'potion.rate':{k:'yield',t:v=>'Nấu thuốc được thêm '+Math.round(v*100)+'%'},
+    'potion.morning':{k:'yield',t:v=>'+'+v+' chai thuốc mỗi sáng'},
+    'order.slots':{k:'room',t:v=>'+'+v+' chỗ đơn hạc giấy'},
+    'order.days':{k:'room',t:v=>'Đơn chờ thêm '+v+' ngày'},
+    'order.daily':{k:'trade',t:v=>'Mỗi sáng thêm '+v+' đơn hạc giấy'},
+    'order.kinds':{k:'trade',t:v=>'Mở '+(2*v)+' bạn hàng mới'},
+    'order.pay':{k:'trade',t:v=>'Đơn hạc giấy trả thêm '+Math.round(v*100)+'%'},
+    'market.room':{k:'trade',t:v=>'Thuyền chợ nhận thêm '+v+' món mỗi ngày'},
+    'price.stock':{k:'trade',t:v=>'Bí bán thêm '+v+' xu'},
+    'price.fish':{k:'trade',t:v=>'Cá bán thêm '+v+' xu'},
+    'price.tea':{k:'trade',t:v=>'Trà sương bán thêm '+v+' xu'},
+    'price.dish':{k:'trade',t:v=>'Món ăn bán thêm '+v+' xu'},
+    'cook.speed':{k:'kitchen',t:v=>'Nấu nhanh hơn '+Math.round(v*100)+'%'},
+    'cook.slots':{k:'kitchen',t:v=>'+'+v+' chỗ trong hàng nấu'},
+    'ward.hp':{k:'guard',t:v=>'Vòm dày thêm '+Math.round(v*100)+'%'},
+    'tower.dmg':{k:'guard',t:v=>'Tháp bắn mạnh thêm '+Math.round(v*100)+'%'},
+    'tower.range':{k:'guard',t:v=>'Tháp bắn xa thêm '+v},
+    'charm.rate':{k:'guard',t:v=>'Bùa bắn nhanh hơn '+Math.round(v*100)+'%'},
+    'night.cry':{k:'guard',t:v=>'+'+Math.round(v*100)+'% tinh thể mỗi đêm'},
+    'wraith.slow':{k:'guard',t:v=>'Ma sương leo chậm hơn '+Math.round(v*100)+'%'}
+  },
+  zones:{
+    house:{name:'Nhà',at:[.8,-3.6],today:3,tiers:[
+      {lv:1,name:'Vá mái',cost:{coins:15,wood:6},fx:{'order.slots':1}},
+      {lv:3,name:'Mái hiên',cost:{coins:45,wood:12},fx:{'order.pay':.1}},
+      {lv:5,name:'Tháp tầng hai',cost:{coins:140,wood:15},fx:{'potion.batch':1}},
+      {lv:7,name:'Chái thảo dược',cost:{coins:180,wood:20},fx:{'cook.slots':1}},
+      {lv:10,name:'Nhà phù thủy',cost:{coins:260,wood:25,cry:30},fx:{'ward.hp':.15}}]},
+    wheel:{name:'Cối nước',at:[-3.1,-2.3],today:1,tiers:[
+      {lv:2,name:'Guồng quay lại',cost:{coins:20,wood:5},fx:{'cook.speed':.2}},
+      {lv:5,name:'Máng dẫn nước',cost:{coins:70,wood:12},fx:{'stock.rate':.2}},
+      {lv:8,name:'Kè đá, đèn suối',cost:{coins:150,wood:10},fx:{'fish.rate':.15}},
+      {lv:10,name:'Guồng thứ hai',cost:{coins:220,wood:25},fx:{'night.cry':.1}}]},
+    garden:{name:'Vườn',at:[8.0,1.2],today:3,tiers:[
+      {lv:1,name:'Dựng lại vườn',cost:{coins:20,wood:5},fx:{'stock.rate':.2}},
+      {lv:3,name:'Phân bón phép',cost:{coins:120},fx:{'stock.rate':.4}},
+      {lv:5,name:'Vườn trăng',cost:{coins:90,wood:6},fx:{'potion.morning':1}},
+      {lv:8,name:'Cổng vòm hoa',cost:{coins:160,wood:10},fx:{'price.stock':3}}]},
+    wood:{name:'Kho củi',at:[7.2,-3.3],today:1,tiers:[
+      {lv:1,name:'Xếp đống củi',cost:{coins:10},fx:{'wood.cap':6}},
+      {lv:3,name:'Giá củi thứ hai',cost:{coins:50},fx:{'wood.cap':6}},
+      {lv:6,name:'Xe cút kít, rìu phép',cost:{coins:110,cry:10},fx:{'wood.rate':.3}}]},
+    coop:{name:'Chuồng gà',at:[5.8,3.6],today:1,tiers:[
+      {lv:1,name:'Chuồng gỗ',cost:{coins:25,wood:8},fx:{'eggs.morning':1}},
+      {lv:4,name:'Ổ rơm êm',cost:{coins:80},fx:{'eggs.morning':1}},
+      {lv:7,name:'Sân gà',cost:{coins:130,wood:15},fx:{'eggs.morning':1}}]},
+    dock:{name:'Bến câu',at:[3.9,5.5],today:1,tiers:[
+      {lv:2,name:'Cầu tàu ngắn',cost:{coins:20,wood:8},fx:{'fish.rate':.2}},
+      {lv:4,name:'Cần câu bạc',cost:{coins:100},fx:{'fish.rate':.3}},
+      {lv:7,name:'Ghế câu, koi vàng',cost:{coins:120},fx:{'price.fish':1}},
+      {lv:9,name:'Nhà thuyền',cost:{coins:200,wood:25},fx:{'order.slots':1}}]},
+    bridge:{name:'Cầu',at:[-2.4,.55],today:2,tiers:[
+      {lv:3,name:'Cầu ván',cost:{coins:15,wood:8},fx:{'order.kinds':1}},
+      {lv:6,name:'Tay vịn sơn đỏ',cost:{coins:60,wood:8},fx:{'order.pay':.1}},
+      {lv:9,name:'Cầu có mái',cost:{coins:150,wood:15},fx:{'wraith.slow':.1}}]},
+    paths:{name:'Lối đi và đèn',at:[1.9,1.4],today:3,tiers:[
+      {lv:2,name:'Đá kê bước',cost:{coins:15},fx:{'tower.dmg':.1}},
+      {lv:5,name:'Đường đá cuội',cost:{coins:70,cry:10},fx:{'ward.hp':.1}},
+      {lv:8,name:'Lối khắp đảo',cost:{coins:140,cry:20},fx:{'tower.dmg':.1}},
+      {lv:10,name:'Viền hoa, giỏ hoa',cost:{coins:180},fx:{'night.cry':.1}}]},
+    mill:{name:'Cối xay gió',at:[7.1,7.6],today:1,tiers:[
+      {lv:4,name:'Vá cánh',cost:{coins:50,wood:10},fx:{'market.room':5}},
+      {lv:7,name:'Xay bột',cost:{coins:110},fx:{'price.dish':2}},
+      {lv:10,name:'Cờ và hoa',cost:{coins:170},fx:{'market.room':5}}]},
+    meadow:{name:'Đồng cỏ',at:[-2.5,6.75],today:4,tiers:[
+      {lv:2,name:'Cắt cỏ, trồng cây non',cost:{coins:10},fx:{'wood.morning':2}},
+      {lv:5,name:'Xích đu',cost:{coins:45,wood:4},fx:{'stock.rate':.1}},
+      {lv:7,name:'Bàn trà',cost:{coins:70,wood:6},fx:{'price.tea':5}},
+      {lv:9,name:'Cây lớn, picnic',cost:{coins:100},fx:{'wood.morning':3}}]},
+    stones:{name:'Vòng đá',at:[-7.9,-.6],today:3,tiers:[
+      {lv:4,name:'Dựng đá',cost:{coins:30,cry:10},fx:{'charm.rate':.1}},
+      {lv:6,name:'Đủ bảy đá, sàn đài',cost:{coins:80,cry:20},fx:{'night.cry':.1}},
+      {lv:9,name:'Kính viễn vọng',cost:{coins:130},fx:{'tower.range':2}}]},
+    yard:{name:'Sân trước cửa',at:[1.8,.9],today:2,tiers:[
+      {lv:3,name:'Dây phơi, chậu thảo mộc',cost:{coins:20},fx:{'potion.rate':.2}},
+      {lv:6,name:'Ấm trà, chuông gió',cost:{coins:60},fx:{'order.daily':1}}]},
+    deep:{name:'Gầm đảo',at:[0,0],deep:true,today:3,tiers:[
+      {lv:4,name:'Đánh thức tinh thể',cost:{cry:40},fx:{'ward.hp':.1}},
+      {lv:6,name:'Tim đá',cost:{cry:80},fx:{'tower.dmg':.15}},
+      {lv:8,name:'Gầm đảo nở',cost:{cry:150},fx:{'ward.hp':.15}}]}
+  },
+  /** island pals: one arrives with each new island level */
+  pals:[
+    {lv:2,id:'sparrows',name:'Sẻ gió',fx:{'order.days':1}},
+    {lv:3,id:'morphos',name:'Bướm hình thái trăng',fx:{'potion.rate':.1}},
+    {lv:4,id:'salamander',name:'Kỳ nhông lò sưởi',fx:{'cook.speed':.1}},
+    {lv:5,id:'nimbus',name:'Nimbus',fx:{'stock.rate':.1}},
+    {lv:6,id:'mosslings',name:'Rêu tinh',fx:{'wood.morning':1}},
+    {lv:7,id:'owl',name:'Cú tháp',fx:{'tower.range':1}},
+    {lv:8,id:'moths',name:'Bướm đêm trăng',fx:{'wraith.slow':.05}},
+    {lv:9,id:'dragon',name:'Rồng con',fx:{'ward.hp':.1}},
+    {lv:10,id:'festival',name:'Lễ hội đảo',fx:{'market.room':5}}]
+};
+const Grow={
+  /** The tier built at zone z, 0 when the project has not been done. */
+  tier(z){return W.grow.t[z]||0},
+  /** How many project tiers have been built on the island. */
+  built(){let n=0;for(const z in GROW.zones)n+=this.tier(z);return n},
+  /** Rebuilds the summed effects only after a tier or a pal changes. */
+  sum(){if(!this.dirty&&this.cache)return this.cache;const s=Object.create(null);
+    for(const z in GROW.zones){const zz=GROW.zones[z],t=this.tier(z);for(let i=0;i<t&&i<zz.tiers.length;i++)for(const k in zz.tiers[i].fx)s[k]=(s[k]||0)+zz.tiers[i].fx[k]}
+    for(const p of GROW.pals)if(p.lv<=W.grow.pal)for(const k in p.fx)s[k]=(s[k]||0)+p.fx[k];
+    this.cache=s;this.dirty=false;return s},
+  /** Total of effect key k over every built tier and every pal that has arrived; O(1) after the cache. */
+  fx(k){return this.sum()[k]||0},
+  /** Island points: projects, orders sent, nights held, dishes cooked, towers, goals and days lived. */
+  points(){let dishes=0,towers=0;for(const k in W.dishEver)if(W.dishEver[k])dishes++;for(const t of W.def.tw)if(t>0)towers++;
+    return 4*this.built()+2*(W.sent||0)+3*W.def.nights+4*Math.min(4,dishes)+5*towers+3*W.goals.length+(W.day-1)},
+  /** The highest island level whose point threshold has been reached. */
+  level(){const p=this.points();let lv=1;for(let i=1;i<GROW.levels.length;i++)if(p>=GROW.levels[i])lv=i+1;return lv},
+  /** Zone z's next project, or null when that corner is finished. */
+  next(z){const zz=GROW.zones[z];if(!zz)return null;const i=this.tier(z);return i<zz.tiers.length?zz.tiers[i]:null},
+  /** All next projects whose level requirement is met, as {z,i,t}. */
+  open(){const lv=this.level(),out=[];for(const z in GROW.zones){const t=this.next(z);if(t&&t.lv<=lv)out.push({z,i:this.tier(z),t})}return out},
+  /** Cost of tier t as player text, skipping zero amounts. */
+  cost(t){const c=t.cost,a=[];if(c.coins)a.push(c.coins+' xu');if(c.wood)a.push(c.wood+' củi');if(c.cry)a.push(c.cry+' tinh thể');return a.join(' · ')},
+  /** Why project z cannot be built now, or '' when it can. */
+  can(z){const t=this.next(z);if(!t)return'Góc này đã sửa xong.';if(t.lv>this.level())return'Cần đảo cấp '+t.lv+'.';const c=t.cost;
+    if(Math.floor(W.coins)<(c.coins||0))return'Còn thiếu '+((c.coins||0)-Math.floor(W.coins))+' xu.';
+    if(Math.floor(W.wood)<(c.wood||0))return'Còn thiếu '+((c.wood||0)-Math.floor(W.wood))+' củi.';
+    if(Math.floor(W.def.cry)<(c.cry||0))return'Còn thiếu '+((c.cry||0)-Math.floor(W.def.cry))+' tinh thể.';return''},
+  /** The one effect line of a project tier or an arriving pal. */
+  line(t){const k=Object.keys(t.fx)[0];return GROW.keys[k]?GROW.keys[k].t(t.fx[k]):''},
+  /** Pays for and builds the next project of zone z, then announces its effect. */
+  build(z){if(this.can(z))return;const zz=GROW.zones[z],i=this.tier(z),t=zz.tiers[i],c=t.cost,line=this.line(t);
+    W.coins-=c.coins||0;W.wood-=c.wood||0;W.def.cry-=c.cry||0;W.grow.t[z]=i+1;W.grow.bought++;this.dirty=true;
+    logJ('Mun ghi: sửa xong '+t.name+' ở '+zz.name+'. '+line+'.');
+    Toast.show('Đảo vừa đổi khác: '+t.name+' · '+line,'gold',6);
+    updStore();saveW();this.onBuild(z,i+1);Upg.render(true)},
+  /** Raises the island one level at a time and welcomes the pal of each new level. */
+  check(){const lv=this.level();while(lv>W.grow.lv){const n=W.grow.lv+1;W.grow.lv=n;W.grow.pal=n;this.dirty=true;let k=0;
+    for(const z in GROW.zones)for(const t of GROW.zones[z].tiers)if(t.lv===n)k++;
+    Toast.show('Đảo lên cấp '+n+': mở '+k+' chỗ sửa mới','gold',8);
+    const p=GROW.pals.find(x=>x.lv===n);if(p){const line=this.line(p);logJ(p.name+' dọn về đảo. '+line+'.');Toast.show('Bạn mới: '+p.name+' · '+line,'violet',6)}
+    this.onLevel(n);saveW();Upg.render(true)}},
+  /** No-op art hook; later visual tasks swap a zone's model per tier here. */
+  onBuild(z,t){},
+  /** No-op art hook; later visual tasks stage the level celebration here. */
+  onLevel(n){},
+  cache:null,dirty:true
+};
 function makePlan(){const r=Math.random,one=a=>a[Math.floor(r()*a.length)],wd=(W.day-1)%7;let letter=r()<.3;
   const p={late:r()<.2,morning:one(W.wood>=15?['practice','gather','laundry','sweep']:['chop','chop','gather','laundry','sweep']),a:one(['read','practice','nap','study','knit','brew']),b:one(['fish','harvest','brew','gather','play']),c:'tea',fly:r()<.7,eve:one(['stars','night','scope','knit']),wd};
   if(wd==0){p.morning='sweep';p.eve='wards'}else if(wd==1){p.morning='gather';p.a='brew'}else if(wd==2){p.morning='practice';p.a='study'}else if(wd==3){p.morning='gather';p.b='fish'}else if(wd==4){p.a='bake'}else if(wd==5){p.b='fish';p.c='picnic';p.late=r()<.5;letter=false}
@@ -2221,7 +2375,7 @@ function saveW(){try{localStorage.setItem('dao-world',JSON.stringify({day:W.day,
   def:{tw:W.def.tw.slice(),ward:W.def.ward,charm:W.def.charm,charms:W.def.charms.slice(),cry:W.def.cry,core:W.def.core,nights:W.def.nights,lvl:W.def.lvl,calm:W.def.calm,ate:W.def.ate,ateK:W.def.ateK},
   dish:{...W.dish},dishEver:{...W.dishEver},cookQ:W.cookQ.map(q=>({k:q.k,left:+q.left.toFixed(3)})),meal:W.meal,
   coins:W.coins||0,tasks:W.tasks.map(t=>({a:t.a,done:t.done?1:0,n:t.n,d:t.d,w:t.w||''})),orders:W.orders.map(o=>({id:o.id,t:o.t,need:o.need,pay:o.pay,d:o.d})),orderN:W.orderN||0,upg:Object.keys(W.upg),guide:W.guide||0,
-  sent:W.sent||0,mkt:{day:W.mkt.day,n:W.mkt.n},goals:W.goals.slice()}))}catch(e){}}
+  sent:W.sent||0,mkt:{day:W.mkt.day,n:W.mkt.n},goals:W.goals.slice(),grow:W.grow}))}catch(e){}}
 function loadW(){try{const q=JSON.parse(localStorage.getItem('dao-world')||'null');if(!q||typeof q!='object')return;
   // a save edited by hand or left by another version must never stop the page: keep only values of the right kind, inside their range
   const num=(v,d,lo,hi)=>v===null||v===''||!Number.isFinite(+v)?d:Math.min(hi,Math.max(lo,+v)),int=(v,d,lo,hi)=>Math.round(num(v,d,lo,hi));
@@ -2249,13 +2403,24 @@ function loadW(){try{const q=JSON.parse(localStorage.getItem('dao-world')||'null
   for(const o of W.orders)W.orderN=Math.max(W.orderN,o.id);
   // the kitchen: old saves get empty dishes, an empty queue and no supper plan
   {const dish={},ever={};for(const k in RECIPE){dish[k]=int(q.dish&&q.dish[k],0,0,99);ever[k]=(q.dishEver&&q.dishEver[k])?1:0}W.dish=dish;W.dishEver=ever;
-    W.cookQ=Array.isArray(q.cookQ)?q.cookQ.filter(x=>x&&Object.hasOwn(RECIPE,x.k)&&Number.isFinite(+x.left)).slice(0,3).map(x=>({k:x.k,left:num(x.left,0,0,2)})):[];
+    W.cookQ=Array.isArray(q.cookQ)?q.cookQ.filter(x=>x&&Object.hasOwn(RECIPE,x.k)&&Number.isFinite(+x.left)).slice(0,6).map(x=>({k:x.k,left:num(x.left,0,0,2)})):[];
     W.meal=Object.hasOwn(RECIPE,q.meal)?q.meal:null;W.guide=q.guide?1:0}
   // the market boat and the island goals; old saves start with nothing sent, no goals claimed and an empty daily room
   W.sent=int(q.sent,0,0,1e6);W.mkt={day:int(q.mkt&&q.mkt.day,W.day,1,1e6),n:int(q.mkt&&q.mkt.n,0,0,15)};
   W.goals=Array.isArray(q.goals)?[...new Set(q.goals.filter(k=>typeof k=='string'&&Goals.IDS.includes(k)))]:[];
+  // island projects: only known zones and whole tiers survive; an old save starts at today's look for free
+  {const g=W.grow={v:1,t:{},lv:1,pal:0,acc:{w:0,p:0},bought:0},qg=q.grow&&typeof q.grow=='object'?q.grow:null;
+    if(qg){for(const z in GROW.zones)g.t[z]=int(qg.t&&qg.t[z],0,0,GROW.zones[z].tiers.length);
+      g.lv=int(qg.lv,1,1,GROW.levels.length);g.pal=int(qg.pal,0,0,GROW.pals.length);
+      const a=qg.acc&&typeof qg.acc=='object'?qg.acc:{};g.acc={w:num(a.w,0,0,1e6),p:num(a.p,0,0,1e6)};
+      g.bought=int(qg.bought,0,0,1e6)}
+    else{const old={rack:['wood',2],coop:['coop',2],patch:['garden',2],rod:['dock',2],kettle:['house',3]};
+      for(const z in GROW.zones)g.t[z]=GROW.zones[z].today;
+      for(const k in old){const [z,t]=old[k];if(W.upg[k])g.t[z]=Math.max(g.t[z],t)}
+      g.lv=Grow.level();g.pal=g.lv;g.bought=Object.keys(W.upg).length}
+    Grow.dirty=true}
   if(Array.isArray(q.pump))q.pump.forEach((g,i)=>{const p=furn.pumpkins[i];if(p)p.g=num(g,p.g,0,1)})}catch(e){}}
-function newDay(){W.day++;newDayLife2();for(const e of Crit.eggs||[])e.visible=true;makePlan();Mun.newDay();Orders.newDay();const x=W.plan;{const t=W.wx&&W.wx.t;logJ(x.late?'Hôm nay Linh dậy muộn.':t=='rain'?'Trời có vẻ sắp mưa.':t=='storm'?'Mây đen kéo về từ sớm, chắc hôm nay có giông.':t=='snow'?'Trời lạnh hẳn, có lẽ tuyết sẽ rơi.':t=='fog'?'Sáng nay sương mù phủ kín đảo.':t=='cloudy'?'Trời nhiều mây.':'Một ngày mới trên đảo.')}saveW()}
+function newDay(){W.day++;const w=Grow.fx('wood.morning');if(w)W.wood=Math.min(woodMax(),W.wood+w);const p=Grow.fx('potion.morning');if(p)W.potions=(W.potions||0)+p;newDayLife2();for(const e of Crit.eggs||[])e.visible=true;makePlan();Mun.newDay();Orders.newDay();const x=W.plan;{const t=W.wx&&W.wx.t;logJ(x.late?'Hôm nay Linh dậy muộn.':t=='rain'?'Trời có vẻ sắp mưa.':t=='storm'?'Mây đen kéo về từ sớm, chắc hôm nay có giông.':t=='snow'?'Trời lạnh hẳn, có lẽ tuyết sẽ rơi.':t=='fog'?'Sáng nay sương mù phủ kín đảo.':t=='cloudy'?'Trời nhiều mây.':'Một ngày mới trên đảo.')}saveW()}
 /* ---------- Mun's ledger: the shared stores and the day's tasks ---------- */
 // Mun keeps the stores and writes down up to three tasks a day. Linh fits each one into a free slot of her day and does it her way; her meals,
 // morning chores, the hens' feed, her flight, supper, evenings and her own special plans stay as they are. A task is one of her activities and
@@ -2347,14 +2512,16 @@ const Orders={sig:'',
     {from:'Quán trọ đảo Mây Thấp',need:{soup:2},pay:62},
     {from:'Đoàn lữ khách gió bấc',need:{pie:1,omelet:1},pay:67},
     {from:'Đài thiên văn đảo Đá',need:{tea:1},pay:48},
-    {from:'Nhà chòi lũ trẻ đảo Bèo',need:{omelet:2},pay:53}
+    {from:'Nhà chòi lũ trẻ đảo Bèo',need:{omelet:2},pay:53},
+    {from:'Tiệm bánh đảo Cối',need:{stock:2,eggs:2},pay:40,kinds:1},
+    {from:'Nhà kho đảo Gió',need:{wood:6,potions:1},pay:38,kinds:1}
   ],
-  create(t){const o={id:++W.orderN,t,need:{...this.ORDER_T[t].need},pay:this.ORDER_T[t].pay,d:W.day};W.orders.push(o);
+  create(t){const o={id:++W.orderN,t,need:{...this.ORDER_T[t].need},pay:Math.round(this.ORDER_T[t].pay*(1+Grow.fx('order.pay'))),d:W.day};W.orders.push(o);
     logJ('Một con hạc giấy đậu xuống bậu cửa: '+this.ORDER_T[t].from+' đặt hàng.');note('Có đơn hàng mới bằng hạc giấy. Mở Sổ của Mun để xem.',5);return o},
   /** A dish order is only sent once Linh has cooked that dish at least once. */
   cooked(k){return Object.hasOwn(RECIPE,k)?!!W.dishEver[k]:true},
-  arrive(){const pool=this.ORDER_T.map((_,i)=>i).filter(i=>!W.orders.some(o=>o.t===i)&&Object.keys(this.ORDER_T[i].need).every(k=>this.cooked(k)));if(!pool.length)return null;return this.create(pool[Math.floor(Math.random()*pool.length)])},
-  newDay(){W.orders=W.orders.filter(o=>W.day-o.d<2);const n=Math.random()<.5?2:1;for(let i=0;i<n&&W.orders.length<2;i++)this.arrive()},
+  arrive(){const kinds=Grow.fx('order.kinds');const pool=this.ORDER_T.map((_,i)=>i).filter(i=>{const t=this.ORDER_T[i];if(t.kinds&&kinds<1)return false;return!W.orders.some(o=>o.t===i)&&Object.keys(t.need).every(k=>this.cooked(k))});if(!pool.length)return null;return this.create(pool[Math.floor(Math.random()*pool.length)])},
+  newDay(){const lim=2+Grow.fx('order.slots');W.orders=W.orders.filter(o=>W.day-o.d<2+Grow.fx('order.days'));const n=(Math.random()<.5?2:1)+Grow.fx('order.daily');for(let i=0;i<n&&W.orders.length<lim;i++)this.arrive()},
   build(){if(!W.orders.length&&!W.orderN){this.arrive();saveW()}},
   /** Dishes are counted in the cupboard, raw goods in the shared stores. */
   have(k){return Object.hasOwn(RECIPE,k)?Math.floor(W.dish[k]||0):Math.floor(W[k]||0)},
@@ -2380,15 +2547,22 @@ const UPG={
 };
 const Upg={sig:'',
   build(){this.sig='';this.render(true)},
-  can(k){const u=UPG[k];if(!u)return'Không có món này.';if(has(k))return'Đã có.';const lack=u.cost-Math.floor(W.coins);return lack>0?'Còn thiếu '+lack+' xu.':''},
-  buy(k){const u=UPG[k];if(!u||has(k)||this.can(k))return;W.coins-=u.cost;W.upg[k]=1;logJ('Mun dốc túi xu mua '+u.name+'. '+u.desc);note(u.name+': '+u.desc,6);updStore();saveW();this.render(true)},
-  render(force){const L=$('lUpg');if(!L)return;const sig=Object.keys(UPG).map(k=>(has(k)?1:0)+':'+Math.floor(W.coins)).join();
+  /** Island level, the projects open now and what the next level will open; redraws only on a change. */
+  render(force){const L=$('lUpg');if(!L)return;const G=Grow,pts=G.points(),lv=W.grow.lv,
+      sig=[lv,pts,Math.floor(W.coins),Math.floor(W.wood),Math.floor(W.def.cry),W.grow.pal,Object.values(W.grow.t).join(',')].join('|');
     if(!force&&sig===this.sig)return;this.sig=sig;L.textContent='';
-    for(const k in UPG){const u=UPG[k],li=document.createElement('li'),name=document.createElement('span'),meta=document.createElement('span'),info=document.createElement('span'),whyCell=document.createElement('span'),acts=document.createElement('div');
-      li.className='row';name.className='name';name.textContent=u.name;meta.className='meta';meta.textContent=u.cost+' xu';info.className='info';info.textContent=u.desc;whyCell.className='why';acts.className='acts';
-      if(has(k)){const own=document.createElement('span');own.textContent='Đã có';acts.append(own)}
-      else{const btn=document.createElement('button'),why=this.can(k);btn.textContent='Mua · '+u.cost+' xu';btn.disabled=!!why;btn.title=why;whyCell.textContent=why;if(!why)btn.classList.add('cta');btn.onclick=()=>this.buy(k);acts.append(btn)}
-      li.append(name,meta,info,whyCell,acts);L.append(li)}}};
+    const top=document.createElement('li');top.className='row';const head=document.createElement('span');head.className='name';
+    head.textContent=lv>=GROW.levels.length?'Đảo cấp '+lv:'Đảo cấp '+lv+' · còn '+Math.max(0,GROW.levels[lv]-pts)+' điểm lên cấp '+(lv+1);
+    top.append(head);L.append(top);
+    const open=G.open().sort((a,b)=>((a.t.cost.coins||0)+(a.t.cost.wood||0)+(a.t.cost.cry||0))-((b.t.cost.coins||0)+(b.t.cost.wood||0)+(b.t.cost.cry||0)));
+    for(const {z,t} of open){const li=document.createElement('li'),name=document.createElement('span'),meta=document.createElement('span'),info=document.createElement('span'),whyCell=document.createElement('span'),acts=document.createElement('div'),btn=document.createElement('button'),why=G.can(z),cost=G.cost(t);
+      li.className='row';name.className='name';name.textContent=GROW.zones[z].name+' · '+t.name;
+      meta.className='meta';meta.textContent=cost;info.className='info';info.textContent=G.line(t);whyCell.className='why';acts.className='acts';
+      btn.textContent='Sửa · '+cost;btn.disabled=!!why;btn.title=why;whyCell.textContent=why;if(!why)btn.classList.add('cta');btn.onclick=()=>G.build(z);
+      acts.append(btn);li.append(name,meta,info,whyCell,acts);L.append(li)}
+    const note=$('lGrowNote');if(note){if(lv>=GROW.levels.length)note.textContent='';
+      else{const names=[];for(const z in GROW.zones)for(const t of GROW.zones[z].tiers)if(t.lv===lv+1)names.push(t.name);
+        note.textContent='Lên cấp '+(lv+1)+' sẽ mở: '+names.join(', ')}}}};
 const Away={
   sum:null,eat:null,capped:false,
   init(){
@@ -2403,13 +2577,16 @@ const Away={
     const snap=()=>({wood:W.wood,stock:W.stock,fish:W.fish,eggs:W.eggs,potions:W.potions,day:W.day});
     const from=snap(),before=new Set(W.orders.map(o=>o.id));
     for(let i=0;i<mid;i++){W.day++;Orders.newDay();W.tasks=W.tasks.filter(t=>!t.done)}
+    const wm=Grow.fx('wood.morning'),pm=Grow.fx('potion.morning');
+    if(wm)W.wood=Math.min(woodMax(),W.wood+wm*morn);
+    if(pm)W.potions=(W.potions||0)+pm*morn;
     this.eat={wood:eve,pump:eve};
-    W.wood=Math.max(0,Math.min(woodMax(),Math.floor(W.wood+ih*.25-this.eat.wood)));
-    W.fish=Math.max(0,Math.floor(W.fish+ih*.15*(has('rod')?1.5:1)));
-    W.eggs=Math.max(0,Math.floor(W.eggs+morn*(has('coop')?5:3)));
-    W.stock=Math.max(0,Math.floor(W.stock+Math.floor(ih/8*(has('patch')?1.6:1))-this.eat.pump));
-    W.potions=Math.max(0,Math.floor(W.potions+Math.floor(ih/12*(has('kettle')?2:1))));
-    const cooked={};let remain=ih;
+    W.wood=Math.max(0,Math.min(woodMax(),Math.floor(W.wood+ih*.25*(1+Grow.fx('wood.rate'))-this.eat.wood)));
+    W.fish=Math.max(0,Math.floor(W.fish+ih*.15*(1+Grow.fx('fish.rate'))));
+    W.eggs=Math.max(0,Math.floor(W.eggs+morn*(3+Grow.fx('eggs.morning'))));
+    W.stock=Math.max(0,Math.floor(W.stock+Math.floor(ih/8*(1+Grow.fx('stock.rate')))-this.eat.pump));
+    W.potions=Math.max(0,Math.floor(W.potions+Math.floor(ih/12*(1+Grow.fx('potion.batch'))*(1+Grow.fx('potion.rate')))));
+    const cooked={};let remain=ih*(1+Grow.fx('cook.speed'));
     while(W.cookQ.length){const head=W.cookQ[0];if(remain<head.left){head.left-=remain;break}
       remain-=head.left;const k=head.k;W.dish[k]=Math.min(99,W.dish[k]+1);W.dishEver[k]=1;cooked[k]=(cooked[k]||0)+1;W.cookQ.shift()}
     this.cooked=cooked;
@@ -2459,29 +2636,29 @@ const Def={
     else{this.buff=W.meal&&Object.hasOwn(RECIPE,W.meal)&&Math.floor(W.dish[W.meal])>=1?W.meal:null;
       if(this.buff){d.ate=W.day;d.ateK=this.buff;W.dish[this.buff]--;if(this.fxOn)note('Linh ăn '+RECIPE[this.buff].name+' trước khi lên vòm.')}
       else{d.ate=0;d.ateK=''}}
-    this.ward.max=(100+35*(d.ward-1))*(this.buff=='omelet'?1.2:1);this.ward.hp=this.ward.max;this.time=0;this.wave=0;this.pending=0;this.pendN=0;this.spawnAcc=0;this.kills=0;this.cryGain=0;this.coreGain=0;this.pot=false;this.lost=false;this.active=true;this.charmT=0;this.towerT=[0,0,0];this.seq=0;this.state.length=0;for(const w of this.pool)w.alive=false;for(const f of this.fx)f.type='';if(h!==undefined){this.time=((h-21+24)%24)*40;while(this.wave<6&&this.time>=this.waveAt(this.wave))this.wave++}},
+    this.ward.max=(100+35*(d.ward-1))*(this.buff=='omelet'?1.2:1)*(1+Grow.fx('ward.hp'));this.ward.hp=this.ward.max;this.time=0;this.wave=0;this.pending=0;this.pendN=0;this.spawnAcc=0;this.kills=0;this.cryGain=0;this.coreGain=0;this.pot=false;this.lost=false;this.active=true;this.charmT=0;this.towerT=[0,0,0];this.seq=0;this.state.length=0;for(const w of this.pool)w.alive=false;for(const f of this.fx)f.type='';if(h!==undefined){this.time=((h-21+24)%24)*40;while(this.wave<6&&this.time>=this.waveAt(this.wave))this.wave++}},
   take(){for(let i=0;i<this.pool.length;i++){const w=this.pool[i];if(!w.alive){w.alive=true;return w}}return null},
   spawn(){const w=this.take();if(!w)return;w.a=Math.random()*6.283185307179586;w.p=0;w.max=18*(1+.08*this.L);w.hp=w.max;w.slow=0;w.id=++this.seq;this.state.push(w)},
   emit(type,fx,fz,tx,tz){if(!this.fxOn)return;const f=this.fx[this.fxI++%64];f.type=type;f.from[0]=fx;f.from[1]=fz;f.to[0]=tx;f.to[1]=tz;f.t=+this.time.toFixed(2)},
   hurt(w,dmg,fx,fz,charm){const x=this.RAD*Math.cos(w.a),z=this.RAD*Math.sin(w.a);if(charm)this.emit(charm,fx,fz,x,z);w.hp-=dmg;this.emit('hit',x,z,x,z);if(w.hp<=0&&w.alive){w.alive=false;this.kills++;this.cryGain++;W.def.cry++;this.emit('kill',x,z,x,z);const i=this.state.indexOf(w);if(i>=0)this.state.splice(i,1)}},
   target(){let best=null;for(const w of this.state)if(!best||w.p>best.p)best=w;return best},
-  towerTarget(q){let best=null;for(const w of this.state){const d=Math.hypot(this.RAD*Math.cos(w.a)-q[0],this.RAD*Math.sin(w.a)-q[1]);if(d<=11&&(!best||w.p>best.p))best=w}return best},
+  towerTarget(q){let best=null;for(const w of this.state){const d=Math.hypot(this.RAD*Math.cos(w.a)-q[0],this.RAD*Math.sin(w.a)-q[1]);if(d<=11+Grow.fx('tower.range')&&(!best||w.p>best.p))best=w}return best},
   sim(dt){if(this.lost)return;this.time+=dt;
     while(this.wave<6&&this.time>=this.waveAt(this.wave)){this.pendN=3+this.wave+Math.floor(this.L*.4);this.pending+=this.pendN;this.wave++}
     if(this.pending>0){this.spawnAcc+=dt*this.pendN/8;while(this.spawnAcc>=1&&this.pending>0&&this.state.length<40){this.spawnAcc--;this.pending--;this.spawn()}}
-    for(let i=this.state.length-1;i>=0;i--){const w=this.state[i];w.p+=dt/14*(w.slow>0?.5:1)*(this.buff=='tea'?.85:1);w.slow=Math.max(0,w.slow-dt)}
-    for(let i=0;i<3;i++){const t=W.def.tw[i];if(!t)continue;this.towerT[i]-=dt;if(this.towerT[i]>0)continue;const q=this.TW[i],w=this.towerTarget(q);if(!w)continue;this.towerT[i]=1;this.emit('shot',q[0],q[1],this.RAD*Math.cos(w.a),this.RAD*Math.sin(w.a));this.hurt(w,(5+4*(t-1))*(this.buff=='soup'?1.2:1),q[0],q[1],false)}
+    for(let i=this.state.length-1;i>=0;i--){const w=this.state[i];w.p+=dt/14*(w.slow>0?.5:1)*(this.buff=='tea'?.85:1)*(1-Grow.fx('wraith.slow'));w.slow=Math.max(0,w.slow-dt)}
+    for(let i=0;i<3;i++){const t=W.def.tw[i];if(!t)continue;this.towerT[i]-=dt;if(this.towerT[i]>0)continue;const q=this.TW[i],w=this.towerTarget(q);if(!w)continue;this.towerT[i]=1;this.emit('shot',q[0],q[1],this.RAD*Math.cos(w.a),this.RAD*Math.sin(w.a));this.hurt(w,(5+4*(t-1))*(this.buff=='soup'?1.2:1)*(1+Grow.fx('tower.dmg')),q[0],q[1],false)}
     const ch=W.def.charm,sx=HOUSE.tower[0],sz=HOUSE.tower[1];this.charmT-=dt;
-    if(this.charmT<=0){if(ch=='bolt'){this.charmT=3*(this.buff=='pie'?.75:1);const w=this.target();if(w)this.hurt(w,22,sx,sz,ch)}
-      else if(ch=='star'){this.charmT=6*(this.buff=='pie'?.75:1);const lead=this.target();if(lead)for(let i=this.state.length-1;i>=0;i--){const w=this.state[i],da=Math.atan2(Math.sin(w.a-lead.a),Math.cos(w.a-lead.a));if(Math.abs(da)*this.RAD<=4)this.hurt(w,12,sx,sz,ch)}}
-      else{this.charmT=5*(this.buff=='pie'?.75:1);for(let i=this.state.length-1;i>=0;i--){const w=this.state[i];if(w.p>.5)this.hurt(w,6,sx,sz,ch)}}}
+    if(this.charmT<=0){if(ch=='bolt'){this.charmT=3/(1+Grow.fx('charm.rate'))*(this.buff=='pie'?.75:1);const w=this.target();if(w)this.hurt(w,22,sx,sz,ch)}
+      else if(ch=='star'){this.charmT=6/(1+Grow.fx('charm.rate'))*(this.buff=='pie'?.75:1);const lead=this.target();if(lead)for(let i=this.state.length-1;i>=0;i--){const w=this.state[i],da=Math.atan2(Math.sin(w.a-lead.a),Math.cos(w.a-lead.a));if(Math.abs(da)*this.RAD<=4)this.hurt(w,12,sx,sz,ch)}}
+      else{this.charmT=5/(1+Grow.fx('charm.rate'))*(this.buff=='pie'?.75:1);for(let i=this.state.length-1;i>=0;i--){const w=this.state[i];if(w.p>.5)this.hurt(w,6,sx,sz,ch)}}}
     let atWard=0;for(const w of this.state)if(w.p>=1)atWard++;
     if(atWard)this.ward.hp-=2.5*atWard*dt;
     if(!this.pot&&W.potions>=1&&this.ward.hp<this.ward.max*.35){this.pot=true;W.potions--;this.ward.hp=Math.min(this.ward.max,this.ward.hp+this.ward.max*.4);if(this.fxOn)note('Linh ném một chai thuốc vào vòm, vòm sáng rực trở lại.')}
     if(this.ward.hp<=0){this.ward.hp=0;this.lost=true;this.state.length=0;for(const w of this.pool)w.alive=false;if(this.fxOn)note('Vòm cổ ngữ vỡ, ma sương tràn qua mép đảo rồi tan khi trời sáng. Kho vẫn nguyên.')}
   },
   resolve(){if(!this.active)return;this.active=false;const d=W.def,held=this.ward.hp>0;let cry=this.cryGain,core=0,bonus=0;
-    if(held){d.nights++;d.lvl=Math.min(1e6,d.lvl+1);bonus=5+2*Math.min(d.nights,20);cry+=bonus;d.cry+=bonus;if(Math.random()<.15){core=1;d.core++}}
+    if(held){d.nights++;d.lvl=Math.min(1e6,d.lvl+1);bonus=Math.round((5+2*Math.min(d.nights,20))*(1+Grow.fx('night.cry')));cry+=bonus;d.cry+=bonus;if(Math.random()<.15){core=1;d.core++}}
     else d.lvl=Math.max(0,d.lvl-1);
     this.last={held,kills:this.kills,cry,core};this.state.length=0;for(const w of this.pool)w.alive=false;
     if(this.fxOn){if(held)logJ('Đêm '+d.nights+': vòm cổ ngữ giữ vững, Mun nhặt được '+bonus+' tinh thể.');else logJ('Đêm qua vòm cổ ngữ vỡ, ma sương tan dần trước bình minh. Mun vẫn nhặt được '+this.kills+' tinh thể.');
@@ -2545,7 +2722,7 @@ const Def={
     if(c.cry&&Math.floor(d.cry)<c.cry)return'Còn thiếu '+(c.cry-Math.floor(d.cry))+' tinh thể.';
     if(c.core&&Math.floor(d.core)<c.core)return'Còn thiếu '+c.core+' lõi sương.';return''},
   buy(k,a){const d=W.def,c=this.cost(k,a);if(k=='calm'){d.calm=d.calm?0:1;if(d.calm&&this.active){this.active=false;this.state.length=0;for(const w of this.pool)w.alive=false}}else{if(!c||this.why(k,a))return;W.coins-=c.coins||0;d.cry-=c.cry||0;d.core-=c.core||0;
-    if(k=='build')d.tw[a]=1;else if(k=='tw')d.tw[a]++;else if(k=='ward'){d.ward++;this.ward.max=100+35*(d.ward-1);if(this.active)this.ward.hp+=35}
+    if(k=='build')d.tw[a]=1;else if(k=='tw')d.tw[a]++;else if(k=='ward'){d.ward++;this.ward.max=(100+35*(d.ward-1))*(1+Grow.fx('ward.hp'));if(this.active)this.ward.hp+=35}
     else if(k=='unlock')d.charms.push(a);else if(k=='pick')d.charm=a}
     logJ(k=='calm'?(d.calm?'Mun ghi: đêm nay không có ma sương.':'Mun xóa dòng “đêm yên” trong sổ.'):'Mun ghi thêm vào sổ phòng thủ: '+this.label(k,a)+'.');saveW();this.render(true)},
   label(k,a){const d=W.def;if(k=='build')return'dựng tháp '+(a+1);if(k=='tw')return'nâng tháp '+(a+1)+' lên cấp '+d.tw[a];if(k=='ward')return'vòm cổ ngữ lên cấp '+d.ward;if(k=='unlock')return'mở '+({star:'Mưa sao',frost:'Sương giá'}[a]);if(k=='pick')return'chọn '+({bolt:'Cầu lửa',star:'Mưa sao',frost:'Sương giá'}[a]);return'đêm yên'},
@@ -2594,7 +2771,7 @@ const Kitchen={sig:'',
   have(k){return Math.floor(k=='cry'?W.def.cry:(W[k]||0))},
   spend(k,n){if(k=='cry')W.def.cry=Math.max(0,W.def.cry-n);else W[k]=Math.max(0,(W[k]||0)-n)},
   /** Why recipe k cannot be started now, or '' when it can. */
-  can(k){if(!Object.hasOwn(RECIPE,k))return'Không có món này.';if(W.cookQ.length>=3)return'Bếp đã có 3 món trong hàng.';
+  can(k){if(!Object.hasOwn(RECIPE,k))return'Không có món này.';const room=3+Grow.fx('cook.slots');if(W.cookQ.length>=room)return'Bếp đã có '+room+' món trong hàng.';
     const miss=[];for(const i in RECIPE[k].need){const n=RECIPE[k].need[i]-this.have(i);if(n>0)miss.push('Còn thiếu '+n+' '+INGU[i]+'.')}return miss.join(' ')},
   /** Ingredients are taken the moment a dish joins the queue, not when it is finished. */
   queue(k){if(!Object.hasOwn(RECIPE,k)||this.can(k))return;for(const i in RECIPE[k].need)this.spend(i,RECIPE[k].need[i]);
@@ -2602,7 +2779,7 @@ const Kitchen={sig:'',
   choose(k){if(k&&!Object.hasOwn(RECIPE,k))return;W.meal=k;saveW();this.render(true)},
   /** One frame: only the head of the queue counts down, in island hours and only while time runs. */
   step(dt){if(!(dt>0)||!(speed>0))return;const q=W.cookQ;if(!q.length)return;
-    q[0].left-=dt*speed*24/DAY_S;if(q[0].left>0)return;
+    q[0].left-=dt*speed*24/DAY_S*(1+Grow.fx('cook.speed'));if(q[0].left>0)return;
     const k=q[0].k;W.dish[k]=Math.min(99,W.dish[k]+1);W.dishEver[k]=1;q.shift();
     logJ('Linh nấu xong '+RECIPE[k].name+'. Mun cất vào chạn.');saveW();this.sig=''},
   build(){this.sig='';this.render(true)},
@@ -2717,9 +2894,11 @@ const LedgerUI={
 const Market={sig:'',
   P:{wood:1,eggs:2,fish:3,stock:4,potions:7,soup:13,pie:17,omelet:11,tea:20},
   /** At most fifteen goods a day; the room resets lazily when the island day changes. */
-  room(){if(W.mkt.day!==W.day){W.mkt.day=W.day;W.mkt.n=0}return 15-W.mkt.n},
+  room(){if(W.mkt.day!==W.day){W.mkt.day=W.day;W.mkt.n=0}return 15+Grow.fx('market.room')-W.mkt.n},
+  /** Base price plus the project and pal bonuses, including the shared dish bonus. */
+  price(k){const v=this.P[k]+Grow.fx('price.'+k);return Object.hasOwn(RECIPE,k)?v+Grow.fx('price.dish'):v},
   /** Goods go through the same getter and setter the paper-crane orders use, so dishes land in W.dish. */
-  sell(k,n){const room=this.room();if(!(n>0)||Orders.have(k)<n||room<n)return;Orders.spend(k,n);const pay=n*this.P[k];W.coins+=pay;W.mkt.n+=n;
+  sell(k,n){const room=this.room();if(!(n>0)||Orders.have(k)<n||room<n)return;Orders.spend(k,n);const pay=n*this.price(k);W.coins+=pay;W.mkt.n+=n;
     logJ('Mun bán '+n+' '+Orders.UNIT[k]+' cho thuyền chợ, được '+pay+' xu.');updStore();saveW();this.render(true)},
   buy(){if(W.coins<40)return;W.coins-=40;W.def.cry+=10;
     logJ('Mun mua một túi mười tinh thể từ thuyền chợ, trả 40 xu.');updStore();saveW();this.render(true)},
@@ -2729,7 +2908,7 @@ const Market={sig:'',
     if(!force&&sig===this.sig)return;this.sig=sig;L.textContent='';
     for(const k of Orders.K){const n=Orders.have(k);if(n<=0)continue;
       const li=document.createElement('li'),name=document.createElement('span'),meta=document.createElement('span'),info=document.createElement('span'),whyCell=document.createElement('span'),acts=document.createElement('div'),one=document.createElement('button'),five=document.createElement('button');
-      li.className='row';name.className='name';name.textContent=Orders.UNIT[k];meta.className='meta';meta.textContent=this.P[k]+' xu / món';info.className='info';info.textContent='có '+n;whyCell.className='why';acts.className='acts';
+      li.className='row';name.className='name';name.textContent=Orders.UNIT[k];meta.className='meta';meta.textContent=this.price(k)+' xu / món';info.className='info';info.textContent='có '+n;whyCell.className='why';acts.className='acts';
       const whyOne=room<1?'Thuyền chợ hôm nay đã nhận đủ 15 món.':'';
       const whyFive=n<5?'Chưa có đủ 5 món để bán.':room<5?'Thuyền chợ chỉ nhận thêm '+room+' món hôm nay.':'';
       one.textContent='Bán 1';one.disabled=!!whyOne;one.title=whyOne;one.onclick=()=>this.sell(k,1);
@@ -2746,13 +2925,13 @@ const Goals={sig:'',fired:false,
   IDS:['first-order','first-upg','first-dish','nights-3','tower-2','orders-15','dishes-4','upg-5','tower-3','nights-14'],
   defs:{
     'first-order':{text:'Gửi đơn hạc giấy đầu tiên',need:()=>[W.sent,1],gift:{coins:10}},
-    'first-upg':{text:'Mua món nâng cấp đầu tiên',need:()=>[Object.keys(W.upg).length,1],gift:{cry:10}},
+    'first-upg':{text:'Sửa một chỗ trên đảo',need:()=>[W.grow.bought,1],gift:{cry:10}},
     'first-dish':{text:'Nấu món đầu tiên trong bếp',need:()=>[Object.keys(W.dishEver).filter(k=>W.dishEver[k]).length,1],gift:{coins:15}},
     'nights-3':{text:'Giữ vòm cổ ngữ qua 3 đêm',need:()=>[W.def.nights,3],gift:{coins:20}},
     'tower-2':{text:'Dựng tháp thứ hai',need:()=>[W.def.tw.filter(l=>l>0).length,2],gift:{cry:30}},
     'orders-15':{text:'Gửi 15 đơn hạc giấy',need:()=>[W.sent,15],gift:{coins:60}},
     'dishes-4':{text:'Nấu đủ bốn món',need:()=>[Object.keys(W.dishEver).filter(k=>W.dishEver[k]).length,4],gift:{cry:40}},
-    'upg-5':{text:'Mua đủ năm món nâng cấp',need:()=>[Object.keys(W.upg).length,5],gift:{cry:80}},
+    'upg-5':{text:'Sửa 10 chỗ trên đảo',need:()=>[W.grow.bought,10],gift:{cry:80}},
     'tower-3':{text:'Dựng đủ ba tháp',need:()=>[W.def.tw.filter(l=>l>0).length,3],gift:{core:1}},
     'nights-14':{text:'Giữ vòm cổ ngữ qua 14 đêm',need:()=>[W.def.nights,14],gift:{cry:150}}
   },
@@ -2836,8 +3015,8 @@ function stepLife(dt,t,here,air,T,fwd){const C=Magic.C;stepActs(dt,t,here,air,T,
     else if(id!='sleep')logJ('Linh '+ACT[id].txt);saveW()}
   if(AG.burn>0){AG.burn-=dt;if(Math.random()<dt*5){const q=new V3(-2.2*HS,.3*HS+.5,-.5*HS).applyAxisAngle(mv.c.set(0,1,0),H.rot).add(mv.c.set(H.x,H.y,H.z));spawnSprite(pool.smoke,q,mv.b.set(rand(-.1,.1),.45,rand(-.1,.1)),2.6,.22,.34,.5)}}
   // chopping fills the pile, watering grows the vegetables
-  if(AG.cur=='chop'&&here){const c=Math.floor(t/2.5);if(c!==AG.cc){AG.cc=c;AG.cn=(AG.cn||0)+1;if(AG.cn%3==0&&W.wood<woodMax()){W.wood++;updStore();if(W.wood==woodMax())note('Đống củi đã đầy, đủ cho cả mùa lạnh.');Mun.got('chop',1)}}}
-  if(AG.cur=='water'&&here){AG.gT=(AG.gT||0)+dt;for(const q of furn.pumpkins)q.g=Math.min(1,q.g+dt*.0085*(has('patch')?1.6:1));if(AG.gT>1){AG.gT=0;updGarden()}}
+  if(AG.cur=='chop'&&here){const c=Math.floor(t/2.5);if(c!==AG.cc){AG.cc=c;if(W.wood<woodMax()){W.grow.acc.w+=(1+Grow.fx('wood.rate'))/3;let got=0;while(W.grow.acc.w>=1&&W.wood<woodMax()){W.grow.acc.w--;W.wood++;got++}if(got){updStore();if(W.wood==woodMax())note('Đống củi đã đầy, đủ cho cả mùa lạnh.');Mun.got('chop',got)}}}}
+  if(AG.cur=='water'&&here){AG.gT=(AG.gT||0)+dt;for(const q of furn.pumpkins)q.g=Math.min(1,q.g+dt*.0085*(1+Grow.fx('stock.rate')));if(AG.gT>1){AG.gT=0;updGarden()}}
   // practising spells: sometimes it works
   if(AG.cur=='practice'&&here){if(!AG.pT){AG.pOk=Math.random()<.58;AG.pCol=[C.violet,C.aqua,C.gold,C.green][Math.floor(rand(4))]}AG.pT+=dt;const k=AG.pT;
     if(k<6.5){Magic.tipGlow.visible=true;Magic.tipGlow.scale.setScalar(.08+k*.05);Magic.tipGlow.material.color.copy(AG.pCol).multiplyScalar(.7);if(Math.random()<dt*50){mv.b.copy(unit()).multiplyScalar(.55);mv.a2=mv.a2||new V3();mv.a2.copy(T).add(mv.b);Magic.emit(mv.a2,mv.b.multiplyScalar(-1.5),AG.pCol,.5,.04)}AG.pd=0}
@@ -2849,7 +3028,7 @@ function stepLife(dt,t,here,air,T,fwd){const C=Magic.C;stepActs(dt,t,here,air,T,
   // evening sparks
   if(AG.cur=='stars'&&here){AG.sT=(AG.sT||0)+dt;if(AG.sT>5.5){AG.sT=0;mv.b.set(AG.x+rand(-1.5,1.5),AG.y+rand(3,4.6),AG.z+rand(-1.5,1.5));burst(mv.b,[C.violet,C.gold,C.aqua][Math.floor(rand(3))],50,1.5)}if(Math.random()<dt*.05){mv.b.set(rand(-14,14),14,-14);for(let i=0;i<20;i++)Magic.emit(mv.a.copy(mv.b).addScaledVector(mv.c.set(.8,-.5,.2),i*.28),mv.c.set(0,0,0),C.white,.6+i*.02,.09);moodAdd(.15);note('Một ngôi sao băng vừa vụt qua. Linh kịp ước một điều.')}}
   // a fish landing in the basket gets counted
-  if(AG.cur=='fish'&&here){const p=has('rod')?13:20,c=Math.floor(t/p),u=(t%p)/p;if(u>.97&&AG.fc2!==c){AG.fc2=c;W.fish++;if(W.fish%3==1)note('Lại thêm một con cá vào giỏ. Mun ngồi canh, không rời mắt.');Mun.got('fish',1);Sound.chirp&&Sound.chirp(false)}}
+  if(AG.cur=='fish'&&here){const p=20/(1+Grow.fx('fish.rate')),c=Math.floor(t/p),u=(t%p)/p;if(u>.97&&AG.fc2!==c){AG.fc2=c;W.fish++;if(W.fish%3==1)note('Lại thêm một con cá vào giỏ. Mun ngồi canh, không rời mắt.');Mun.got('fish',1);Sound.chirp&&Sound.chirp(false)}}
   stepCat(dt,t)}
 function stepCat(dt,t){const K=Life.cat;K.tt+=dt;const asleep=AG.cur=='sleep'&&!AG.walking;const air=AG.y-groundAt(AG.x,AG.z)>.22;
   if(K.tt>.14&&!air){K.tt=0;K.trail.push([AG.x,AG.z]);if(K.trail.length>9)K.trail.shift()}
@@ -3167,7 +3346,7 @@ addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e
 addEventListener('keydown',e=>{if(e.key=='h'||e.key=='H')$('hud').classList.toggle('off');if(e.key=='p'||e.key=='P')$('bPerf').click()});
 canvas.addEventListener('dblclick',e=>{const r=new THREE.Raycaster();r.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1),camera);const hit=r.intersectObject(terrain)[0];if(!hit)return;follow=false;setPressed($('bFollow'),false);
   const t=hit.point.clone();t.y+=.5;const d=camera.position.clone().sub(controls.target);d.setLength(Math.max(7,d.length()*.45));camGoal={pos:t.clone().add(d),target:t,t:1.2}});
-window.__dao={get ev(){return Ev},get crit2(){return Crit2},get place(){return Place},set anchor(v){anchor=v},get deep(){return Deep},get crit(){return Crit},get V(){return V},get P(){return P_},get anim(){return anim},get life(){return Life},get orders(){return Orders},get upg(){return Upg},get market(){return Market},get goals(){return Goals},get away(){return Away},get def(){return Def},get kitchen(){return Kitchen},get hens(){return hens},get world(){return{STREAM,N,TREES,PINES,HOUSE,H,HS,FLOOR,GARDEN,COOP,HENS,RING,CIRCLE,DECK,R,hAt,groundAt,hl,hinv,samp,GW}},setHour:h=>{hour=h;plan(schedule(hour,rainy()),true);applyTime(hour,-1)},get agent(){return AG},setView:(p,t)=>{camera.position.set(...p);controls.target.set(...t);controls.update()},toggleRoof:v=>{roofManual=v},unload:()=>unloadVRM(false),reload:()=>loadBundled(),W,Cine,newDay,goto:id=>plan(id,false),loadUrl:async u=>{const r=await fetch(u);await loadVRM(await r.arrayBuffer(),false);return{v0:V.v0,s:V.s,name:V.vrm.meta?.name}},settle:(n=60)=>{for(let i=0;i<n;i++){simT+=.05;stepAgent(.05,simT);stepHens(.05,simT,hour);Magic.tick(.05)}focus=camera.position.distanceTo(controls.target);roofLift=roofManual?1:0;anim.roof.position.set(0,roofLift*4.2,-roofLift*1.7);anim.roof.rotation.x=-roofLift*.3;},
+window.__dao={get ev(){return Ev},get crit2(){return Crit2},get place(){return Place},set anchor(v){anchor=v},get deep(){return Deep},get crit(){return Crit},get V(){return V},get P(){return P_},get anim(){return anim},get life(){return Life},get orders(){return Orders},get upg(){return Upg},get grow(){return Grow},get market(){return Market},get goals(){return Goals},get away(){return Away},get def(){return Def},get kitchen(){return Kitchen},get hens(){return hens},get world(){return{STREAM,N,TREES,PINES,HOUSE,H,HS,FLOOR,GARDEN,COOP,HENS,RING,CIRCLE,DECK,R,hAt,groundAt,hl,hinv,samp,GW}},setHour:h=>{hour=h;plan(schedule(hour,rainy()),true);applyTime(hour,-1)},get agent(){return AG},setView:(p,t)=>{camera.position.set(...p);controls.target.set(...t);controls.update()},toggleRoof:v=>{roofManual=v},unload:()=>unloadVRM(false),reload:()=>loadBundled(),W,Cine,newDay,goto:id=>plan(id,false),loadUrl:async u=>{const r=await fetch(u);await loadVRM(await r.arrayBuffer(),false);return{v0:V.v0,s:V.s,name:V.vrm.meta?.name}},settle:(n=60)=>{for(let i=0;i<n;i++){simT+=.05;stepAgent(.05,simT);stepHens(.05,simT,hour);Magic.tick(.05)}focus=camera.position.distanceTo(controls.target);roofLift=roofManual?1:0;anim.roof.position.set(0,roofLift*4.2,-roofLift*1.7);anim.roof.rotation.x=-roofLift*.3;},
   layoutCheck:(spd=1.2)=>{const out={far:[],nodesWater:[],edgeWater:[],edgeHouse:[],edgeGarden:[],edgeTrees:[],unreach:[],timing:null};
     const okWater=new Set(['bE|bW','dbank|dockEnd']);const gateOK=new Set(['gate|gIn','gIn|g1','g1|g2','g2|g3']);
     for(const k in N){const[x,z]=N[k];if(Math.hypot(x,z)>R-.9)out.far.push(k);if(k!=='dockEnd'&&samp(GW,x,z)<.06&&!insideHouse(x,z))out.nodesWater.push(k)}
@@ -3578,7 +3757,7 @@ function frame(now,manual){if(!manual){requestAnimationFrame(frame);if(Bench.on|
   if(Sound.ctx&&Sound.rain)Sound.rain.gain.setTargetAtTime(rainK*.7,Sound.ctx.currentTime,.3);
   // HUD
   fpsN++;fpsT+=raw;PerfUI.tick(raw);if(fpsT>=1){fpsShown=fpsN/fpsT;$('fps').hidden=$('perf').hidden;$('fps').textContent=Math.round(fpsShown)+' khung hình/giây';fpsN=0;fpsT=0;saveTick++;if(saveTick%30==0)saveW()}
-  hudT-=raw;if(hudT<=0){hudT=.2;Status.tick();clockEl.textContent=fmt(hour);dayLbl.textContent=WEEK[(W.day-1)%7]+' · ngày '+W.day+' · mùa '+SEAW[Math.max(0,Sea.cur)]+' · '+Wx.label()+' · '+moodLabel();if(!scrubbing&&document.activeElement!==scrub)scrub.value=hour.toFixed(2);
+  hudT-=raw;if(hudT<=0){hudT=.2;Status.tick();Grow.check();clockEl.textContent=fmt(hour);dayLbl.textContent=WEEK[(W.day-1)%7]+' · ngày '+W.day+' · mùa '+SEAW[Math.max(0,Sea.cur)]+' · '+Wx.label()+' · '+moodLabel();if(!scrubbing&&document.activeElement!==scrub)scrub.value=hour.toFixed(2);
     const a=ACT[AG.cur],txt=(Mun.doing()?'Việc Mun nhờ: ':'')+'Linh '+(AG.walking?(a.spots&&AG.path.length==0?'chuyển sang luống khác':'đang '+a.go)+'.':a.txt);if(txt!=lastAct){lastAct=txt;lineEl.textContent=txt}
     Mun.render()}
   // render
