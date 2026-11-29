@@ -1,6 +1,6 @@
 # V3b — the windmill, the paths and crystal lamps, and the front yard change with their tiers
 
-Read `production/briefs/V-art-common.md` first. Plan: `production/plans/visual-progression.md` §4.8,
+Read `production/briefs/V-art-common.md` first (draw-call budget; tier ranges in tables are single tiers). Plan: `production/plans/visual-progression.md` §4.8,
 §4.9, §4.12 (read by heading). Concept: `design/concept/ref/07a*`, `07b*`, `09a*` (described below).
 
 ## Read first

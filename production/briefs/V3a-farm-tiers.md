@@ -1,6 +1,6 @@
 # V3a — the garden, the woodpile and the hen coop change with their tiers
 
-Read `production/briefs/V-art-common.md` first. Plan: `production/plans/visual-progression.md` §4.3,
+Read `production/briefs/V-art-common.md` first (draw-call budget; tier ranges in tables are single tiers). Plan: `production/plans/visual-progression.md` §4.3,
 §4.4, §4.5 (read by heading). Concept: `design/concept/ref/04a*`, `05a*`, `05b*` (described below).
 
 ## Read first

@@ -1,6 +1,6 @@
 # V4 — the meadow, the stone circle and star deck, the underside, and island pals arriving
 
-Read `production/briefs/V-art-common.md` first. Plan: `production/plans/visual-progression.md` §4.10,
+Read `production/briefs/V-art-common.md` first (draw-call budget; tier ranges in tables are single tiers). Plan: `production/plans/visual-progression.md` §4.10,
 §4.11, §4.13, §5 (read by heading). Concept: `design/concept/ref/08a*`, `08b*`, `10a*`, `12a*`
 (described below; 10a's cone-shaped underside and heart-shaped stone are wrong: the game's underside
 is a dome and the heart stone is round. Take only the crystals, light veins, moss and roots).

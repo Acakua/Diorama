@@ -1,6 +1,6 @@
 # V5 — the defences show on the island, marks of time, and Linh's and Mun's accessories
 
-Read `production/briefs/V-art-common.md` first. Plan: `production/plans/visual-progression.md` §6
+Read `production/briefs/V-art-common.md` first (draw-call budget; tier ranges in tables are single tiers). Plan: `production/plans/visual-progression.md` §6
 (read by heading). Concept: `design/concept/ref/11a*` (the defence towers: the concept has 4
 pillars; the game has 3 tower slots, so use the concept's pillars 1, 2 and 4 for tower levels
 1–3, 4–6 and 7–10) and `13a*` (accessories). These are **not** projects: they have no effect of

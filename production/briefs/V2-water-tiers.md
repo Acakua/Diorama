@@ -10,7 +10,8 @@ Plan: `production/plans/visual-progression.md` §4.2, §4.6, §4.7, §10 (read b
 images `design/concept/ref/03a*.jpg`, `06a*.jpg`, `06b*.jpg` are described in the tables below.
 
 ## Read first
-- `AGENTS.md`.
+- `AGENTS.md`, then `production/briefs/V-art-common.md` (shared rules, the draw-call budget; tier
+  ranges are end-exclusive: "0–2" means tiers 0 and 1).
 - `dao-coi-nuoc.html`: `const GrowArt`, the `band()` helper in `buildHouse` (copy its idea, not its
   code: write one small shared helper `growBand(zone,from,to,parent)` that returns a group plus its
   own `Batch`es and use it here), the waterwheel block at the end of `buildHouse`, the line that
