@@ -71,6 +71,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--glass-on);outli
 #ledger .row .acts button:disabled,#ledger .dAct button:disabled,#ledger .dUnlock button:disabled,#ledger #lDef .seg button:disabled{opacity:.45;cursor:default}
 #ledger #lOrders li.empty{display:block;color:var(--ink-dim);font-style:italic}
 #ledger .why{font:italic 400 12px/1.35 var(--ui);color:var(--ink-dim)}
+#ledger #lUpg li.empty{display:block;font:italic 400 12px/1.35 var(--ui);color:var(--ink-dim);padding:4px 0}
 #ledger h3{font-size:12px}
 #ledger details.how{margin:8px 0 0;border-top:1px solid var(--ink-faint);padding-top:6px}
 #ledger details.how summary{font:400 12px/1.4 var(--ui);color:var(--ink-dim);cursor:pointer;list-style:none}
@@ -78,6 +79,24 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--glass-on);outli
 #ledger details.how summary:hover{text-decoration:underline}
 #ledger details.how[open] summary{margin-bottom:6px}
 #ledger details.how p{font:400 12px/1.45 var(--ui);color:var(--ink-dim);margin:0}
+/* the upgrade tab: level line, project cards, summed effects and the island album */
+#ledger #lPanel-upg .gLv{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+#ledger #lPanel-upg .gLv b{font:400 16px/1.35 var(--display)}
+#ledger #lPanel-upg .gLv span{font:400 12px/1.35 var(--ui);color:var(--ink-dim)}
+#ledger #lPanel-upg .gBar{height:4px;border-radius:1px;background:var(--ink-faint);overflow:hidden;margin:6px 0}
+#ledger #lPanel-upg .gBar i{display:block;height:100%;width:0;background:var(--glass-on)}
+#ledger #lPanel-upg .gNext{margin:0 0 8px;font:400 12px/1.4 var(--ui);color:var(--ink-dim)}
+#ledger #lPanel-upg .row .meta{color:var(--ink-dim)}
+#ledger #lPanel-upg .row .info{display:flex;align-items:center;gap:6px}
+#ledger #lPanel-upg .glyph{width:14px;height:14px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;color:var(--ink-dim)}
+#ledger #lPanel-upg button.link{background:transparent;border-color:transparent;padding:4px 8px;color:var(--ink-dim)}
+#ledger #lPanel-upg button.link:hover{color:var(--ink);text-decoration:underline}
+#ledger #lPanel-upg .gFx p{display:flex;align-items:center;gap:6px}
+#ledger #lPanel-upg .gAlbum .alRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:4px 0;border-bottom:1px solid var(--ink-faint);font:400 12px/1.45 var(--ui);color:var(--ink-dim)}
+#ledger #lPanel-upg .gAlbum .alRow .nm{flex:1 1 auto;min-width:0;color:var(--ink)}
+#ledger #lPanel-upg .gAlbum .pips{letter-spacing:1px;white-space:nowrap}
+#ledger #lPanel-upg .gAlbum .pips i{font-style:normal;color:var(--ink-faint)}
+#ledger #lPanel-upg .gAlbum .pips i.on{color:var(--glass-on)}
 #ledger .seg button:disabled,#sGo:disabled{opacity:.45;cursor:default}
 /* the card that opens over a workplace on the island */
 #spot{position:fixed;width:min(250px,calc(100vw - 32px));background:#14201fd9;border:1px solid var(--ink-faint);border-radius:3px;padding:12px 14px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
@@ -192,6 +211,7 @@ body.viewMode .day{display:block}
         <div id="stRes">
           <span class="chip lead" data-k="coins" title="Xu"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.6"/></svg><b>0</b><span class="sr">xu</span><span class="gain" aria-hidden="true"></span></span>
           <span class="chip lead" data-k="cry" title="Tinh thể"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 19 9.5 12 21.5 5 9.5z"/><path d="M5 9.5h14M12 2.5v19"/></svg><b>0</b><span class="sr">tinh thể</span><span class="gain" aria-hidden="true"></span></span>
+          <span class="chip" id="stLv" title="Cấp đảo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17.5h19M4.5 17.5c2-4.5 4.5-6.5 7.5-6.5s5.5 2 7.5 6.5M9 11V7.5L12 5l3 2.5V11"/></svg><b>Cấp 1</b><span class="sr">đảo</span></span>
           <span class="stDivider" aria-hidden="true"></span>
           <span class="chip goods" data-k="wood" title="Củi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="6" rx="3"/><circle cx="6" cy="10" r="2"/><path d="M9 10h9"/></svg><b>0/18</b><span class="sr">củi</span></span>
           <span class="chip goods" data-k="stock" title="Bí"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8c-1.6-2.4-4.3-3-6.2-1.8C3.3 7.5 3 10 3 12.7 3 16.8 6.8 20 12 20s9-3.2 9-7.3c0-2.7-.3-5.2-2.8-6.5C16.3 5 13.6 5.6 12 8z"/><path d="M12 8V5.2c0-1.2 1.2-2.2 2.7-2.2M8.5 9.2c-1 3-1 6.7 0 9M15.5 9.2c1 3 1 6.7 0 9"/></svg><b>0</b><span class="sr">bí</span></span>
@@ -237,6 +257,7 @@ body.viewMode .day{display:block}
             <button id="bPerf" role="menuitemcheckbox" aria-checked="false" aria-pressed="false">Hiệu năng</button>
             <button id="bRoof" role="menuitemcheckbox" aria-checked="false" aria-pressed="false">Mở mái nhà</button>
             <button id="bView" role="menuitemcheckbox" aria-checked="false" aria-pressed="false">Chế độ ngắm</button>
+            <button id="bGlide" role="menuitemcheckbox" aria-checked="true" aria-pressed="true">Tự xem chỗ vừa sửa</button>
             <button id="bHat" role="menuitemcheckbox" aria-checked="true" aria-pressed="true" hidden>Mũ phù thủy</button>
             <button id="bModel" role="menuitem">Nạp mô hình VRoid khác</button>
           </div>
@@ -268,7 +289,7 @@ body.viewMode .day{display:block}
   <section id="lGuide" hidden aria-label="Cách chơi"><h3>Cách chơi</h3>
     <p>Linh tự sống trên đảo. Bạn là Mun: giữ sổ, nhờ việc và lo cho cô.</p>
     <p>Nhờ Linh chặt củi, câu cá, nhặt trứng… rồi gửi hàng theo đơn hạc giấy để lấy xu.</p>
-    <p>Dùng xu mua nâng cấp; nấu món ở bếp để bán giá cao hoặc ăn trước đêm.</p>
+    <p>Dùng xu và củi sửa đảo; nấu món ở bếp để bán giá cao hoặc ăn trước đêm.</p>
     <p>Đêm xuống ma sương leo lên mép đảo. Dựng tháp, nâng vòm ở mục Phòng thủ. Thua cũng không mất gì.</p>
     <p>Tắt trang cũng được: đảo vẫn chạy tối đa một ngày, Mun sẽ kể lại.</p>
     <button id="lGuideOk" class="cta">Đã hiểu</button>
@@ -302,7 +323,10 @@ body.viewMode .day{display:block}
     <details class="how"><summary>Cách tính</summary><p>Linh nấu lần lượt từng món trong hàng. Nguyên liệu trừ ngay khi dặn nấu; chọn bữa tối trước đêm để được thêm sức.</p></details>
   </div>
   <div id="lPanel-upg" role="tabpanel" aria-labelledby="lTab-upg" hidden>
-    <h3>Sửa đảo</h3><ul id="lUpg"></ul><p class="pNote" id="lGrowNote"></p>
+    <h3>Sửa đảo</h3><div id="lGrowLv" class="gLv"></div><div class="gBar"><i id="lGrowBar"></i></div><p class="pNote gNext" id="lGrowNote"></p>
+    <h3>Làm được ngay</h3><ul id="lUpg"></ul>
+    <details class="how"><summary>Đảo đang giúp</summary><div id="lGrowFx" class="gFx"></div></details>
+    <details class="how"><summary>Album đảo</summary><div id="lGrowAlbum" class="gAlbum"></div></details>
   </div>
   <div id="lPanel-def" role="tabpanel" aria-labelledby="lTab-def" hidden>
     <h3>Phòng thủ</h3><div id="lDef"></div>
@@ -2203,7 +2227,7 @@ async function takeFile(file){if(!file)return;if(!/\.vrm$/i.test(file.name)){mod
   try{await loadVRM(await file.arrayBuffer(),true)}catch(e){console.error(e);modelMsg('Không đọc được file này. Hãy xuất lại từ VRoid Studio dưới dạng VRM rồi thử lại.')}}
 
 /* ---------- life: days differ, the world remembers ---------- */
-const W={day:1,wood:5,stock:1,fish:0,pump:null,plan:null,rain:null,journal:[],coins:0,tasks:[],orders:[],orderN:0,upg:{},grow:{v:1,t:{},lv:1,pal:0,acc:{w:0,p:0},bought:0},def:{tw:[1,0,0],ward:1,charm:'bolt',charms:['bolt'],cry:0,core:0,nights:0,lvl:0,calm:0,ate:0,ateK:''},dish:{soup:0,pie:0,omelet:0,tea:0},dishEver:{},cookQ:[],meal:null,sent:0,mkt:{day:1,n:0},goals:[]};
+const W={day:1,wood:5,stock:1,fish:0,pump:null,plan:null,rain:null,journal:[],coins:0,tasks:[],orders:[],orderN:0,upg:{},grow:{v:1,t:{},lv:1,pal:0,acc:{w:0,p:0},bought:0,legacy:0},def:{tw:[1,0,0],ward:1,charm:'bolt',charms:['bolt'],cry:0,core:0,nights:0,lvl:0,calm:0,ate:0,ateK:''},dish:{soup:0,pie:0,omelet:0,tea:0},dishEver:{},cookQ:[],meal:null,sent:0,mkt:{day:1,n:0},goals:[]};
 function has(k){return k=='rack'?Grow.tier('wood')>=2:k=='coop'?Grow.tier('coop')>=2:k=='patch'?Grow.tier('garden')>=2:k=='rod'?Grow.tier('dock')>=2:k=='kettle'?Grow.tier('house')>=3:false}
 function woodMax(){return 18+Grow.fx('wood.cap')}
 const GROW={
@@ -2267,7 +2291,7 @@ const GROW={
       {lv:7,name:'Sân gà',cost:{coins:130,wood:15},fx:{'eggs.morning':1}}]},
     dock:{name:'Bến câu',at:[3.9,5.5],today:1,tiers:[
       {lv:2,name:'Cầu tàu ngắn',cost:{coins:20,wood:8},fx:{'fish.rate':.2}},
-      {lv:4,name:'Cần câu bạc',cost:{coins:100},fx:{'fish.rate':.3}},
+      {lv:4,name:'Cần câu bạc',cost:{coins:100},fx:{'fish.rate':.35}},
       {lv:7,name:'Ghế câu, koi vàng',cost:{coins:120},fx:{'price.fish':1}},
       {lv:9,name:'Nhà thuyền',cost:{coins:200,wood:25},fx:{'order.slots':1}}]},
     bridge:{name:'Cầu',at:[-2.4,.55],today:2,tiers:[
@@ -2324,13 +2348,15 @@ const Grow={
     this.cache=s;this.dirty=false;return s},
   /** Total of effect key k over every built tier and every pal that has arrived; O(1) after the cache. */
   fx(k){return this.sum()[k]||0},
-  /** Island points: projects, orders sent, nights held, dishes cooked, towers, goals and days lived. */
+  /** Island points: bought projects, migrated free tiers, orders sent, nights held, dishes cooked, towers, goals and days lived. */
   points(){let dishes=0,towers=0;for(const k in W.dishEver)if(W.dishEver[k])dishes++;for(const t of W.def.tw)if(t>0)towers++;
-    return 4*this.built()+2*(W.sent||0)+3*W.def.nights+4*Math.min(4,dishes)+5*towers+3*W.goals.length+(W.day-1)},
+    return 4*W.grow.bought+1*W.grow.legacy+2*(W.sent||0)+3*W.def.nights+4*Math.min(4,dishes)+5*towers+3*W.goals.length+(W.day-1)},
   /** The highest island level whose point threshold has been reached. */
   level(){const p=this.points();let lv=1;for(let i=1;i<GROW.levels.length;i++)if(p>=GROW.levels[i])lv=i+1;return lv},
   /** Zone z's next project, or null when that corner is finished. */
   next(z){const zz=GROW.zones[z];if(!zz)return null;const i=this.tier(z);return i<zz.tiers.length?zz.tiers[i]:null},
+  /** Names of zones whose next project opens exactly at level n. */
+  opensAt(n){const out=[];for(const z in GROW.zones){const t=this.next(z);if(t&&t.lv===n)out.push(t.name)}return out},
   /** All next projects whose level requirement is met, as {z,i,t}. */
   open(){const lv=this.level(),out=[];for(const z in GROW.zones){const t=this.next(z);if(t&&t.lv<=lv)out.push({z,i:this.tier(z),t})}return out},
   /** Cost of tier t as player text, skipping zero amounts. */
@@ -2349,15 +2375,29 @@ const Grow={
     Toast.show('Đảo vừa đổi khác: '+t.name+' · '+line,'gold',6);
     updStore();saveW();this.onBuild(z,i+1);Upg.render(true)},
   /** Raises the island one level at a time and welcomes the pal of each new level. */
-  check(){const lv=this.level();while(lv>W.grow.lv){const n=W.grow.lv+1;W.grow.lv=n;W.grow.pal=n;this.dirty=true;let k=0;
-    for(const z in GROW.zones)for(const t of GROW.zones[z].tiers)if(t.lv===n)k++;
+  check(){const lv=this.level();while(lv>W.grow.lv){const n=W.grow.lv+1;W.grow.lv=n;W.grow.pal=n;this.dirty=true;const k=this.opensAt(n).length;
     Toast.show('Đảo lên cấp '+n+': mở '+k+' chỗ sửa mới','gold',8);
     const p=GROW.pals.find(x=>x.lv===n);if(p){const line=this.line(p);logJ(p.name+' dọn về đảo. '+line+'.');Toast.show('Bạn mới: '+p.name+' · '+line,'violet',6)}
     this.onLevel(n);saveW();Upg.render(true)}},
-  /** No-op art hook; later visual tasks swap a zone's model per tier here. */
-  onBuild(z,t){},
+  /** Flies the camera to a project corner at distance 9, or under the island for the deep zone. */
+  view(z){const zz=GROW.zones[z];if(!zz)return;follow=false;setPressed($('bFollow'),false);
+    const at=zz.at;if(zz.deep)camGoal={pos:new V3(0,-14,22),target:new V3(0,-6,0),t:1.4};
+    else{const t=new V3(at[0],hAt(at[0],at[1])+.5,at[1]),d=camera.position.clone().sub(controls.target);d.setLength(9);camGoal={pos:t.clone().add(d),target:t,t:1.4}}},
+  /** Sparkles where a project was built, and glides there when the canvas has been idle for five seconds. */
+  reveal(z){const zz=GROW.zones[z];if(!zz)return;const at=zz.at;
+    this.rv={x:at[0],y:zz.deep?-6:hAt(at[0],at[1])+.6,z:at[1],t:0,n:0};
+    let glide=true;try{glide=localStorage.getItem('dao-glide')!=='0'}catch(e){}
+    if(glide&&performance.now()-this.lastInput>5000)this.view(z)},
+  /** Emits the reveal sparkles a few per frame; does nothing when no reveal is running. */
+  step(dt){const r=this.rv;if(!r)return;r.t+=dt;
+    const want=Math.min(40,Math.floor(r.t/1.2*40)),p=this.rvP,v=this.rvV;
+    while(r.n<want){const i=r.n++;p.set(r.x+rand(-.55,.55),r.y+rand(0,1.1),r.z+rand(-.55,.55));v.set(rand(-.5,.5),rand(.35,1.15),rand(-.5,.5));Magic.emit(p,v,i%2?Magic.C.violet:Magic.C.gold,1.1,.055,.3,.985)}
+    if(r.n>=40&&r.t>=1.2)this.rv=null},
+  /** Art hook: a finished project lights up its corner. */
+  onBuild(z,t){this.reveal(z)},
   /** No-op art hook; later visual tasks stage the level celebration here. */
   onLevel(n){},
+  lastInput:-1e9,rv:null,rvP:new V3(),rvV:new V3(),
   cache:null,dirty:true
 };
 function makePlan(){const r=Math.random,one=a=>a[Math.floor(r()*a.length)],wd=(W.day-1)%7;let letter=r()<.3;
@@ -2409,15 +2449,15 @@ function loadW(){try{const q=JSON.parse(localStorage.getItem('dao-world')||'null
   W.sent=int(q.sent,0,0,1e6);W.mkt={day:int(q.mkt&&q.mkt.day,W.day,1,1e6),n:int(q.mkt&&q.mkt.n,0,0,15)};
   W.goals=Array.isArray(q.goals)?[...new Set(q.goals.filter(k=>typeof k=='string'&&Goals.IDS.includes(k)))]:[];
   // island projects: only known zones and whole tiers survive; an old save starts at today's look for free
-  {const g=W.grow={v:1,t:{},lv:1,pal:0,acc:{w:0,p:0},bought:0},qg=q.grow&&typeof q.grow=='object'?q.grow:null;
+  {const g=W.grow={v:1,t:{},lv:1,pal:0,acc:{w:0,p:0},bought:0,legacy:0},qg=q.grow&&typeof q.grow=='object'?q.grow:null;
     if(qg){for(const z in GROW.zones)g.t[z]=int(qg.t&&qg.t[z],0,0,GROW.zones[z].tiers.length);
       g.lv=int(qg.lv,1,1,GROW.levels.length);g.pal=int(qg.pal,0,0,GROW.pals.length);
       const a=qg.acc&&typeof qg.acc=='object'?qg.acc:{};g.acc={w:num(a.w,0,0,1e6),p:num(a.p,0,0,1e6)};
-      g.bought=int(qg.bought,0,0,1e6)}
+      g.bought=int(qg.bought,0,0,1e6);g.legacy=int(qg.legacy,0,0,500)}
     else{const old={rack:['wood',2],coop:['coop',2],patch:['garden',2],rod:['dock',2],kettle:['house',3]};
       for(const z in GROW.zones)g.t[z]=GROW.zones[z].today;
       for(const k in old){const [z,t]=old[k];if(W.upg[k])g.t[z]=Math.max(g.t[z],t)}
-      g.lv=Grow.level();g.pal=g.lv;g.bought=Object.keys(W.upg).length}
+      g.legacy=Grow.built();g.bought=Object.keys(W.upg).length;g.lv=Grow.level();g.pal=g.lv}
     Grow.dirty=true}
   if(Array.isArray(q.pump))q.pump.forEach((g,i)=>{const p=furn.pumpkins[i];if(p)p.g=num(g,p.g,0,1)})}catch(e){}}
 function newDay(){W.day++;const w=Grow.fx('wood.morning');if(w)W.wood=Math.min(woodMax(),W.wood+w);const p=Grow.fx('potion.morning');if(p)W.potions=(W.potions||0)+p;newDayLife2();for(const e of Crit.eggs||[])e.visible=true;makePlan();Mun.newDay();Orders.newDay();const x=W.plan;{const t=W.wx&&W.wx.t;logJ(x.late?'Hôm nay Linh dậy muộn.':t=='rain'?'Trời có vẻ sắp mưa.':t=='storm'?'Mây đen kéo về từ sớm, chắc hôm nay có giông.':t=='snow'?'Trời lạnh hẳn, có lẽ tuyết sẽ rơi.':t=='fog'?'Sáng nay sương mù phủ kín đảo.':t=='cloudy'?'Trời nhiều mây.':'Một ngày mới trên đảo.')}saveW()}
@@ -2547,25 +2587,46 @@ const UPG={
 };
 const Upg={sig:'',
   build(){this.sig='';this.render(true)},
-  /** Island level, the projects open now and what the next level will open; redraws only on a change. */
+  /** Island level, the projects open now, the summed effects and every corner's album; redraws only on a change. */
   render(force){const L=$('lUpg');if(!L)return;const G=Grow,pts=G.points(),lv=W.grow.lv,
       sig=[lv,pts,Math.floor(W.coins),Math.floor(W.wood),Math.floor(W.def.cry),W.grow.pal,Object.values(W.grow.t).join(',')].join('|');
     if(!force&&sig===this.sig)return;this.sig=sig;L.textContent='';
-    const top=document.createElement('li');top.className='row';const head=document.createElement('span');head.className='name';
-    head.textContent=lv>=GROW.levels.length?'Đảo cấp '+lv:'Đảo cấp '+lv+' · còn '+Math.max(0,GROW.levels[lv]-pts)+' điểm lên cấp '+(lv+1);
-    top.append(head);L.append(top);
+    const icons={
+      yield:'<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C10 4 4 8.5 4 15c0 2.4 1 4.3 2.6 5.5C10 15 15 11 20 10c-4.6 1.8-8 4.9-10.4 9.2"/><path d="M4 20c1-4.5 4-8 8-10"/></svg>',
+      room:'<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5h18v10H3zM3 9.5l2-4h14l2 4M9.5 9.5v4h5v-4M12 13.5v2"/></svg>',
+      trade:'<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.6"/></svg>',
+      kitchen:'<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16l-1.3 9H5.3zM2.5 10h19M8 10V7.5M8 6.5c0-1.6 2-1.6 2-3M12 6.5c0-1.6 2-1.6 2-3M16 10V7.5"/></svg>',
+      guard:'<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20 5.5v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10v-6z"/><path d="M12 7v8M8.5 11h7"/></svg>'
+    };
+    const icon=k=>{const s=document.createElement('span');s.innerHTML=icons[GROW.keys[k]&&GROW.keys[k].k]||icons.yield;return s.firstChild};
+    const top=$('lGrowLv'),bar=$('lGrowBar'),note=$('lGrowNote');
+    if(top){top.textContent='';const head=document.createElement('b');head.textContent=lv>=GROW.levels.length?'Đảo đã lên cấp cao nhất':'Đảo cấp '+lv;top.append(head);
+      if(lv<GROW.levels.length){const rest=document.createElement('span');rest.textContent='còn '+Math.max(0,GROW.levels[lv]-pts)+' điểm lên cấp '+(lv+1);top.append(rest)}}
+    if(bar){const lo=GROW.levels[lv-1]||0,hi=GROW.levels[lv];bar.style.width=(lv>=GROW.levels.length?100:clamp((pts-lo)/(hi-lo)*100,0,100)).toFixed(1)+'%'}
+    if(note){note.textContent='';
+      if(lv<GROW.levels.length){const names=G.opensAt(lv+1);
+        let txt='Lên cấp '+(lv+1)+' sẽ mở: '+names.join(', ');const p=GROW.pals.find(x=>x.lv===lv+1);if(p)txt+=' · bạn mới: '+p.name;note.textContent=txt}}
     const open=G.open().sort((a,b)=>((a.t.cost.coins||0)+(a.t.cost.wood||0)+(a.t.cost.cry||0))-((b.t.cost.coins||0)+(b.t.cost.wood||0)+(b.t.cost.cry||0)));
-    for(const {z,t} of open){const li=document.createElement('li'),name=document.createElement('span'),meta=document.createElement('span'),info=document.createElement('span'),whyCell=document.createElement('span'),acts=document.createElement('div'),btn=document.createElement('button'),why=G.can(z),cost=G.cost(t);
-      li.className='row';name.className='name';name.textContent=GROW.zones[z].name+' · '+t.name;
-      meta.className='meta';meta.textContent=cost;info.className='info';info.textContent=G.line(t);whyCell.className='why';acts.className='acts';
+    for(const {z,t} of open){const li=document.createElement('li'),name=document.createElement('span'),meta=document.createElement('span'),info=document.createElement('span'),whyCell=document.createElement('span'),acts=document.createElement('div'),btn=document.createElement('button'),view=document.createElement('button'),why=G.can(z),cost=G.cost(t);
+      li.className='row';name.className='name';name.textContent=t.name;
+      meta.className='meta';meta.textContent=GROW.zones[z].name;info.className='info';info.append(icon(Object.keys(t.fx)[0]),document.createTextNode(G.line(t)));whyCell.className='why';acts.className='acts';
       btn.textContent='Sửa · '+cost;btn.disabled=!!why;btn.title=why;whyCell.textContent=why;if(!why)btn.classList.add('cta');btn.onclick=()=>G.build(z);
-      acts.append(btn);li.append(name,meta,info,whyCell,acts);L.append(li)}
-    const note=$('lGrowNote');if(note){if(lv>=GROW.levels.length)note.textContent='';
-      else{const names=[];for(const z in GROW.zones)for(const t of GROW.zones[z].tiers)if(t.lv===lv+1)names.push(t.name);
-        note.textContent='Lên cấp '+(lv+1)+' sẽ mở: '+names.join(', ')}}}};
+      view.className='link';view.textContent='Xem chỗ';view.setAttribute('aria-label','Xem chỗ '+GROW.zones[z].name);view.onclick=()=>G.view(z);
+      acts.append(btn,view);li.append(name,meta,info,whyCell,acts);L.append(li)}
+    if(!open.length){const li=document.createElement('li');li.className='empty';li.textContent='Chưa có chỗ nào sửa được. Lên cấp đảo để mở thêm.';L.append(li)}
+    const fxBox=$('lGrowFx');if(fxBox){fxBox.textContent='';
+      for(const kind in GROW.kinds)for(const k in GROW.keys){if(GROW.keys[k].k!==kind)continue;const v=G.fx(k);if(!v)continue;
+        const line=document.createElement('p');line.append(icon(k),document.createTextNode(GROW.keys[k].t(v)));fxBox.append(line)}}
+    const album=$('lGrowAlbum');if(album){album.textContent='';
+      for(const z in GROW.zones){const zz=GROW.zones[z],t=G.tier(z),row=document.createElement('div'),nm=document.createElement('span'),pips=document.createElement('span'),cur=document.createElement('span'),view=document.createElement('button');
+        row.className='alRow';nm.className='nm';nm.textContent=zz.name;pips.className='pips';
+        for(let i=0;i<zz.tiers.length;i++){const d=document.createElement('i');d.className=i<t?'on':'';d.textContent=i<t?'●':'○';pips.append(d)}
+        cur.textContent=t?zz.tiers[t-1].name:'Chưa sửa';view.className='link';view.textContent='Xem';view.setAttribute('aria-label','Xem '+zz.name);view.onclick=()=>G.view(z);
+        row.append(nm,pips,cur,view);album.append(row)}}}};
 const Away={
-  sum:null,eat:null,capped:false,
+  sum:null,eat:null,capped:false,lv0:1,lv1:1,
   init(){
+    this.lv0=W.grow.lv;
     addEventListener('pagehide',()=>saveW());
     setInterval(()=>saveW(),30000);
     let q=null;try{q=JSON.parse(localStorage.getItem('dao-world')||'null')}catch(e){}
@@ -2592,7 +2653,7 @@ const Away={
     this.cooked=cooked;
     this.sum={ih,from,to:snap(),orders:W.orders.filter(o=>!before.has(o.id)).length};
     const na=cross(4.5);this.nightRes=null;for(let i=0;i<na;i++)this.nightRes=Def.simNight();
-    this.capped=ih>=24;saveW();
+    this.lv1=Grow.level();this.capped=ih>=24;saveW();
   },
   show(){
     const s=this.sum;if(!s||s.ih<.5)return;
@@ -2616,6 +2677,8 @@ const Away={
     if(done.length)line('Bếp nấu xong '+done.join(', ')+'.');
     if(this.nightRes){const r=this.nightRes;line(r.held?'Đêm qua vòm giữ vững: '+r.kills+' ma sương tan, +'+r.cry+' tinh thể.':'Đêm qua vòm vỡ: '+r.kills+' ma sương tan, không có tiền thưởng.');if(r.pot)line('Linh đã ném một chai thuốc vào vòm giữa đêm.')}
     if(this.capped)line('Mun chỉ ghi được một ngày, phần còn lại Linh ngủ quên mất.');
+    if(this.lv1>this.lv0){let k=0;for(let n=this.lv0+1;n<=this.lv1;n++)k+=Grow.opensAt(n).length;
+      line('Đảo lên cấp '+this.lv1+': mở '+k+' chỗ sửa mới.')}
     $('lAwayOk').onclick=()=>{el.hidden=true};
     logJ('Mun mở sổ ghi: trong lúc bạn vắng, đảo trôi qua '+span+', Linh vẫn giữ bếp ấm.');
     if($('ledger').hidden)$('bLedger').click();
@@ -2800,7 +2863,7 @@ const Status={ready:false,vals:null,osig:-1,sendable:0,
   init(){
     const res=$('stRes');this.nodes=Object.create(null);
     for(const c of res.querySelectorAll('[data-k]')){const k=c.dataset.k;this.nodes[k]=c.querySelector('b');this.nodes[k+'Gain']=c.querySelector('.gain')}
-    this.nodes.stNext=$('stNext');
+    this.nodes.stNext=$('stNext');this.nodes.lv=$('stLv');this.nodes.lvB=this.nodes.lv.querySelector('b');
     const menu=$('menu'),help=$('help'),bMenu=$('bMenu'),bHelp=$('bHelp');
     const closeMenu=ret=>{if(menu.hidden)return;menu.hidden=true;bMenu.setAttribute('aria-expanded','false');if(ret)bMenu.focus()};
     const closeHelp=()=>{if(help.hidden)return;help.hidden=true;bHelp.setAttribute('aria-expanded','false')};
@@ -2821,8 +2884,9 @@ const Status={ready:false,vals:null,osig:-1,sendable:0,
     const c=Math.floor(W.coins||0),y=Math.floor(W.def.cry||0),wd=Math.floor(W.wood||0),wm=woodMax(),pk=Math.floor(W.stock||0),fi=Math.floor(W.fish||0),eg=Math.floor(W.eggs||0),po=Math.floor(W.potions||0);
     let osig=W.orders.length;
     for(const o of W.orders){osig=osig*31+o.id;for(const k in o.need)osig=osig*31+Orders.have(k)}
-    const night=Def.on?2:W.def.calm?1:0,left=night?0:Math.max(0,Math.ceil((21-hour)*60)),p=this.vals;
-    if(p&&p[0]===c&&p[1]===y&&p[2]===wd&&p[3]===wm&&p[4]===pk&&p[5]===fi&&p[6]===eg&&p[7]===po&&p[8]===osig&&p[9]===night&&p[10]===left)return;
+    const night=Def.on?2:W.def.calm?1:0,left=night?0:Math.max(0,Math.ceil((21-hour)*60)),p=this.vals,
+      lv=W.grow.lv,need=lv>=GROW.levels.length?-1:Math.max(0,GROW.levels[lv]-Grow.points());
+    if(p&&p[0]===c&&p[1]===y&&p[2]===wd&&p[3]===wm&&p[4]===pk&&p[5]===fi&&p[6]===eg&&p[7]===po&&p[8]===osig&&p[9]===night&&p[10]===left&&p[11]===lv&&p[12]===need)return;
     if(p){if(c>p[0])this.gain('coins',c-p[0]);if(y>p[1])this.gain('cry',y-p[1])}
     const n=this.nodes;
     if(n.coins.textContent!==String(c))n.coins.textContent=c;
@@ -2832,13 +2896,16 @@ const Status={ready:false,vals:null,osig:-1,sendable:0,
     if(n.fish.textContent!==String(fi))n.fish.textContent=fi;
     if(n.eggs.textContent!==String(eg))n.eggs.textContent=eg;
     if(n.potions.textContent!==String(po))n.potions.textContent=po;
+    const lvText='Cấp '+lv;if(n.lvB.textContent!==lvText)n.lvB.textContent=lvText;
+    const lvTitle=lv>=GROW.levels.length?'Cấp đảo · cao nhất':'Cấp đảo · còn '+need+' điểm lên cấp '+(lv+1);
+    if(n.lv.title!==lvTitle)n.lv.title=lvTitle;
     if(osig!==this.osig){let ready=0;for(const o of W.orders)if(Orders.can(o)==='')ready++;this.sendable=ready;this.osig=osig}
     let next=this.sendable?this.sendable+' đơn gửi được':W.orders.length?W.orders.length+' đơn đang chờ':'Chưa có đơn nào';
     if(night===2)next+=' · đang đêm';
     else if(night===1)next+=' · đêm yên';
     else{const h=Math.floor(left/60),m=left%60;next+=' · đêm sau '+h+' giờ '+m+' phút'}
     if(n.stNext.textContent!==next)n.stNext.textContent=next;
-    this.vals=[c,y,wd,wm,pk,fi,eg,po,osig,night,left];
+    this.vals=[c,y,wd,wm,pk,fi,eg,po,osig,night,left,lv,need];
   }
 };
 const Toast={
@@ -2847,6 +2914,7 @@ const Toast={
   init(){const c=$('toasts');if(!c||this.nodes)return;this.nodes=[];this.timers=[];for(let i=0;i<3;i++){const d=document.createElement('div');d.className='toast';d.hidden=true;c.appendChild(d);this.nodes.push(d);this.timers.push({a:0,b:0})}},
   show(t,kind='info',sec=4){this.init();if(!this.nodes)return;const i=this.seq++%3,d=this.nodes[i],tm=this.timers[i];clearTimeout(tm.a);clearTimeout(tm.b);d.dataset.kind=kind;d.textContent=t;d.hidden=false;void d.offsetWidth;d.classList.add('on');tm.a=setTimeout(()=>{d.classList.remove('on');tm.b=setTimeout(()=>{d.hidden=true},260)},sec*1000)}
 };
+(()=>{const b=$('bGlide');if(!b)return;const set=q=>{b.setAttribute('aria-checked',q?'true':'false');b.setAttribute('aria-pressed',q?'true':'false');try{localStorage.setItem('dao-glide',q?'1':'0')}catch(e){}};let q=true;try{q=localStorage.getItem('dao-glide')!=='0'}catch(e){}set(q);b.addEventListener('click',()=>set(b.getAttribute('aria-checked')!=='true'))})();
 const LedgerUI={
   tabs:['today','trade','kitchen','upg','def'],
   key:'today',alert:false,tradeAlert:false,kitchenAlert:false,ack:Object.create(null),seenDish:0,seenGoals:'',
@@ -2860,12 +2928,13 @@ const LedgerUI={
     if(fresh.length)this.tradeAlert=true;
     for(const id of fresh)this.ack[id]=1;
     if(dish>this.seenDish)this.kitchenAlert=true;this.seenDish=dish;
-    const goal=Goals.claimable(),goalDot=!!goal&&goal!==this.seenGoals;
-    this.alert=this.tradeAlert||this.kitchenAlert||goalDot;
+    const goal=Goals.claimable(),goalDot=!!goal&&goal!==this.seenGoals,upgDot=Grow.open().some(o=>Grow.can(o.z)==='');
+    this.alert=this.tradeAlert||this.kitchenAlert||goalDot||upgDot;
     $('bLedger').classList.toggle('badge',this.alert);
     const t=$('lTab-trade');if(t)t.classList.toggle('badge',this.tradeAlert);
     const k=$('lTab-kitchen');if(k)k.classList.toggle('badge',this.kitchenAlert);
-    const d=$('lTab-today');if(d)d.classList.toggle('badge',goalDot)},
+    const d=$('lTab-today');if(d)d.classList.toggle('badge',goalDot);
+    const u=$('lTab-upg');if(u)u.classList.toggle('badge',upgDot)},
   /** Marks one tab's current state as seen so the same event does not keep its dot lit. */
   seen(key){if(key==='trade'){this.ack=Object.create(null);for(const id of this.senders().split(','))if(id)this.ack[id]=1;this.tradeAlert=false}
     if(key==='kitchen'){this.seenDish=this.dishes();this.kitchenAlert=false}
@@ -2909,7 +2978,7 @@ const Market={sig:'',
     for(const k of Orders.K){const n=Orders.have(k);if(n<=0)continue;
       const li=document.createElement('li'),name=document.createElement('span'),meta=document.createElement('span'),info=document.createElement('span'),whyCell=document.createElement('span'),acts=document.createElement('div'),one=document.createElement('button'),five=document.createElement('button');
       li.className='row';name.className='name';name.textContent=Orders.UNIT[k];meta.className='meta';meta.textContent=this.price(k)+' xu / món';info.className='info';info.textContent='có '+n;whyCell.className='why';acts.className='acts';
-      const whyOne=room<1?'Thuyền chợ hôm nay đã nhận đủ 15 món.':'';
+      const whyOne=room<1?'Thuyền chợ hôm nay đã nhận đủ '+(15+Grow.fx('market.room'))+' món.':'';
       const whyFive=n<5?'Chưa có đủ 5 món để bán.':room<5?'Thuyền chợ chỉ nhận thêm '+room+' món hôm nay.':'';
       one.textContent='Bán 1';one.disabled=!!whyOne;one.title=whyOne;one.onclick=()=>this.sell(k,1);
       five.textContent='Bán 5';five.disabled=!!whyFive;five.title=whyFive;five.onclick=()=>this.sell(k,5);
@@ -3322,6 +3391,7 @@ $('sGo').onclick=()=>{const s=Card.s;if(!s)return;const t=Mun.add(s.a);if(!t){Ca
 $('sClose').onclick=()=>Card.hide();
 let downAt=null;
 canvas.addEventListener('pointerdown',e=>{downAt=[e.clientX,e.clientY];if(Card.hov){Card.hov=false;canvas.style.cursor=''}});
+for(const ev of['pointerdown','wheel','touchstart'])canvas.addEventListener(ev,()=>{Grow.lastInput=performance.now()},{passive:true});
 addEventListener('pointerdown',e=>{if(!$('spot').hidden&&!$('spot').contains(e.target))Card.hide()},{passive:true});
 canvas.addEventListener('click',e=>{if(!downAt||Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])>6)return;Card.hide();if(e.detail>1)return;
   const s=spotAt(e.clientX,e.clientY,true),x=e.clientX,y=e.clientY;if(s)Card.tm=setTimeout(()=>Card.show(s,x,y),260)});
@@ -3694,6 +3764,7 @@ function frame(now,manual){if(!manual){requestAnimationFrame(frame);if(Bench.on|
   const id=schedule(hour,rainy());
   if(id!=AG.cur&&!scrubbing)plan(id,speed>=30);
   if(speed>0)stepAgent(sdt,simT);
+  Grow.step(dt);
   Magic.tick(dt);{const q=sun.position.clone().normalize().transformDirection(camera.matrixWorldInverse);U.hairL.value.copy(q);U.hairC.value.copy(sun.color).multiplyScalar(Math.min(1.1,sun.intensity/3));Magic.pts.material.uniforms.uH.value=innerHeight*pr*.3}
   stepHens(sdt,simT,hour);stepCreatures(dt,sdt,hour);stepDepths(dt,hour);stepPlaces(dt,sdt,hour);stepCreatures2(dt,sdt,hour);stepMood(dt,sdt,hour);stepEvents(dt,sdt,hour);Seas.step(dt,sdt,hour);healStaticSlice();
   // door & roof
