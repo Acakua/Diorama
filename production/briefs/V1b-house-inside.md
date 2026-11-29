@@ -23,8 +23,9 @@ books and plants.
 
 ## Files you may change
 `dao-coi-nuoc.html` only: `buildInterior` (give it the `band` helper as a second argument from
-`buildHouse`), `loadSoft` (only to move loaded pieces into bands), and `GrowArt.hooks.house` (add
-to it, keep V1a's lines).
+`buildHouse`), `loadSoft` (only to move loaded pieces into bands), `GrowArt.hooks.house` (add
+to it, keep V1a's lines), and in `buildHouse` only the `lean` and `tarp` bands (see "Also" below).
+Note: the browser caches the page; nothing to do for you, the orchestrator reloads with `?v=`.
 
 ## Spec
 Bands use `GrowArt.add('house',from,to,group)` through `band()`. Tiers are `from`–`to`; "→" means
@@ -58,6 +59,18 @@ Rules for the details:
   world transform). Clone the armchair for `guest` there too. Call `GrowArt.apply('house')` at the
   end of `loadSoft` if the boot compile has already run (keep a flag), otherwise leave it to the boot.
 
+## Also: two outside fixes from the V1a review (in `buildHouse`)
+1. **The lean-to must read as a glasshouse.** Today its panes use `glassM` (dark, opaque) and its
+   roof reads as a brown slab. Give the lean-to its own glass: one new `MeshStandardMaterial`
+   (`color '#cfe3dc'`, `transparent:true`, `opacity:.32`, `roughness:.08`, `metalness:0`,
+   `depthWrite:false`, `side:DoubleSide`) for its roof, front and side panes; thin light frame bars
+   (DK `#6b4a30`, 0.035 wide) on every pane edge and one mid bar; the herbs and pots inside must be
+   visible through the glass. Keep the knee wall.
+2. **The tower tarp** is a flat disc. Make it a draped cover: a cone of radius TR+.14 and height .55
+   whose lower edge hangs .25 below the top course (open-ended cone, 14 segments, the bottom ring
+   vertices jittered ±.04 in y so it sags between the 4 ropes), canvas `#8a8f7a` with the darker
+   patch cone; ropes from the apex over the edge down to the 4 stones.
+
 ## What tier 3 must look like
 Exactly today's interior: same parts, same colours, same positions, same number of books.
 
@@ -65,7 +78,7 @@ Exactly today's interior: same parts, same colours, same positions, same number 
 - `__dao.interiorCheck()` must return `{edges:[],nodes:[],acts:[]}` (all empty) with every band's
   footprint in `anim.blk`. Report its output.
 - Only existing materials (the interior batches' materials, the book material, the Blender
-  materials, `anim.candleM`). No new lights, no per-frame work, no new `ShaderMaterial`.
+  materials, `anim.candleM`), plus the one lean-to glass material in "Also". No new lights, no per-frame work, no new `ShaderMaterial`.
 - `Inner.scan` puts fully-inside children of `anim.houseG` into the hidden interior group: interior
   band groups must be direct children of `g` (or of a group that `Inner.scan` moves) so they are
   still hidden while the roof is down.
