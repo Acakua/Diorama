@@ -678,19 +678,20 @@ function buildPlaces(){const std=(c,o={})=>new THREE.MeshStandardMaterial({color
    P.add(BX(1.62,.06,1.02),'#6a4a34',M(0,.02,0));for(let k=0;k<26;k++)P.add(SPH,jitter('#5a3e2a',.15),M(rand(-.75,.75),.055,rand(-.45,.45),0,rand(3),0,rand(.03,.06),.015,rand(.03,.06)));
    const moonM=std('#f4f6ff',{emissive:'#d8e6ff',emissiveIntensity:0,side:THREE.DoubleSide,roughness:.5}),bellM=std('#8a7ad8',{emissive:'#6a5aff',emissiveIntensity:.15,side:THREE.DoubleSide});Place.moonM=moonM;Place.bellM=bellM;
    const trumpet=lathe([[0,0],[.012,0],[.02,.04],[.05,.08],[.075,.1],[.078,.105]],12);Place.moon=[];
-   for(const[x,z]of[[-.55,-.25],[-.25,.2],[.05,-.3],[.4,.15],[.6,-.2]]){P.add(new THREE.CylinderGeometry(.008,.01,.38,5),'#4f7433',M(x,.21,z));for(let k=0;k<3;k++)P.add(SPH,'#4f7a3a',M(x+Math.cos(k*2)*.06,.14+k*.06,z+Math.sin(k*2)*.06,0,k*2,.5,.06,.012,.035));
-     const f=new THREE.Mesh(trumpet,moonM);f.position.set(x,.4,z);f.rotation.set(rand(-.3,.3),rand(3),rand(-.3,.3));g.add(f);Place.moon.push(f)}
+   const mLow=growBand('garden',0,3,g),mHigh=growBand('garden',3,Infinity,g);
+   [[-.55,-.25],[-.25,.2],[.05,-.3],[.4,.15],[.6,-.2]].forEach(([x,z],k)=>{const B=k<2?mLow:mHigh;B.P.add(new THREE.CylinderGeometry(.008,.01,.38,5),'#4f7433',M(x,.21,z));for(let j=0;j<3;j++)B.P.add(SPH,'#4f7a3a',M(x+Math.cos(j*2)*.06,.14+j*.06,z+Math.sin(j*2)*.06,0,j*2,.5,.06,.012,.035));
+     const f=new THREE.Mesh(trumpet,moonM);f.position.set(x,.4,z);f.rotation.set(rand(-.3,.3),rand(3),rand(-.3,.3));B.grp.add(f);Place.moon.push(f)})
    const bellG=lathe([[0,0],[.014,0],[.022,.012],[.026,.035],[.024,.04],[0,.042]],10);Place.bells=[];
-   for(const[x,z]of[[-.65,.3],[-.2,-.05],[.2,.3],[.7,.3]]){const st=new THREE.Group();st.position.set(x,.05,z);g.add(st);const stem=new THREE.Mesh(new THREE.CylinderGeometry(.005,.007,.42,5),std('#3f6a2c'));stem.position.y=.21;st.add(stem);
+   for(const[x,z]of[[-.65,.3],[-.2,-.05],[.2,.3],[.7,.3]]){const st=new THREE.Group();st.position.set(x,.05,z);mHigh.grp.add(st);const stem=new THREE.Mesh(new THREE.CylinderGeometry(.005,.007,.42,5),std('#3f6a2c'));stem.position.y=.21;st.add(stem);
      st.add(new THREE.Mesh(mergeGeometries([0,1,2,3].map(k=>bellG.clone().applyMatrix4(M(.03+k*.012,.38-k*.07,0,Math.PI,0,.2)))),bellM));Place.bells.push({st,ph:rand(6),ring:0})}
    // the flytrap: two jaws with teeth on a stalk, snapping now and then
-   {const ft=new THREE.Group();ft.position.set(-.1,.05,-.1);g.add(ft);const stalk=new THREE.Mesh(new THREE.CylinderGeometry(.012,.016,.32,6),std('#5a8a32'));stalk.position.y=.16;ft.add(stalk);const head=new THREE.Group();head.position.y=.34;ft.add(head);
+       {const ft=new THREE.Group();ft.position.set(-.1,.05,-.1);g.add(ft);const stalk=new THREE.Mesh(new THREE.CylinderGeometry(.012,.016,.32,6),std('#5a8a32'));stalk.position.y=.16;ft.add(stalk);const head=new THREE.Group();head.position.y=.34;ft.add(head);
     const jawG=new THREE.SphereGeometry(.07,12,8,0,Math.PI);const jm=std('#7aa83a',{side:THREE.DoubleSide}),im=std('#c8383a',{side:THREE.DoubleSide});const jaws=[];
     for(const sd of[1,-1]){const j=new THREE.Group();head.add(j);const a=new THREE.Mesh(jawG,jm);a.scale.set(1,.55,1);a.rotation.set(sd>0?0:Math.PI,0,Math.PI/2);j.add(a);const b=new THREE.Mesh(jawG,im);b.scale.set(.92,.5,.92);b.rotation.copy(a.rotation);j.add(b);
       j.add(new THREE.Mesh(mergeGeometries([0,1,2,3,4,5,6].map(k=>{const an=(k/6-.5)*2.6;return new THREE.ConeGeometry(.006,.035,4).applyMatrix4(M(Math.sin(an)*.07,sd*.012,Math.cos(an)*.07,sd*Math.PI/2,0,0))})),std('#e8f0c0')));jaws.push({j,sd})}
-    for(let k=0;k<5;k++)P.add(SPH,'#5a8a32',M(Math.cos(k*1.26)*.12-.1,.06,Math.sin(k*1.26)*.12-.1,0,k*1.26,0,.08,.015,.03));Place.trap={ft,head,jaws,t:rand(4),snap:0}}
-   const sign=new THREE.Mesh(new THREE.BoxGeometry(.32,.16,.02),new THREE.MeshStandardMaterial({map:canvasTex(256,(c,S)=>{c.fillStyle='#6b4a30';c.fillRect(0,0,S,S);c.fillStyle='#f0e1b8';c.font='bold 54px serif';c.textAlign='center';c.fillText('Vườn trăng',S/2,S*.62);c.strokeStyle='#3b2718';c.lineWidth=10;c.strokeRect(5,5,S-10,S-10)},true,false),roughness:.8}));
-   sign.position.set(.95,.34,.62);sign.rotation.y=.4;g.add(sign);P.add(BX(.025,.34,.025),'#4d3221',M(.95,.17,.62));ST.build(g);P.build(g);Place.garden={g,x:cx,z:cz}}
+    for(let k=0;k<5;k++)P.add(SPH,'#5a8a32',M(Math.cos(k*1.26)*.12-.1,.06,Math.sin(k*1.26)*.12-.1,0,k*1.26,0,.08,.015,.03));Place.trap={ft,head,jaws,t:rand(4),snap:0};GrowArt.add('garden',3,Infinity,ft)}
+      const sign=new THREE.Mesh(new THREE.BoxGeometry(.32,.16,.02),new THREE.MeshStandardMaterial({map:canvasTex(256,(c,S)=>{c.fillStyle='#6b4a30';c.fillRect(0,0,S,S);c.fillStyle='#f0e1b8';c.font='bold 54px serif';c.textAlign='center';c.fillText('Vườn trăng',S/2,S*.62);c.strokeStyle='#3b2718';c.lineWidth=10;c.strokeRect(5,5,S-10,S-10)},true,false),roughness:.8}));
+   sign.position.set(.95,.34,.62);sign.rotation.y=.4;g.add(sign);P.add(BX(.025,.34,.025),'#4d3221',M(.95,.17,.62));ST.build(g);P.build(g);mLow.build();mHigh.build();Place.garden={g,x:cx,z:cz}}
   // ---- a swing on a low branch of the old maple
   {const tx=-1.9,tz=7.7,y0=hAt(tx,tz),W=new Batch(woodMat),pts=[],rr=[];for(let i=0;i<=8;i++){const t=i/8;pts.push(new V3(lerp(tx+.12,-.55,t),y0+2.4+t*.45-t*t*.15,lerp(tz-.05,7.45,t)));rr.push(lerp(.13,.04,t))}W.add(taperTube(pts,rr,6),'#4a3322');W.build(island);
    const sw=new THREE.Group(),bx=-.95,bz=7.5;sw.position.set(bx,y0+2.68,bz);island.add(sw);const R2=new Batch(plainMat),S2=new Batch(woodMat),gy=hAt(bx,bz)+.5,Lr=sw.position.y-gy;
@@ -745,8 +746,9 @@ function stepPlaces(dt,sdt,h){const t=U.time.value,night=clamp(1-sstep(5.2,6.6,h
    S.m.emissiveIntensity=.25+2.6*k;S.gl.material.opacity=.15+.75*k;S.gl.scale.setScalar(.35+.3*k)}
   // wards rise at bedtime with a sweep of light, stay as a faint shimmer, and drop at dawn
   {const Wd=Place.ward,bed=AG.cur=='sleep'&&!AG.walking;if(bed&&Wd.t<0){Wd.t=0}if(!bed&&h>5&&h<12)Wd.t=-1;if(Wd.t>=0){Wd.t+=dt;Wd.m.uniforms.uW.value=Wd.t/3.5;Wd.m.uniforms.uA.value=lerp(.8,.22,sstep(2.5,6,Wd.t))*(night>.3?1:0)}else Wd.m.uniforms.uA.value=damp(Wd.m.uniforms.uA.value,0,2,dt);if(Def.on){const u=Wd.m.uniforms,F=Place.def.flashT/.2;u.uA.value=Math.max(u.uA.value,.35+.5*(1-(Def.ward.max?Def.ward.hp/Def.ward.max:0))+.3*Math.max(0,F));u.uW.value=1}Wd.d.visible=Wd.m.uniforms.uA.value>.01||(Wd.t>=0&&Wd.t<4)||Def.on}
-  // watering cans circle the beds while she waters
-  {const on=AG.cur=='water'&&!AG.walking;Place.cans.forEach((c,i)=>{c.g.visible=on;if(!on)return;const a=t*.4+c.ph,x=GARDEN.x+Math.cos(a)*1.1,z=GARDEN.z+Math.sin(a)*.8,y=hAt(x,z)+1.05+Math.sin(t*1.3+i)*.08;c.g.position.set(x,y,z);c.g.rotation.set(0,-a,0);c.g.rotateZ(-.55);
+  // the floating motes share one sine; watering cans only fly once the garden can hold them
+  if(anim.moteG)anim.moteG.position.y=Math.sin(t*1.6)*.06;
+  {const on=!!anim.canFly&&AG.cur=='water'&&!AG.walking;Place.cans.forEach((c,i)=>{c.g.visible=on;if(!on)return;const a=t*.4+c.ph,x=GARDEN.x+Math.cos(a)*1.1,z=GARDEN.z+Math.sin(a)*.8,y=hAt(x,z)+1.05+Math.sin(t*1.3+i)*.08;c.g.position.set(x,y,z);c.g.rotation.set(0,-a,0);c.g.rotateZ(-.55);
     if(Math.random()<dt*22){const tip=c.g.localToWorld(tmpV.set(0,.1,.25));tip.y+=island.position.y;Magic.emit(tip,new V3(rand(-.05,.05),-.6,rand(-.05,.05)),Magic.C.aqua,.7,.035,1.2,.98)}})}}
 
 /* ---------- more islanders: Nimbus the cloud sheep, the mandrakes, moon moths, wind sparrows, a baby dragon on the roof, and Mun's shadow-stepping ---------- */
@@ -766,7 +768,7 @@ function buildCreatures2(){const std=(c,o={})=>new THREE.MeshStandardMaterial({c
      for(let k=0;k<5;k++){const a=k/5*6.283;part(b,SPH,std(pick(['#4f7a3a','#5d8a3c','#3f6a2c'])),Math.cos(a)*.025,.16,Math.sin(a)*.025,.022,.05,.012,Math.sin(a)*.6,a,-Math.cos(a)*.6)}
      for(const sd of[-1,1])part(b,SPH,std('#1a1410',{roughness:.3}),sd*.017,.075,.042,.007);part(b,BX(.018,.003,.003),std('#5a2a20'),0,.055,.046);
      const legs=[-1,1].map(sd=>{const l=new THREE.Group();l.position.set(sd*.02,-.045,0);b.add(l);part(l,new THREE.CylinderGeometry(.006,.003,.05,5),std(c),0,-.025,0);return l});
-     m.position.set(x,0,z);Crit2.mand.push({m,b,legs,x,z,tx:x,tz:z,y:-.09,state:'planted',st:rand(8,25),h:rand(6)})})}
+     m.position.set(x,0,z);GrowArt.add('garden',3,Infinity,m);Crit2.mand.push({m,b,legs,x,z,tx:x,tz:z,y:-.09,state:'planted',st:rand(8,25),h:rand(6)})})}
   // ---- moon moths: pale luminous wings with long tails, out after dark around the moonflowers, the lamps and the old trees
   {const T=canvasTex(256,(g,S)=>{g.clearRect(0,0,S,S);const fw=new Path2D();fw.moveTo(0,S*.55);fw.bezierCurveTo(S*.4,S*.62,S*.85,S*.66,S*.9,S*.82);fw.bezierCurveTo(S*.6,S*.95,S*.2,S*.8,0,S*.6);fw.closePath();
       const hw=new Path2D();hw.moveTo(0,S*.47);hw.bezierCurveTo(S*.3,S*.4,S*.5,S*.25,S*.42,S*.12);hw.lineTo(S*.62,S*.02);hw.lineTo(S*.5,S*.2);hw.bezierCurveTo(S*.45,S*.35,S*.2,S*.45,0,S*.44);hw.closePath();
@@ -817,7 +819,7 @@ function stepCreatures2(dt,sdt,h){const t=U.time.value,night=clamp(1-sstep(5.2,6
    S.pf.forEach((p,i)=>{const k=1+.04*Math.sin(t*.8+i*1.7);p.scale.setScalar(.15*k*(i?.85+.15*Math.sin(i):1.3))});
    S.rain=Math.max(0,S.rain-sdt);if(S.rain>0&&Math.random()<dt*28){const p=tmpV.set(S.x+rand(-.2,.2),S.y-.15,S.z+rand(-.2,.2));p.y+=island.position.y;Magic.emit(p,new V3(0,-1.6,0),C.aqua,.5,.025,2,1)}}
   // mandrakes: planted most of the time; one climbs out, waddles to a new spot and plants itself again
-  for(const m of Crit2.mand){m.st-=sdt;if(m.state=='planted'){m.y=damp(m.y,-.09,3,sdt);if(m.st<0){m.state='up';m.st=1.2}}
+  for(const m of Crit2.mand){if(!anim.mandWalk)break;m.st-=sdt;if(m.state=='planted'){m.y=damp(m.y,-.09,3,sdt);if(m.st<0){m.state='up';m.st=1.2}}
     else if(m.state=='up'){m.y=damp(m.y,.07,6,sdt);if(m.st<0){m.state='walk';if(m.goal){m.tx=m.goal[0];m.tz=m.goal[1];m.goal=null}else{const a=rand(6.283);m.tx=clamp(m.x+Math.cos(a)*.45,-.7,.7);m.tz=clamp(m.z+Math.sin(a)*.3,-.4,.4)}}}
     else if(m.state=='walk'){const dx=m.tx-m.x,dz=m.tz-m.z,d=Math.hypot(dx,dz);if(d>.01){const st=Math.min(d,.12*sdt);m.x+=dx/d*st;m.z+=dz/d*st;m.h=angleTo(m.h,Math.atan2(dx,dz),6,sdt)}else{m.state='down';m.st=1.4}m.b.rotation.z=Math.sin(t*9)*.18;m.legs.forEach((l,i)=>l.rotation.x=Math.sin(t*9+i*Math.PI)*.6)}
     else if(m.state=='down'){m.y=damp(m.y,-.09,2.5,sdt);m.b.rotation.z=0;if(m.st<0){m.state='planted';m.st=m.far?999:rand(15,40)}}
@@ -1759,7 +1761,8 @@ async function loadSoft(){try{window.__daoSoft=null;await loadScript('dao-soft.j
 const furn={pumpkins:[]};
 function buildYard(){
   const Y=new Batch(woodMat),S=new Batch(stoneMat),P=new Batch(plainMat),Cl=new Batch(clothMat);const dk=()=>jitter('#5b3d27',.14),md=()=>jitter('#8d6743',.14);
-  const at=(x,z)=>hAt(x,z);
+  const at=(x,z)=>hAt(x,z),vc=B=>{let n=0;for(const g of B.g)n+=g.attributes.position.count;return n};
+  const FarmPieces=[];
   /** one thin shingled gable slope, using the house roof's plank substrate and brown mossy shingles */
   const shingleSlope=(B,base,cx,cy,cz,len,run,rise,sd)=>{
     const sl=Math.hypot(run,rise),A=Math.atan2(rise,run),rows=Math.ceil(sl/.18),add=(geo,c,m)=>B.add(geo,c,base?base.clone().multiply(m):m);
@@ -1826,37 +1829,155 @@ function buildYard(){
     put(rbox(1,.18,.34,.08),'#8a6a40',M(0,.12,0));for(const x of[-.25,.25])put(BX(.3,.03,.3),'#a07a40',M(x,.22,0));put(BX(.006,.01,.3),'#b8a888',M(.45,.5,.2));
     BP.build(fourth.grp,false);fourth.build();dockWoodArt.r.push(dn());WaterPieces.push(['boathouse',bx,bz,1])}
   GrowArt.add('dock',0,Infinity,dockWoodArt.mesh=dockWood.build(island,false));
-  // chop block + wood pile
-  const cb=CHOP;Y.add(new THREE.CylinderGeometry(.24,.28,.34,14),'#6f4c30',M(cb[0],at(cb[0],cb[1])+.15,cb[1]));Y.add(new THREE.CylinderGeometry(.23,.23,.01,14),'#c5a071',M(cb[0],at(cb[0],cb[1])+.325,cb[1]));Y.add(new THREE.CylinderGeometry(.09,.09,.22,8),'#b48e62',M(cb[0],at(cb[0],cb[1])+.43,cb[1]));
-  furn.chop=new V3(cb[0],at(cb[0],cb[1])+.45,cb[1]);
-  const wpx=WOODPILE[0],wpz=WOODPILE[1],wpy=at(wpx,wpz);for(let r=0;r<4;r++)for(let i=0;i<6-r;i++){const x=wpx-.55+i*.2+r*.1,y=wpy+.09+r*.17;Y.add(new THREE.CylinderGeometry(.09,.09,.62,8),jitter('#7c5636',.14),M(x,y,wpz,Math.PI/2,0,0));Y.add(new THREE.CylinderGeometry(.075,.075,.005,8),'#c9a877',M(x,y,wpz+.312,Math.PI/2,0,0))}
+  // chop block + wood pile: today's parts stay in the yard wood mesh, other tiers use draw ranges
+  const cb=CHOP,cby=at(cb[0],cb[1]);
+  const Yw=new Batch(woodMat),wW=growBand('wood',0,Infinity,island),wL=growBand('wood',3,Infinity,island);
+  const wpx=WOODPILE[0],wpz=WOODPILE[1],wpy=at(wpx,wpz);
+  for(let i=0;i<5;i++){const x=wpx-.5+i*.26,z=wpz+.42+rand(-.06,.06),y=at(x,z)+.1;wW.W.add(new THREE.CylinderGeometry(.095,.095,.6,8),jitter('#7c5636',.14),M(x,y,z,Math.PI/2,0,rand(-.3,.3)))}
+  const W0=vc(wW.W);
+  Yw.add(new THREE.CylinderGeometry(.24,.28,.34,14),'#6f4c30',M(cb[0],cby+.15,cb[1]));Yw.add(new THREE.CylinderGeometry(.23,.23,.01,14),'#c5a071',M(cb[0],cby+.325,cb[1]));Yw.add(new THREE.CylinderGeometry(.09,.09,.22,8),'#b48e62',M(cb[0],cby+.43,cb[1]));
+  const Y1=vc(Yw);
+  Yw.add(BX(.05,.34,.035),'#6b4a30',M(cb[0]+.03,cby+.56,cb[1]-.06,0,0,-.22));Yw.add(BX(.038,.15,.022),'#aeb4b8',M(cb[0]-.02,cby+.73,cb[1]-.02,0,0,-.22));
+  for(let r=0;r<4;r++)for(let i=0;i<6-r;i++){const x=wpx-.55+i*.2+r*.1,y=wpy+.09+r*.17;Yw.add(new THREE.CylinderGeometry(.09,.09,.62,8),jitter('#7c5636',.14),M(x,y,wpz,Math.PI/2,0,0));Yw.add(new THREE.CylinderGeometry(.075,.075,.005,8),'#c9a877',M(x,y,wpz+.312,Math.PI/2,0,0))}
+  for(let i=0;i<9;i++)Yw.add(BX(.05,.012,.025),jitter('#c9a877',.12),M(cb[0]+rand(-.35,.35),cby+.02,cb[1]+rand(-.35,.35),0,rand(6),0));
+  const Y2=vc(Yw);
+  // tier 2: two racks under a plank lean-to sloping one way
+  const rx=wpx+.35;
+  for(const sx of[rx-.45,rx+.45])for(const sz of[wpz-.42,wpz+.42])wW.W.add(rbox(.075,1.05,.075,.01),'#6b4a30',M(sx,wpy+.52,sz));
+  for(const sx of[rx-.45,rx+.45])for(const sz of[wpz-.42,wpz+.42])wW.W.add(BX(.04,.24,.04),'#7c5636',M(sx,wpy+.55,sz));
+  for(const sd of[-1,1])for(let r=0;r<4;r++)for(let i=0;i<5;i++){const x=rx-.4+i*.2,y=wpy+.18+r*.17,z=wpz+sd*.23;wW.W.add(new THREE.CylinderGeometry(.083,.083,.54,7),jitter('#7c5636',.12),M(x,y,z,Math.PI/2,0,0))}
+  shingleSlope(wW.W,null,rx,wpy+1.38,wpz,2.05,.78,.3,1);
+  const W1=vc(wW.W);for(const sx of[rx-.45,rx+.45])for(const sz of[wpz-.42,wpz+.42])FarmPieces.push(['lean-to',sx,sz,.06]);
+  // tier 3: moss on the roof, a wheelbarrow of logs, a rune peg, a kindling basket and a lantern
+  for(let k=0;k<6;k++){const mz=wpz+rand(.08,.68),my=wpy+1.38-(mz-wpz)*.385+.03;Yw.add(SPH,'#5f6c34',M(rx+rand(-.9,.9),my,mz,rand(3),rand(3),rand(3),rand(.09,.17),rand(.05,.1),rand(.07,.14)))}
+  const Y3=vc(Yw);
+  const bx=rx+1.15,bz=wpz-.92,bry=at(bx,bz);
+  wW.W.add(BX(.9,.06,.5),'#8a6440',M(bx,bry+.42,bz));for(const sd of[-1,1])wW.W.add(BX(.07,.06,.62),'#6b4a30',M(bx+sd*.4,bry+.44,bz));
+  wW.W.add(new THREE.CylinderGeometry(.19,.19,.06,12),'#6b4a30',M(bx,bry+.22,bz+.42,0,0,Math.PI/2));
+  wW.W.add(BX(.06,.05,.85),'#6b4a30',M(bx-.45,bry+.3,bz-.36,.25,0,0));
+  for(let i=0;i<6;i++)wW.W.add(new THREE.CylinderGeometry(.078,.078,.52,7),jitter('#7c5636',.12),M(bx-.3+i*.11,bry+.53+rand(0,.09),bz,Math.PI/2,0,0));
+  const kx=rx-1.05,kz=wpz-1.05,ky=at(kx,kz);
+  wW.W.add(lathe([[0,0],[.14,0],[.17,.22],[.175,.24],[.15,.24],[.135,.02],[0,.02]],12),'#a07a48',M(kx,ky,kz));
+  for(let i=0;i<7;i++)wW.W.add(new THREE.CylinderGeometry(.011,.011,.42,5),'#c9a877',M(kx+rand(-.08,.08),ky+.3,kz+rand(-.08,.08),rand(-.3,.3),0,rand(-.3,.3)));
+  const lx=rx+.95,lz=wpz-.72,lry=at(lx,lz);
+  wW.W.add(CYL,'#6b4a30',M(lx,lry+.55,lz,0,0,0,.035,.98,.035));wW.W.add(new THREE.ConeGeometry(.1,.11,6),'#4d3221',M(lx,lry+1.1,lz));
+  wW.W.add(BX(.12,.025,.025),'#6b4a30',M(rx-.45,wpy+.92,wpz-.42));
+  wW.W.add(BX(.035,.32,.03),'#8d6743',M(rx-.42,wpy+.75,wpz-.42,0,0,-.12));
+  wW.W.add(BX(.11,.1,.02),'#aeb4b8',M(rx-.47,wpy+.61,wpz-.42,0,0,-.12));
+  wL.L.add(BX(.012,.15,.012),'#c9a8ff',M(rx-.45,wpy+.84,wpz-.42));
+  wL.L.add(BX(.1,.14,.1),'#f2d9a6',M(lx,lry+1,lz));
+  const W2=vc(wW.W);
+  FarmPieces.push(['wheelbarrow',bx,bz,.55],['kindling',kx,kz,.2],['wood-lantern',lx,lz,.13]);
+  anim.woodDraw={y:{r:[[0,Y1],[0,Y2],[0,Y2],[0,Y3]]},w:{mesh:wW.W.build(wW.grp,false),r:[[0,W0],[0,0],[W0,W1],[W0,W2]]}};
+  wL.build();
+  furn.chop=new V3(cb[0],cby+.45,cb[1]);
   // stump to read on & sunset bench
   const tr=N.tree;Y.add(new THREE.CylinderGeometry(.24,.3,.36,12),'#6a4a30',M(tr[0],at(tr[0],tr[1])+.16,tr[1]));
   furn.bench=N.bench;const b=N.bench,by2=at(b[0],b[1]),br=BENCH_H;Y.add(BOX,md(),M(b[0],by2+.35,b[1],0,br,0,1.35,.05,.36));for(const sd of[-.45,.45]){const x=b[0]+sd*Math.cos(br),z=b[1]-sd*Math.sin(br);Y.add(BOX,dk(),M(x,by2+.16,z,0,br,0,.08,.36,.3))}
   {const bx=-Math.sin(br)*.15,bz=-Math.cos(br)*.15;Y.add(BOX,md(),M(b[0]+bx*1.2,by2+.7,b[1]+bz*1.2,0,br,0,1.35,.15,.04))}
-  // garden fence and crops
-  const G=GARDEN,post=(x,z)=>Y.add(BOX,dk(),M(x,at(x,z)+.25,z,0,rand(-.1,.1),rand(-.03,.03),.07,.56,.07));
-  const rail=(x0,z0,x1,z1)=>{const l=Math.hypot(x1-x0,z1-z0),ry=Math.atan2(z0-z1,x1-x0),xm=(x0+x1)/2,zm=(z0+z1)/2;for(const h of[.2,.42])Y.add(BOX,md(),M(xm,at(xm,zm)+h,zm,rand(-.01,.01),ry,rand(-.01,.01),l,.04,.03))};
-  const x0=G.x-G.hx,x1=G.x+G.hx,z0=G.z-G.hz,z1=G.z+G.hz,gz=N.gate[1];
-  const side=(xa,za,xb,zb,n)=>{for(let i=0;i<n;i++){const t=i/n,t2=(i+1)/n,a=[lerp(xa,xb,t),lerp(za,zb,t)],c=[lerp(xa,xb,t2),lerp(za,zb,t2)];post(a[0],a[1]);rail(a[0],a[1],c[0],c[1])}};
-  side(x0,z0,x1,z0,6);side(x1,z0,x1,z1,5);side(x1,z1,x0,z1,6);side(x0,z1,x0,gz+.35,3);side(x0,gz-.35,x0,z0,2);post(x0,gz+.35);post(x0,gz-.35);
+  // garden: the beds, fence and scarecrow change by tier; each material is one draw-range mesh
+  const gW=growBand('garden',0,Infinity,island),motes=growBand('garden',2,Infinity,island);
+  const G=GARDEN,x0=G.x-G.hx,x1=G.x+G.hx,z0=G.z-G.hz,z1=G.z+G.hz,gz=N.gate[1];
+  const post=(B,x,z,tilt=0,h=.56)=>B.add(BOX,dk(),M(x,at(x,z)+h/2,z,rand(-.08,.08),rand(-.1,.1),tilt,.07,h,.07));
+  const rails=(B,xa,za,xb,zb,hs=[.2,.42],tilt=0,c=null)=>{const l=Math.hypot(xb-xa,zb-za),ry=Math.atan2(za-zb,xb-xa),xm=(xa+xb)/2,zm=(za+zb)/2;for(const h of hs)B.add(BOX,c||md(),M(xm,at(xm,zm)+h,zm,tilt,ry,tilt,l,.04,.03))};
+  const side=(B,xa,za,xb,zb,n,skip,tilt,hs,h)=>{for(let i=0;i<n;i++){const t=i/n,t2=(i+1)/n,a=[lerp(xa,xb,t),lerp(za,zb,t)],c=[lerp(xa,xb,t2),lerp(za,zb,t2)];if(!skip||!skip(i))post(B,a[0],a[1],tilt,h);rails(B,a[0],a[1],c[0],c[1],hs,tilt)}};
+  const edge=(xa,za,xb,zb)=>{for(const z of[za,zb])gW.W.add(BX(xb-xa,.055,.05),'#a0704c',M((xa+xb)/2,at((xa+xb)/2,z)+.05,z));for(const x of[xa,xb])gW.W.add(BX(.05,.055,zb-za),'#8d6743',M(x,at(x,(za+zb)/2)+.05,(za+zb)/2))};
+  // tier 0: leaning fence with every third picket gone, and the pumpkin bed
+  const t0=i=>i%3===2;
+  side(gW.W,x0,z0,x1,z0,6,t0,.14,[.2,.42]);side(gW.W,x1,z0,x1,z1,5,t0,-.12,[.2,.42]);side(gW.W,x1,z1,x0,z1,6,t0,.16,[.2,.42]);
+  side(gW.W,x0,z1,x0,gz+.35,3,t0,.11,[.2,.42]);side(gW.W,x0,gz-.35,x0,z0,2,t0,-.15,[.2,.42]);
+  post(gW.W,x0,gz+.35,.12);post(gW.W,x0,gz-.35,-.1);edge(x0+.5,z0+1.3,x1-.25,z0+1.85);
+  const GW0=vc(gW.W);
+  // tier 1: straight fence with a little gate, and a second bed
+  side(gW.W,x0,z0,x1,z0,6);side(gW.W,x1,z0,x1,z1,5);side(gW.W,x1,z1,x0,z1,6);side(gW.W,x0,z1,x0,gz+.35,3);side(gW.W,x0,gz-.35,x0,z0,2);
+  post(gW.W,x0,gz+.35);post(gW.W,x0,gz-.35);gW.W.add(BX(.05,.05,.7),'#8d6743',M(x0,at(x0,gz)+.28,gz));
+  edge(x0+.5,z0+.15,x1-.25,z0+1);
+  const GW1=vc(gW.W);
+  edge(x0+.5,z0+1.95,x1-.25,z0+2.62);
+  const GW2=vc(gW.W);
+  // tier 3: today's stake fence, now woven with willow strips; the gate stays clear
+  side(gW.W,x0,z0,x1,z0,6);side(gW.W,x1,z0,x1,z1,5);side(gW.W,x1,z1,x0,z1,6);side(gW.W,x0,z1,x0,gz+.35,3);side(gW.W,x0,gz-.35,x0,z0,2);
+  post(gW.W,x0,gz+.35);post(gW.W,x0,gz-.35);gW.W.add(BX(.05,.05,.7),'#7a5a3a',M(x0,at(x0,gz)+.28,gz));
+  for(let i=0;i<6;i++){const x=x0+.35+i*.55;gW.W.add(BX(.05,.035,.03),'#7a5a3a',M(x,at(x,z0)+.32,z0,.5,0,0))}
+  const GW3=vc(gW.W);
+  // tier 4: a rose arch over the gate: two DK posts and a round DK arch 2.4 high
+  const archPts=[];for(let k=0;k<=12;k++){const t=k/12;archPts.push(new V3(x0,at(x0,gz)+1.93+Math.sin(Math.PI*t)*.47,gz-.45+t*.9))}
+  for(const z of[gz-.45,gz+.45]){gW.W.add(rbox(.11,1.93,.11,.01),dk(),M(x0,at(x0,z)+.965,z));gW.W.add(BX(.15,.05,.15),dk(),M(x0,at(x0,z)+1.95,z))}
+  gW.W.add(taperTube(archPts,archPts.map(()=>.055),8),dk());
+  const GW4=vc(gW.W);for(const z of[gz-.45,gz+.45])FarmPieces.push(['rose-arch',x0,z,.1]);
+  const sx=G.x+1.2,sz=G.z+.9,sy=at(sx,sz);
+  // tiers 1+: greens, the front bed's tall crops, pumpkin vines and today's head and hat
   for(let r=0;r<5;r++){const z=z0+.42+r*.47;if(Math.abs(z-N.g1[1])<.2)continue;for(let i=0;i<8;i++){const x=x0+.75+i*.34+rand(-.03,.03),y=at(x,z);
     if(r<2){for(let k=0;k<5;k++){const a=k*1.26,s=rand(.075,.11);P.add(SPH,jitter('#5f8a3c',.18),M(x+Math.cos(a)*.05,y+.07,z+Math.sin(a)*.05,rand(.4),a,0,s,s*.55,s))}P.add(SPH,'#86ad58',M(x,y+.1,z,0,0,0,.065))}
     else if(r==3){if(i%2==0){furn.pumpkins.push({x,y,z,max:rand(.13,.2),g:rand(.25,1)})}else P.add(SPH,'#55803a',M(x,y+.04,z,0,0,0,.14,.04,.12))}
-    else{const h=rand(.5,.72);Y.add(new THREE.CylinderGeometry(.012,.02,h,5),'#a1a03f',M(x,y+h/2,z));for(let k=0;k<4;k++){const a=rand(6.28);P.add(SPH,jitter('#bcae4d',.12),M(x+Math.cos(a)*.08,y+h*rand(.4,.95),z+Math.sin(a)*.08,rand(.5),a,0,.13,.012,.03))}}}}
+    else{const h=rand(.5,.72);P.add(new THREE.CylinderGeometry(.012,.02,h,5),'#a1a03f',M(x,y+h/2,z));for(let k=0;k<4;k++){const a=rand(6.28);P.add(SPH,jitter('#bcae4d',.12),M(x+Math.cos(a)*.08,y+h*rand(.4,.95),z+Math.sin(a)*.08,rand(.5),a,0,.13,.012,.03))}}}}
+  P.add(SPH,'#d6bd7d',M(sx,sy+.94,sz,0,0,0,.1));P.add(new THREE.ConeGeometry(.17,.12,12),'#c9ad69',M(sx,sy+1.05,sz));
+  const GP1=vc(P);
+  // the patched blue coat belongs to the first two tiers only
+  {const bc=growBand('garden',1,3,island);bc.P.add(BX(.26,.3,.1),'#3f5f87',M(sx,sy+.62,sz));bc.P.add(BX(.08,.09,.012),'#c9b48a',M(sx-.08,sy+.58,sz+.055,0,0,.18));bc.build()}
+  // tier 2: the third bed's dark soil
+  P.add(BX(x1-.25-x0-.5,.025,2.62-1.95),'#3b2a1e',M((x0+.5+x1-.25)/2,at((x0+x1)/2,z0+2.28)+.065,z0+2.28));
+  const GP2=vc(P);
+  // tier 3: today's brown coat on the scarecrow
+  P.add(BX(.26,.3,.1),'#8a4f3b',M(sx,sy+.62,sz));
+  const GP3=vc(P);
+  // tier 4: a scarf, a bird on the arm, climbing roses and a clay pot by the gate
+  P.add(BX(.3,.055,.09),'#8a4f3b',M(sx,sy+.78,sz,0,0,-.1));P.add(BX(.07,.2,.07),'#8a4f3b',M(sx+.1,sy+.7,sz+.03,0,0,.15));
+  P.add(SPH,'#6a3a28',M(sx+.3,sy+.76,sz,0,0,0,.075,.055,.055));P.add(SPH,'#c8b48a',M(sx+.35,sy+.82,sz+.01,0,0,0,.028));
+  P.add(new THREE.ConeGeometry(.016,.045,5),'#e0a838',M(sx+.38,sy+.82,sz+.01,0,0,Math.PI/2));
+  for(let k=0;k<archPts.length;k++){const p=archPts[k];P.add(SPH,'#4f7433',M(p.x,p.y,p.z,rand(.5),rand(6),0,.085,.045,.07));P.add(SPH,'#4f7433',M(p.x,p.y-.07,p.z,rand(.5),rand(6),0,.06,.03,.055));
+    P.add(SPH,'#e88aa8',M(p.x,p.y+.05,p.z+.03,0,0,0,.042));if(k%2===0)P.add(SPH,'#e88aa8',M(p.x,p.y-.04,p.z-.04,0,0,0,.032))}
+  for(const z of[gz-.45,gz+.45])for(let k=0;k<3;k++){P.add(SPH,'#4f7433',M(x0-.05,at(x0,z)+1.25+k*.28,z,.5,0,.4,.09,.04,.07));P.add(SPH,'#e88aa8',M(x0-.06,at(x0,z)+1.35+k*.25,z,0,0,0,.036))}
+  const px=6.4,pz=1.7,py=at(px,pz);P.add(lathe([[0,0],[.1,0],[.14,.17],[.145,.18],[.12,.18],[.105,.02],[0,.02]],12),'#b8643a',M(px,py,pz));P.add(CYL,'#4a3322',M(px,py+.17,pz,0,0,0,.105,.012,.105));
+  const GP4=vc(P);FarmPieces.push(['trap-pot',px,pz,.14]);
+  // tier 0 flat beds, dandelions and the torn hat live last so only tier 0 draws them
+  for(let k=0;k<10;k++){const x=x0+.4+rand(0,x1-x0-.8),z=z0+.25+rand(0,2.35);P.add(SPH,'#5f8a3c',M(x,at(x,z)+.035,z,0,0,0,.07,.02,.055))}
+  for(let k=0;k<6;k++){const x=x0+.75+(k%3)*1.05,z=z0+.4+Math.floor(k/3)*2.05,y=at(x,z),h=.42+rand(.12,.26);
+    P.add(CYL,'#a1a03f',M(x,y+h/2,z,0,0,0,.012,h,.012));for(let j=0;j<7;j++){const a=j/7*6.283;P.add(SPH,k%2?'#e8e4d2':'#d8c24a',M(x+Math.cos(a)*.075,y+h,z+Math.sin(a)*.075,rand(.5),a,0,.035,.012,.035))}}
+  P.add(new THREE.ConeGeometry(.14,.1,9),'#c9ad69',M(sx,sy+1.03,sz,.22,0,.38));
+  const GP5=vc(P);
+  for(let i=0;i<12;i++){const x=x0+.6+(i%6)*.46,z=z0+.45+Math.floor(i/6)*.9;motes.P.add(SPH,'#d8e86a',M(x,at(x,z)+.52+rand(-.05,.05),z,0,0,0,.021))}
+  motes.build();anim.moteG=motes.grp;
+  anim.gardenDraw={w:{mesh:gW.W.build(gW.grp,false),r:[[0,GW0],[GW0,GW1],[GW0,GW2],[GW0,GW3],[GW0,GW4]]},p:{r:[[GP4,GP5],[0,GP1],[0,GP2],[0,GP3],[0,GP4]]}};
   // well-worn laundry line
   const la=[7.6,-6.4],lb=[8.4,-5.4],ly=Math.max(at(la[0],la[1]),at(lb[0],lb[1]));
   for(const q of[la,lb])Y.add(CYLT,dk(),M(q[0],(at(q[0],q[1])+ly+1.4)/2,q[1],0,0,0,.035,ly+1.4-at(q[0],q[1])+.02,.035));
   {const pts=[],rr=[];for(let i=0;i<=8;i++){const t=i/8;pts.push(new V3(lerp(la[0],lb[0],t),ly+1.32-.08*Math.sin(t*Math.PI),lerp(la[1],lb[1],t)));rr.push(.006)}Y.add(taperTube(pts,rr,4),'#d7ccb4');}
   anim.cloth=[];const lr=Math.atan2(lb[0]-la[0],lb[1]-la[1])-Math.PI/2;
   for(const[t,c,w,h]of[[.22,'#c9543c',.34,.5],[.5,'#e8e2cf',.4,.42],[.76,'#3f5f87',.3,.55]]){const g=new THREE.PlaneGeometry(w,h,8,8);const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:c,roughness:.95,side:THREE.DoubleSide}));m.position.set(lerp(la[0],lb[0],t),ly+1.26-h/2,lerp(la[1],lb[1],t));m.rotation.y=lr;m.castShadow=true;m.receiveShadow=true;island.add(m);anim.cloth.push({m,g,h,base:g.attributes.position.array.slice(),ph:rand(6),p0:m.position.clone(),r0:lr,done:true})}
-  // coop
-  {const[cx,cz]=COOP,cg=new THREE.Group();cg.position.set(cx,at(cx,cz),cz);cg.rotation.y=-2.8;island.add(cg);const C2=new Batch(woodMat);
-   C2.add(BOX,md(),M(0,.32,0,0,0,0,.8,.4,.55));C2.add(BOX,'#2b1e16',M(.05,.26,.28,0,0,0,.2,.22,.03));C2.add(BOX,dk(),M(0,.6,.15,.55,0,0,.95,.04,.42));C2.add(BOX,dk(),M(0,.6,-.15,-.55,0,0,.95,.04,.42));
-   for(const[a,b]of[[-.35,.22],[.35,.22],[-.35,-.22],[.35,-.22]])C2.add(BOX,dk(),M(a,.07,b,0,0,0,.05,.16,.05));C2.add(BOX,md(),M(.05,.09,.46,-.42,0,0,.18,.02,.4));C2.build(cg)}
-  // scarecrow near the corn
-  {const x=G.x+1.2,z=G.z+.9,y=at(x,z);Y.add(BOX,dk(),M(x,y+.5,z,0,0,0,.05,1.05,.05));Y.add(BOX,dk(),M(x,y+.72,z,0,0,0,.6,.04,.04));Cl.add(BOX,'#8a4f3b',M(x,y+.62,z,0,0,0,.26,.3,.1));P.add(SPH,'#d6bd7d',M(x,y+.94,z,0,0,0,.1));P.add(new THREE.ConeGeometry(.17,.12,12),'#c9ad69',M(x,y+1.05,z))}
-  Y.build(island);S.g.length&&S.build(island);P.build(island);Cl.build(island);
+  // coop: an upturned crate at tier 0, today's raised coop at tier 1, then a wing and a yard
+  const[cx,cz]=COOP,coopG=new THREE.Group();coopG.position.set(cx,at(cx,cz),cz);coopG.rotation.y=-2.8;island.add(coopG);anim.coopBody=coopG;
+  const C2=new Batch(woodMat);
+  C2.add(BOX,md(),M(0,.32,0,0,0,0,.8,.4,.55));C2.add(BOX,'#2b1e16',M(.05,.26,.28,0,0,0,.2,.22,.03));C2.add(BOX,dk(),M(0,.6,.15,.55,0,0,.95,.04,.42));C2.add(BOX,dk(),M(0,.6,-.15,-.55,0,0,.95,.04,.42));
+  for(const[a,b]of[[-.35,.22],[.35,.22],[-.35,-.22],[.35,-.22]])C2.add(BOX,dk(),M(a,.07,b,0,0,0,.05,.16,.05));C2.add(BOX,md(),M(.05,.09,.46,-.42,0,0,.18,.02,.4));C2.build(coopG);
+  {const cr=growBand('coop',0,1,island),y=at(cx,cz);cr.W.add(BX(.95,.65,.9),'#8d6743',M(cx,y+.33,cz,0,-2.8,0));cr.W.add(BX(.28,.34,.025),'#2b1e16',M(cx-.15,y+.35,cz-.42,0,-2.8,0));cr.build()}
+  const cwt=(x,z)=>[cx+Math.cos(-2.8)*x+Math.sin(-2.8)*z,cz-Math.sin(-2.8)*x+Math.cos(-2.8)*z];
+  {const cw=growBand('coop',2,Infinity,coopG);
+   cw.W.add(BOX,md(),M(.72,.32,0,0,0,0,.7,.4,.55));for(const sd of[-1,1])shingleSlope(cw.W,null,.72,.68,0,1,.3,.16,sd);
+   cw.W.add(BOX,md(),M(.15,.13,.78,-.42,0,0,.22,.02,.85));for(let k=0;k<4;k++)cw.W.add(BX(.24,.025,.04),'#6b4a30',M(.15,.16,.48+k*.17,-.42,0,0));
+   for(let k=0;k<12;k++)cw.P.add(BX(.012,.22,.012),'#c9a85a',M(.32+rand(-.1,.1),.08,.34+rand(0,.3),rand(-.3,.3),0,rand(-.3,.3)));
+   const W2=vc(cw.W),P2=vc(cw.P);
+   for(const x of[1.6,2.6])for(const z of[-.8,.5])cw.W.add(BOX,'#7a5a3a',M(x,.22,z,0,0,0,.055,.44,.055));
+    for(const z of[-.8,.5])for(const h of[.14,.3])cw.W.add(BX(1,.035,.035),'#8d6743',M(2.1,h,z));
+    for(const x of[1.6,2.6])cw.W.add(BX(.035,.035,1.3),'#8d6743',M(x,.23,-.15));
+    for(const z of[-.8,.5])for(let k=0;k<7;k++)cw.W.add(BX(.05,.018,.028),'#a88952',M(1.68+k*.14,.14+(k%2)*.16,z,.35,0,(k%2?.4:-.4)));
+    cw.P.add(BX(.6,.16,.36),'#8f8880',M(2.1,.09,-.35));cw.P.add(BX(.42,.08,.3),'#c9b48a',M(1.9,.17,-.6));
+    cw.W.add(BX(.04,.34,.04),'#6b4a30',M(0,1.08,0));cw.W.add(BX(.2,.11,.025),'#a0704c',M(-.1,1.2,0));cw.W.add(new THREE.ConeGeometry(.04,.09,5),'#e0a838',M(-.22,1.2,0,0,0,Math.PI/2));
+    cw.W.add(SPH,'#8d6743',M(-.06,1.24,0,0,0,0,.09,.05,.045));cw.W.add(new THREE.ConeGeometry(.05,.17,5),'#a0704c',M(.06,1.29,0,0,0,-1.15));cw.W.add(BX(.012,.035,.012),'#c0392b',M(-.1,1.32,0));
+   const W3=vc(cw.W),P3=vc(cw.P);
+   anim.coopDraw={w:{mesh:cw.W.build(cw.grp,false),r:[[0,W2],[0,W3]]},p:{mesh:cw.P.build(cw.grp,false),r:[[0,P2],[0,P3]]}};
+   for(const[x,z]of[[1.6,.5],[2.6,.5],[1.6,-.8],[2.6,-.8]])FarmPieces.push(['hen-yard',...cwt(x,z),.07]);
+   FarmPieces.push(['water-trough',...cwt(2.1,-.35),.3],['grain-sack',...cwt(1.9,-.6),.22])}
+  // the scarecrow's crossed stick stands at every tier; its clothes come from the garden bands
+  {const x=G.x+1.2,z=G.z+.9,y=at(x,z);Y.add(BOX,dk(),M(x,y+.5,z,0,0,0,.05,1.05,.05));Y.add(BOX,dk(),M(x,y+.72,z,0,0,0,.6,.04,.04))}
+  // one-off check: every new footprint against each walkable edge (0.05 steps), node and work spot
+  GrowArt.farmPathCheck=()=>{const bad=[];for(const[name,x,z,r]of FarmPieces){
+    for(const k in N)if(Math.hypot(x-N[k][0],z-N[k][1])<r+.12)bad.push(name+':node:'+k);
+    for(const[a,b]of E){const A=N[a],B=N[b],L=Math.hypot(B[0]-A[0],B[1]-A[1]);for(let t=0;t<=L;t+=.05)if(Math.hypot(x-lerp(A[0],B[0],t/L),z-lerp(A[1],B[1],t/L))<r+.12){bad.push(name+':edge:'+a+'-'+b);break}}
+    for(const s of SPOTS)for(const p of[s.p0,s.p1])if(Math.hypot(x-p.x,z-p.z)<r+.2)bad.push(name+':spot:'+s.a)}
+    return bad};
+  {const Yall=new Batch(woodMat),base=vc(Y);Yall.g.push(...Y.g,...Yw.g);anim.woodDraw.y.r=anim.woodDraw.y.r.map(r=>[r[0],r[1]+base]);anim.woodDraw.y.mesh=Yall.build(island)}
+  S.g.length&&S.build(island);anim.gardenDraw.p.mesh=P.build(island);Cl.build(island);
   // cobbled paths
   const cg=rockGeo(5,1,.22),pts=[];const put=(x,y,z)=>pts.push([x,y,z]);
   for(const[a,b]of PATHS){const dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz),ux=dx/L,uz=dz/L;for(let t=0;t<L;t+=.125)for(let v=-.25;v<=.25;v+=.125){const x=a[0]+ux*t-uz*v+rand(-.03,.03),z=a[1]+uz*t+ux*v+rand(-.03,.03);if(isBlocked(x,z,-.2))continue;put(x,hAt(x,z)+.012,z)}}
@@ -2737,6 +2858,20 @@ GrowArt.hooks.house=t=>{
   if(anim.doorPane)anim.doorPane.visible=t<5;
   const IM=anim.innerMerge;if(IM){const v=IM.bands.map((b,i)=>t>=b.from&&t<b.to?i:-1).filter(i=>i>=0);
     for(const M of IM.meshes){if(!v.length){M.mesh.geometry.setDrawRange(0,0);continue}const a=M.ranges[v[0]],b=M.ranges[v[v.length-1]];M.mesh.geometry.setDrawRange(a.start,b.start+b.count-a.start)}}};
+/** garden look: contiguous draw ranges, pumpkin size, moon creatures and the mote bob */
+GrowArt.hooks.garden=t=>{const i=Math.min(Math.max(t,0),4),D=anim.gardenDraw;
+  if(D)for(const k of['w','p']){const B=D[k],r=B.r[i];if(B.mesh)B.mesh.geometry.setDrawRange(r[0],r[1]-r[0])}
+  const F=Place.trap&&Place.trap.ft,GG=Place.garden&&Place.garden.g;
+  if(F&&GG){if(t>=4){GG.updateWorldMatrix(true,false);F.position.copy(GG.worldToLocal(new V3(6.4,hAt(6.4,1.7)+island.position.y+.05,1.7)))}else F.position.set(-.1,.05,-.1)}
+  anim.mandWalk=t>=3;anim.canFly=t>=3;anim.pumpScale=t===0?.6:1;anim.pumpPale=t===0;updGarden()};
+/** wood look: the stump stays, the rest of the shed grows through draw ranges */
+GrowArt.hooks.wood=t=>{const i=Math.min(Math.max(t,0),3),D=anim.woodDraw;
+  if(D)for(const k of['y','w']){const B=D[k],r=B.r[i];if(B.mesh)B.mesh.geometry.setDrawRange(r[0],r[1]-r[0])}};
+/** coop look: tier 0 swaps the crate for the raised coop; hidden hens do not tick */
+GrowArt.hooks.coop=t=>{if(anim.coopBody)anim.coopBody.visible=t>=1;
+  const n=[2,5,6,6][Math.min(Math.max(t,0),3)];for(let i=0;i<hens.length;i++)hens[i].g.visible=i<n;
+  if(Crit.henTails)Crit.henTails.count=n*7;if(Crit.henCombs)Crit.henCombs.count=n*3;
+  const D=anim.coopDraw,j=t>=3?1:0;if(D)for(const k of['w','p']){const B=D[k],r=B.r[j];if(B.mesh)B.mesh.geometry.setDrawRange(r[0],r[1]-r[0])}};
 function makePlan(){const r=Math.random,one=a=>a[Math.floor(r()*a.length)],wd=(W.day-1)%7;let letter=r()<.3;
   const p={late:r()<.2,morning:one(W.wood>=15?['practice','gather','laundry','sweep']:['chop','chop','gather','laundry','sweep']),a:one(['read','practice','nap','study','knit','brew']),b:one(['fish','harvest','brew','gather','play']),c:'tea',fly:r()<.7,eve:one(['stars','night','scope','knit']),wd};
   if(wd==0){p.morning='sweep';p.eve='wards'}else if(wd==1){p.morning='gather';p.a='brew'}else if(wd==2){p.morning='practice';p.a='study'}else if(wd==3){p.morning='gather';p.b='fish'}else if(wd==4){p.a='bake'}else if(wd==5){p.b='fish';p.c='picnic';p.late=r()<.5;letter=false}
@@ -3410,7 +3545,7 @@ function buildLife(){const std=(c,r=.8,o={})=>new THREE.MeshStandardMaterial({co
   const tail=[];let tp=body;for(let i=0;i<6;i++){const q=new THREE.Group();q.position.set(0,i?.055:.03,i?0:-.17);tp.add(q);add(q,new THREE.CapsuleGeometry(.0125,.04,3,6),fur,0,.026,0);tail.push(q);tp=q}
   Life.cat={g,body,head,legs,tail,x:N.yard[0],z:N.yard[1],y:hAt(N.yard[0],N.yard[1]),h:0,ph:0,trail:[],tt:0,sit:0}
 }
-function updGarden(){const c=new THREE.Color(),a=new THREE.Color('#6f8a3a'),b=new THREE.Color('#e4832a'),o=new THREE.Object3D();furn.pumpkins.forEach((q,i)=>{const s=q.max*(.32+.68*q.g);o.position.set(q.x,q.y+s*.66,q.z);o.scale.setScalar(s);o.rotation.y=i;o.updateMatrix();Life.pump.setMatrixAt(i,o.matrix);Life.pump.setColorAt(i,c.copy(a).lerp(b,sstep(.45,.95,q.g)))});Life.pump.instanceMatrix.needsUpdate=true;if(Life.pump.instanceColor)Life.pump.instanceColor.needsUpdate=true}
+function updGarden(){const c=new THREE.Color(),a=new THREE.Color(anim.pumpPale?'#d9b070':'#6f8a3a'),b=new THREE.Color(anim.pumpPale?'#d9b070':'#e4832a'),o=new THREE.Object3D(),ps=anim.pumpScale||1;furn.pumpkins.forEach((q,i)=>{const s=q.max*(.32+.68*q.g)*ps;o.position.set(q.x,q.y+s*.66,q.z);o.scale.setScalar(s);o.rotation.y=i;o.updateMatrix();Life.pump.setMatrixAt(i,o.matrix);Life.pump.setColorAt(i,c.copy(a).lerp(b,sstep(.45,.95,q.g)))});Life.pump.instanceMatrix.needsUpdate=true;if(Life.pump.instanceColor)Life.pump.instanceColor.needsUpdate=true}
 function updStore(){const o=new THREE.Object3D(),c=new THREE.Color('#e4832a');Life.pile.count=Math.min(6,W.stock);Life.pileSpots.forEach((q,i)=>{const s=.14+(i%3)*.012;o.position.set(q[0],q[1]+s*.66,q[2]);o.scale.setScalar(s);o.rotation.y=i*2;o.updateMatrix();Life.pile.setMatrixAt(i,o.matrix);Life.pile.setColorAt(i,c)});Life.pile.instanceMatrix.needsUpdate=true;if(Life.pile.instanceColor)Life.pile.instanceColor.needsUpdate=true;
   Life.logs.count=Math.min(30,W.wood);Life.logSpots.forEach((q,i)=>{o.position.set(q[0],q[1],q[2]);o.scale.setScalar(1);o.rotation.y=0;o.updateMatrix();Life.logs.setMatrixAt(i,o.matrix)});Life.logs.instanceMatrix.needsUpdate=true}
 function note(t,sec=5,log=true){const s=t.toLowerCase();const kind=/(^|[\s(])xu(?=[\s.,;:!)]|$)|quà/.test(s)?'gold':/(^|[\s(])đêm(?=[\s.,;:!)]|$)|(^|[\s(])vòm(?=[\s.,;:!)]|$)|ma sương|tinh thể/.test(s)?'violet':'info';Toast.show(t,kind,sec);if(log)logJ(t)}
@@ -3603,7 +3738,7 @@ function buildHens(){const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c
   const add=(p,geo,m,x,y,z,sx,sy=sx,sz=sx,rx=0,ry=0,rz=0)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.rotation.set(rx,ry,rz);o.castShadow=geo!==SPH||Math.max(sx,sy,sz)>.02;p.add(o);return o};
   const slot=(p,x,y,z,sx,sy=sx,sz=sx,rx=0,ry=0,rz=0)=>{const o=new THREE.Object3D();o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.rotation.set(rx,ry,rz);p.add(o);return o};
   const legM=mat('#c88a2a'),beakM=mat('#e0a838'),eyeM=mat('#ffcf4a',{emissive:'#ff9a20',emissiveIntensity:.8}),pupM=mat('#111');
-  for(let i=0;i<5;i++){const g=new THREE.Group(),c=['#3a2620','#4a2e22','#2e2421'][i%3],bm=mat(c),wm=mat(new THREE.Color(c).multiplyScalar(.72));
+  for(let i=0;i<6;i++){const g=new THREE.Group(),c=['#3a2620','#4a2e22','#2e2421'][i%3],bm=mat(c),wm=mat(new THREE.Color(c).multiplyScalar(.72));
     add(g,SPH,bm,0,.15,0,.1,.092,.135);add(g,SPH,mat('#6a3a28'),0,.125,.065,.078,.072,.075);for(const sd of[-1,1])add(g,SPH,wm,sd*.083,.162,-.012,.026,.062,.105,0,0,sd*.18);
     const tail=[];for(let k=0;k<5;k++){const f=(k-2)/2;tail.push(slot(g,f*.035,.19,-.115,1,1,1,-.55-Math.abs(f)*.25,0,f*.55))}for(const sd of[-1,1])tail.push(slot(g,sd*.09,.15,-.09,.6,.7,.6,-1.3,0,sd*.3));
     const nk=new THREE.Group();nk.position.set(0,.17,.1);g.add(nk);add(nk,SPH,bm,0,.08,.03,.052,.056,.056);
@@ -3612,17 +3747,17 @@ function buildHens(){const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c
     for(const sd of[-1,1]){add(nk,SPH,eyeM,sd*.036,.092,.058,.011);add(nk,SPH,pupM,sd*.041,.093,.062,.0055)}
     for(const sd of[-.035,.035]){add(g,CYL,legM,sd,.045,0,.008,.09,.008);for(const a of[-.5,0,.5])add(g,BX(.006,.006,.04),legM,sd+Math.sin(a)*.012,.004,.015,1,1,1,0,a,0).castShadow=false}
     scene.add(g);const a=rand(6.28);hens.push({g,nk,tail,comb,x:HENS[0]+Math.cos(a)*.8,z:HENS[1]+Math.sin(a)*.8,h:rand(6),tx:0,tz:0,wait:rand(3),peck:0,y:0,spark:rand(3)});hens[i].tx=hens[i].x;hens[i].tz=hens[i].z}
-  Crit.henTails=new THREE.InstancedMesh(flameGeo,emb,35);Crit.henCombs=new THREE.InstancedMesh(flameGeo,combM,15);
+  Crit.henTails=new THREE.InstancedMesh(flameGeo,emb,42);Crit.henCombs=new THREE.InstancedMesh(flameGeo,combM,18);
   for(const m of[Crit.henTails,Crit.henCombs]){m.castShadow=true;m.receiveShadow=false;m.frustumCulled=false;m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(m)}
-  for(let i=0;i<hens.length;i++){const e=hens[i];e.g.updateMatrixWorld(true);for(let k=0;k<e.tail.length;k++)Crit.henTails.setMatrixAt(i*7+k,e.tail[k].matrixWorld);for(let k=0;k<e.comb.length;k++)Crit.henCombs.setMatrixAt(i*3+k,e.comb[k].matrixWorld)}
+  for(let i=0;i<hens.length;i++){const e=hens[i];if(!e.g.visible)continue;e.g.updateMatrixWorld(true);for(let k=0;k<e.tail.length;k++)Crit.henTails.setMatrixAt(i*7+k,e.tail[k].matrixWorld);for(let k=0;k<e.comb.length;k++)Crit.henCombs.setMatrixAt(i*3+k,e.comb[k].matrixWorld)}
   Crit.henTails.instanceMatrix.needsUpdate=Crit.henCombs.instanceMatrix.needsUpdate=true;}
 function stepHens(dt,t,h){const feeding=AG.cur=='feed'&&!AG.walking,asleep=h<6||h>19.3,tt=U.time.value,nt=clamp(1-sstep(5.2,6.6,h)+sstep(17.8,19,h));Crit.henGlow.color.setScalar(1.1+1.4*nt);
-  for(const e of hens){e.wait-=dt;if(e.wait<=0){e.wait=rand(1.2,4.5);if(asleep){const a=rand(6.28);e.tx=COOP[0]-.25+Math.cos(a)*.35;e.tz=COOP[1]-.65+Math.sin(a)*.25}else if(feeding){const a=rand(6.28),r=rand(.45,1.1),f=[Math.sin(AG.heading),Math.cos(AG.heading)];e.tx=AG.x+f[0]*.8+Math.cos(a)*r*.6;e.tz=AG.z+f[1]*.8+Math.sin(a)*r*.6;e.wait=rand(.6,2)}else{const a=rand(6.28),r=rand(.2,1.3);e.tx=HENS[0]+Math.cos(a)*r;e.tz=HENS[1]+Math.sin(a)*r*.8}}
+  for(const e of hens){if(!e.g.visible)continue;e.wait-=dt;if(e.wait<=0){e.wait=rand(1.2,4.5);if(asleep){const a=rand(6.28);e.tx=COOP[0]-.25+Math.cos(a)*.35;e.tz=COOP[1]-.65+Math.sin(a)*.25}else if(feeding){const a=rand(6.28),r=rand(.45,1.1),f=[Math.sin(AG.heading),Math.cos(AG.heading)];e.tx=AG.x+f[0]*.8+Math.cos(a)*r*.6;e.tz=AG.z+f[1]*.8+Math.sin(a)*r*.6;e.wait=rand(.6,2)}else{const a=rand(6.28),r=rand(.2,1.3);e.tx=HENS[0]+Math.cos(a)*r;e.tz=HENS[1]+Math.sin(a)*r*.8}}
     const dx=e.tx-e.x,dz=e.tz-e.z,d=Math.hypot(dx,dz);if(d>.04){const s=Math.min(d,(feeding?.9:.42)*dt);e.x+=dx/d*s;e.z+=dz/d*s;e.h=angleTo(e.h,Math.atan2(dx,dz),8,dt);e.g.position.y=hAt(e.x,e.z)+Math.abs(Math.sin(t*12+e.h))*.012;e.nk.rotation.x=damp(e.nk.rotation.x,.1*Math.sin(t*12),10,dt)}else{e.g.position.y=hAt(e.x,e.z)-(asleep?.08:0);const pk=!asleep&&Math.sin(t*2.3+e.h*7)>.45;e.nk.rotation.x=damp(e.nk.rotation.x,pk?1.45:0,14,dt)}
     e.g.position.x=e.x;e.g.position.z=e.z;e.g.rotation.y=e.h;
     for(let k=0;k<e.tail.length;k++)e.tail[k].scale.y=(k<5?1:.7)*(.85+.22*Math.sin(tt*9+k*1.7+e.h*3));for(let k=0;k<3;k++)e.comb[k].scale.y=.6+.12*Math.sin(tt*11+k*2+e.h);
     e.spark-=dt;if(e.spark<0){e.spark=rand(1.2,3.5);Magic.emit(tmpV.set(e.x-Math.sin(e.h)*.12,e.g.position.y+.25,e.z-Math.cos(e.h)*.12),new V3(rand(-.04,.04),rand(.22,.4),rand(-.04,.04)),Magic.C.ember,rand(.8,1.4),.022,-.06,.98)}}
-  for(let i=0;i<hens.length;i++){const e=hens[i];e.g.updateMatrixWorld(true);for(let k=0;k<e.tail.length;k++)Crit.henTails.setMatrixAt(i*7+k,e.tail[k].matrixWorld);for(let k=0;k<e.comb.length;k++)Crit.henCombs.setMatrixAt(i*3+k,e.comb[k].matrixWorld)}
+  for(let i=0;i<hens.length;i++){const e=hens[i];if(!e.g.visible)continue;e.g.updateMatrixWorld(true);for(let k=0;k<e.tail.length;k++)Crit.henTails.setMatrixAt(i*7+k,e.tail[k].matrixWorld);for(let k=0;k<e.comb.length;k++)Crit.henCombs.setMatrixAt(i*3+k,e.comb[k].matrixWorld)}
   Crit.henTails.instanceMatrix.needsUpdate=Crit.henCombs.instanceMatrix.needsUpdate=true;}
 
 /* ---------- ambient sound, created on first click ---------- */
