@@ -1049,6 +1049,17 @@ function buildHouse(){
   const roofY=z=>APEX-slope*Math.abs(z),inHall=(x,z,m=0)=>Math.abs(x)<hx-m&&Math.abs(z)<hz-m,inTower=(x,z,m=0)=>Math.hypot(x-TX,z-TZ)<TR+m;
   const glassM=new THREE.MeshStandardMaterial({color:'#1b2a33',roughness:.08,metalness:.3,emissive:'#ffb35c',emissiveIntensity:0,side:THREE.DoubleSide});anim.glass=glassM;
   const glassAt=(w,h,m,parent)=>{const q=new THREE.Mesh(new THREE.PlaneGeometry(w,h),glassM);q.applyMatrix4(m);q.receiveShadow=true;parent.add(q);return q};
+  const bands=[];
+  const band=(from,to,roof)=>{const grp=new THREE.Group();(roof?lift:g).add(grp);GrowArt.add('house',from,to,grp);
+    const b={grp,W:new Batch(woodMat),DK:new Batch(woodMat),ST:new Batch(stoneMat),PS:new Batch(plasterMat),P:new Batch(plainMat),IR:new Batch(ironMat)};
+    Object.assign(b,{LD:b.DK,LW:b.W,LS:b.ST,LSL:b.ST,LP:b.PS,LI:b.IR,LPl:b.P});
+    b.glass=(w,h,m)=>glassAt(w,h,m,grp);b.build=()=>{for(const k of['W','DK','ST','PS','P','IR'])b[k].build(grp)};bands.push(b);return b};
+  const wreck=band(0,1,false),wreckL=band(0,1,true),roofHoles=band(1,3,true),roofOld=band(3,Infinity,true),
+    tired=band(0,2,false),signPost=band(1,2,false),boxes=band(1,Infinity,false),porch=band(2,Infinity,false),
+    dormerBand=band(2,Infinity,true),dormerFill=band(0,2,true),chimneyTop=band(2,Infinity,false),tarp=band(0,3,true),
+    towerTop=band(3,Infinity,true),leanBand=band(4,Infinity,false),balcony=band(4,Infinity,true),boxesAll=band(4,Infinity,false),
+    witch=band(5,Infinity,false),witchL=band(5,Infinity,true);
+  const signG=new THREE.Group();signG.position.set(1.05,1.36,HOUSE.porch-.06);g.add(signG);anim.signG=signG;
 
   // ---- floor: planks in the hall, flagstones in the tower
   ST.add(BX(hx*2,FLO-.04,hz*2),'#3a332c',M(0,(FLO-.04)/2,0));ST.add(new THREE.CylinderGeometry(TR-.1,TR-.1,FLO-.04,28),'#3a332c',M(TX,(FLO-.04)/2,TZ));
@@ -1095,8 +1106,19 @@ function buildHouse(){
       A(W,rbox(sw,.06,.02,.006),sc.clone().multiplyScalar(.8),M(cx,h/2-.12,.155));A(W,rbox(sw,.06,.02,.006),sc.clone().multiplyScalar(.8),M(cx,-h/2+.12,.155));
       A(W,rbox(Math.hypot(sw,h-.24)-.03,.05,.02,.006),sc.clone().multiplyScalar(.8),M(cx,0,.155,0,0,sd*Math.atan2(h-.24,sw)));
       for(const yy of[h/2-.12,-h/2+.12])A(IR,rbox(.05,.03,.03,.005),'#1f1d1c',M(sd*(w/2+.05),yy,.12))}
-    if(run.flowers){A(DK,rbox(w+.06,.13,.15,.01),cD(),M(0,-h/2-.12,.17));for(let i=0;i<14;i++)A(P,SPH,pick(['#d84a33','#e9c23f','#f0e6d0','#c46ab0','#4f7433','#4f7433','#5d8a3c']),M(rand(-w/2,w/2),-h/2-.04+rand(.05),.17+rand(-.05,.05),0,0,0,rand(.03,.05)));
-      for(let i=0;i<5;i++)A(P,new THREE.CylinderGeometry(.008,.004,rand(.12,.22),4),'#4f7433',M(rand(-w/2,w/2),-h/2-.2,.24,rand(-.3,.3),0,rand(-.3,.3)))}}
+    {const FB=run.flowers?boxes:boxesAll,FA=(B,geo,c,m)=>B.add(geo,c,base.clone().multiply(m));
+      FA(FB.DK,rbox(w+.06,.13,.15,.01),cD(),M(0,-h/2-.12,.17));for(let i=0;i<14;i++)FA(FB.P,SPH,pick(['#d84a33','#e9c23f','#f0e6d0','#c46ab0','#4f7433','#4f7433','#5d8a3c']),M(rand(-w/2,w/2),-h/2-.04+rand(.05),.17+rand(-.05,.05),0,0,0,rand(.03,.05)));
+      for(let i=0;i<5;i++)FA(FB.P,new THREE.CylinderGeometry(.008,.004,rand(.12,.22),4),'#4f7433',M(rand(-w/2,w/2),-h/2-.2,.24,rand(-.3,.3),0,rand(-.3,.3)))}}
+
+  // ---- tier 0: two crossed boards over the left front window, patches of fallen plaster
+   {const bt=new THREE.Matrix4().makeTranslation(-1.55,1.39,hz+.2);
+     wreck.DK.add(rbox(1.02,.1,.035,.01),'#8a8378',bt.clone().multiply(M(0,0,0,0,0,.62)));
+     wreck.DK.add(rbox(1.02,.1,.035,.01),'#7d766e',bt.clone().multiply(M(0,0,0,0,0,-.62)));
+     for(const[dx,dy]of[[-.293,.209],[.293,-.209],[-.293,-.209],[.293,.209]])wreck.IR.add(SPH,'#1f1d1c',M(-1.55+dx,1.39+dy,hz+.225,0,0,0,.018))}
+   {const bare=(u,y,z,face,i)=>wreck.PS.add(rbox(rand(.22,.38),rand(.18,.34),.01,.004),i%2?'#b8a27a':'#9b8f80',
+       face=='front'?M(u,y,hz+.035,0,0,rand(-.15,.15)):M(face=='west'?-hx-.035:hx+.035,y,z,0,Math.PI/2,rand(-.15,.15)));
+     bare(-2.28,1.25,0,'front',0);bare(-.82,1.95,0,'front',1);bare(.85,1.1,0,'front',2);bare(2.3,1.85,0,'front',3);
+     bare(0,1.4,-1.2,'west',4);bare(0,1.9,1.68,'west',5);bare(0,1.5,-1.35,'east',6);bare(0,1.95,1.62,'east',7)}
 
   // ---- arched front door on a hinge, in a heavy frame
   {const dw=.42,dh=1.03,sh=new THREE.Shape();sh.moveTo(-dw,0);sh.lineTo(dw,0);sh.lineTo(dw,dh);sh.absarc(0,dh,dw,0,Math.PI,false);sh.lineTo(-dw,0);
@@ -1106,77 +1128,108 @@ function buildHouse(){
    DB.add(new THREE.ExtrudeGeometry(sh,{depth:.06,bevelEnabled:true,bevelThickness:.008,bevelSize:.008,bevelSegments:1,curveSegments:20}),'#7d5233',M(dw,0,0));
    for(let k=1;k<5;k++)DB.add(BX(.012,dh-.06,.008),'#4a3020',M(k*dw*2/5,dh/2,.07));
    for(const y of[.2,.68,1.12])DI.add(rbox(.56,.05,.012,.004),'#1e1c1b',M(.28,y,.075));DI.add(new THREE.TorusGeometry(.045,.008,6,18),'#2a2522',M(dw*2-.13,.62,.085));DI.add(SPH,'#2a2522',M(dw*2-.13,.67,.08,0,0,0,.018));
-   DB.build(door);DI.build(door);const dg=new THREE.Mesh(new THREE.CircleGeometry(.075,18),glassM);dg.position.set(dw,1.2,.071);door.add(dg);
+    DB.build(door);DI.build(door);const dg=new THREE.Mesh(new THREE.CircleGeometry(.075,18),glassM);dg.position.set(dw,1.2,.071);door.add(dg);
+    anim.doorPane=dg;const wdGrp=new THREE.Group();door.add(wdGrp);GrowArt.add('house',5,Infinity,wdGrp);
+    const WD=new Batch(woodMat),WP=new Batch(plainMat);
+    WD.add(new THREE.ExtrudeGeometry(sh,{depth:.012,bevelEnabled:false,curveSegments:20}),'#4f6b3a',M(dw,0,.064));
+    WP.add(new THREE.TorusGeometry(.05,.008,6,18),'#c09a52',M(dw*2-.13,.62,.09));
+    const cg=new THREE.Mesh(new THREE.RingGeometry(.042,.075,18,1,Math.PI*.2,Math.PI*1.1),glassM);cg.position.set(dw,1.2,.082);wdGrp.add(cg);
+    WD.build(wdGrp);WP.build(wdGrp);
    ST.add(rbox(1.1,.06,.34,.02),'#8a8378',M(0,FLO-.03,hz+.05))}
 
   // ---- exposed tie beams inside (no ceiling, so lifting the roof shows the rooms)
   for(const x of[-1.9,-.65,.6])DK.add(rbox(.13,.15,hz*2-.1,.015),cD(),M(x,WT-.07,0));DK.add(rbox(.13,.15,hz-.2,.015),cD(),M(1.85,WT-.07,hz/2+.08));
 
   // ---- the stone chimney on the west gable
-  {const cx=-hx-.27,cz=-.5;
-   const course=(x0,x1,z0,z1,y0,y1)=>{for(let y=y0,c=0;y<y1-.01;y+=.18,c++){const yc=y+.09,per=[[x0,z0,x1,z0],[x1,z0,x1,z1],[x1,z1,x0,z1],[x0,z1,x0,z0]];for(const[a0,b0,a1,b1]of per){const L=Math.hypot(a1-a0,b1-b0),n=Math.max(1,Math.round(L/.34)),ang=Math.atan2(b0-b1,a1-a0);for(let k=0;k<n;k++){const t=(k+.5)/n;ST.add(rbox(L/n*.95,.165,.16,.025),cS(),M(lerp(a0,a1,t),yc,lerp(b0,b1,t),0,ang,0))}}}};
-   course(cx-.27,cx+.27,cz-.5,cz+.5,0,2.52);course(cx-.17,cx+.17,cz-.23,cz+.23,2.52,4.68);
-   ST.add(BX(.46,2.52,.92),'#5d5650',M(cx,1.26,cz));ST.add(BX(.28,2.2,.4),'#5d5650',M(cx,3.6,cz));
-   ST.add(rbox(.62,.1,1.06,.02),'#7a7268',M(cx,2.57,cz));ST.add(rbox(.46,.07,.58,.015),'#6e665e',M(cx,4.72,cz));for(const dz of[-.12,.12])P.add(new THREE.CylinderGeometry(.06,.075,.24,12),'#a8573a',M(cx,4.87,cz+dz));
-   anim.chimneyTop=new V3(cx,5.05,cz).multiplyScalar(HS).applyAxisAngle(eY,H.rot).add(new V3(H.x,H.y,H.z))}
+   {const cx=-hx-.27,cz=-.5;
+    const course=(B,x0,x1,z0,z1,y0,y1)=>{for(let y=y0,c=0;y<y1-.01;y+=.18,c++){const yc=y+.09,per=[[x0,z0,x1,z0],[x1,z0,x1,z1],[x1,z1,x0,z1],[x0,z1,x0,z0]];for(const[a0,b0,a1,b1]of per){const L=Math.hypot(a1-a0,b1-b0),n=Math.max(1,Math.round(L/.34)),ang=Math.atan2(b0-b1,a1-a0);for(let k=0;k<n;k++){const t=(k+.5)/n;B.add(rbox(L/n*.95,.165,.16,.025),cS(),M(lerp(a0,a1,t),yc,lerp(b0,b1,t),0,ang,0))}}}};
+    course(ST,cx-.27,cx+.27,cz-.5,cz+.5,0,2.52);course(ST,cx-.17,cx+.17,cz-.23,cz+.23,2.52,3.96);course(chimneyTop.ST,cx-.17,cx+.17,cz-.23,cz+.23,3.96,4.68);
+    ST.add(BX(.46,2.52,.92),'#5d5650',M(cx,1.26,cz));ST.add(BX(.28,1.46,.4),'#5d5650',M(cx,3.23,cz));
+    chimneyTop.ST.add(BX(.28,.78,.4),'#5d5650',M(cx,4.35,cz));
+    ST.add(rbox(.62,.1,1.06,.02),'#7a7268',M(cx,2.57,cz));chimneyTop.ST.add(rbox(.46,.07,.58,.015),'#6e665e',M(cx,4.72,cz));for(const dz of[-.12,.12])chimneyTop.P.add(new THREE.CylinderGeometry(.06,.075,.24,12),'#a8573a',M(cx,4.87,cz+dz));
+    for(let k=0;k<6;k++){const a=k/6*6.283+.3,y=4.04+(k%3)*.1;tired.ST.add(rbox(.21,.15,.19,.03),cS(),M(cx+Math.cos(a)*.12,y,cz+Math.sin(a)*.1,rand(-.12,.12),a,rand(-.12,.12)))}
+    for(const sd of[-1,1])tired.ST.add(pick(ROCKS),cS(),M(cx+sd*.42,.09,cz+sd*.16,rand(),rand(),rand(),.16,.12,.16));
+    anim.chimneyHigh=new V3(cx,5.05,cz).multiplyScalar(HS).applyAxisAngle(eY,H.rot).add(new V3(H.x,H.y,H.z));
+    anim.chimneyLow=new V3(cx,4.2,cz).multiplyScalar(HS).applyAxisAngle(eY,H.rot).add(new V3(H.x,H.y,H.z));
+    anim.chimneyTop=anim.chimneyHigh}
 
   // ---- the roof: boards, mossy shingles, ridge, barge boards, fascia; two dormers on the front
   const dormers=[-1.3,1.3],RL=hx+.35,ef=hz+.25,eb=hz+.35;
   for(const sd of[1,-1]){const run=sd>0?ef:eb,drop=slope*run,len=Math.hypot(run,drop),A=Math.atan2(drop,run);
     LD.add(BX(RL*2,.04,len),'#3e2a1b',M(0,APEX-drop/2-.05,sd*run/2,sd*A,0,0));
-    const rows=Math.ceil(len/.19);for(let r=0;r<rows;r++){const sl=(r+.5)*len/rows,zz=sd*sl*Math.cos(A),yy=APEX-sl*Math.sin(A);
-      for(let x=-RL+(r%2)*.1;x<=RL+.01;x+=.2){if(inTower(x,zz,.06))continue;if(x<-hx+.1&&zz>-1.08&&zz<.08)continue;if(sd>0&&dormers.some(d=>Math.abs(x-d)<.44&&zz>.25&&zz<1.22))continue;
-        const n=fbm2(x*1.1+4,r*.6+sd*3,3);let c=col(pick(['#5a3a2a','#644230','#523426','#6c4732','#5e3c2a'])).multiplyScalar(rand(.86,1.12));c.lerp(col('#5f6c34'),sstep(.6,.78,n)*.45);if(rand()<.02)c.set(pick(['#b5602a','#b98a30']));
-        LW.add(BX(.195,.022,.27),c,M(x+rand(-.012,.012),yy+.022,zz,sd*(A+.075)+rand(-.012,.012),rand(-.03,.03),rand(-.015,.015)))}}
+     const rows=Math.ceil(len/.19);for(let r=0;r<rows;r++){const sl=(r+.5)*len/rows,zz=sd*sl*Math.cos(A),yy=APEX-sl*Math.sin(A);
+       for(let x=-RL+(r%2)*.1;x<=RL+.01;x+=.2){if(inTower(x,zz,.06))continue;if(x<-hx+.1&&zz>-1.08&&zz<.08)continue;
+         const hole=(sd>0&&r>=3&&r<=5&&x>=.4&&x<=1.2)||(sd<0&&r>=6&&r<=8&&x>=-1.6&&x<=-.8);
+         const fill=sd>0&&dormers.some(d=>Math.abs(x-d)<.44&&zz>.25&&zz<1.22);
+         const n=fbm2(x*1.1+4,r*.6+sd*3,3);let c=col(pick(['#5a3a2a','#644230','#523426','#6c4732','#5e3c2a'])).multiplyScalar(rand(.86,1.12));c.lerp(col('#5f6c34'),sstep(.6,.78,n)*.45);if(rand()<.02)c.set(pick(['#b5602a','#b98a30']));
+         const m=M(x+rand(-.012,.012),yy+.022,zz,sd*(A+.075)+rand(-.012,.012),rand(-.03,.03),rand(-.015,.015));
+         if(fill){dormerFill.LW.add(BX(.195,.022,.27),c,m);continue}
+         if(hole){roofHoles.LW.add(BX(.195,.022,.27),jitter(pick(['#c8923f','#b98a30','#d4a24e']),.08),m);roofOld.LW.add(BX(.195,.022,.27),c,m);continue}
+         LW.add(BX(.195,.022,.27),c,m)}}
     LD.add(rbox(RL*2+.05,.12,.04,.01),cD(),M(0,APEX-drop-.03,sd*(run+.02),sd*A,0,0));
     for(const x of[-RL-.02,RL+.02])LD.add(rbox(.06,.18,len+.06,.012),cD(),M(x,APEX-drop/2-.03,sd*run/2,sd*A,0,0))}
   LD.add(new THREE.CylinderGeometry(.075,.075,RL*2+.12,12),'#4b3220',M(0,APEX+.04,0,0,0,Math.PI/2));
-  for(const dx of dormers){const zf=1.12,yb=roofY(zf),wd=.84,hh=.56,yr=yb+hh,zr=(APEX-yr-.02)/slope,ln=zf-zr,dA=.62;
-    LP.add(rbox(wd,hh,.08,.01),cP(),M(dx,yb+hh/2,zf));for(const sd of[-1,1]){LP.add(slopedBox(ln,0,hh,.06),cP(),M(dx+sd*(wd/2-.03),yb,zf-ln/2,0,-Math.PI/2,0));LD.add(rbox(.07,hh+.04,.1,.01),cD(),M(dx+sd*(wd/2),yb+hh/2,zf+.01))}
-    const wb=new THREE.Matrix4().makeTranslation(dx,yb+hh/2+.02,zf+.045);glassAt(.38,.3,wb,lift);for(const m of[M(-.21,0,.01),M(.21,0,.01)])LD.add(rbox(.04,.36,.05,.006),'#3a281b',wb.clone().multiply(m));LD.add(rbox(.46,.04,.05,.006),'#3a281b',wb.clone().multiply(M(0,.17,.01)));LD.add(rbox(.46,.04,.05,.006),'#3a281b',wb.clone().multiply(M(0,-.17,.01)));LD.add(rbox(.02,.3,.04,.004),'#3a281b',wb.clone().multiply(M(0,0,.012)));
-    {const gh=(wd/2+.12)*Math.tan(dA)-.02;LP.add(slopedBox(wd/2,0,gh,.08),cP(),M(dx-wd/4,yr,zf));LP.add(slopedBox(wd/2,gh,0,.08),cP(),M(dx+wd/4,yr,zf))}
-    for(const sd of[-1,1]){const rw=wd/2+.12,rl=Math.hypot(rw,rw*Math.tan(dA)),ryy=yr+rw*Math.tan(dA)/2;LD.add(BX(rl,.03,ln+.16),'#3e2a1b',Mq(dx+sd*rw/2,ryy,zf-ln/2+.08,0,0,-sd*dA));
-      for(let r=0;r<4;r++)for(let z=zf+.06;z>zr-.1;z-=.2){const t=(r+.5)/4;LW.add(BX(.2,.02,.21),col(pick(['#5a3a2a','#644230','#523426'])).multiplyScalar(rand(.88,1.1)),Mq(dx+sd*rw*(1-t),yr+rw*Math.tan(dA)*t+.02,z,0,0,-sd*dA))}}
-    LD.add(new THREE.CylinderGeometry(.04,.04,ln+.18,8),'#4b3220',M(dx,yr+(wd/2+.12)*Math.tan(dA)+.02,zf-ln/2+.08,Math.PI/2,0,0))}
+  // tier 0: three bundles of grey boards laid over the shingles, one on the back slope
+  for(const[x,z,n]of[[-2.02,.85,4],[2.02,.78,3],[-1.2,-1.0,3]]){const sd=Math.sign(z)||1;
+    for(let k=0;k<n;k++){const zz=z+(k-(n-1)/2)*.21;wreckL.W.add(rbox(.5,.03,.17,.01),pick(['#8f8880','#7d766e']),M(x+rand(-.05,.05),roofY(zz)+.05,zz,sd*Math.atan(slope),rand(-.09,.09),rand(-.09,.09)))}}
+   for(const dx of dormers){const zf=1.12,yb=roofY(zf),wd=.84,hh=.56,yr=yb+hh,zr=(APEX-yr-.02)/slope,ln=zf-zr,dA=.62;
+     dormerBand.LP.add(rbox(wd,hh,.08,.01),cP(),M(dx,yb+hh/2,zf));for(const sd of[-1,1]){dormerBand.LP.add(slopedBox(ln,0,hh,.06),cP(),M(dx+sd*(wd/2-.03),yb,zf-ln/2,0,-Math.PI/2,0));dormerBand.LD.add(rbox(.07,hh+.04,.1,.01),cD(),M(dx+sd*(wd/2),yb+hh/2,zf+.01))}
+     const wb=new THREE.Matrix4().makeTranslation(dx,yb+hh/2+.02,zf+.045);dormerBand.glass(.38,.3,wb);for(const m of[M(-.21,0,.01),M(.21,0,.01)])dormerBand.LD.add(rbox(.04,.36,.05,.006),'#3a281b',wb.clone().multiply(m));dormerBand.LD.add(rbox(.46,.04,.05,.006),'#3a281b',wb.clone().multiply(M(0,.17,.01)));dormerBand.LD.add(rbox(.46,.04,.05,.006),'#3a281b',wb.clone().multiply(M(0,-.17,.01)));dormerBand.LD.add(rbox(.02,.3,.04,.004),'#3a281b',wb.clone().multiply(M(0,0,.012)));
+     {const gh=(wd/2+.12)*Math.tan(dA)-.02;dormerBand.LP.add(slopedBox(wd/2,0,gh,.08),cP(),M(dx-wd/4,yr,zf));dormerBand.LP.add(slopedBox(wd/2,gh,0,.08),cP(),M(dx+wd/4,yr,zf))}
+     for(const sd of[-1,1]){const rw=wd/2+.12,rl=Math.hypot(rw,rw*Math.tan(dA)),ryy=yr+rw*Math.tan(dA)/2;dormerBand.LD.add(BX(rl,.03,ln+.16),'#3e2a1b',Mq(dx+sd*rw/2,ryy,zf-ln/2+.08,0,0,-sd*dA));
+       for(let r=0;r<4;r++)for(let z=zf+.06;z>zr-.1;z-=.2){const t=(r+.5)/4;dormerBand.LW.add(BX(.2,.02,.21),col(pick(['#5a3a2a','#644230','#523426'])).multiplyScalar(rand(.88,1.1)),Mq(dx+sd*rw*(1-t),yr+rw*Math.tan(dA)*t+.02,z,0,0,-sd*dA))}}
+     dormerBand.LD.add(new THREE.CylinderGeometry(.04,.04,ln+.18,8),'#4b3220',M(dx,yr+(wd/2+.12)*Math.tan(dA)+.02,zf-ln/2+.08,Math.PI/2,0,0))}
 
   // ---- the round stone tower: masonry courses, arched windows, a bent slate cone and a moon on top
   {const ring=TR-.12,CH=.2,ops=[[0,1.0,1.72,.17],[2.35,3.4,3.95,.15],[1.75,4.05,4.55,.14],[4.4,2.95,3.55,.15],[5.5,1.0,1.7,.15]];
    const isOpen=(a,y)=>ops.some(o=>{const d=Math.atan2(Math.sin(a-o[0]),Math.cos(a-o[0]));return Math.abs(d)<o[3]&&y>o[1]-.03&&y<o[2]+.03});
-   for(let y=0,ci=0;y<TH-.01;y+=CH,ci++){const n=Math.round(6.283*ring/.42),off=(ci%2)*.5;for(let k=0;k<n;k++){const a=(k+off)/n*6.283,x=TX+Math.cos(a)*ring,z=TZ+Math.sin(a)*ring,yc=y+CH/2;
-      if(inHall(x,z,.02)&&yc<roofY(z)-.06)continue;if(isOpen(a,yc))continue;(yc>WT+.15?LS:ST).add(rbox(6.283*ring/n*rand(.9,.97),CH*rand(.88,.96),.24,.03),cS(),M(x,yc,z,0,-a-Math.PI/2,0))}}
-   for(const o of ops){const a=o[0],ym=(o[1]+o[2])/2,h=o[2]-o[1],w=2*Math.sin(o[3])*ring,up=ym>WT;const base=Mq(TX+Math.cos(a)*(ring+.02),ym,TZ+Math.sin(a)*(ring+.02),Math.PI/2-a);
-      glassAt(w,h,base,up?lift:g);const SB=up?LS:ST,DB=up?LD:DK;SB.add(rbox(w+.18,.13,.3,.02),'#a39b90',base.clone().multiply(M(0,h/2+.065,-.02)));SB.add(rbox(w+.14,.08,.32,.02),'#a39b90',base.clone().multiply(M(0,-h/2-.04,-.01)));
-      DB.add(rbox(.03,h,.04,.005),'#3a281b',base.clone().multiply(M(0,0,.012)));DB.add(rbox(w,.03,.04,.005),'#3a281b',base.clone().multiply(M(0,.06,.012)))}
-   LW.add(new THREE.CylinderGeometry(ring-.02,ring-.02,.06,28),'#6b4a30',M(TX,WT+.08,TZ));
-   const cb=TH,ch=2.75,br=TR+.3,axisAt=t=>[TX+.38*t*t*t,cb+ch*t,TZ-.06*t*t],pitch=Math.atan2(ch,br)*.95;
-   LD.add(new THREE.CylinderGeometry(br,br,.07,36),'#4b3220',M(TX,cb,TZ));LD.add(new THREE.CylinderGeometry(ring+.04,ring+.06,.14,36),'#6e665e',M(TX,cb-.07,TZ));
-   const rows=17;for(let r=0;r<rows;r++){const t=(r+.5)/rows,rad=br*(1-t)*(1-.08*t)+.02,[cx,cy,cz]=axisAt(t),n=Math.max(5,Math.round(6.283*rad/.17));
-     for(let k=0;k<n;k++){const a=(k+(r%2)*.5)/n*6.283;let c=col(pick(['#3d4250','#454a59','#363a46','#4b4f5c'])).multiplyScalar(rand(.88,1.12));if(rand()<.06)c.lerp(col('#5b6a3a'),.6);
-       LSL.add(BX(Math.min(.18,6.283*rad/n*1.06),.02,.24),c,Mq(cx+Math.cos(a)*rad,cy,cz+Math.sin(a)*rad,Math.PI/2-a,pitch))}}
-   LD.add(new THREE.ConeGeometry(br-.06,ch*.98,30),'#2a2420',M(TX+.1,cb+ch*.49,TZ));
-   const[fx,fy,fz]=axisAt(1);LI.add(new THREE.CylinderGeometry(.012,.018,.55,8),'#2a2522',M(fx,fy+.22,fz));LPl.add(new THREE.TorusGeometry(.1,.02,8,22,4.2),'#c9a14a',M(fx,fy+.6,fz,0,0,.9));LPl.add(SPH,'#d8b45a',M(fx+.02,fy+.82,fz,0,0,0,.03))}
+    for(let y=0,ci=0;y<TH-.01;y+=CH,ci++){const n=Math.round(6.283*ring/.42),off=(ci%2)*.5;for(let k=0;k<n;k++){const a=(k+off)/n*6.283,x=TX+Math.cos(a)*ring,z=TZ+Math.sin(a)*ring,yc=y+CH/2;
+       if(inHall(x,z,.02)&&yc<roofY(z)-.06)continue;if(isOpen(a,yc))continue;(yc>2.9?towerTop.LS:yc>WT+.15?LS:ST).add(rbox(6.283*ring/n*rand(.9,.97),CH*rand(.88,.96),.24,.03),cS(),M(x,yc,z,0,-a-Math.PI/2,0))}}
+    for(const o of ops){const a=o[0],ym=(o[1]+o[2])/2,h=o[2]-o[1],w=2*Math.sin(o[3])*ring,up=ym>WT;const base=Mq(TX+Math.cos(a)*(ring+.02),ym,TZ+Math.sin(a)*(ring+.02),Math.PI/2-a);
+       if(up)towerTop.glass(w,h,base);else glassAt(w,h,base,g);const SB=up?towerTop.LS:ST,DB=up?towerTop.LD:DK;SB.add(rbox(w+.18,.13,.3,.02),'#a39b90',base.clone().multiply(M(0,h/2+.065,-.02)));SB.add(rbox(w+.14,.08,.32,.02),'#a39b90',base.clone().multiply(M(0,-h/2-.04,-.01)));
+       DB.add(rbox(.03,h,.04,.005),'#3a281b',base.clone().multiply(M(0,0,.012)));DB.add(rbox(w,.03,.04,.005),'#3a281b',base.clone().multiply(M(0,.06,.012)))}
+    LW.add(new THREE.CylinderGeometry(ring-.02,ring-.02,.06,28),'#6b4a30',M(TX,WT+.08,TZ));
+    const cb=TH,ch=2.75,br=TR+.3,axisAt=t=>[TX+.38*t*t*t,cb+ch*t,TZ-.06*t*t],pitch=Math.atan2(ch,br)*.95;
+    towerTop.LD.add(new THREE.CylinderGeometry(br,br,.07,36),'#4b3220',M(TX,cb,TZ));towerTop.LD.add(new THREE.CylinderGeometry(ring+.04,ring+.06,.14,36),'#6e665e',M(TX,cb-.07,TZ));
+    const rows=17;for(let r=0;r<rows;r++){const t=(r+.5)/rows,rad=br*(1-t)*(1-.08*t)+.02,[cx,cy,cz]=axisAt(t),n=Math.max(5,Math.round(6.283*rad/.17));
+      for(let k=0;k<n;k++){const a=(k+(r%2)*.5)/n*6.283;let c=col(pick(['#3d4250','#454a59','#363a46','#4b4f5c'])).multiplyScalar(rand(.88,1.12));if(rand()<.06)c.lerp(col('#5b6a3a'),.6);
+        towerTop.LSL.add(BX(Math.min(.18,6.283*rad/n*1.06),.02,.24),c,Mq(cx+Math.cos(a)*rad,cy,cz+Math.sin(a)*rad,Math.PI/2-a,pitch))}}
+    towerTop.LD.add(new THREE.ConeGeometry(br-.06,ch*.98,30),'#2a2420',M(TX+.1,cb+ch*.49,TZ));
+    const[fx,fy,fz]=axisAt(1);towerTop.LI.add(new THREE.CylinderGeometry(.012,.018,.55,8),'#2a2522',M(fx,fy+.22,fz));towerTop.LPl.add(new THREE.TorusGeometry(.1,.02,8,22,4.2),'#c9a14a',M(fx,fy+.6,fz,0,0,.9));towerTop.LPl.add(SPH,'#d8b45a',M(fx+.02,fy+.82,fz,0,0,0,.03))}
+   // tiers 0-2: the tower ends at y 2.9 under a canvas tarp tied down to the top course
+   {const rr=TR+.12;
+    tarp.P.add(new THREE.ConeGeometry(rr,.45,14),'#8a8f7a',M(TX,3.125,TZ));
+    tarp.P.add(new THREE.ConeGeometry(rr*.97,.43,14),'#6f7563',M(TX+.05,3.09,TZ-.04));
+    for(let k=0;k<4;k++){const a=k/4*6.283+.4,x=TX+Math.cos(a)*(rr+.07),z=TZ+Math.sin(a)*(rr+.07);
+      tarp.IR.add(new THREE.CylinderGeometry(.008,.008,.3,6),'#1e1c1b',M(x,3.08,z,Math.sin(a)*.35,0,-Math.cos(a)*.35));
+      tarp.ST.add(pick(ROCKS),cS(),M(x,3.0,z,rand(),rand(),rand(),.11,.08,.11))}}
 
-  // ---- the porch: deck, steps, posts and railings, a little shingled roof, a bench, a lantern, a sign
-  {const pz0=hz,pz1=HOUSE.porch,pw=1.55,py=z=>1.98-.36*(z-pz0)/1.05;
-   for(let z=pz0+.08;z<pz1-.02;z+=.135)W.add(rbox(pw*2,.045,.125,.008),cW(),M(0,FLO-.022,z));
-   DK.add(rbox(pw*2+.05,.14,.05,.01),cD(),M(0,FLO-.1,pz1));for(const x of[-pw+.1,pw-.1])for(const z of[pz0+.22,pz1-.1])ST.add(rbox(.24,FLO-.05,.24,.02),cS(),M(x,(FLO-.05)/2,z));
-   ST.add(rbox(1.2,.12,.3,.02),'#8a8378',M(0,.14,pz1+.15));ST.add(rbox(1.3,.1,.3,.02),'#7f786e',M(0,.05,pz1+.42));
-   for(const x of[-1.48,-.62,.62,1.48]){const tp=py(pz1-.06);DK.add(rbox(.1,tp-FLO,.1,.015),cD(),M(x,(tp+FLO)/2,pz1-.06));DK.add(rbox(.14,.06,.14,.01),cD(),M(x,tp-.03,pz1-.06));DK.add(rbox(.05,.32,.05,.008),cD(),M(x+(x<0?.11:-.11),tp-.17,pz1-.06,0,0,x<0?-.7:.7))}
-   for(const[a,b]of[[-1.48,-.62],[.62,1.48]]){DK.add(rbox(b-a,.05,.06,.01),cD(),M((a+b)/2,FLO+.55,pz1-.06));DK.add(rbox(b-a,.04,.05,.01),cD(),M((a+b)/2,FLO+.1,pz1-.06));for(let x=a+.1;x<b-.05;x+=.11)W.add(rbox(.035,.42,.035,.006),cW(),M(x,FLO+.33,pz1-.06))}
-   const run=pz1+.22-pz0,drop=.36*run/1.05,len=Math.hypot(run,drop),A=Math.atan2(drop,run);DK.add(BX(pw*2+.3,.035,len),'#3e2a1b',M(0,1.98-drop/2-.03,pz0+run/2,A,0,0));
-   for(let r=0;r<Math.ceil(len/.18);r++){const sl=(r+.5)*.18,zz=pz0+sl*Math.cos(A),yy=1.98-sl*Math.sin(A);for(let x=-pw-.15+(r%2)*.1;x<=pw+.15;x+=.2){const c=col(pick(['#5a3a2a','#644230','#523426','#6c4732'])).multiplyScalar(rand(.86,1.12));if(rand()<.15)c.lerp(col('#5f6c34'),.4);DK.add(BX(.195,.022,.25),c,M(x,yy+.015,zz,A+.06,0,rand(-.015,.015)))}}
-   DK.add(rbox(pw*2+.32,.1,.035,.01),cD(),M(0,1.98-drop-.02,pz0+run+.01,A,0,0));
-   // bench against the wall, facing the yard
-   W.add(rbox(.82,.05,.3,.01),cW(),M(-1.0,FLO+.27,2.12));W.add(rbox(.82,.2,.04,.01),cW(),M(-1.0,FLO+.5,1.96,-.12,0,0));for(const x of[-1.36,-.64])DK.add(rbox(.05,.27,.26,.008),cD(),M(x,FLO+.135,2.12));
-   // lantern on an iron arm left of the door
-   IR.add(rbox(.03,.03,.3,.004),'#1e1c1b',M(-.74,1.62,hz+.15));IR.add(new THREE.ConeGeometry(.08,.08,4),'#1e1c1b',M(-.74,1.56,hz+.3,0,Math.PI/4,0));for(const[dx2,dz2]of[[-.05,-.05],[.05,-.05],[-.05,.05],[.05,.05]])IR.add(BX(.008,.16,.008),'#1e1c1b',M(-.74+dx2,1.44,hz+.3+dz2));
-   const lampM=new THREE.MeshStandardMaterial({color:'#3a2c1c',emissive:'#ffb15a',emissiveIntensity:0,transparent:true,opacity:.85});const lamp=new THREE.Mesh(BX(.09,.14,.09),lampM);lamp.position.set(-.74,1.44,hz+.3);g.add(lamp);anim.lamp=lamp;
-   // hanging sign with a moon and a mortar
-   const signT=canvasTex(256,(c2,S2)=>{c2.fillStyle='#6b4a30';c2.fillRect(0,0,S2,S2);c2.fillStyle='#f0e1b8';c2.beginPath();c2.arc(90,128,46,0,6.3);c2.fill();c2.fillStyle='#6b4a30';c2.beginPath();c2.arc(112,112,42,0,6.3);c2.fill();c2.fillStyle='#e8d3a0';c2.beginPath();c2.moveTo(150,110);c2.lineTo(214,110);c2.lineTo(200,168);c2.lineTo(164,168);c2.closePath();c2.fill();c2.fillRect(176,80,10,40);c2.strokeStyle='#3b2718';c2.lineWidth=10;c2.strokeRect(5,5,S2-10,S2-10)},true,false);
-   const sign=new THREE.Mesh(new THREE.BoxGeometry(.44,.24,.025),new THREE.MeshStandardMaterial({map:signT,roughness:.8}));sign.position.set(1.05,1.36,pz1-.06);sign.castShadow=true;g.add(sign);for(const dx2 of[-.15,.15])IR.add(BX(.006,.22,.006),'#1e1c1b',M(1.05+dx2,1.58,pz1-.06));
-   // water butt at the corner, a broom by the door
-   {const bx=2.25,bz=2.2;P.add(new THREE.CylinderGeometry(.22,.19,.55,18),'#7a5232',M(bx,.3,bz));for(const y of[.12,.48])IR.add(new THREE.TorusGeometry(.215,.012,6,24),'#2a2522',M(bx,y,bz,Math.PI/2,0,0));P.add(new THREE.CylinderGeometry(.2,.2,.02,18),'#2c4a52',M(bx,.55,bz))}
-   W.add(new THREE.CylinderGeometry(.014,.016,1.1,8),'#7a5a3a',M(.68,FLO+.52,hz+.12,-.12,0,-.08));P.add(new THREE.ConeGeometry(.12,.3,10),'#c29a58',M(.7,FLO+.1,hz+.18,-.12,0,-.08))}
+   // ---- the porch: the deck and steps stay; posts, roof, bench and lantern arrive with tier 2
+   {const pz0=hz,pz1=HOUSE.porch,pw=1.55,py=z=>1.98-.36*(z-pz0)/1.05;
+    for(let z=pz0+.08;z<pz1-.02;z+=.135)W.add(rbox(pw*2,.045,.125,.008),cW(),M(0,FLO-.022,z));
+    DK.add(rbox(pw*2+.05,.14,.05,.01),cD(),M(0,FLO-.1,pz1));for(const x of[-pw+.1,pw-.1])for(const z of[pz0+.22,pz1-.1])ST.add(rbox(.24,FLO-.05,.24,.02),cS(),M(x,(FLO-.05)/2,z));
+    ST.add(rbox(1.2,.12,.3,.02),'#8a8378',M(0,.14,pz1+.15));ST.add(rbox(1.3,.1,.3,.02),'#7f786e',M(0,.05,pz1+.42));
+    for(const x of[-1.48,-.62,.62,1.48]){const tp=py(pz1-.06);porch.DK.add(rbox(.1,tp-FLO,.1,.015),cD(),M(x,(tp+FLO)/2,pz1-.06));porch.DK.add(rbox(.14,.06,.14,.01),cD(),M(x,tp-.03,pz1-.06));porch.DK.add(rbox(.05,.32,.05,.008),cD(),M(x+(x<0?.11:-.11),tp-.17,pz1-.06,0,0,x<0?-.7:.7))}
+    for(const[a,b]of[[-1.48,-.62],[.62,1.48]]){porch.DK.add(rbox(b-a,.05,.06,.01),cD(),M((a+b)/2,FLO+.55,pz1-.06));porch.DK.add(rbox(b-a,.04,.05,.01),cD(),M((a+b)/2,FLO+.1,pz1-.06));for(let x=a+.1;x<b-.05;x+=.11)porch.W.add(rbox(.035,.42,.035,.006),cW(),M(x,FLO+.33,pz1-.06))}
+    const run=pz1+.22-pz0,drop=.36*run/1.05,len=Math.hypot(run,drop),A=Math.atan2(drop,run);porch.DK.add(BX(pw*2+.3,.035,len),'#3e2a1b',M(0,1.98-drop/2-.03,pz0+run/2,A,0,0));
+    for(let r=0;r<Math.ceil(len/.18);r++){const sl=(r+.5)*.18,zz=pz0+sl*Math.cos(A),yy=1.98-sl*Math.sin(A);for(let x=-pw-.15+(r%2)*.1;x<=pw+.15;x+=.2){const c=col(pick(['#5a3a2a','#644230','#523426','#6c4732'])).multiplyScalar(rand(.86,1.12));if(rand()<.15)c.lerp(col('#5f6c34'),.4);porch.DK.add(BX(.195,.022,.25),c,M(x,yy+.015,zz,A+.06,0,rand(-.015,.015)))}}
+    porch.DK.add(rbox(pw*2+.32,.1,.035,.01),cD(),M(0,1.98-drop-.02,pz0+run+.01,A,0,0));
+    // bench against the wall, facing the yard
+    porch.W.add(rbox(.82,.05,.3,.01),cW(),M(-1.0,FLO+.27,2.12));porch.W.add(rbox(.82,.2,.04,.01),cW(),M(-1.0,FLO+.5,1.96,-.12,0,0));for(const x of[-1.36,-.64])porch.DK.add(rbox(.05,.27,.26,.008),cD(),M(x,FLO+.135,2.12));
+    // lantern on an iron arm left of the door
+    porch.IR.add(rbox(.03,.03,.3,.004),'#1e1c1b',M(-.74,1.62,hz+.15));porch.IR.add(new THREE.ConeGeometry(.08,.08,4),'#1e1c1b',M(-.74,1.56,hz+.3,0,Math.PI/4,0));for(const[dx2,dz2]of[[-.05,-.05],[.05,-.05],[-.05,.05],[.05,.05]])porch.IR.add(BX(.008,.16,.008),'#1e1c1b',M(-.74+dx2,1.44,hz+.3+dz2));
+    const lampM=new THREE.MeshStandardMaterial({color:'#3a2c1c',emissive:'#ffb15a',emissiveIntensity:0,transparent:true,opacity:.85});const lamp=new THREE.Mesh(BX(.09,.14,.09),lampM);lamp.position.set(-.74,1.44,hz+.3);porch.grp.add(lamp);anim.lamp=lamp;
+    // hanging sign with a moon and a mortar; the hook parks it on a post at tier 1
+    const signT=canvasTex(256,(c2,S2)=>{c2.fillStyle='#6b4a30';c2.fillRect(0,0,S2,S2);c2.fillStyle='#f0e1b8';c2.beginPath();c2.arc(90,128,46,0,6.3);c2.fill();c2.fillStyle='#6b4a30';c2.beginPath();c2.arc(112,112,42,0,6.3);c2.fill();c2.fillStyle='#e8d3a0';c2.beginPath();c2.moveTo(150,110);c2.lineTo(214,110);c2.lineTo(200,168);c2.lineTo(164,168);c2.closePath();c2.fill();c2.fillRect(176,80,10,40);c2.strokeStyle='#3b2718';c2.lineWidth=10;c2.strokeRect(5,5,S2-10,S2-10)},true,false);
+    const sign=new THREE.Mesh(new THREE.BoxGeometry(.44,.24,.025),new THREE.MeshStandardMaterial({map:signT,roughness:.8}));sign.castShadow=true;signG.add(sign);
+    const SGC=new Batch(ironMat);for(const dx2 of[-.15,.15])SGC.add(BX(.006,.22,.006),'#1e1c1b',M(dx2,.22,0));SGC.build(signG);
+    signPost.DK.add(rbox(.09,1.6,.09,.01),cD(),M(1.05,.8,2.55));signPost.DK.add(rbox(.06,.06,.26,.01),cD(),M(1.05,1.52,2.67));
+    // tier 0-1: a three-legged stool under Linh's tea spot and a tin bucket beside it
+    tired.W.add(rbox(.34,.04,.34,.01),cW(),M(-1.0,FLO+.275,2.12));for(const[dx,dz]of[[-.13,-.11],[.13,-.11],[0,.13]])tired.DK.add(new THREE.CylinderGeometry(.018,.022,.28,6),cD(),M(-1.0+dx,FLO+.135,2.12+dz,rand(-.05,.05),0,rand(-.05,.05)));
+    tired.P.add(new THREE.CylinderGeometry(.11,.09,.22,12),'#8a8f8a',M(-.5,.12,2.16));tired.IR.add(new THREE.TorusGeometry(.1,.008,6,16),'#1f1d1c',M(-.5,.24,2.16,Math.PI/2,0,0));
+    // water butt at the corner, a broom by the door
+    {const bx=2.25,bz=2.2;P.add(new THREE.CylinderGeometry(.22,.19,.55,18),'#7a5232',M(bx,.3,bz));for(const y of[.12,.48])IR.add(new THREE.TorusGeometry(.215,.012,6,24),'#2a2522',M(bx,y,bz,Math.PI/2,0,0));P.add(new THREE.CylinderGeometry(.2,.2,.02,18),'#2c4a52',M(bx,.55,bz))}
+    W.add(new THREE.CylinderGeometry(.014,.016,1.1,8),'#7a5a3a',M(.68,FLO+.52,hz+.12,-.12,0,-.08));P.add(new THREE.ConeGeometry(.12,.3,10),'#c29a58',M(.7,FLO+.1,hz+.18,-.12,0,-.08))}
 
   // ---- the waterwheel on the west wall
   {const wh=new THREE.Group();wh.position.set(HOUSE.wheel[0],.61,HOUSE.wheel[1]);g.add(wh);anim.wheel=wh;const WB=new Batch(woodMat),wr=.95,wd=.22;
@@ -1187,8 +1240,43 @@ function buildHouse(){
    const ax0=HOUSE.wheel[0],az=HOUSE.wheel[1];DK.add(new THREE.CylinderGeometry(.045,.045,(-hx-ax0)+.14,12),'#2f2218',M((ax0-hx)/2+.06,.61,az,0,0,Math.PI/2));
    DK.add(rbox(.2,.24,.24,.02),cD(),M(-hx-.12,.61,az));DK.add(rbox(.12,1.2,.12,.015),cD(),M(ax0-.36,.05,az-.1,0,0,.08));DK.add(rbox(.12,1.2,.12,.015),cD(),M(ax0-.36,.05,az+.1,0,0,.08));DK.add(rbox(.12,.12,.4,.015),cD(),M(ax0-.34,.6,az))}
 
+   // tier 4+: a glass herb lean-to on the east gable; depth 0.7 keeps every island path clear
+   {const x0=hx,x1=hx+.7,z0=0,z1=1.8,wy=x=>2.0-.65*(x-x0)/.7;
+    for(const z of[z0,z1])leanBand.DK.add(rbox(.07,1.35,.07,.01),cD(),M(x1,.675,z));
+    leanBand.DK.add(rbox(.06,.06,z1-z0,.01),cD(),M(x1,1.35,(z0+z1)/2));
+    leanBand.DK.add(rbox(.06,.06,z1-z0,.01),cD(),M(x1,.38,(z0+z1)/2));
+    const up=new V3(1,-.65/.7,0).normalize(),along=new V3(0,0,1),norm=new V3().crossVectors(up,along);
+    leanBand.glass(Math.hypot(.7,.65),z1-z0,new THREE.Matrix4().makeBasis(up,along,norm).setPosition((x0+x1)/2,(2.0+1.35)/2,(z0+z1)/2));
+    leanBand.glass(x1-x0,1.0,M((x0+x1)/2,.85,z1));leanBand.glass(z1-z0,1.0,M(x1,.85,(z0+z1)/2,0,Math.PI/2,0));
+    leanBand.PS.add(rbox(x1-x0,.35,.06,.01),cP(),M((x0+x1)/2,.175,z1));leanBand.PS.add(rbox(.06,.35,z1-z0,.01),cP(),M(x1,.175,(z0+z1)/2));
+    for(const y of[.55,.95]){leanBand.DK.add(rbox(.5,.03,1.4,.01),cD(),M(x0+.35,y,.9));
+      for(let i=0;i<4;i++){const z=.25+i*.43;leanBand.P.add(new THREE.CylinderGeometry(.06,.045,.12,10),'#b0603a',M(x0+.35,y+.09,z));
+        leanBand.P.add(new THREE.SphereGeometry(.08,8,6),i%2?'#4f7433':'#5d8a3c',M(x0+.35,y+.2,z,0,0,0,.7,1.3,.7))}}
+    for(const z of[.4,.9,1.4]){leanBand.IR.add(BX(.008,.18,.008),'#1e1c1b',M(x1-.08,1.5,z));leanBand.P.add(new THREE.ConeGeometry(.07,.2,6),'#5d8a3c',M(x1-.08,1.35,z,Math.PI,0,0))}}
+
+   // tier 4+: a wooden balcony round the tower, only on the arc outside the hall
+   {const rr=TR+.25,n=32;
+    for(let k=0;k<n;k++){const a=k/n*6.283;balcony.W.add(rbox(.42,.045,.3,.01),cW(),M(TX+Math.cos(a)*rr,3.0,TZ+Math.sin(a)*rr,0,-a,0))}
+    for(let k=0;k<16;k++){const a=k/16*6.283;balcony.DK.add(rbox(.24,.07,.08,.01),cD(),M(TX+Math.cos(a)*(rr-.12),2.9,TZ+Math.sin(a)*(rr-.12),0,-a,.18))}
+    const posts=[];for(let k=0;k<28;k++){const a=k/28*6.283,x=TX+Math.cos(a)*(TR+.45),z=TZ+Math.sin(a)*(TR+.45);if(inHall(x,z,-.2))continue;posts.push([x,z])}
+    for(const[x,z]of posts)balcony.DK.add(rbox(.05,.5,.05,.008),cD(),M(x,3.25,z));
+    for(let i=0;i<posts.length;i++){const a=posts[i],b=posts[(i+1)%posts.length],d=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d>.5)continue;
+      balcony.DK.add(rbox(d,.05,.05,.008),cD(),M((a[0]+b[0])/2,3.5,(a[1]+b[1])/2,0,-Math.atan2(b[1]-a[1],b[0]-a[0]),0))}}
+
+   // tier 5+: crystal string lights with the lantern's glow, bunting, a cat vane and flowers on the roof
+   {const crystalMat=new THREE.MeshStandardMaterial({color:'#6b5a88',emissive:'#ffd08a',emissiveIntensity:0,roughness:.35,metalness:.15});
+    Object.defineProperty(crystalMat,'emissiveIntensity',{get:()=>anim.lamp.material.emissiveIntensity,set:()=>{},configurable:true});
+    const CR=new Batch(crystalMat);for(let i=0;i<14;i++){const t=i/13;CR.add(new THREE.OctahedronGeometry(.035),'#ffe0a0',M(lerp(-1.48,1.48,t),1.85-.2*Math.sin(Math.PI*t),2.92))}CR.build(witch.grp);
+    for(let i=0;i<12;i++){const t=i/11;witch.P.add(new THREE.ConeGeometry(.05,.09,3),pick(['#d84a33','#e9c23f','#5d8a3c','#7a5ea8']),M(lerp(-1.4,1.4,t),1.72-.16*Math.sin(Math.PI*t),2.72,Math.PI,0,0))}}
+   {const sh=new THREE.Shape();sh.moveTo(-.09,-.12);sh.lineTo(.09,-.12);sh.lineTo(.11,.06);sh.lineTo(.05,.16);sh.lineTo(.02,.1);sh.lineTo(-.02,.16);sh.lineTo(-.07,.06);sh.lineTo(-.12,.18);sh.lineTo(-.15,.15);sh.lineTo(-.1,-.02);sh.lineTo(-.09,-.12);
+    const vane=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.02,bevelEnabled:false}),ironMat);vane.position.set(-1.5,APEX+.52,0);witchL.grp.add(vane);
+    witchL.IR.add(new THREE.CylinderGeometry(.014,.018,.55,8),'#1e1c1b',M(-1.5,APEX+.25,0));
+    witchL.IR.add(BX(.3,.012,.012),'#1e1c1b',M(-1.5,APEX+.56,0));witchL.IR.add(BX(.012,.012,.24),'#1e1c1b',M(-1.5,APEX+.56,0));
+    for(const[x,z]of[[-2.1,.85],[.25,.7],[1.95,.8],[-.45,1.35],[2.15,1.15]])for(let i=0;i<6;i++)
+      witchL.P.add(SPH,pick(['#f4a6c2','#ffffff','#ffe9a8']),M(x+rand(-.12,.12),roofY(z)+.045,z+rand(-.12,.12),0,0,0,rand(.02,.035)))}
   buildInterior(g);
 
+  for(const b of bands)b.build();
   W.build(g);DK.build(g);ST.build(g);PS.build(g);P.build(g);IR.build(g);
   for(const B of[LD,LW,LS,LP,LSL,LI,LPl])B.build(lift);
   anim.roofMeshes=[];lift.traverse(o=>{if(o.isMesh)anim.roofMeshes.push(o)});
@@ -2370,7 +2458,7 @@ const Grow={
   line(t){const k=Object.keys(t.fx)[0];return GROW.keys[k]?GROW.keys[k].t(t.fx[k]):''},
   /** Pays for and builds the next project of zone z, then announces its effect. */
   build(z){if(this.can(z))return;const zz=GROW.zones[z],i=this.tier(z),t=zz.tiers[i],c=t.cost,line=this.line(t);
-    W.coins-=c.coins||0;W.wood-=c.wood||0;W.def.cry-=c.cry||0;W.grow.t[z]=i+1;W.grow.bought++;this.dirty=true;
+    W.coins-=c.coins||0;W.wood-=c.wood||0;W.def.cry-=c.cry||0;W.grow.t[z]=i+1;W.grow.bought++;this.dirty=true;GrowArt.apply(z);
     logJ('Mun ghi: sửa xong '+t.name+' ở '+zz.name+'. '+line+'.');
     Toast.show('Đảo vừa đổi khác: '+t.name+' · '+line,'gold',6);
     updStore();saveW();this.onBuild(z,i+1);Upg.render(true)},
@@ -2400,6 +2488,28 @@ const Grow={
   lastInput:-1e9,rv:null,rvP:new V3(),rvV:new V3(),
   cache:null,dirty:true
 };
+
+const GrowArt={bands:{},hooks:{},
+  /** show obj only while the zone's tier t is from <= t < to (to defaults to Infinity); returns obj */
+  add(z,from,to,obj){(this.bands[z]||(this.bands[z]=[])).push({from,to:to===undefined?Infinity:to,obj});return obj},
+  /** set every band of zone z for tier t (default Grow.tier(z)), then call hooks[z](t) if any */
+  apply(z,t){if(t===undefined)t=Grow.tier(z);for(const b of this.bands[z]||[])b.obj.visible=t>=b.from&&t<b.to;const h=this.hooks[z];if(h)h(t)},
+  /** apply the saved tier of every registered zone */
+  applyAll(){for(const z in this.bands)this.apply(z)},
+  /** test hook: show tier t of zone z without saving (screenshots); apply(z) puts it back */
+  preview(z,t){this.apply(z,t)},
+  /** one-off layout check: walkable edges and work spots against the tier-4 lean-to footprint, in house units */
+  pathCheck(){const x0=HOUSE.hx,x1=x0+.7,z0=0,z1=1.8,bad=[];
+    const hit=(x,z)=>{const[lx,lz]=hinv(x,z);return lx>=x0&&lx<=x1&&lz>=z0&&lz<=z1};
+    for(const a in N)if(hit(N[a][0],N[a][1]))bad.push('node:'+a);
+    for(const[a,b]of E){const A=N[a],B=N[b],L=Math.hypot(B[0]-A[0],B[1]-A[1]);for(let t=0;t<=L;t+=.05)if(hit(lerp(A[0],B[0],t/L),lerp(A[1],B[1],t/L))){bad.push('edge:'+a+'-'+b);break}}
+    for(const s of SPOTS)if(hit(s.p0.x,s.p0.z)||hit(s.p1.x,s.p1.z))bad.push('spot:'+s.a);
+    return bad}};
+/** keep the shared world points and the movable parts in step with the shown tier */
+GrowArt.hooks.house=t=>{
+  if(anim.chimneyTop&&anim.chimneyLow)anim.chimneyTop.copy(t>=2?anim.chimneyHigh:anim.chimneyLow);
+  if(anim.signG){anim.signG.visible=t>0;anim.signG.position.set(1.05,t===1?1.25:1.36,t===1?2.55:HOUSE.porch-.06)}
+  if(anim.doorPane)anim.doorPane.visible=t<5};
 function makePlan(){const r=Math.random,one=a=>a[Math.floor(r()*a.length)],wd=(W.day-1)%7;let letter=r()<.3;
   const p={late:r()<.2,morning:one(W.wood>=15?['practice','gather','laundry','sweep']:['chop','chop','gather','laundry','sweep']),a:one(['read','practice','nap','study','knit','brew']),b:one(['fish','harvest','brew','gather','play']),c:'tea',fly:r()<.7,eve:one(['stars','night','scope','knit']),wd};
   if(wd==0){p.morning='sweep';p.eve='wards'}else if(wd==1){p.morning='gather';p.a='brew'}else if(wd==2){p.morning='practice';p.a='study'}else if(wd==3){p.morning='gather';p.b='fish'}else if(wd==4){p.a='bake'}else if(wd==5){p.b='fish';p.c='picnic';p.late=r()<.5;letter=false}
@@ -3416,7 +3526,7 @@ addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e
 addEventListener('keydown',e=>{if(e.key=='h'||e.key=='H')$('hud').classList.toggle('off');if(e.key=='p'||e.key=='P')$('bPerf').click()});
 canvas.addEventListener('dblclick',e=>{const r=new THREE.Raycaster();r.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1),camera);const hit=r.intersectObject(terrain)[0];if(!hit)return;follow=false;setPressed($('bFollow'),false);
   const t=hit.point.clone();t.y+=.5;const d=camera.position.clone().sub(controls.target);d.setLength(Math.max(7,d.length()*.45));camGoal={pos:t.clone().add(d),target:t,t:1.2}});
-window.__dao={get ev(){return Ev},get crit2(){return Crit2},get place(){return Place},set anchor(v){anchor=v},get deep(){return Deep},get crit(){return Crit},get V(){return V},get P(){return P_},get anim(){return anim},get life(){return Life},get orders(){return Orders},get upg(){return Upg},get grow(){return Grow},get market(){return Market},get goals(){return Goals},get away(){return Away},get def(){return Def},get kitchen(){return Kitchen},get hens(){return hens},get world(){return{STREAM,N,TREES,PINES,HOUSE,H,HS,FLOOR,GARDEN,COOP,HENS,RING,CIRCLE,DECK,R,hAt,groundAt,hl,hinv,samp,GW}},setHour:h=>{hour=h;plan(schedule(hour,rainy()),true);applyTime(hour,-1)},get agent(){return AG},setView:(p,t)=>{camera.position.set(...p);controls.target.set(...t);controls.update()},toggleRoof:v=>{roofManual=v},unload:()=>unloadVRM(false),reload:()=>loadBundled(),W,Cine,newDay,goto:id=>plan(id,false),loadUrl:async u=>{const r=await fetch(u);await loadVRM(await r.arrayBuffer(),false);return{v0:V.v0,s:V.s,name:V.vrm.meta?.name}},settle:(n=60)=>{for(let i=0;i<n;i++){simT+=.05;stepAgent(.05,simT);stepHens(.05,simT,hour);Magic.tick(.05)}focus=camera.position.distanceTo(controls.target);roofLift=roofManual?1:0;anim.roof.position.set(0,roofLift*4.2,-roofLift*1.7);anim.roof.rotation.x=-roofLift*.3;},
+window.__dao={get ev(){return Ev},get crit2(){return Crit2},get place(){return Place},set anchor(v){anchor=v},get deep(){return Deep},get crit(){return Crit},get V(){return V},get P(){return P_},get anim(){return anim},get life(){return Life},get orders(){return Orders},get upg(){return Upg},get grow(){return Grow},get growArt(){return GrowArt},get market(){return Market},get goals(){return Goals},get away(){return Away},get def(){return Def},get kitchen(){return Kitchen},get hens(){return hens},get world(){return{STREAM,N,TREES,PINES,HOUSE,H,HS,FLOOR,GARDEN,COOP,HENS,RING,CIRCLE,DECK,R,hAt,groundAt,hl,hinv,samp,GW}},setHour:h=>{hour=h;plan(schedule(hour,rainy()),true);applyTime(hour,-1)},get agent(){return AG},setView:(p,t)=>{camera.position.set(...p);controls.target.set(...t);controls.update()},toggleRoof:v=>{roofManual=v},unload:()=>unloadVRM(false),reload:()=>loadBundled(),W,Cine,newDay,goto:id=>plan(id,false),loadUrl:async u=>{const r=await fetch(u);await loadVRM(await r.arrayBuffer(),false);return{v0:V.v0,s:V.s,name:V.vrm.meta?.name}},settle:(n=60)=>{for(let i=0;i<n;i++){simT+=.05;stepAgent(.05,simT);stepHens(.05,simT,hour);Magic.tick(.05)}focus=camera.position.distanceTo(controls.target);roofLift=roofManual?1:0;anim.roof.position.set(0,roofLift*4.2,-roofLift*1.7);anim.roof.rotation.x=-roofLift*.3;},
   layoutCheck:(spd=1.2)=>{const out={far:[],nodesWater:[],edgeWater:[],edgeHouse:[],edgeGarden:[],edgeTrees:[],unreach:[],timing:null};
     const okWater=new Set(['bE|bW','dbank|dockEnd']);const gateOK=new Set(['gate|gIn','gIn|g1','g1|g2','g2|g3']);
     for(const k in N){const[x,z]=N[k];if(Math.hypot(x,z)>R-.9)out.far.push(k);if(k!=='dockEnd'&&samp(GW,x,z)<.06&&!insideHouse(x,z))out.nodesWater.push(k)}
@@ -3555,7 +3665,7 @@ window.__dao.perf={get stats(){return{gpu:{...Perf.gpu},cpu:{...Perf.cpu},logic:
 function foldRigid(){const held=new Set(),seen=new Set();
   const scan=(v,d)=>{if(!v||typeof v!=='object'||seen.has(v)||d>6)return;seen.add(v);if(v.isObject3D||v.isMaterial){held.add(v);return}
     if(v.isTexture||v.isBufferGeometry||v.isBufferAttribute||ArrayBuffer.isView(v)||v instanceof Node)return;for(const k in v){let x;try{x=v[k]}catch(e){continue}scan(x,d+1)}};
-  const roofList=anim.roofMeshes;anim.roofMeshes=null;for(const s of[AG,Cine,Crit,Crit2,Deep,Ev,Life,Magic,P_,Place,V,anim,furn,hens,pool,hv,mv,vq,Seas])scan(s,0);anim.roofMeshes=roofList;
+  const roofList=anim.roofMeshes;anim.roofMeshes=null;for(const s of[AG,Cine,Crit,Crit2,Deep,Ev,Life,Magic,P_,Place,V,anim,furn,hens,pool,hv,mv,vq,Seas,GrowArt])scan(s,0);anim.roofMeshes=roofList;
   // the roots: groups hung straight on the scene or the island (and the critters on the roof), never one that holds a skinned mesh
   const roots=[];for(const c of[...scene.children,...island.children,...anim.roof.children])if(c.isGroup&&c!==anim.houseG&&c!==island){let sk=false;c.traverse(o=>{if(o.isSkinnedMesh)sk=true});if(!sk)roots.push(c)}
   const stdKey=m=>['std',m.roughness,m.metalness,m.emissive.getHexString(),m.emissiveIntensity,m.side,m.flatShading?1:0].join('|'),mats=new Map();let before=0,after=0;
@@ -3871,7 +3981,7 @@ applyTime(hour,-1);refreshEnv(true);
 // compile every program before the first frame, hidden ones too (rain, snow, the bolt, the furniture behind the walls, the moon moths), so none of them
 // stalls the island the first time it shows (up to ~0.35 s each on a cold shader cache); the scene is drawn into rtScene, so the keys must be made for that target.
 // The first query of a program still waits for the driver to finish linking it, so that is done here too, behind the loading screen.
-{renderer.setRenderTarget(rtScene);const warm=renderer.compileAsync(scene,camera);renderer.setRenderTarget(null);await warm;for(const p of renderer.info.programs)p.getUniforms()}
+{renderer.setRenderTarget(rtScene);const warm=renderer.compileAsync(scene,camera);renderer.setRenderTarget(null);await warm;GrowArt.applyAll();for(const p of renderer.info.programs)p.getUniforms()}
 requestAnimationFrame(t=>{last=t;frame(t);const L=$('load');if(L){L.style.opacity=0;setTimeout(()=>L.remove(),1000)}});
 idbGet().then(b=>{if(b)loadVRM(b,false).catch(()=>loadBundled());else loadBundled()});
 loadSoft();
