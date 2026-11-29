@@ -66,3 +66,20 @@ ban đêm** (AFK). Kế hoạch và trạng thái: `production/plans/game-v1.md`
   (`production/qa/evidence/G8-night-perf/`).
 - Còn mở: Gemini duyệt mỹ thuật trận đêm (≈03/12); vắng nhà ngắn qua 19:00 vẫn có thể trừ 1 củi;
   luống trồng theo mùa hoãn.
+
+## 5. Sửa đảo, kế hoạch v3 (29/11/2026): đã xong V0–V6
+- Kế hoạch: `production/plans/visual-progression.md`. Brief: `production/briefs/V*.md`; luật chung cho thợ vẽ, ngân sách lượt vẽ và luật "không tự mở trình duyệt" nằm trong `V-art-common.md`.
+- Trong code:
+  - `GROW`, `Grow`, `GrowArt` (`bands`, `hooks`, `preview(z,t)`, `apply(z)`).
+  - Bạn đảo theo `W.grow.pal`; `apply('pals')` dùng giá trị này, không dùng `Grow.tier`.
+  - Dấu vết thời gian ở `GrowArt.hooks.marks`.
+- Bằng chứng: `production/qa/evidence/V0a…V6`. Số cân bằng 30 ngày và số đo GPU ở `V6/notes.md`.
+- Artifact đã đăng lại, version 2 (1795957321-b977).
+- Còn treo:
+  - Ảnh hiệu ứng vật mới 14a: người dùng sẽ gửi sau.
+  - Chưa xem bằng ảnh: chuồng gà bậc 3 (hàng rào sân, máng) và các dấu vết V5 (tháp, đèn hiên, vạch đếm, mũ Linh, vòng cổ Mun).
+  - Gemini art director hết quota tới khoảng 03/12: khi có lại, nhờ duyệt ảnh `V6/max-day*.jpg`.
+- Mẹo thử:
+  - Sửa `W.def.nights` hoặc `W.sent` bằng tay sẽ làm save thử lên cấp; nhớ trả `W.grow.lv`/`pal` về như cũ.
+  - Bench dài trong khung ẩn đôi khi ra khung đen (GL 1286); tải lại trang.
+  - Đóng tab 3D sau mỗi lần duyệt, vì nó ngốn RAM.
