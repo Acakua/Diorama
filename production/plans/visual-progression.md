@@ -103,7 +103,7 @@ Cách đọc bảng:
 | 1 | 1 | Dựng lại vườn | 20 xu, 5 củi | Sản lượng: **bí lớn nhanh hơn 20%** | Hai luống viền ván, rào thẳng có cổng nhỏ, bù nhìn mặc áo xanh vá. |
 | 2 | 3 | Phân bón phép (cũ) | 120 xu | Sản lượng: **bí lớn nhanh hơn 40%** | Luống thứ ba đất sẫm, đốm sáng vàng lục bay trên luống, bí to và cam đậm. |
 | 3 | 5 | Vườn trăng | 90 xu, 6 củi | Sản lượng: **+1 chai thuốc mỗi sáng** | Rào đan liễu, vườn trăng đầy hoa trăng trắng và chuông xanh, 3 nhân sâm cáu kỉnh, bình tưới bay. |
-| 4 | 8 | Cổng vòm hoa | 160 xu, 10 củi | Giá và khách: **bí và súp bí bán thêm 2 xu** | Cổng vòm hồng leo cao 2,4 m, bù nhìn quàng khăn có chim đậu, cây bẫy ruồi trong chậu. |
+| 4 | 8 | Cổng vòm hoa | 160 xu, 10 củi | Giá và khách: **bí bán thêm 3 xu** | Cổng vòm hồng leo cao 2,4 m, bù nhìn quàng khăn có chim đậu, cây bẫy ruồi trong chậu. |
 
 ### 4.4 Kho củi (3, hình hôm nay = bậc 1, hoặc bậc 2 nếu đã mua Giá củi) — ảnh 05a
 
