@@ -38,6 +38,13 @@ In `dao-coi-nuoc.html`:
   - Over the fire, a small **cauldron** on an iron tripod.
   - A **log seat** beside the fire.
   - A crate with 2–3 potion bottles. Bottles may reuse the house shelf bottle geometry, if it can be shared.
+- **Ember glow.** E1 multiplies `anim.lamp` and `lanternMat.emissiveIntensity` by `houseOn` in the frame loop, so
+  anything on `lanternMat` is dark while the house is at tier 0. Pick one fix:
+  - Give the camp embers their own glow, driven from the night value at house tier 0. Use a clone of `lanternMat`;
+    this is the one allowed new material.
+  - Or change E1's multiplier so that `lanternMat` stays lit while the camp shows.
+  
+  The path lamps are already hidden at paths tier 0.
 - **Smoke and glow.** At house tier 0, move the chimney smoke source to the campfire, with a lower and thinner column.
   The house window glow stays off. Use the house zone's hook; do no per-frame work beyond what the smoke already does.
 - **Budget.** At most 4 batches for the camp. The draw-call rule is the same as in E1: all structure zones at tier 0

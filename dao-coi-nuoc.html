@@ -460,13 +460,16 @@ const N={ // walkable graph: world xz
   yard:[1.9,1.4],ej:[5.6,-1.7],wood:[6.9,-3.1],gate:[5.85,1.0],gIn:[6.55,1.0],g1:[6.95,1.06],g2:[7.95,1.06],g3:[9.2,1.06],
   coop:[4.6,2.0],dj:[4.3,3.0],dbank:[5.2,5.0],dockEnd:[3.85,5.5],
   bE:[-1.3,.55],bW:[-3.55,.55],pic:[-4.4,3.6],wj:[-5.2,.9],circle:[CIRCLE[0],CIRCLE[1]],tree:[-2.5,6.75],bj:[-6.8,2.6],bench:[-8.0,4.0],sj:[-5.9,-2.4],spr:[-5.3,-5.25],
-  hj:[-9.0,-2.6],deck:[DECK[0],DECK[1]],nj:[6.4,-5.8],nj2:[4.6,-9.2],grove:[1.6,-9.7],laund:[7.2,-5.6]};
+  hj:[-9.0,-2.6],deck:[DECK[0],DECK[1]],nj:[6.4,-5.8],nj2:[4.6,-9.2],grove:[1.6,-9.7],laund:[7.2,-5.6],
+  camp:[3.2,-.35],campSeat:[2.1,-.1],tent:[3.7,-.35]};
 const E=[['bedS','midS',0],['midS','in0',0],['in0','doorIn',0],['in0','aisle',0],['aisle','tableS',0],['tableS','kitJ',0],['kitJ','fireS',0],['aisle','shelfS',0],['aisle','brewS',0],['shelfS','brewS',0],['aisle','chairS',0],['in0','deskS',0],['doorIn','porchS',0],['porchS','doorOut',0],['doorIn','doorOut',0],['doorOut','yard',1],
   ['gate','ej',1],['ej','wood',1],['yard','gate',1],['gate','gIn',0],['gIn','g1',0],['g1','g2',0],['g2','g3',0],['yard','coop',1],
   ['yard','dj',1],['dj','dbank',1],['dbank','dockEnd',0],
   ['yard','bE',1],['bE','bW',0],['bW','wj',1],['bW','pic',1],['wj','pic',1],['wj','circle',1],['wj','tree',1],['wj','bj',1],['bj','bench',1],['wj','sj',1],['sj','spr',1],
-  ['circle','hj',1],['hj','deck',1],['ej','nj',1],['nj','nj2',1],['nj2','grove',1],['nj','laund',0]];
+  ['circle','hj',1],['hj','deck',1],['ej','nj',1],['nj','nj2',1],['nj2','grove',1],['nj','laund',0],
+  ['yard','camp',0],['camp','campSeat',0],['camp','tent',0]];
 const PATHS=E.filter(e=>e[2]).map(e=>[N[e[0]],N[e[1]]]);
+const HOUSE_NODES=new Set(['bedS','midS','in0','aisle','tableS','kitJ','fireS','doorIn','porchS','shelfS','brewS','chairS','deskS','doorOut']);
 const TREES=[ // x,z,height,crown,palette
   {x:.6,z:-8.1,h:8.6,c:3.6,p:0},{x:-1.9,z:7.7,h:6.4,c:2.6,p:0},{x:10.2,z:-2.4,h:6.2,c:2.4,p:1},{x:-1.4,z:-10.6,h:7.4,c:2.9,p:1},{x:4.4,z:-11.3,h:6.0,c:2.3,p:0},
   {x:-8.6,z:7.0,h:4.6,c:1.9,p:2},{x:-4.8,z:9.7,h:3.6,c:1.5,p:2},{x:10.4,z:5.0,h:3.8,c:1.6,p:2},{x:-10.6,z:1.2,h:6.4,c:2.4,p:0},{x:.4,z:8.8,h:3.2,c:1.3,p:1}];
@@ -493,6 +496,7 @@ function buildHeights(){const stride=2,pts=STREAM.filter((_,i)=>i%stride==0);
 function samp(F,x,z){const u=clamp((x/GE+1)*.5)*(GN-1),v=clamp((z/GE+1)*.5)*(GN-1),i=Math.min(GN-2,Math.floor(u)),j=Math.min(GN-2,Math.floor(v)),a=u-i,b=v-j;
   return lerp(lerp(F[j*GN+i],F[j*GN+i+1],a),lerp(F[(j+1)*GN+i],F[(j+1)*GN+i+1],a),b)}
 const hAt=(x,z)=>samp(GH,x,z);
+const CAMP={fx:3.2,fz:-.35,sx:2.1,sz:-.1,tx:4.4,tz:-.35,cx:5.0,cz:.6,seatP:[2.1,-.1]};
 
 /* ---------- ground colour ---------- */
 const C={moss:col('#3b5a2a'),g1:col('#566f2c'),g2:col('#6f7a30'),g3:col('#8d8439'),g4:col('#3a5a2c'),dirt:col('#6e5439'),dirt2:col('#85694a'),rock:col('#77706a'),soil:col('#47301f'),bed:col('#33362d'),sand:col('#a7966b'),litter:col('#c0632a'),litter2:col('#d59a35')};
@@ -1113,7 +1117,9 @@ const isBlocked=(x,z,m=0)=>{const[lx,lz]=hinv(x,z),mm=m/HS;
   if(Math.abs(lx)<.75+mm&&lz>=HOUSE.porch&&lz<HOUSE.steps+.1+mm)return true;
   if(Math.hypot(lx-HOUSE.tower[0],lz-HOUSE.tower[1])<HOUSE.tower[2]+.12+mm)return true;
   if(lx<-HOUSE.hx&&lx>-HOUSE.hx-.65-mm&&lz>-1.1-mm&&lz<.1+mm)return true;
-  if(Math.abs(x-WC[0])<.6&&Math.abs(z-WC[1])<1.1)return true;return false};
+  if(Math.abs(x-WC[0])<.6&&Math.abs(z-WC[1])<1.1)return true;
+  if(Math.hypot(x-(CAMP.fx+CAMP.tx)/2,z-(CAMP.fz+CAMP.tz)/2)<1.5+m)return true;
+  if(Math.abs(x-CAMP.tx)<.8+m&&Math.abs(z-CAMP.tz)<.65+m)return true;return false};
 function buildGrass(){
   const blade=(ox,oz,w,h,lean,rot)=>{const c=Math.cos(rot),s=Math.sin(rot),P=[[-w,0],[w,0],[-w*.65,.5],[w*.65,.5],[0,1]],L=[0,0,.32,.32,1];return P.map((p,i)=>[ox+p[0]*c+L[i]*lean*s,p[1]*h,oz+p[0]*s-L[i]*lean*c,p[1]])};
   const pos=[],uv=[],nor=[],idx=[];let b=0;for(const[o,z,w,h,l,r]of[[0,0,.032,1,.2,0],[.05,.03,.028,.78,.17,2.1],[-.05,.02,.026,.86,.22,4.2]]){for(const v of blade(o,z,w,h,l,r)){pos.push(v[0],v[1],v[2]);uv.push(0,v[3]);nor.push(0,1,0)}idx.push(b,b+1,b+2,b+1,b+3,b+2,b+2,b+3,b+4);b+=5}
@@ -2563,6 +2569,13 @@ const ACT={
   rake:{node:'yard',at:()=>[SPOT.stand[0],SPOT.stand[1],Math.atan2(SPOT.pile[0]-SPOT.stand[0],SPOT.pile[1]-SPOT.stand[1])],hat:1,cast:1,txt:'đang vẫy tay gom lá rụng: lá cuộn theo làn gió phép, bay về thành một đống to giữa sân.',go:'ra sân gom lá rụng',pose:t=>cast(t,1.2)},
   snowman:{node:'yard',at:()=>[SPOT.stand[0],SPOT.stand[1],Math.atan2(SPOT.pile[0]-SPOT.stand[0],SPOT.pile[1]-SPOT.stand[1])],hat:1,cast:1,txt:'đang đắp người tuyết: từng quả cầu tuyết tự lăn tròn trên sân rồi chồng lên nhau.',go:'ra sân đắp người tuyết',pose:t=>cast(t,1)},
   shelter:{node:'tableS',at:seat,inside:1,book:1,txt:'ở trong nhà tránh mưa, đọc sách nghe tiếng mưa rơi.',go:'chạy về nhà, dựng khiên che mưa',pose:readPose},
+  campSleep:{node:'tent',at:()=>[CAMP.tx,CAMP.tz,-Math.PI/2],txt:'đang ngủ trong lều, đống lửa trại còn đỏ than.',go:'vào lều nằm ngủ',pose:t=>({hip:.18,tilt:-Math.PI/2,lsz:.1,rsz:-.1,lsx:.05,rsx:.05,le:-.05,re:-.05,hx:.05*Math.sin(t*.3)})},
+  campShelter:{node:'tent',at:()=>[CAMP.tx,CAMP.tz,-Math.PI/2],book:1,txt:'đang ngồi trong lều tránh mưa, nghe tiếng mưa rơi trên mái vải.',go:'chạy vào lều tránh mưa',pose:t=>({...sit,hip:.26,lean:.1,hx:.14,hy:.05*Math.sin(t*.4),lsx:-.5,le:-.9,lsz:-.08,rsx:-.75,re:-.9,rsz:.12})},
+  campEat:{node:'campSeat',at:()=>[CAMP.sx,CAMP.sz,Math.atan2(CAMP.fx-CAMP.sx,CAMP.fz-CAMP.sz)],prop:'bowl',txt:'đang ngồi trên khúc gỗ ăn cháo nóng, bát ăn đặt trên đầu gối.',go:'ra bếp lửa trại ăn',pose:eat},
+  campCook:{node:'camp',at:()=>[CAMP.fx-.05,CAMP.fz-.5,.2],cast:1,txt:'đang khuấy nồi cháo trên lửa trại, chiếc muôi tự gõ vào thành vạc.',go:'đến vạc lửa trại nấu ăn',pose:stirPose},
+  campBrew:{node:'camp',at:()=>[CAMP.fx-.05,CAMP.fz-.5,.2],hat:1,cast:1,prop:'paddle',txt:'đang pha thuốc trong vạc trại, những tia tím bốc lên theo hơi nóng.',go:'đến vạc trại pha thuốc',pose:stirPose},
+  campRead:{node:'campSeat',at:()=>[CAMP.sx,CAMP.sz,1.2],book:1,txt:'đang ngồi trên khúc gỗ, cuốn sách tự lật trang bên đống lửa.',go:'mang sách ra bếp lửa',pose:readPose},
+  campTidy:{node:'camp',at:()=>[CAMP.fx+.2,CAMP.fz+.4,0],hat:1,cast:1,txt:'đang búng tay quét sạch đất lá quanh lửa trại, bụi bay lấp lánh.',go:'dọn mát trại trước cửa lều',pose:t=>cast(t,.55)},
 };
 function eat(t){const s=Math.max(0,Math.sin(t*1.25));return{...sit,rsx:-.72-.35*s,re:-1.0-.75*s,rsz:.1,lsx:-.75,le:-1.05,lsz:-.15,lean:.07,hx:.13+.1*(1-s)}}
 function readPose(t){return{...sit,lsx:-.5,le:-.9,lsz:-.08,rsx:-.75+.1*Math.sin(t*.4),re:-.9,rsz:.12,lean:.05,hx:.3,hy:.06*Math.sin(t*.5)}}
@@ -2581,24 +2594,46 @@ function kneadPose(t){const s=Math.sin(t*3.2);return{lean:.28,hx:.38,hy:.05*Math
 function picnicPose(t){return{hip:.14,lh:-1.5,lk:.25,rh:-1.4,rk:.35,lean:-.12,hx:.32,hy:.06*Math.sin(t*.5),lsx:-.55,le:-.9,lsz:-.08,rsx:-.75,re:-.9,rsz:.1}}
 function fishPose(t){const u=(t%20)/20,pull=sstep(.86,.9,u)*(1-sstep(.97,1,u));return{hip:.1,lh:-1.45,lk:1.25+.1*Math.sin(t*.8),rh:-1.45,rk:1.25-.1*Math.sin(t*.8),rsx:-.9-.65*pull,re:-.5-.3*pull,rsz:-.08,lsx:-.7-.8*pull,le:-.7,lsz:-.08,lean:.03-.14*pull,hx:.12}}
 const DRY=['breakfast','lunch','cook','dinner','night','sleep','brew','knit','study','reply','sweep','tea','letter','bake'];
+/** Map an activity onto one the island's current tiers can actually support. */
+function fitAct(id){
+  if(Grow.tier('house')<1){
+    if(id==='sleep')return'campSleep';
+    if(id==='shelter')return'campShelter';
+    if(id==='wash')return'campTidy';
+    if(id==='breakfast'||id==='lunch'||id==='dinner')return'campEat';
+    if(id==='cook'||id==='bake')return'campCook';
+    if(id==='brew')return'campBrew';
+    if(id==='night'||id==='study'||id==='reply'||id==='knit'||id==='stars')return'campRead';
+    if(id==='sweep')return'campTidy';
+  }
+  if(Grow.tier('garden')<1&&(id==='water'||id==='harvest'||id==='sow'))return'gather';
+  if(Grow.tier('coop')<1&&(id==='feed'||id==='eggs'))return hour<12?'chop':'read';
+  if(Grow.tier('dock')<1&&id==='fish')return'read';
+  if(Grow.tier('yard')<1){if(id==='laundry'||id==='snowman')return'gather';if(id==='play')return'read';if(id==='rake')return'campTidy'}
+  if(Grow.tier('stones')<1&&id==='scope')return'stars';
+  return id;
+}
 // a free slot she has given to one of Mun's tasks (W.plan.tk, filled by Mun.bind) takes that task instead of her own plan for it
 function schedule(h,rain){const D=W.plan||{},T=D.tk||{},late=D.late,S=[[late?6.5:5.75,'wash'],[late?7.2:6.75,'breakfast'],[late?8.05:7.6,'water'],[8.75,'eggs'],[9.75,T.morning||D.morning||'chop'],[11.75,'lunch'],[12.75,T.a||D.a||'read'],[14.5,T.b||D.b||'fish'],[15.85,T.c||D.c||'tea'],[16.75,'feed'],[17.4,D.fly===false?'sunset':'fly'],[18.2,'sunset'],[18.9,'cook'],[19.75,'dinner'],[20.5,D.eve||'night'],[22,'sleep']];
-  let id='sleep';for(const[t,a]of S)if(h>=t)id=a;if(rain&&!DRY.includes(id))id='shelter';return id}
+  let id='sleep';for(const[t,a]of S)if(h>=t)id=a;if(rain&&!DRY.includes(id))id='shelter';return fitAct(id)}
 /* graph routing */
 const G={};for(const k in N)G[k]=[];for(const e of E){const d=Math.hypot(N[e[0]][0]-N[e[1]][0],N[e[0]][1]-N[e[1]][1]);G[e[0]].push([e[1],d]);G[e[1]].push([e[0],d])}
-function route(a,b){const dist={},prev={},Q=new Set(Object.keys(N));for(const k of Q)dist[k]=1e9;dist[a]=0;while(Q.size){let u=null;for(const k of Q)if(u===null||dist[k]<dist[u])u=k;Q.delete(u);if(u==b)break;for(const[v,d]of G[u])if(dist[u]+d<dist[v]){dist[v]=dist[u]+d;prev[v]=u}}const out=[];let c=b;while(c&&c!==a){out.unshift(c);c=prev[c]}return out}
+function route(a,b){const skip=Grow.tier('house')<1,dist={},prev={},Q=new Set();for(const k in N)if(!skip||!HOUSE_NODES.has(k)||k===a||k===b)Q.add(k);for(const k of Q)dist[k]=1e9;dist[a]=0;while(Q.size){let u=null;for(const k of Q)if(u===null||dist[k]<dist[u])u=k;Q.delete(u);if(u==b)break;for(const[v,d]of G[u])if(Q.has(v)&&dist[u]+d<dist[v]){dist[v]=dist[u]+d;prev[v]=u}}const out=[];let c=b;while(c&&c!==a){out.unshift(c);c=prev[c]}return out}
 function nearestNode(x,z){let b=null,bd=1e9;for(const k in N){const d=Math.hypot(N[k][0]-x,N[k][1]-z);if(d<bd){bd=d;b=k}}return b}
-function insideHouse(x,z){const[lx,lz]=hinv(x,z);return(Math.abs(lx)<HOUSE.hx-.08&&Math.abs(lz)<HOUSE.hz-.08)||Math.hypot(lx-HOUSE.tower[0],lz-HOUSE.tower[1])<HOUSE.tower[2]-.15}
+function insideHouse(x,z){if(Grow.tier('house')<1)return false;const[lx,lz]=hinv(x,z);return(Math.abs(lx)<HOUSE.hx-.08&&Math.abs(lz)<HOUSE.hz-.08)||Math.hypot(lx-HOUSE.tower[0],lz-HOUSE.tower[1])<HOUSE.tower[2]-.15}
 function groundAt(x,z){const[lx,lz]=hinv(x,z);
-  if(insideHouse(x,z))return FLOOR;
-  if(Math.abs(lx)<1.55&&lz>=HOUSE.hz-.12&&lz<HOUSE.porch+.02)return FLOOR;
-  if(Math.abs(lx)<.62&&lz>=HOUSE.porch&&lz<HOUSE.steps)return lerp(FLOOR,H.y,clamp((lz-HOUSE.porch)/(HOUSE.steps-HOUSE.porch)));
-  if(x>BRX-1.1&&x<BRX+1.1&&Math.abs(z-BRZ)<.5){const u=(x-BRX)/1.05;return Math.max(hAt(x,z)-.02,BRY+.36*(1-u*u)+.03)}
-  if(furn.deckY&&Math.abs(x-DECK[0])<.95&&Math.abs(z-DECK[1])<.75)return furn.deckY+.02;
-  const a=N.dbank,b=N.dockEnd,dx=b[0]-a[0],dz=b[1]-a[1],t=((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz);if(t>-.1&&t<1.2&&Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t)<.42)return furn.dockY+.02;
+  if(Grow.tier('house')>0){
+    if(insideHouse(x,z))return FLOOR;
+    if(Math.abs(lx)<1.55&&lz>=HOUSE.hz-.12&&lz<HOUSE.porch+.02)return FLOOR;
+    if(Math.abs(lx)<.62&&lz>=HOUSE.porch&&lz<HOUSE.steps)return lerp(FLOOR,H.y,clamp((lz-HOUSE.porch)/(HOUSE.steps-HOUSE.porch)));
+  }
+  if(x>BRX-1.1&&x<BRX+1.1&&Math.abs(z-BRZ)<.5){const u=(x-BRX)/1.05,logTop=BRY+.36*(1-u*u);return Math.max(hAt(x,z)-.02,Grow.tier('bridge')<1?logTop:logTop+.03)}
+  if(Grow.tier('dock')>0&&furn.deckY&&Math.abs(x-DECK[0])<.95&&Math.abs(z-DECK[1])<.75)return furn.deckY+.02;
+  if(Grow.tier('dock')>0){const a=N.dbank,b=N.dockEnd,dx=b[0]-a[0],dz=b[1]-a[1],t=((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz);if(t>-.1&&t<1.2&&Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t)<.42)return furn.dockY+.02}
   return hAt(x,z)}
 const AG={x:N.gIn[0],z:N.gIn[1],y:0,heading:0,cur:'water',path:[],final:null,walking:false,t:0,phase:0,spot:0,spotT:0,chopped:0,inside:false,flyT:0,fished:-1};
-function plan(id,teleport){const a=ACT[id];AG.cur=id;AG.spot=0;AG.spotT=0;AG.flyT=teleport?7:0;const at=a.spots?{n:a.spots[0][0],q:a.spots[0][1]}:{n:a.node,q:a.at?a.at():null};
+function plan(id,teleport){AG.fitFrom=id;id=fitAct(id);const a=ACT[id];AG.cur=id;AG.spot=0;AG.spotT=0;AG.flyT=teleport?7:0;let at=a.spots?{n:a.spots[0][0],q:a.spots[0][1]}:{n:a.node,q:a.at?a.at():null};
+  if(Grow.tier('house')<1&&(id==='tea'||id==='letter')){at.n='campSeat';at.q=[CAMP.sx,CAMP.sz,Math.atan2(CAMP.fx-CAMP.sx,CAMP.fz-CAMP.sz)]}
   if(teleport){const q=at.q||[...N[at.n],0];AG.x=q[0];AG.z=q[1];AG.heading=q[2]||0;AG.y=groundAt(AG.x,AG.z);AG.path=[];AG.walking=false;AG.final=null;if(at.q)AG.final=at.q;return}
   AG.path=route(nearestNode(AG.x,AG.z),at.n);AG.final=at.q;AG.walking=true}
 function angleTo(a,b,k,dt){let d=b-a;while(d>Math.PI)d-=6.2832;while(d<-Math.PI)d+=6.2832;return a+d*(1-Math.exp(-k*dt))}
@@ -2623,18 +2658,19 @@ function stepAgent(dt,t){
   P_.body.position.y=J.hip;P_.body.rotation.x=J.tilt;P_.spine.rotation.set(J.lean+breath,0,J.side);P_.neck.rotation.set(J.hx*.5,J.hy*.5,0);P_.head.rotation.set(J.hx*.5,J.hy*.5,0);
   P_.L.s.rotation.set(J.lsx,0,J.lsz);P_.L.e.rotation.x=J.le;P_.R.s.rotation.set(J.rsx,0,J.rsz);P_.R.e.rotation.x=J.re;
   P_.LL.h.rotation.x=J.lh;P_.LL.k.rotation.x=J.lk;P_.RL.h.rotation.x=J.rh;P_.RL.k.rotation.x=J.rk;
-  AG.inside=insideHouse(AG.x,AG.z);P_.hat.visible=!AG.inside&&(!V.vrm||V.hat);
+  AG.inside=insideHouse(AG.x,AG.z);P_.hat.visible=!AG.inside&&AG.cur!=='campSleep'&&AG.cur!=='campShelter'&&(!V.vrm||V.hat);
   const here=!AG.walking;
-  for(const n in P_.props)P_.props[n].visible=(a.prop==n)&&here;
-  P_.wand.visible=!(a.prop&&here)&&!(AG.cur=='sleep'&&here);P_.broom.visible=air;P_.broom.rotation.x=-.08;
+  const prop=a.prop||(AG.cur=='campRead'?(AG.fitFrom=='knit'?'needles':AG.fitFrom=='study'||AG.fitFrom=='reply'?'quill':null):null);
+  for(const n in P_.props)P_.props[n].visible=(prop==n)&&here;
+  P_.wand.visible=!(prop&&here)&&!((AG.cur=='sleep'||AG.cur=='campSleep')&&here);P_.broom.visible=air;P_.broom.rotation.x=-.08;
   P_.root.updateMatrixWorld(true);
   if(V.vrm)applyVRM(dt);
   AG.fc=(AG.fc||0)+1;const farCam=camera.position.distanceTo(P_.root.position)>18; // cloth and hair at a distance don't need every frame
   if((!V.vrm||V.robe)&&(!farCam||AG.fc%3==0))for(const S of P_.skirts)updSkirt(S,t,U.wind.value+(air?2.4:0));
   if(!V.vrm&&(!farCam||AG.fc%3==0)){
-    stepHair(Math.min(dt*(farCam?3:1),1/30),t,AG.cur=='sleep'&&here?AG.y+.5:AG.y+.03)}
+    stepHair(Math.min(dt*(farCam?3:1),1/30),t,AG.cur=='sleep'&&here?AG.y+.5:AG.cur=='campSleep'&&here?AG.y+.2:AG.y+.03)}
   // blink, sleeping eyes
-  P_.blink-=dt;const asleep=(AG.cur=='sleep'||AG.cur=='nap')&&here;let shut=asleep;if(P_.blink<0){shut=true;if(P_.blink<-.13)P_.blink=rand(2.2,5.5)}
+  P_.blink-=dt;const asleep=(AG.cur=='sleep'||AG.cur=='nap'||AG.cur=='campSleep')&&here;let shut=asleep;if(P_.blink<0){shut=true;if(P_.blink<-.13)P_.blink=rand(2.2,5.5)}
   if(V.vrm&&V.vrm.expressionManager){const em=V.vrm.expressionManager;em.setValue('blink',shut?1:0);em.setValue('happy',asleep?0:.22)}
   const wantMap=shut?P_.fShut:P_.fOpen;if(P_.faceM.map!==wantMap){P_.faceM.map=wantMap;P_.faceM.needsUpdate=false}
   const casting=a.cast&&here&&!air;P_.faceM.emissiveIntensity=shut?0:damp(P_.faceM.emissiveIntensity,casting?1.15:.42,4,dt);
@@ -2659,9 +2695,9 @@ function stepAgent(dt,t){
     if(Math.random()<dt*14){Magic.emit(T,mv.c.set(cx-T.x,gy+1.9-T.y,cz-T.z).multiplyScalar(.9),C.aqua,1,.04)}}else cl.scale.setScalar(.01);
   if(AG.cur=='wash'&&here&&Math.random()<dt*60){const a2=t*2+rand(.5),q=rand(1);mv.b.set(AG.x+fwd.x*(.75-q*.42)+Math.cos(a2)*.08,AG.y+.05+q*.62,AG.z+fwd.z*(.75-q*.42)+Math.sin(a2)*.08);Magic.emit(mv.b,mv.c.set(-fwd.x*.3,.45,-fwd.z*.3),C.aqua,.7,.05)}
   if(AG.cur=='feed'&&here&&Math.random()<dt*34){spark(T,mv.b.copy(fwd).multiplyScalar(rand(.5,1.3)).add(mv.c.set(rand(-.5,.5),rand(.2,.6),rand(-.5,.5))),col('#e0c67a'),.8,4.5);Magic.emit(T,mv.c.copy(unit()).multiplyScalar(.28),C.gold,.8,.04)}
-  const bk=Magic.book,reading=a.book&&here;bk.visible=reading;if(reading){bk.position.set(AG.x+fwd.x*.46,AG.y+(AG.inside?.74:AG.cur=='picnic'?.42:1.02)+Math.sin(t*1.2)*.02,AG.z+fwd.z*.46);bk.rotation.set(0,AG.heading,0);bk.rotateX(-.75);const u=(t%9)/9;bk.userData.leaf.rotation.z=u>.85?Math.PI*fade((u-.85)/.15):0;if(Math.random()<dt*7){mv.b.copy(bk.position);mv.b.y+=.05;Magic.emit(mv.b,mv.c.set(rand(-.1,.1),.28,rand(-.1,.1)),C.gold,1.4,.028)}}
-  const ld=Magic.ladle,cooking=AG.cur=='cook'&&here;ld.visible=cooking;if(cooking){const q=new V3(-2.2*HS,.3*HS+.42,-.5*HS).applyAxisAngle(mv.c.set(0,1,0),H.rot);ld.position.set(H.x+q.x+Math.cos(t*2.3)*.06,H.y+q.y,H.z+q.z+Math.sin(t*2.3)*.06);ld.rotation.set(Math.sin(t*2.3)*.25,0,Math.cos(t*2.3)*.25);if(Math.random()<dt*14)Magic.emit(ld.position,mv.b.set(rand(-.1,.1),.35,rand(-.1,.1)),C.ember,.8,.04)}
-  const wantC=(AG.inside&&(hour>18.4||hour<7)&&AG.cur!='sleep')||(AG.cur=='party'&&!AG.walking&&(hour>18||hour<6));Magic.candles.forEach((c,i)=>{c.visible=wantC;if(wantC){const an=t*.35+i*2.09,P=AG.cur=='party'?Place.teaTable:[AG.x,AG.z];c.position.set(P[0]+Math.cos(an)*.52,AG.y+1.2+Math.sin(t+i)*.05,P[1]+Math.sin(an)*.52)}});
+  const bk=Magic.book,reading=a.book&&!prop&&here;bk.visible=reading;if(reading){bk.position.set(AG.x+fwd.x*.46,AG.y+(AG.inside?.74:AG.cur=='picnic'?.42:1.02)+Math.sin(t*1.2)*.02,AG.z+fwd.z*.46);bk.rotation.set(0,AG.heading,0);bk.rotateX(-.75);const u=(t%9)/9;bk.userData.leaf.rotation.z=u>.85?Math.PI*fade((u-.85)/.15):0;if(Math.random()<dt*7){mv.b.copy(bk.position);mv.b.y+=.05;Magic.emit(mv.b,mv.c.set(rand(-.1,.1),.28,rand(-.1,.1)),C.gold,1.4,.028)}}
+  const ld=Magic.ladle,cooking=(AG.cur=='cook'||AG.cur=='campCook')&&here;ld.visible=cooking;if(cooking){let px,py,pz;if(AG.cur=='campCook'&&anim.campCauldron){const c=anim.campCauldron;px=c.x+Math.cos(t*2.3)*.06;py=c.y+island.position.y;pz=c.z+Math.sin(t*2.3)*.06}else{const q=new V3(-2.2*HS,.3*HS+.42,-.5*HS).applyAxisAngle(mv.c.set(0,1,0),H.rot);px=H.x+q.x+Math.cos(t*2.3)*.06;py=H.y+q.y;pz=H.z+q.z+Math.sin(t*2.3)*.06}ld.position.set(px,py,pz);ld.rotation.set(Math.sin(t*2.3)*.25,0,Math.cos(t*2.3)*.25);if(Math.random()<dt*14)Magic.emit(ld.position,mv.b.set(rand(-.1,.1),.35,rand(-.1,.1)),C.ember,.8,.04)}
+  const campNight=Grow.tier('house')<1&&!AG.walking&&(hour>18.4||hour<7)&&AG.cur!='campSleep';const wantC=(AG.inside&&(hour>18.4||hour<7)&&AG.cur!='sleep')||(AG.cur=='party'&&!AG.walking&&(hour>18||hour<6))||campNight;Magic.candles.forEach((c,i)=>{c.visible=wantC;if(wantC){const an=t*.35+i*2.09,P=AG.cur=='party'?Place.teaTable:(campNight?CAMP.seatP:[AG.x,AG.z]);c.position.set(P[0]+Math.cos(an)*.52,AG.y+1.2+Math.sin(t+i)*.05,P[1]+Math.sin(an)*.52)}});
   // the wisp follows, resting by the pillow at night
   const wp=Magic.wispP;if(asleep&&AG.inside){const q=hl(-2.25,.62);mv.b.set(q[0],FLOOR+.7+Math.sin(t)*.03,q[1])}else mv.b.set(AG.x-fwd.z*.42+Math.sin(t*.9)*.12,AG.y+1.42+Math.sin(t*1.7)*.08,AG.z+fwd.x*.42+Math.cos(t*.7)*.12);wp.lerp(mv.b,1-Math.exp(-(air?5:2.2)*dt));Magic.wisp.position.copy(wp);Magic.wispL.position.copy(wp);
   const nt=clamp(1-sstep(5.2,6.6,hour)+sstep(17.8,19,hour));Magic.wisp.scale.setScalar((asleep?.14:.26+.14*nt)+.02*Math.sin(t*6));Magic.wispL.intensity=(asleep?.5:2.8)*nt;if(Math.random()<dt*5)Magic.emit(wp,mv.c.copy(unit()).multiplyScalar(.08),C.aqua,1.1,.024);
@@ -2685,6 +2721,7 @@ function stepActs(dt,t,here,air,T,fwd){const C=Magic.C,id=AG.cur,on=here&&!air,[
     if(Math.random()<dt*14)Magic.emit(q2.set(c.x+rand(-.22,.22),c.y+.02,c.z+rand(-.22,.22)),q3.set(0,rand(.15,.35),0),Math.random()<.7?C.green:C.violet,rand(.8,1.6),.05,-.05,.97);
     if(k>20&&!AG.ev){AG.ev=1;let n=1+Grow.fx('potion.batch');W.grow.acc.p+=Grow.fx('potion.rate');while(W.grow.acc.p>=1){W.grow.acc.p--;n++}const P=AG.pots||(AG.pots=[{n:'thuốc ngủ ngon',col:'màu tím oải hương',c:new THREE.Color(.9,.5,1.6),k:C.violet},{n:'thuốc mọc rễ cho vườn bí',col:'màu xanh lá non',c:new THREE.Color(.4,1.6,.5),k:C.green},{n:'thuốc chống mưa',col:'màu xanh biển',c:new THREE.Color(.35,.9,1.8),k:C.aqua},{n:'thuốc phát sáng',col:'màu vàng mật ong',c:new THREE.Color(1.8,1.3,.3),k:C.gold}]),p=pick(P);
       anim.brewM.uniforms.uC.value.copy(p.c);c.y+=.25;burst(c,p.k,46,1.1);W.potions=(W.potions||0)+n;moodAdd(.2);note('Vạc thuốc chuyển sang '+p.col+': mẻ '+p.n+' đã xong, Linh rót vào chai.',6);Mun.got('brew',n);saveW()}}
+  if(id=='campBrew'&&on&&anim.campCauldron){const c=anim.campCauldron;if(Math.random()<dt*16)Magic.emit(q2.set(c.x+rand(-.18,.18),c.y+island.position.y+.02,c.z+rand(-.18,.18)),q3.set(0,rand(.3,.7),0),Math.random()<.7?C.violet:C.gold,rand(.8,1.4),.05,-.05,.97)}
   // gathering: herbs and mushrooms float up into the basket; the mosslings come to watch
   if(id=='gather'&&on){if(Math.random()<dt*.4){const a=rand(6.28),x=AG.x+Math.cos(a)*.6,z=AG.z+Math.sin(a)*.6;q1.set(x,hAt(x,z)+.05,z);for(let i=0;i<10;i++)Magic.emit(q1,q2.set(T.x-x,T.y-q1.y+.3,T.z-z).multiplyScalar(rand(.8,1.1)),C.gold,1,.04,.3,.97)}
     if(k>18&&!AG.ev){AG.ev=1;note(pick(['Giỏ đã đầy nấm hương và lá ngải. Một bé rêu tặng Linh cây nấm đỏ.','Linh hái được bó cỏ xạ hương; mấy bé rêu nhảy theo đến tận bìa rừng.','Hái đủ nấm cho nồi súp tối nay. Bé rêu đội nấm cứ bám gót không rời.']),6)}}
@@ -3102,6 +3139,44 @@ const siteMarker=(zone,cx,cz,w,d,yaw=0,opts={})=>{
   else for(let k=0;k<4;k++){const p=put(pu*(hw+.34+k*.02),-hd+.12+k*.18);S.add(BX(.9,.04,.14),'#a0704c',M(p[0],hAt(p[0],p[1])+.035+k*.04,p[1],yaw,rand(-.1,.1),0))}
   S.build(b.grp);P.build(b.grp,false);Sites.push({zone,cx,cz,w,d,yaw,cs,open:opts.openSide,q:put(pu*(hw+.34),-hd+.48)});return b.grp;
 };
+/** tier-0 witch's camp on the open ground south-east of the yard; packs away with the house */
+function buildCamp(){
+  const {fx,fz,sx,sz,tx,tz,cx,cz}=CAMP,fy=hAt(fx,fz),sy=hAt(sx,sz),ty=hAt(tx,tz),cy=hAt(cx,cz);
+  const b=growBand('house',0,1,island),cloth=new Batch(clothMat),emberMat=lanternMat.clone(),embers=new Batch(emberMat);
+  anim.campEmberMat=emberMat;anim.campCauldron=new V3(fx,fy+.62,fz);anim.campSmoke=new V3(fx,fy+.34,fz);
+  const tentAngle=1.045;
+  cloth.add(BX(1.4,.02,1.1),'#c9b48a',M(tx,ty+.475,tz-.275,-tentAngle,0,0));
+  cloth.add(BX(1.4,.02,1.1),'#b9a27a',M(tx,ty+.475,tz+.275,tentAngle,0,0));
+  cloth.add(new THREE.CircleGeometry(.62,3),'#b09a78',M(tx+.71,ty+.46,tz,0,Math.PI/2,0,.95,1,1));
+  cloth.add(new THREE.CylinderGeometry(.07,.07,1.42,8),'#a8834f',M(tx,ty+.93,tz,0,0,Math.PI/2));
+  cloth.add(new THREE.CylinderGeometry(.09,.09,.42,8),'#8a6d4e',M(tx-.71,ty+.92,tz,0,0,Math.PI/2));
+  cloth.add(BX(.92,.09,.42),'#b6a585',M(tx,ty+.07,tz));
+  cloth.add(new THREE.CylinderGeometry(.09,.09,.3,8),'#e4d8bf',M(tx+.3,ty+.14,tz,0,0,Math.PI/2));
+  b.W.add(new THREE.CylinderGeometry(.035,.045,.95,8),'#6b4a30',M(tx-.7,ty+.475,tz));
+  b.W.add(new THREE.CylinderGeometry(.035,.045,.95,8),'#6b4a30',M(tx+.7,ty+.475,tz));
+  for(let i=0;i<8;i++){const a=i*.785;b.W.add(ROCKS[i%4],'#8f8880',M(fx+Math.cos(a)*.34,fy+.07,fz+Math.sin(a)*.34,rand(3),rand(3),rand(3),.16,.1,.14))}
+  for(let i=0;i<3;i++){const a=i*2.094;b.W.add(new THREE.CylinderGeometry(.055,.07,.72,7),'#5a3b24',M(fx+Math.cos(a)*.06,fy+.25,fz+Math.sin(a)*.06,0,-a,.9))}
+  const fireG=new THREE.Group();fireG.position.set(fx,fy,fz);b.grp.add(fireG);
+  for(let i=0;i<12;i++){const a=rand(6.283),r=rand(.05,.22);embers.add(SPH,'#ff9a4a',M(Math.cos(a)*r,.1+rand(0,.045),Math.sin(a)*r,0,0,0,rand(.04,.07)))}
+  for(let i=0;i<3;i++){const a=i*2.094;embers.add(new THREE.ConeGeometry(.07,.24,6),'#ff7b28',M(Math.cos(a)*.08,.17,Math.sin(a)*.08,rand(-.1,.1),0,rand(-.1,.1)))}
+  for(let i=0;i<3;i++){const a=i*2.094;b.IR.add(new THREE.CylinderGeometry(.025,.03,1.08,6),'#2a2624',M(fx+Math.cos(a)*.19,fy+.5,fz+Math.sin(a)*.19,0,-a,.363))}
+  b.IR.add(new THREE.TorusGeometry(.23,.018,6,12),'#2a2624',M(fx,fy+.74,fz,Math.PI/2,0,0));
+  b.IR.add(lathe([[0,0],[.15,0],[.2,.08],[.19,.22],[.15,.27],[.12,.28],[.13,.3],[0,.3]],12),'#2a2624',M(fx,fy+.44,fz));
+  b.W.add(new THREE.CylinderGeometry(.19,.21,.9,10),'#6f4c30',M(sx,sy+.19,sz,0,0,Math.PI/2));
+  b.W.add(BX(.5,.34,.4),'#8a6440',M(cx,cy+.17,cz));
+  const bottle=lathe([[0,0],[.04,0],[.045,.02],[.04,.1],[.02,.14],[.018,.19],[.022,.2],[0,.2]],10);
+  for(const[c,dx]of[['#7a3dff',-.12],['#1fc8b0',0],['#ffb15a',.12]])b.W.add(bottle,c,M(cx+dx,cy+.35,cz));
+  cloth.build(b.grp,false);b.W.build(b.grp,false);b.IR.build(b.grp,false);anim.campEmberMesh=embers.build(fireG,false);
+  const pieces=[['fire',fx,fz,.4],['seat',sx,sz,.36],['tent',tx,tz,.9],['crate',cx,cz,.35]],campEdges=new Set(['yard-camp','camp-campSeat','camp-tent']),campNodes=new Set(['camp','campSeat','tent']);
+  GrowArt.campPathCheck=()=>{const bad=[],near=(x,z,a,b,r)=>{const dx=b[0]-a[0],dz=b[1]-a[1],L=dx*dx+dz*dz,t=L?clamp(((x-a[0])*dx+(z-a[1])*dz)/L,0,1):0;return Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t)<r};
+    for(const[name,x,z,r]of pieces){for(const k in N)if(!campNodes.has(k)&&Math.hypot(x-N[k][0],z-N[k][1])<r+.12)bad.push(name+':node:'+k);
+      for(const[a,bb]of E){if(campEdges.has(a+'-'+bb))continue;if(near(x,z,N[a],N[bb],r+.12))bad.push(name+':edge:'+a+'-'+bb)}
+      for(const[a,bb]of PATHS)if(near(x,z,a,bb,r+.12))bad.push(name+':path');
+      for(const s of SPOTS)if(near(x,z,[s.p0.x,s.p0.z],[s.p1.x,s.p1.z],r+s.r))bad.push(name+':spot:'+s.a);
+      for(const s of Sites){const c=Math.cos(s.yaw),si=Math.sin(s.yaw),dx=x-s.cx,dz=z-s.cz,u=dx*c-dz*si,v=dx*si+dz*c,d=Math.max(Math.abs(u)-s.w/2,Math.abs(v)-s.d/2);if(d<r+.12)bad.push(name+':site:'+s.zone)}
+      for(let a2=0;a2<6.283;a2+=.26)for(let rr=0;rr<=r+.001;rr+=.08){if(samp(GW,x+Math.cos(a2)*rr,z+Math.sin(a2)*rr)<.1){bad.push(name+':water');break}}}
+    return [...new Set(bad)]};
+}
 /** one-off console check: site stakes, string and plank pile against walkable edges and paths */
 GrowArt.sitePathCheck=()=>{const bad=[],near=(x,z,a,b,r)=>{const dx=b[0]-a[0],dz=b[1]-a[1],L=dx*dx+dz*dz,t=L?clamp(((x-a[0])*dx+(z-a[1])*dz)/L,0,1):0;return Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t)<r};
   for(const s of Sites)for(let i=0;i<4;i++){if(i===s.open)continue;const A=s.cs[i],B=s.cs[(i+1)%4],L=Math.hypot(B[0]-A[0],B[1]-A[1]);
@@ -4425,7 +4500,8 @@ window.__dao={get ev(){return Ev},get crit2(){return Crit2},get place(){return P
       for(let i=1;i<seq.length-1;i++){const from=ATS(seq[i-1][1]),to=ATS(seq[i][1]),r=route(from.n,to.n);let L=0,p=from.q||N[from.n];for(const k of r){L+=Math.hypot(N[k][0]-p[0],N[k][1]-p[1]);p=N[k]}if(to.q)L+=Math.hypot(to.q[0]-p[0],to.q[1]-p[1]);
         const walk=L/spd,avail=(seq[i+1][0]-seq[i][0])*DAY_S/24,ratio=walk/avail;n++;if(ratio>worst){worst=ratio;worstAt=seq[i-1][1]+' -> '+seq[i][1]+' ('+walk.toFixed(1)+'s / '+avail.toFixed(1)+'s)'}}}
     W.plan=keep;out.timing={worst:+worst.toFixed(2),worstAt,pairs:n};return out},
-  audit:()=>{const log=[];const h0=hour;let h=0,cur=null,walkT=0,maxWalk=0;AG.x=N.bedS[0];AG.z=N.bedS[1];plan('sleep',true);for(let i=0;i<24*60*4;i++){h=i/(60*4);const id=schedule(h,false);if(id!=AG.cur)plan(id,false);simT+=.0625;stepAgent(.0625,simT);if(AG.walking){walkT+=.0625;maxWalk=Math.max(maxWalk,walkT)}else walkT=0;if(id!=cur){if(cur)log.push(cur+' -> '+id+' at '+h.toFixed(2));cur=id}if(!isFinite(AG.x)||!isFinite(AG.y))return 'NaN at '+h}hour=h0;plan(schedule(hour,false),true);return{maxWalk,log}}};
+  audit:()=>{const log=[];const h0=hour;let h=0,cur=null,walkT=0,maxWalk=0;AG.x=N.bedS[0];AG.z=N.bedS[1];plan('sleep',true);for(let i=0;i<24*60*4;i++){h=i/(60*4);const id=schedule(h,false);if(id!=AG.cur)plan(id,false);simT+=.0625;stepAgent(.0625,simT);if(AG.walking){walkT+=.0625;maxWalk=Math.max(maxWalk,walkT)}else walkT=0;if(id!=cur){if(cur)log.push(cur+' -> '+id+' at '+h.toFixed(2));cur=id}if(!isFinite(AG.x)||!isFinite(AG.y))return 'NaN at '+h}hour=h0;plan(schedule(hour,false),true);return{maxWalk,log}},
+  auditAt:(t=0)=>{const ZS=['house','wheel','garden','wood','coop','dock','mill','bridge','yard','paths'],sv={};for(const z of ZS){sv[z]=W.grow.t[z]||0;W.grow.t[z]=Math.min(t,GROW.zones[z].tiers.length);GrowArt.apply(z)}Grow.dirty=true;const r=window.__dao.audit();for(const z of ZS){W.grow.t[z]=sv[z];GrowArt.apply(z)}Grow.dirty=true;return r}};
 
 /* ---------- performance: measure, pace, scale ---------- */
 // GPU time of each stage comes from timer queries when the browser exposes them; CPU time from performance.now() around the logic and each stage's submission.
@@ -4730,7 +4806,7 @@ const Seas={chore:['sow','fireflies','rake','snowman'],last:'',done:{},ff:false,
 /* ---------- main loop ---------- */
 const fmt=h=>{const H_=Math.floor(h)%24,m=Math.floor((h%1)*60);return String(H_).padStart(2,'0')+':'+String(m).padStart(2,'0')};
 const lineEl=$('line'),clockEl=$('clock'),dayLbl=$('dayLbl');
-let fpsN=0,fpsT=0,saveTick=0,prevNow=performance.now(),hudT=0,last=performance.now(),smokeT=0,mistT=0,perfN=0,perfMs=0,focus=40,roofLift=0,doorOpen=0,chirpT=2,prevId='';
+let fpsN=0,fpsT=0,saveTick=0,prevNow=performance.now(),hudT=0,last=performance.now(),smokeT=0,mistT=0,perfN=0,perfMs=0,focus=40,roofLift=0,doorOpen=0,chirpT=2,prevId='',smokeV=new V3();
 const tmpV=new V3(),o3=new THREE.Object3D();
 function frame(now,manual){if(!manual){requestAnimationFrame(frame);if(Bench.on||!Pace.ok(now))return}
   Perf.poll();renderer.info.reset();const tF=performance.now();
@@ -4771,6 +4847,8 @@ function frame(now,manual){if(!manual){requestAnimationFrame(frame);if(Bench.on|
   anim.glass.emissiveIntensity=damp(anim.glass.emissiveIntensity,win*2.4*Math.max(night,.04)*(houseOn?1:0),3,dt);
   inLight.intensity=damp(inLight.intensity,((win*14*Math.max(night,.08))+(roofLift>.1?9*roofLift:0))*(houseOn?1:0),4,dt);
   const pOn=awake?sstep(.3,.6,night):0;anim.lamp.material.emissiveIntensity=damp(anim.lamp.material.emissiveIntensity,pOn*7*(houseOn?1:0),3,dt);lanternMat.emissiveIntensity=anim.lamp.material.emissiveIntensity;porch.intensity=damp(porch.intensity,pOn*3.2*flick*(houseOn?1:0),3,dt);
+  if(anim.campEmberMat)anim.campEmberMat.emissiveIntensity=houseOn?0:night*4.6*(.85+.15*flick);
+  if(anim.campEmberMesh){const f=houseOn?1:flick*1.2;anim.campEmberMesh.scale.set(f,f,f)}
   if(anim.runeM)anim.runeM.opacity=damp(anim.runeM.opacity,((AG.cur=='practice'||AG.cur=='wards')&&!AG.walking)?.95:.14*night,3,dt);if(anim.shroomM)anim.shroomM.emissiveIntensity=night*1.3;
   pool.fire.s.material.opacity=damp(pool.fire.s.material.opacity,fireOn&&houseOn?.9*flick:0,4,dt);pool.fire.s.scale.setScalar(.26+.05*Math.sin(U.time.value*13));
   // embers, candles, the lantern over the table, the cauldron and the potion shelf
@@ -4782,7 +4860,7 @@ function frame(now,manual){if(!manual){requestAnimationFrame(frame);if(Bench.on|
   {const q=hl(-1.9,1.0),tucked=AG.cur=='sleep'&&!AG.walking&&Math.hypot(AG.x-q[0],AG.z-q[1])<.2;if(tucked!==!!anim.tucked){anim.tucked=tucked;if(anim.quiltNight){anim.quiltNight.visible=tucked;anim.quiltDay.visible=anim.blanket.visible=!tucked}
     if(tucked){anim.hid=[];P_.root.traverse(o=>{if(o.visible&&o.isMesh&&P_.skirts.some(k=>k.g===o.geometry))anim.hid.push(o)});if(P_.robeG&&P_.robeG.visible)anim.hid.push(P_.robeG);for(const o of anim.hid)o.visible=false}else{for(const o of anim.hid||[])o.visible=true;anim.hid=[]}}}
   // smoke
-  smokeT-=dt;const smokeRate=houseOn?(fireOn?.32:(awake?1.2:99)):99;if(smokeT<=0){smokeT=smokeRate;tmpV.copy(anim.chimneyTop);tmpV.y+=island.position.y;const lit=sky0.c1;const it=pool.smoke.find(i=>i.life<=0);if(it)it.s.material.color.copy(lit).multiplyScalar(.82);spawnSprite(pool.smoke,tmpV,new V3(.17+rand(-.05,.05),.52,.05+rand(-.05,.05)),7,.16,.2,fireOn?.42:.2)}
+  smokeT-=dt;const smokeRate=houseOn?(fireOn?.32:(awake?1.2:99)):((fireOn||night>.3)?1.6:99);if(smokeT<=0){smokeT=smokeRate;tmpV.copy(houseOn?anim.chimneyTop:anim.campSmoke);tmpV.y+=island.position.y;const lit=sky0.c1;const it=pool.smoke.find(i=>i.life<=0);if(it)it.s.material.color.copy(lit).multiplyScalar(.82);smokeV.set(houseOn?.17+rand(-.05,.05):.09,houseOn?.52:.3,houseOn?.05+rand(-.05,.05):.03);spawnSprite(pool.smoke,tmpV,smokeV,houseOn?7:5,.16,.2,fireOn?(houseOn?.42:.3):(houseOn?.2:.26))}
   tickSprites(pool.smoke,dt);
   mistT-=dt;if(mistT<=0){mistT=.17;const top=rng()<.5,base=top?anim.fallTop:anim.fallBot;tmpV.copy(base).add(new V3(rand(-.32,.32),rand(-.25,.3)+(top?-1.2:0),rand(-.3,.3)));const it=pool.mist.find(i=>i.life<=0);if(it)it.s.material.color.copy(sky0.c1).multiplyScalar(.98);spawnSprite(pool.mist,tmpV,new V3(rand(-.1,.1),top?-.8:-.5,rand(-.1,.1)),top?1.8:3,top?.3:.6,.34,top?.3:.2)}
   tickSprites(pool.mist,dt);
@@ -4851,7 +4929,7 @@ window.__dao.interiorCheck=(r=.12)=>{const B=anim.blk,SEATS={tableS:['chair1'],d
   for(const id in ACT){const q=ACT[id];if(!q.inside)continue;if(q.spots){const S=q.spots.map(s=>hinv(s[1][0],s[1][1]));let h=seg(L(q.spots[0][0]),S[0],[]);for(let i=0;i<S.length&&!h;i++)if(!(q.once&&i==S.length-1))h=seg(S[i],S[(i+1)%S.length],[]);if(h)out.acts.push(id+':'+h);continue}
     if(!q.at)continue;const p=q.at(),h=seg(L(q.node),hinv(p[0],p[1]),SEATS[q.node]||[]);if(h)out.acts.push(id+':'+h)}
   return out};
-buildTerrain(TX);buildBowl();buildDepths();buildWater();buildTrees();buildGrass();buildHouse();buildYard();buildZones();buildAtmos();buildPerson();buildMagic();loadW();Away.init();makePlan();Mun.bind();buildLife();buildHens();buildCreatures();buildPlaces();buildDefence();buildCreatures2();buildLife2();buildSpots();Mun.build();Orders.build();Upg.build();Def.build();Kitchen.build();Market.build();Goals.build();LedgerUI.build();Away.show();
+buildTerrain(TX);buildBowl();buildDepths();buildWater();buildTrees();buildGrass();buildHouse();buildCamp();buildYard();buildZones();buildAtmos();buildPerson();buildMagic();loadW();Away.init();makePlan();Mun.bind();buildLife();buildHens();buildCreatures();buildPlaces();buildDefence();buildCreatures2();buildLife2();buildSpots();Mun.build();Orders.build();Upg.build();Def.build();Kitchen.build();Market.build();Goals.build();LedgerUI.build();Away.show();
 Cloud.boot();
 Object.assign(window.__dao,{mun:Mun,card:Card,spots:SPOTS,spotAt,TASK,SLOTS,cloud:{init:(db,u)=>Cloud.init(db,u),flush:(force)=>Cloud.flush(force),status:()=>Cloud.status()}});
 for(const u of[aoQ,prepQ]){u.material.uniforms.near.value=camera.near;u.material.uniforms.far.value=camera.far}
