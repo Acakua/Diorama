@@ -68,7 +68,7 @@ in two bands that show at the same tier.
 | dormerFill | 0–2 | lift | The shingles the main roof loop skips for the dormers (`sd>0&&dormers.some(…)`), built here so the slope is whole when there are no dormers. |
 | chimneyTop | 2→ | g | The chimney courses above y 3.9, the top slab and the two pots. The courses below 3.9 and the solid core below stay always (split the second `course()` call at 3.9 and the `BX(.28,2.2,.4)` core so nothing pokes out). |
 | tarp | 0–3 | lift | **The tower stops at y 2.9** under a canvas tarp: a low draped cone (radius TR+.12, height .45, 14 segments, `#8a8f7a` with a few darker `#6f7563` patches as a second cone slightly offset), 4 ropes (thin IR cylinders) down to 4 stones (cS) sitting on the top course. |
-| towerTop | 3→ | lift | The tower masonry courses with centre y above 2.9, every window whose opening is above 2.9 (glass, sills, lintels, mullions), the slate cone and all its parts, the moon and finial, plus **new**: an owl perch (a short DK bar 0.4 long, sticking out under the cone eave on the front-west side, with two small brackets). |
+| towerTop | 3→ | lift | The tower masonry courses with centre y above 2.9, every window whose opening is above 2.9 (glass, sills, lintels, mullions), the slate cone and all its parts, the moon and finial. (The owl and its perch under the cone come from `buildCreatures`; leave them alone, a later task ties them to the tier.) |
 | lean | 4→ | g | **Glass herb lean-to on the east gable**: a frame of DK posts and rails from the wall at x = hx out to x = hx+0.95, z 0.0…1.8, roof sloping from y 2.0 at the wall to 1.35 at the outer edge, glass panes (`glassM`) on the roof, the front and the outer side, a low plastered knee wall (PS, 0.35 high) under the glass, two shelves inside with clay pots (`#b0603a`) and green herbs (P spheres and cones `#4f7433`, `#5d8a3c`), three bunches hanging from the roof frame. It must not cover Linh's paths: see Constraints. |
 | balcony | 4→ | lift | A wooden balcony round the tower at y 3.0 (just under the upper windows): a ring deck (radius TR+0.05 to TR+0.45, 32 planks), 16 small brackets under it, a railing (posts every 0.35 and a top rail) — only on the arc that is outside the hall (skip angles where `inHall`). |
 | boxesAll | 4→ | g | Flower boxes like the front ones under every other window (back and both gables). |
@@ -93,6 +93,8 @@ that today's shingles are split between the main roof and `roofOld`.
   console (sample each edge every 0.05 and test against the lean-to rectangle transformed to world
   with the house matrix), shrink the lean-to depth (down to 0.7) if anything hits, and report the
   result.
+- `foldRigid` merges static meshes that no state object holds: add `GrowArt` to the list of objects
+  it scans (next to `Place`), so anything registered as a band is never folded away.
 - `Inner.scan` moves children of `anim.houseG` that sit fully inside the hall into the hidden
   interior group; outside bands do not sit inside, keep it that way.
 - Exact string replacement only; do not reformat lines you do not change.
