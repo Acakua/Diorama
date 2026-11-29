@@ -25,6 +25,17 @@ brief; the task brief wins where they differ.
 - Counts of things (koi, hens, lit lamps, flowers) change in the zone's hook by `visible` or an
   `InstancedMesh.count`, never by building at runtime.
 
+## Draw-call budget (V1b lesson: 8 bands × 7 batches doubled the interior's calls)
+- Every mesh is drawn in several passes (main, prepass, shadow cascades), so one extra mesh costs
+  5–8 calls. Measure `__dao.bench(20).calls` before your change and report it with yours.
+- At each zone's **today** tier the calls must stay within **+10** of before; at the highest tiers of
+  the task's zones, within **+40** of before in total.
+- Ways to stay inside it: put a band's parts in as few batches as possible (one per material it
+  really uses); when a zone's bands are visible in a contiguous order at every tier, merge them per
+  material into one geometry and switch tiers with `geometry.setDrawRange` in the zone's hook (see
+  the interior in `buildInterior`); small band parts that do not need a shadow get
+  `castShadow=false`.
+
 ## Must not break
 - **Linh's paths and activities**: nothing new may cross an `E` edge between `N` nodes, a `PATHS`
   line or a `buildSpots` spot, and every place Linh stands, sits or works stays usable at every tier.
