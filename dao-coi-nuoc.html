@@ -2927,6 +2927,8 @@ const GROW={
     {lv:9,id:'dragon',name:'Rồng con',fx:{'ward.hp':.1}},
     {lv:10,id:'festival',name:'Lễ hội đảo',fx:{'market.room':5}}]
 };
+// Footprints: HOUSE.hz*HS front wall, COOP crate BX(.95,.65,.9), mill base CylinderGeometry(.42,.6,2.5), CHOP/WOODPILE shed; each +.4 clearance.
+const REVEAL_OFF={house:2.9,coop:1,mill:1,wood:.9};
 const Grow={
   /** The tier built at zone z, 0 when the project has not been done. */
   tier(z){return W.grow.t[z]||0},
@@ -2961,10 +2963,10 @@ const Grow={
   line(t){const k=Object.keys(t.fx)[0];return GROW.keys[k]?GROW.keys[k].t(t.fx[k]):''},
   /** Pays for and builds the next project of zone z, then announces its effect. */
   build(z){if(this.can(z))return;const zz=GROW.zones[z],i=this.tier(z),t=zz.tiers[i],c=t.cost,line=this.line(t);
-    W.coins-=c.coins||0;W.wood-=c.wood||0;W.def.cry-=c.cry||0;W.grow.t[z]=i+1;W.grow.bought++;this.dirty=true;GrowArt.apply(z);
+    W.coins-=c.coins||0;W.wood-=c.wood||0;W.def.cry-=c.cry||0;W.grow.t[z]=i+1;W.grow.bought++;this.dirty=true;
     logJ('Mun ghi: sửa xong '+t.name+' ở '+zz.name+'. '+line+'.');
     Toast.show('Đảo vừa đổi khác: '+t.name+' · '+line,'gold',6);
-    updStore();saveW();this.onBuild(z,i+1);Upg.render(true)},
+    updStore();saveW();if(!this.onBuild(z,i+1))GrowArt.apply(z);Upg.render(true)},
   /** Raises the island one level at a time and welcomes the pal of each new level. */
   check(){const lv=this.level();while(lv>W.grow.lv){const n=W.grow.lv+1;W.grow.lv=n;W.grow.pal=n;this.dirty=true;const k=this.opensAt(n).length;
     Toast.show('Đảo lên cấp '+n+': mở '+k+' chỗ sửa mới','gold',8);
@@ -2974,21 +2976,112 @@ const Grow={
   view(z){const zz=GROW.zones[z];if(!zz)return;follow=false;setPressed($('bFollow'),false);
     const at=zz.at;if(zz.deep)camGoal={pos:new V3(0,-14,22),target:new V3(0,-6,0),t:1.4};
     else{const t=new V3(at[0],hAt(at[0],at[1])+.5,at[1]),d=camera.position.clone().sub(controls.target);d.setLength(9);camGoal={pos:t.clone().add(d),target:t,t:1.4}}},
-  /** Sparkles where a project was built, and glides there when the canvas has been idle for five seconds. */
-  reveal(z){const zz=GROW.zones[z];if(!zz)return;const at=zz.at;
-    this.rv={x:at[0],y:zz.deep?-6:hAt(at[0],at[1])+.6,z:at[1],t:0,n:0};
+  /** Finishes a running reveal at once: shows the tier, restores scales and clears its props. */
+  finishReveal(hard){const r=this.rv;if(!r)return;
+    if(!r.applied){GrowArt.apply(r.z);r.applied=true}
+    for(const s of r.scales){s.obj.position.copy(s.p);s.obj.scale.copy(s.s)}r.scales.length=0;
+    if(this.rvPts){this.rvPts.visible=false;const c=this.rvCols;for(let i=3;i<c.length;i+=4)c[i]=0;this.rvPts.geometry.attributes.color.needsUpdate=true}
+    if(this.rvGlow)this.rvGlow.visible=false;
+    if(this.rvCrane)this.rvCrane.visible=false;
+    if(hard)for(const i of r.parts){const it=Magic.items[i];if(it){it.life=0;it.s=0}}
+    this.rv=null},
+  /** Starts the reveal and glides there after five idle seconds; false means nobody is watching. */
+  reveal(z){const zz=GROW.zones[z];if(!zz)return false;
+    this.finishReveal(true);
+    const at=zz.at,deep=!!zz.deep,off=deep?0:(REVEAL_OFF[z]||0);
+    let x=at[0],zc=at[1];
+    if(off){const dx=camera.position.x-x,dz=camera.position.z-zc,l=Math.hypot(dx,dz)||1;x+=dx/l*off;zc+=dz/l*off}
+    const gy=deep?-6:hAt(x,zc),y=deep?gy:gy+.6;
     let glide=true;try{glide=localStorage.getItem('dao-glide')!=='0'}catch(e){}
-    if(glide&&performance.now()-this.lastInput>5000)this.view(z)},
-  /** Emits the reveal sparkles a few per frame; does nothing when no reveal is running. */
+    if(glide&&performance.now()-this.lastInput>5000)this.view(z);
+    if(document.hidden)return false;
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const r={z,x,zc,y,gy,rad:deep||z==='house'?2:1.2,t:0,sn:0,rn:0,mn:0,ring:false,applied:false,parts:[],scales:[],leaves:null,reduced,tmp:new V3()};
+    this.rv=r;
+    if(reduced){GrowArt.apply(z);r.applied=true}
+    if(!this.rvPts){const n=8,g=new THREE.BufferGeometry();
+      g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));
+      g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(n*4),4));
+      const pts=new THREE.Points(g,new THREE.PointsMaterial({size:.3,sizeAttenuation:true,vertexColors:true,transparent:true,depthWrite:false}));
+      pts.frustumCulled=false;pts.visible=false;scene.add(pts);this.rvPts=pts;
+      this.rvPos=g.attributes.position.array;this.rvCols=g.attributes.color.array;
+      const c=this.rvCols;for(let i=0;i<n;i++){const q=i%2?col('#b0743a'):col('#8a6a3a');c[i*4]=q.r;c[i*4+1]=q.g;c[i*4+2]=q.b;c[i*4+3]=0}}
+    if(!this.rvGlow){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:Magic.tipGlow.material.map,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,color:new THREE.Color(2.2,1.25,4.6),opacity:0}));
+      s.renderOrder=6;s.visible=false;scene.add(s);this.rvGlow=s;
+      this.rvGlowCold=new THREE.Color(2.2,1.25,4.6);this.rvGlowWarm=new THREE.Color(5,2.6,.9)}
+    if(!this.rvCrane){const g=Crit.mail.g.clone();g.visible=false;scene.add(g);this.rvCrane=g;this.rvCraneL=g.children[1];this.rvCraneR=g.children[2]}
+    const gl=this.rvGlow;gl.position.set(x,y+.6,zc);gl.scale.setScalar(2.2*r.rad);gl.material.color.copy(this.rvGlowCold);gl.material.opacity=0;gl.visible=true;
+    if(!reduced){r.leaves=[];
+      for(let i=0;i<8;i++){const a=rand(6.283),d=rand(.35,1)*r.rad;
+        r.leaves.push({p:new V3(x+Math.cos(a)*d,y-rand(.5,.6),zc+Math.sin(a)*d),
+          v:new V3(Math.cos(a)*rand(.6,1.2),rand(.8,1.5),Math.sin(a)*rand(.6,1.2)),
+          spin:rand(3,7)*(rng()<.5?-1:1),ph:rand(6.283)})}
+        this.rvPts.visible=true;
+        let ux=camera.position.x-x,uz=camera.position.z-zc;
+        const ul=Math.hypot(ux,uz)||1;ux/=ul;uz/=ul;
+        const ca=Math.cos(50*Math.PI/180),sa=Math.sin(50*Math.PI/180);
+        r.fx=(ux*ca+uz*sa)*3;r.fz=(uz*ca-ux*sa)*3;
+        this.rvCrane.scale.setScalar(1.5);this.rvCrane.rotation.y=Math.atan2(r.fx,r.fz)}
+    return true},
+  /** Emits a few sparkles per frame; the new tier is shown at 1.0 s and settles over 0.5 s. */
   step(dt){const r=this.rv;if(!r)return;r.t+=dt;
-    const want=Math.min(40,Math.floor(r.t/1.2*40)),p=this.rvP,v=this.rvV;
-    while(r.n<want){const i=r.n++;p.set(r.x+rand(-.55,.55),r.y+rand(0,1.1),r.z+rand(-.55,.55));v.set(rand(-.5,.5),rand(.35,1.15),rand(-.5,.5));Magic.emit(p,v,i%2?Magic.C.violet:Magic.C.gold,1.1,.055,.3,.985)}
-    if(r.n>=40&&r.t>=1.2)this.rv=null},
+    const t=r.t,p=this.rvP,v=this.rvV,gl=this.rvGlow;
+    const emit=(pos,vel,c,life,size,gr,drag)=>{const i=Magic.next;Magic.emit(pos,vel,c,life,size,gr,drag);r.parts.push(i)};
+    const fin=clamp((t-.6)/.4),fout=t<1.6?0:clamp((t-1.6)/1);
+    gl.material.opacity=.55*Math.min(fin,1-fout);
+    if(fout>0)gl.material.color.copy(this.rvGlowCold).lerp(this.rvGlowWarm,fout);
+    if(!r.reduced&&t<.7){const want=Math.min(50,Math.floor(t/.7*50));
+      while(r.sn<want){const i=r.sn++,f=(i+1)/50,a=f*Math.PI*4,rr=r.rad*(1-.75*f);
+        p.set(r.x+Math.cos(a)*rr+rand(-.02,.02),r.y+.2+f+rand(-.02,.02),r.zc+Math.sin(a)*rr+rand(-.02,.02));
+        v.set(rand(-.05,.05),rand(.04,.12),rand(-.05,.05));
+        emit(p,v,i%2?Magic.C.violet:Magic.C.gold,rand(.55,.7),.5,.03,.99)}}
+    if(!r.reduced&&t>=.7&&t<1.5){const want=Math.min(30,Math.floor((t-.7)/.8*30));
+      while(r.rn<want){const i=r.rn++,f=(i+1)/30,hx=r.x+Math.sin(f*Math.PI*2.2)*.4*r.rad,hy=r.y+3.5-f*3.2,hz=r.zc+Math.sin(f*Math.PI*3)*.25*r.rad;
+        for(let h=0;h<2;h++){p.set(hx+rand(-.07,.07),hy+rand(-.07,.07),hz+rand(-.07,.07));
+          v.set(rand(-.03,.03),-.25+rand(-.03,.03),rand(-.03,.03));
+          emit(p,v,Magic.C.violet,rand(.5,.6),.6,0,.99)}
+        p.set(hx+rand(-.06,.06),hy+rand(-.06,.06),hz+rand(-.06,.06));
+        v.set(rand(-.03,.03),-.25+rand(-.03,.03),rand(-.03,.03));
+        emit(p,v,Magic.C.violet,rand(.5,.6),.35,0,.99)}}
+    if(!r.reduced&&!r.ring&&t>=1){r.ring=true;
+      for(let i=0;i<16;i++){const a=i/16*Math.PI*2;
+        p.set(r.x+Math.cos(a)*.12,r.gy+.07,r.zc+Math.sin(a)*.12);
+        v.set(Math.cos(a)*1.2,.02,Math.sin(a)*1.2);
+        emit(p,v,Magic.C.violet,.6,.35,0,1)}}
+    if(!r.applied&&t>=1){r.applied=true;
+      const seen=new Set();for(const b of GrowArt.bands[r.z]||[])if(b.obj.visible)seen.add(b.obj);
+      GrowArt.apply(r.z);
+      for(const b of GrowArt.bands[r.z]||[])if(b.obj.visible&&!seen.has(b.obj)){
+        const o=b.obj,c=new V3(r.x,r.gy,r.zc);
+        if(o.parent)o.parent.worldToLocal(c);
+        r.scales.push({obj:o,c,p:o.position.clone(),s:o.scale.clone()});
+        o.scale.multiplyScalar(.9)}}
+    if(r.scales.length){const e=1-Math.pow(1-clamp((t-1)/.5),3),k=.9+.1*e;
+      for(let i=r.scales.length-1;i>=0;i--){const s=r.scales[i];
+        s.obj.position.copy(s.c).addScaledVector(r.tmp.copy(s.p).sub(s.c),k);
+        s.obj.scale.copy(s.s).multiplyScalar(k);
+        if(t>=1.5){s.obj.position.copy(s.p);s.obj.scale.copy(s.s);r.scales.splice(i,1)}}}
+    if(r.leaves){const pa=this.rvPos,ca=this.rvCols;
+      for(let i=0;i<8;i++){const l=r.leaves[i];l.v.multiplyScalar(.985);l.v.y-=.45*dt;l.p.addScaledVector(l.v,dt);
+        const a=l.ph+t*l.spin;pa[i*3]=l.p.x+Math.cos(a)*.05;pa[i*3+1]=l.p.y;pa[i*3+2]=l.p.z+Math.sin(a)*.05;
+        ca[i*4+3]=clamp(1-t/1.2)}
+      this.rvPts.geometry.attributes.position.needsUpdate=true;this.rvPts.geometry.attributes.color.needsUpdate=true}
+    if(!r.reduced){const g=this.rvCrane,cf=clamp((t-1.5)/1.1);
+      g.visible=t>=1.5;
+        g.position.set(r.x+cf*r.fx,r.y+1.1+Math.sin(cf*Math.PI)*1.6,r.zc+cf*r.fz);
+
+       g.scale.setScalar(1.5*(1-sstep(2.4,2.6,t)));
+      const f=Math.sin(t*6)*.6;this.rvCraneL.rotation.z=f;this.rvCraneR.rotation.z=-f}
+    if(r.mn<15){const want=Math.min(15,Math.floor(clamp((t-(r.reduced?0:1.5))/.7)*15));
+      while(r.mn<want){r.mn++;p.set(r.x+rand(-r.rad,r.rad),r.y+rand(0,.3),r.zc+rand(-r.rad,r.rad));
+        v.set(rand(-.08,.08),1.05+rand(0,.35),rand(-.08,.08));
+        emit(p,v,Magic.C.gold,1.4,.3,-.03,.995)}}
+    if(t>=2.6)this.finishReveal(false)},
   /** Art hook: a finished project lights up its corner. */
-  onBuild(z,t){this.reveal(z)},
+  onBuild(z,t){return this.reveal(z)},
   /** Island level up: refresh the earned marks. */
   onLevel(n){GrowArt.apply('marks')},
-  lastInput:-1e9,rv:null,rvP:new V3(),rvV:new V3(),
+  lastInput:-1e9,rv:null,rvP:new V3(),rvV:new V3(),rvPos:null,rvCols:null,rvPts:null,
   cache:null,dirty:true
 };
 
@@ -4157,7 +4250,7 @@ addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e
 addEventListener('keydown',e=>{if(e.key=='h'||e.key=='H')$('hud').classList.toggle('off');if(e.key=='p'||e.key=='P')$('bPerf').click()});
 canvas.addEventListener('dblclick',e=>{const r=new THREE.Raycaster();r.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1),camera);const hit=r.intersectObject(terrain)[0];if(!hit)return;follow=false;setPressed($('bFollow'),false);
   const t=hit.point.clone();t.y+=.5;const d=camera.position.clone().sub(controls.target);d.setLength(Math.max(7,d.length()*.45));camGoal={pos:t.clone().add(d),target:t,t:1.2}});
-window.__dao={get ev(){return Ev},get crit2(){return Crit2},get place(){return Place},set anchor(v){anchor=v},get deep(){return Deep},get crit(){return Crit},get V(){return V},get P(){return P_},get anim(){return anim},get life(){return Life},get orders(){return Orders},get upg(){return Upg},get grow(){return Grow},get growArt(){return GrowArt},get market(){return Market},get goals(){return Goals},get away(){return Away},get def(){return Def},get kitchen(){return Kitchen},get hens(){return hens},get world(){return{STREAM,N,TREES,PINES,HOUSE,H,HS,FLOOR,GARDEN,COOP,HENS,RING,CIRCLE,DECK,R,hAt,groundAt,hl,hinv,samp,GW}},setHour:h=>{hour=h;plan(schedule(hour,rainy()),true);applyTime(hour,-1)},get agent(){return AG},setView:(p,t)=>{camera.position.set(...p);controls.target.set(...t);controls.update()},toggleRoof:v=>{roofManual=v},unload:()=>unloadVRM(false),reload:()=>loadBundled(),W,Cine,newDay,goto:id=>plan(id,false),loadUrl:async u=>{const r=await fetch(u);await loadVRM(await r.arrayBuffer(),false);return{v0:V.v0,s:V.s,name:V.vrm.meta?.name}},settle:(n=60)=>{for(let i=0;i<n;i++){simT+=.05;stepAgent(.05,simT);stepHens(.05,simT,hour);Magic.tick(.05)}focus=camera.position.distanceTo(controls.target);roofLift=roofManual?1:0;anim.roof.position.set(0,roofLift*4.2,-roofLift*1.7);anim.roof.rotation.x=-roofLift*.3;},
+window.__dao={get ev(){return Ev},get crit2(){return Crit2},get place(){return Place},set anchor(v){anchor=v},get deep(){return Deep},get crit(){return Crit},get V(){return V},get P(){return P_},get anim(){return anim},get life(){return Life},get orders(){return Orders},get upg(){return Upg},get grow(){return Grow},revealTest:z=>{Grow.finishReveal(true);const t=Grow.tier(z);GrowArt.apply(z,Math.max(0,t-1));if(!Grow.reveal(z))GrowArt.apply(z)},get growArt(){return GrowArt},get market(){return Market},get goals(){return Goals},get away(){return Away},get def(){return Def},get kitchen(){return Kitchen},get hens(){return hens},get world(){return{STREAM,N,TREES,PINES,HOUSE,H,HS,FLOOR,GARDEN,COOP,HENS,RING,CIRCLE,DECK,R,hAt,groundAt,hl,hinv,samp,GW}},setHour:h=>{hour=h;plan(schedule(hour,rainy()),true);applyTime(hour,-1)},get agent(){return AG},setView:(p,t)=>{camera.position.set(...p);controls.target.set(...t);controls.update()},toggleRoof:v=>{roofManual=v},unload:()=>unloadVRM(false),reload:()=>loadBundled(),W,Cine,newDay,goto:id=>plan(id,false),loadUrl:async u=>{const r=await fetch(u);await loadVRM(await r.arrayBuffer(),false);return{v0:V.v0,s:V.s,name:V.vrm.meta?.name}},settle:(n=60)=>{for(let i=0;i<n;i++){simT+=.05;stepAgent(.05,simT);stepHens(.05,simT,hour);Magic.tick(.05)}focus=camera.position.distanceTo(controls.target);roofLift=roofManual?1:0;anim.roof.position.set(0,roofLift*4.2,-roofLift*1.7);anim.roof.rotation.x=-roofLift*.3;},
   layoutCheck:(spd=1.2)=>{const out={far:[],nodesWater:[],edgeWater:[],edgeHouse:[],edgeGarden:[],edgeTrees:[],unreach:[],timing:null};
     const okWater=new Set(['bE|bW','dbank|dockEnd']);const gateOK=new Set(['gate|gIn','gIn|g1','g1|g2','g2|g3']);
     for(const k in N){const[x,z]=N[k];if(Math.hypot(x,z)>R-.9)out.far.push(k);if(k!=='dockEnd'&&samp(GW,x,z)<.06&&!insideHouse(x,z))out.nodesWater.push(k)}
