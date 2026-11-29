@@ -1196,13 +1196,14 @@ function buildHouse(){
         towerTop.LSL.add(BX(Math.min(.18,6.283*rad/n*1.06),.02,.24),c,Mq(cx+Math.cos(a)*rad,cy,cz+Math.sin(a)*rad,Math.PI/2-a,pitch))}}
     towerTop.LD.add(new THREE.ConeGeometry(br-.06,ch*.98,30),'#2a2420',M(TX+.1,cb+ch*.49,TZ));
     const[fx,fy,fz]=axisAt(1);towerTop.LI.add(new THREE.CylinderGeometry(.012,.018,.55,8),'#2a2522',M(fx,fy+.22,fz));towerTop.LPl.add(new THREE.TorusGeometry(.1,.02,8,22,4.2),'#c9a14a',M(fx,fy+.6,fz,0,0,.9));towerTop.LPl.add(SPH,'#d8b45a',M(fx+.02,fy+.82,fz,0,0,0,.03))}
-   // tiers 0-2: the tower ends at y 2.9 under a canvas tarp tied down to the top course
-   {const rr=TR+.12;
-    tarp.P.add(new THREE.ConeGeometry(rr,.45,14),'#8a8f7a',M(TX,3.125,TZ));
-    tarp.P.add(new THREE.ConeGeometry(rr*.97,.43,14),'#6f7563',M(TX+.05,3.09,TZ-.04));
-    for(let k=0;k<4;k++){const a=k/4*6.283+.4,x=TX+Math.cos(a)*(rr+.07),z=TZ+Math.sin(a)*(rr+.07);
-      tarp.IR.add(new THREE.CylinderGeometry(.008,.008,.3,6),'#1e1c1b',M(x,3.08,z,Math.sin(a)*.35,0,-Math.cos(a)*.35));
-      tarp.ST.add(pick(ROCKS),cS(),M(x,3.0,z,rand(),rand(),rand(),.11,.08,.11))}}
+   // tiers 0-2: the tower ends at y 2.9 under a draped canvas cover tied down to the top course
+   {const rr=TR+.14,base=2.65,apex=base+.55;
+    const drape=(rad,h)=>{const cg=new THREE.ConeGeometry(rad,h,14,1,true),pa=cg.attributes.position;for(let i=0;i<pa.count;i++)if(pa.getY(i)<-h/2+.01)pa.setY(i,pa.getY(i)+rand(-.04,.04));pa.needsUpdate=true;cg.computeVertexNormals();return cg};
+    tarp.P.add(drape(rr,.55),'#8a8f7a',M(TX,base+.275,TZ));
+    tarp.P.add(drape(rr*.97,.52),'#6f7563',M(TX+.05,base+.26,TZ-.04));
+    for(let k=0;k<4;k++){const a=k/4*6.283+.4,cx=TX+Math.cos(a)*rr,cz=TZ+Math.sin(a)*rr,sx=TX+Math.cos(a)*(rr+.07),sz=TZ+Math.sin(a)*(rr+.07);
+      tarp.IR.add(taperTube([new V3(TX,apex,TZ),new V3(cx,base,cz),new V3(sx,2.9,sz)],[.008,.008,.008],5),'#1e1c1b',M());
+      tarp.ST.add(pick(ROCKS),cS(),M(sx,2.9,sz,rand(),rand(),rand(),.11,.08,.11))}}
 
    // ---- the porch: the deck and steps stay; posts, roof, bench and lantern arrive with tier 2
    {const pz0=hz,pz1=HOUSE.porch,pw=1.55,py=z=>1.98-.36*(z-pz0)/1.05;
@@ -1242,12 +1243,16 @@ function buildHouse(){
 
    // tier 4+: a glass herb lean-to on the east gable; depth 0.7 keeps every island path clear
    {const x0=hx,x1=hx+.7,z0=0,z1=1.8,wy=x=>2.0-.65*(x-x0)/.7;
+    const glassLeanM=new THREE.MeshStandardMaterial({color:'#cfe3dc',transparent:true,opacity:.32,roughness:.08,metalness:0,depthWrite:false,side:THREE.DoubleSide});
+    const pane=(w,h,m)=>{const q=new THREE.Mesh(new THREE.PlaneGeometry(w,h),glassLeanM);q.applyMatrix4(m);q.receiveShadow=true;leanBand.grp.add(q);
+      const bar=(bw,bh,ox,oy)=>leanBand.DK.add(rbox(bw,bh,.035,.005),'#6b4a30',m.clone().multiply(M(ox,oy,.012)));
+      bar(w,.035,0,-h/2+.018);bar(w,.035,0,h/2-.018);bar(.035,h,-w/2+.018,0);bar(.035,h,w/2-.018,0);bar(w,.022,0,0);return q};
     for(const z of[z0,z1])leanBand.DK.add(rbox(.07,1.35,.07,.01),cD(),M(x1,.675,z));
     leanBand.DK.add(rbox(.06,.06,z1-z0,.01),cD(),M(x1,1.35,(z0+z1)/2));
     leanBand.DK.add(rbox(.06,.06,z1-z0,.01),cD(),M(x1,.38,(z0+z1)/2));
     const up=new V3(1,-.65/.7,0).normalize(),along=new V3(0,0,1),norm=new V3().crossVectors(up,along);
-    leanBand.glass(Math.hypot(.7,.65),z1-z0,new THREE.Matrix4().makeBasis(up,along,norm).setPosition((x0+x1)/2,(2.0+1.35)/2,(z0+z1)/2));
-    leanBand.glass(x1-x0,1.0,M((x0+x1)/2,.85,z1));leanBand.glass(z1-z0,1.0,M(x1,.85,(z0+z1)/2,0,Math.PI/2,0));
+    pane(Math.hypot(.7,.65),z1-z0,new THREE.Matrix4().makeBasis(up,along,norm).setPosition((x0+x1)/2,(2.0+1.35)/2,(z0+z1)/2));
+    pane(x1-x0,1.0,M((x0+x1)/2,.85,z1));pane(z1-z0,1.0,M(x1,.85,(z0+z1)/2,0,Math.PI/2,0));
     leanBand.PS.add(rbox(x1-x0,.35,.06,.01),cP(),M((x0+x1)/2,.175,z1));leanBand.PS.add(rbox(.06,.35,z1-z0,.01),cP(),M(x1,.175,(z0+z1)/2));
     for(const y of[.55,.95]){leanBand.DK.add(rbox(.5,.03,1.4,.01),cD(),M(x0+.35,y,.9));
       for(let i=0;i<4;i++){const z=.25+i*.43;leanBand.P.add(new THREE.CylinderGeometry(.06,.045,.12,10),'#b0603a',M(x0+.35,y+.09,z));
@@ -1274,7 +1279,7 @@ function buildHouse(){
     witchL.IR.add(BX(.3,.012,.012),'#1e1c1b',M(-1.5,APEX+.56,0));witchL.IR.add(BX(.012,.012,.24),'#1e1c1b',M(-1.5,APEX+.56,0));
     for(const[x,z]of[[-2.1,.85],[.25,.7],[1.95,.8],[-.45,1.35],[2.15,1.15]])for(let i=0;i<6;i++)
       witchL.P.add(SPH,pick(['#f4a6c2','#ffffff','#ffe9a8']),M(x+rand(-.12,.12),roofY(z)+.045,z+rand(-.12,.12),0,0,0,rand(.02,.035)))}
-  buildInterior(g);
+  buildInterior(g,band);
 
   for(const b of bands)b.build();
   W.build(g);DK.build(g);ST.build(g);PS.build(g);P.build(g);IR.build(g);
@@ -1329,9 +1334,14 @@ function interiorTextures(){const T={};
   for(const k of['quilt','runner'])T[k].offset.set(.5,.5);
   return T}
 
-function buildInterior(g){
-  const T=interiorTextures();anim.itex=T;
-  const F=.3,W=new Batch(woodMat),DK=new Batch(woodMat),ST=new Batch(stoneMat),P=new Batch(plainMat),IR=new Batch(ironMat),MT=new Batch(metalMat),PS=new Batch(plasterMat);
+function buildInterior(g,band){
+  const root=g;const T=interiorTextures();anim.itex=T;
+  const F=.3;
+  if(!Inner.g){Inner.g=new THREE.Group();Inner.g.name='inner';root.add(Inner.g)}
+  const IB={};const ib=(k,from,to)=>{const b=band(from,to,false);Inner.g.add(b.grp);b.MT=new Batch(metalMat);b.range=[from,to];b.build=()=>{};return IB[k]=b};
+  const BAND=ib('always',0,Infinity),BARE=ib('bare',0,1),STORE=ib('storeroom',0,3),DUST=ib('dusty',0,2),HOME=ib('homely',1,Infinity),WITCH=ib('witchy',2,Infinity),TOWER=ib('tower',3,Infinity),GUEST=ib('guest',4,Infinity);anim.innerBands=IB;
+  let cur=BAND;const setBand=b=>{cur=b;g=b.grp};
+  const W={add:(...a)=>cur.W.add(...a)},DK={add:(...a)=>cur.DK.add(...a)},ST={add:(...a)=>cur.ST.add(...a)},P={add:(...a)=>cur.P.add(...a)},IR={add:(...a)=>cur.IR.add(...a)},MT={add:(...a)=>cur.MT.add(...a)},PS={add:(...a)=>cur.PS.add(...a)};
   const cW=()=>jitter(pick(['#a0704c','#915f40','#aa7a55']),.08),cD=()=>jitter(pick(['#4d3221','#563925','#432c1d']),.08),cS=()=>jitter(pick(['#8f8880','#7d766e','#9b8f80']),.09),BRASS='#c09a52',COPPER='#c0703f';
   // footprints in house units, for the walkway check
   const BL=[];anim.blk=BL;const rect=(x0,x1,z0,z1,tag)=>BL.push({t:'r',x0,x1,z0,z1,tag}),circ=(x,z,r,tag)=>BL.push({t:'c',x,z,r,tag});
@@ -1350,7 +1360,7 @@ function buildInterior(g){
     for(const b of[-.14,.14])C(DK,new THREE.CylinderGeometry(.008,.008,.3,6),cD(),M(0,.08,b,0,0,Math.PI/2));
     for(const a of[-.15,.15])C(DK,new THREE.CylinderGeometry(.017,.017,.62,8),cD(),M(a,.58,-.15));C(W,rbox(.34,.07,.03,.008),cW(),M(0,.86,-.15));C(DK,rbox(.3,.03,.02,.005),cD(),M(0,.4,-.15));
     for(const a of[-.09,-.03,.03,.09])C(DK,new THREE.CylinderGeometry(.007,.007,.42,6),cD(),M(a,.62,-.15))};
-  const BKS=[],bookCols=['#6e2a2a','#2f4a5e','#4f6a4a','#7a5a2a','#3a3550','#8a4a2a','#5d4a3a','#2a4a3a','#7d3b5a'];
+  const BKS=[],BKS_W=[],BKS_T=[],BKS_G=[],bookCols=['#6e2a2a','#2f4a5e','#4f6a4a','#7a5a2a','#3a3550','#8a4a2a','#5d4a3a','#2a4a3a','#7d3b5a'];
 
   // ---- the hearth on the west wall: fieldstone jambs and lintel, oak mantel, an iron crane with a stew pot, a plastered chimney breast
   {const z0=-.5;ST.add(rbox(.6,.06,1.36,.015),'#8a8279',M(-2.22,F+.03,z0));
@@ -1377,7 +1387,9 @@ function buildInterior(g){
    DK.add(rbox(.1,.17,.16,.02),cD(),M(-2.3,my+.085,z0-.17));P.add(new THREE.CircleGeometry(.05,20),'#efe2c4',M(-2.248,my+.1,z0-.17,0,Math.PI/2,0));IR.add(BX(.002,.035,.004),'#222',M(-2.246,my+.11,z0-.17,.5,0,0));
    for(const[dz,c,h]of[[.08,'#5e7f8a',.1],[.2,'#a65a3a',.08]])P.add(lathe([[0,0],[.035,0],[.042,.03],[.035,h*.8],[.025,h],[.028,h+.01],[0,h+.01]],14),c,M(-2.28,my,z0+dz));
    P.add(lathe([[0,0],[.03,0],[.04,.05],[.025,.1],[.03,.12]],12),'#d8cfb8',M(-2.28,my,z0+.4));for(let k=0;k<6;k++)P.add(new THREE.CylinderGeometry(.003,.003,.16,4),pick(['#8a7a9a','#b5a27a','#9a7a5a']),M(-2.28+rand(-.015,.015),my+.19,z0+.4+rand(-.015,.015),rand(-.3,.3),0,rand(-.3,.3)));
+    setBand(WITCH);
    const chart=new THREE.Mesh(new THREE.PlaneGeometry(.52,.42),new THREE.MeshStandardMaterial({map:T.chart,roughness:.85}));chart.position.set(-2.195,F+1.62,z0);chart.rotation.y=Math.PI/2;g.add(chart);DK.add(rbox(.025,.48,.58,.008),cD(),M(-2.212,F+1.62,z0));
+    setBand(BAND);
    rect(-2.52,-1.95,-1.2,.2,'hearth');circ(-2.02,z0+.6,.07,'irons');rect(-2.14,-1.92,-1.26,-.94,'kindling')}
   // Mun's basket by the warm hearth (the cushion inside comes from Blender)
   W.add(lathe([[0,0],[.2,0],[.225,.1],[.235,.125],[.215,.125],[.195,.02],[0,.02]],22),'#a07a48',M(-1.68,F,0));circ(-1.68,0,.24,'catbasket');
@@ -1391,6 +1403,8 @@ function buildInterior(g){
    const cx=-1.5,cz=-1.555,ty=F+.53;DK.add(rbox(1.04,.42,.4,.015),cD(),M(cx,F+.27,cz));DK.add(rbox(.98,.06,.34,.01),'#2e1f15',M(cx,F+.03,cz-.02));
    for(const dx of[-.25,.25]){W.add(rbox(.46,.34,.02,.006),cW(),M(cx+dx,F+.27,cz+.205));W.add(rbox(.36,.24,.012,.004),cW().multiplyScalar(.92),M(cx+dx,F+.27,cz+.218));MT.add(SPH,BRASS,M(cx+dx-Math.sign(dx)*.18,F+.33,cz+.232,0,0,0,.013))}
    W.add(rbox(1.1,.05,.46,.008),jitter('#c19260',.04),M(cx,F+.505,cz+.01));
+    setBand(HOME);
+
    for(const[x,h,c]of[[-1.97,.14,'#a65a3a'],[-1.87,.11,'#e8e0cc'],[-1.77,.16,'#5e7f8a']]){P.add(lathe([[0,0],[.042,0],[.046,.015],[.046,h*.85],[.034,h],[0,h]],16),c,M(x,ty,-1.63));W.add(new THREE.CylinderGeometry(.036,.036,.02,14),'#8a6a40',M(x,ty+h+.01,-1.63));W.add(SPH,'#6b4a30',M(x,ty+h+.025,-1.63,0,0,0,.012))}
    ST.add(lathe([[0,0],[.06,0],[.075,.045],[.072,.075],[.058,.072],[.05,.035],[0,.03]],16),'#8f8a82',M(-1.9,ty,-1.42));ST.add(new THREE.CylinderGeometry(.013,.02,.13,8),'#a39d93',M(-1.88,ty+.08,-1.42,.35,0,.3));
    P.add(lathe([[0,0],[.08,0],[.13,.05],[.145,.085],[.15,.09],[.142,.09],[.13,.06],[.075,.012],[0,.012]],22),'#ddd8cc',M(-1.48,ty,-1.56));P.add(new THREE.TorusGeometry(.147,.006,6,24),'#3b5a7a',M(-1.48,ty+.09,-1.56,Math.PI/2,0,0));
@@ -1414,16 +1428,22 @@ function buildInterior(g){
     for(const[dx,c]of[[.03,'#c4704a'],[.09,'#e8e0cc'],[.15,'#4f6a4a']]){P.add(lathe([[0,0],[.026,0],[.032,.06],[.03,.065],[0,.065]],12),c,M(px+dx,1.534,pz));P.add(new THREE.TorusGeometry(.016,.004,5,10),c,M(px+dx+.032,1.57,pz))}
     for(const dx of[-.08,.08]){IR.add(BX(.004,.03,.004),'#1e1c1b',M(px+dx,1.195,pz+.04));P.add(lathe([[0,0],[.028,0],[.032,.07],[0,.07]],12),'#b8643a',M(px+dx,1.18,pz+.04,Math.PI,0,0))}}
    for(let k=0;k<7;k++)P.add(SPH,'#efe6d0',M(-.615+(k%2?.012:-.012),1.72-k*.055,-1.79,0,0,0,.026,.03,.026));P.add(BX(.012,.42,.008),'#c8b07a',M(-.615,1.6,-1.8));
+    setBand(BAND);
+
    rect(-2.05,-.95,-1.785,-1.31,'counter')}
 
   // ---- an ingredients chest under the second north window, a basket of mushrooms on it
   {const x=-.2,z=-1.6;DK.add(rbox(.6,.34,.3,.015),cD(),M(x,F+.19,z));W.add(rbox(.62,.06,.32,.012),cW(),M(x,F+.39,z));for(const dx of[-.2,.2]){IR.add(BX(.035,.36,.006),'#1e1c1b',M(x+dx,F+.21,z+.152));IR.add(BX(.035,.006,.32),'#1e1c1b',M(x+dx,F+.422,z))}
    MT.add(rbox(.06,.07,.012,.004),BRASS,M(x,F+.34,z+.158));MT.add(new THREE.TorusGeometry(.016,.004,6,12),BRASS,M(x,F+.3,z+.168));for(const sd of[-1,1])DK.add(rbox(.06,.04,.3,.006),'#2e1f15',M(x+sd*.27,F+.02,z));
+    setBand(WITCH);
+
    W.add(lathe([[0,0],[.1,0],[.13,.1],[.14,.11],[.13,.11],[.115,.02],[0,.02]],18),'#a8834f',M(x+.12,F+.42,z));W.add(new THREE.TorusGeometry(.12,.008,6,20,Math.PI),'#8a6a40',M(x+.12,F+.53,z,0,Math.PI/2,0));
    for(let k=0;k<6;k++){const mx=x+.12+rand(-.07,.07),mz=z+rand(-.07,.07);P.add(new THREE.CylinderGeometry(.008,.01,.04,6),'#efe6d6',M(mx,F+.5,mz));P.add(new THREE.SphereGeometry(1,10,6,0,6.283,0,1.5),pick(['#b8382c','#c49a5a','#8a5a3a']),M(mx,F+.52,mz,0,0,0,.025,.02,.025))}
    for(let k=0;k<2;k++)P.add(rbox(.2,.035,.15,.006),pick(['#6e2a2a','#2f4a5e']),M(x-.15,F+.44+k*.036,z,0,rand(-.2,.2),0));
    P.add(lathe([[0,0],[.035,0],[.04,.06],[.03,.09],[.032,.1]],12),'#a65a3a',M(-.4,1.05,-1.75));for(let k=0;k<5;k++)P.add(new THREE.ConeGeometry(.012,.05,5),'#6b8f4e',M(-.4+rand(-.02,.02),1.17,-1.75+rand(-.02,.02),rand(-.4,.4),0,rand(-.4,.4)));
    P.add(new THREE.OctahedronGeometry(.03,0),'#cfe8ff',M(-.05,1.08,-1.75,0,.5,0,1,1.6,1));
+    setBand(BAND);
+
    rect(-.52,.12,-1.785,-1.43,'chest')}
 
   // ---- the potion cabinet: a cupboard below, four open shelves of glowing bottles, an hourglass and a jar of fireflies on top
@@ -1432,6 +1452,8 @@ function buildInterior(g){
    DK.add(rbox(wd,.06,.3,.008),'#2e1f15',M(cx,F+.03,cz));DK.add(rbox(wd+.06,.05,.36,.01),cD(),M(cx,F+1.72,cz+.01));
    for(const dx of[-.16,.16]){W.add(rbox(.3,.5,.02,.006),cW(),M(cx+dx,F+.33,cz+.155));W.add(rbox(.22,.38,.012,.004),cW().multiplyScalar(.9),M(cx+dx,F+.33,cz+.167));MT.add(SPH,BRASS,M(cx+dx-Math.sign(dx)*.11,F+.36,cz+.18,0,0,0,.012))}
    const sh=[.6,.88,1.16,1.44];for(const y of sh){W.add(rbox(ins,.03,.3,.006),cW(),M(cx,F+y,cz));MT.add(new THREE.CylinderGeometry(.005,.005,ins,6),BRASS,M(cx,F+y+.06,cz+.135,0,0,Math.PI/2))}
+    setBand(WITCH);
+
    const shapes=[lathe([[0,0],[.045,0],[.055,.02],[.058,.06],[.045,.1],[.018,.12],[.015,.165],[.019,.175]],14),lathe([[0,0],[.028,0],[.03,.02],[.03,.15],[.012,.18],[.011,.21],[.015,.22]],12),lathe([[0,0],[.017,0],[.019,.01],[.019,.1],[.011,.11],[.011,.13]],10)];
    const tops=[.175,.22,.13],liq=shapes.map((s,k)=>s.clone().scale(.82,k==1?.7:.6,.82)),slots=[];
    for(const y of sh)for(let x=cx-ins/2+.06;x<cx+ins/2-.04;x+=rand(.1,.14)){let k=rng()<.45?0:rng()<.6?1:2;if(y==1.44&&k==1)k=0;slots.push({k,x,y:F+y+.015,z:cz+rand(-.06,.04),s:rand(.85,1.1)})}
@@ -1450,6 +1472,10 @@ function buildInterior(g){
     const fp=[];for(let k=0;k<7;k++)fp.push(jx+rand(-.03,.03),ty+.03+rand(.09),cz+rand(-.03,.03));const fl=new THREE.Points(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(fp,3)),new THREE.PointsMaterial({map:glowT,color:new THREE.Color(3,4,1.2),size:.05,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));g.add(fl);anim.jarFlies=fl}
    for(let k=0;k<3;k++)P.add(new THREE.OctahedronGeometry(.025,0),pick(['#b48cff','#8fe3d0','#ffd27a']),M(cx+.02+k*.05,ty+.03,cz+rand(-.05,.05),rand(.3),rand(3),rand(.3),1,1.7,1));
    candle(cx-.05,ty,cz+.08,.07);
+    setBand(DUST);
+    for(let k=0;k<5;k++){const y=sh[k%4],x=cx-ins/2+.11+(k%3)*.19;P.add(lathe([[0,0],[.026,0],[.03,.02],[.03,.085],[.016,.105],[.014,.135],[.018,.145]],12),'#7f8c86',M(x,F+y+.015,cz))}
+    P.add(new THREE.CircleGeometry(.17,3),'#e8e6e0',M(-2.5,1.62,1.66,0,Math.PI/2,0));
+    setBand(BAND);
    rect(.28,1.02,-1.785,-1.42,'cabinet')}
 
   // ---- the brewing room in the tower: a cauldron over a stone fire ring inside a chalk circle, a work table, a lectern, a curved bookcase, brooms
@@ -1463,7 +1489,10 @@ function buildInterior(g){
    const brewM=new THREE.ShaderMaterial({uniforms:{uT:U.time,uC:{value:new THREE.Color(.35,1.5,.7)},uK:{value:.3}},vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
      fragmentShader:'varying vec2 vU;uniform float uT,uK;uniform vec3 uC;void main(){vec2 p=vU-.5;float r=length(p)*2.,a=atan(p.y,p.x);float s=sin(a*3.+r*9.-uT*1.6)*.5+.5;float b=.5+.5*sin(r*22.-uT*3.);gl_FragColor=vec4(uC*(.25+.75*s*mix(.6,1.,b))*uK*(1.2-.5*r),1.);}'});
    const liquid=new THREE.Mesh(new THREE.CircleGeometry(.262,32),brewM);liquid.rotation.x=-Math.PI/2;liquid.position.set(TX,F+.5,TZ);g.add(liquid);anim.brewM=brewM;anim.cauldron=new V3(TX,F+.5,TZ);
+    setBand(TOWER);
    const ring=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.5),new THREE.MeshBasicMaterial({map:T.runes,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,color:new THREE.Color(.28,.28,.25)}));ring.rotation.x=-Math.PI/2;ring.position.set(TX,F+.009,TZ);ring.renderOrder=2;g.add(ring);anim.brewRing=ring;
+    setBand(BAND);
+
    circ(TX,TZ,.4,'cauldron');
    // work table between the two tower windows
    const ta=-.55,tr=.66,tx=TX+Math.cos(ta)*tr,tz=TZ+Math.sin(ta)*tr,TA=at(tx,F,tz,-ta-Math.PI/2),tt=.7425;
@@ -1481,7 +1510,9 @@ function buildInterior(g){
     const fl=new THREE.Mesh(lathe([[.001,0],[.03,.004],[.055,.035],[.06,.065],[.05,.095],[.02,.115],[.014,.125],[.014,.18],[.018,.185]],16),glassB);fl.position.set(sx,F+tt+.13,sz);fl.renderOrder=7;g.add(fl);
     const lq=new THREE.Mesh(new THREE.SphereGeometry(.05,14,8,0,6.283,1.65,1.49),new THREE.MeshBasicMaterial({color:new THREE.Color(.9,.45,2.2),side:THREE.DoubleSide}));lq.position.set(sx,F+tt+.19,sz);g.add(lq)}
    circ(tx,tz,.42,'worktable');
+    setBand(TOWER);
    // lectern with the spell book, a tall iron candle stand beside it
+
    const la=3.9,lx=TX+Math.cos(la)*.62,lz=TZ+Math.sin(la)*.62,LA=at(lx,F,lz,-la-Math.PI/2);
    LA(DK,lathe([[0,0],[.13,0],[.13,.025],[.05,.05],[.04,.08],[.035,.86],[.05,.88],[0,.88]],14),cD());
    {const LB=LA.m(M(0,.93,0,.45,0,0)),lb=(B,geo,c,m)=>B.add(geo,c,LB.clone().multiply(m));lb(W,rbox(.44,.03,.32,.008),cW(),M());lb(DK,rbox(.44,.04,.025,.006),cD(),M(0,.02,.16));lb(P,rbox(.4,.02,.29,.006),'#5a2a2a',M(0,.025,0));lb(P,BX(.012,.002,.16),'#a8262a',M(.03,.037,.1));
@@ -1494,7 +1525,7 @@ function buildInterior(g){
    for(let s=0;s<nseg;s++){const am=a0+(s+.5)*dA,SB=at(TX+Math.cos(am)*rm,F,TZ+Math.sin(am)*rm,-am-Math.PI/2);
      for(const y of shy)SB(W,rbox(cw,.025,r1-r0,.004),cW(),M(0,y,0));SB(DK,rbox(cw+.02,.05,r1-r0+.02,.006),cD(),M(0,topY,0));SB(DK,rbox(cw,topY,.015,.004),'#35241a',M(0,topY/2,-(r1-r0)/2+.008));
      for(const y of shy){if(y==shy[0]&&s%3==1){SB(P,lathe([[0,0],[.05,0],[.06,.05],[.05,.13],[.035,.15],[.04,.16],[0,.16]],14),pick(['#a65a3a','#5e7f8a']),M(0,y+.0125,.02));continue}
-       let x=-cw/2+.03;while(x<cw/2-.03){const t=rand(.025,.048),h=rand(.15,.3),lean=rng()<.1?rand(.12,.28):0;if(rng()<.07){x+=rand(.04,.07);continue}if(x+t>cw/2-.02)break;BKS.push(SB.m(M(x+t/2,y+.0125+h/2,0,0,0,lean,t,h,rand(.15,.18))));x+=t+.004}}
+       let x=-cw/2+.03;while(x<cw/2-.03){const t=rand(.025,.048),h=rand(.15,.3),lean=rng()<.1?rand(.12,.28):0;if(rng()<.07){x+=rand(.04,.07);continue}if(x+t>cw/2-.02)break;BKS_T.push(SB.m(M(x+t/2,y+.0125+h/2,0,0,0,lean,t,h,rand(.15,.18))));x+=t+.004}}
      circ(TX+Math.cos(am)*rm,TZ+Math.sin(am)*rm,.14,'bookcase')}
    for(let k=0;k<3;k++){const a=a0+(k*2+1)*dA;P.add(new THREE.OctahedronGeometry(.03,0),pick(['#b48cff','#8fe3d0']),M(TX+Math.cos(a)*.88,F+topY+.055,TZ+Math.sin(a)*.88,0,a,0,1,1.6,1))}
    // brooms in a rack and herbs on a peg rail beyond the east window
@@ -1502,7 +1533,16 @@ function buildInterior(g){
     for(const dx of[-.12,.12]){BR(W,new THREE.CylinderGeometry(.013,.016,1.0,8),'#7a5a3a',M(dx,.78,-.04,-.05,0,0));BR(P,new THREE.ConeGeometry(.1,.3,12),'#c29a58',M(dx,.15,-.01));BR(IR,new THREE.TorusGeometry(.03,.006,5,12),'#2a2522',M(dx,.3,-.01,Math.PI/2,0,0))}
     BR(DK,rbox(.46,.04,.04,.006),cD(),M(0,1.88,-.08));for(let k=0;k<4;k++){const x=-.17+k*.113,c=pick(['#6f7d45','#8a7a9a','#7a6a3a','#5d7a52']);BR(DK,new THREE.CylinderGeometry(.008,.008,.06,6),cD(),M(x,1.88,-.04,Math.PI/2,0,0));BR(P,new THREE.ConeGeometry(.04,.18,7),c,M(x,1.76,-.03,Math.PI,0,0));BR(P,new THREE.CylinderGeometry(.01,.01,.03,6),'#c8b89a',M(x,1.86,-.03))}
     const p=BR.m().elements;circ(p[12],p[14],.16,'brooms')}
-   P.add(lathe([[0,0],[.05,0],[.06,.08],[.065,.09],[0,.09]],14),'#a65a3a',M(TX+1.04,1.0,TZ));for(let k=0;k<6;k++){const a=k/6*6.283;P.add(new THREE.SphereGeometry(1,8,6),'#4f7a3a',M(TX+1.04+Math.cos(a)*.035,1.12,TZ+Math.sin(a)*.035,0,-a,.6,.045,.012,.02))}}
+    P.add(lathe([[0,0],[.05,0],[.06,.08],[.065,.09],[0,.09]],14),'#a65a3a',M(TX+1.04,1.0,TZ));for(let k=0;k<6;k++){const a=k/6*6.283;P.add(new THREE.SphereGeometry(1,8,6),'#4f7a3a',M(TX+1.04+Math.cos(a)*.035,1.12,TZ+Math.sin(a)*.035,0,-a,.6,.045,.012,.02))}
+    setBand(BAND);}
+
+
+  // ---- tiers 0-3: the unfinished tower room is still a storeroom
+   {setBand(STORE);const[TX,TZ]=HOUSE.tower;
+    for(const a of[-2.4,-2.0,-1.65]){const x=TX+Math.cos(a)*.92,z=TZ+Math.sin(a)*.92;W.add(rbox(.32,.3,.32,.012),'#8a6a40',M(x,F+.15,z,0,-a,0));circ(x,z,.18,'crate')}
+    for(const a of[0,.4,.8]){const x=TX+Math.cos(a)*.92,z=TZ+Math.sin(a)*.92;P.add(SPH,'#b8a27a',M(x,F+.1,z,0,0,0,.16,.1,.13));circ(x,z,.15,'sack')}
+    P.add(new THREE.TorusGeometry(.13,.016,8,22),'#c8b07a',M(TX+.72,F+.03,TZ-.7,-Math.PI/2,0,0));
+    setBand(BAND);}
 
   // ---- the bed under the west window: turned posts, a headboard with a brass moon, a ticking mattress; quilt, pillows and knit blanket come from Blender
   {const zc=1.0;for(const z of[.64,1.36]){DK.add(lathe([[0,0],[.034,0],[.034,.03],[.027,.06],[.027,.6],[.034,.62],[.028,.64],[.032,.67],[0,.7]],12),cD(),M(-2.45,F,z));DK.add(lathe([[0,0],[.034,0],[.034,.03],[.027,.06],[.027,.33],[.034,.35],[.028,.37],[.032,.4],[0,.43]],12),cD(),M(-1.31,F,z))}
@@ -1510,7 +1550,12 @@ function buildInterior(g){
    DK.add(new THREE.ExtrudeGeometry(hb,{depth:.03,bevelEnabled:true,bevelThickness:.006,bevelSize:.006,bevelSegments:2,curveSegments:16}),cD(),M(-2.465,F,zc,0,Math.PI/2,0));
    MT.add(new THREE.TorusGeometry(.065,.009,8,28,4.0),BRASS,M(-2.425,F+.48,zc,0,Math.PI/2,.75));MT.add(new THREE.OctahedronGeometry(.018,0),BRASS,M(-2.428,F+.53,zc-.11,0,0,0,.4,1,1));
    for(const z of[.66,1.34])DK.add(rbox(1.1,.12,.04,.008),cD(),M(-1.88,F+.22,z));
+    setBand(BARE);
+    P.add(rbox(.54,.15,.66,.05),'#c9b27a',M(-2.15,F+.25,zc,0,.06,.05));P.add(rbox(.54,.14,.66,.05),'#c9b27a',M(-1.63,F+.24,zc,0,-.05,-.04));P.add(rbox(.34,.05,.5,.02),'#7d7a72',M(-1.68,F+.35,zc+.12,0,-.12,.06));
+    setBand(HOME);
    const mat=new THREE.Mesh(rbox(1.1,.15,.68,.04),new THREE.MeshStandardMaterial({map:T.tick,roughness:.95}));mat.position.set(-1.89,F+.245,zc);mat.castShadow=mat.receiveShadow=true;g.add(mat);
+    setBand(BAND);
+
    rect(-2.48,-1.27,.6,1.4,'bed')}
   {const nx=-2.31,nz=.42;for(const[a,b]of[[-.11,-.11],[.11,-.11],[-.11,.11],[.11,.11]])DK.add(rbox(.03,.08,.03,.005),cD(),M(nx+a,F+.04,nz+b));DK.add(rbox(.26,.3,.26,.01),cD(),M(nx,F+.23,nz));W.add(rbox(.3,.035,.3,.008),cW(),M(nx,F+.4,nz));
    W.add(rbox(.015,.1,.21,.005),cW(),M(nx+.135,F+.31,nz));MT.add(SPH,BRASS,M(nx+.146,F+.31,nz,0,0,0,.011));
@@ -1524,7 +1569,8 @@ function buildInterior(g){
    HT(new THREE.CylinderGeometry(.2,.2,.012,28),'#2b2438',M());HT(new THREE.ConeGeometry(.13,.34,24),'#2b2438',M(0,.17,0));HT(new THREE.CylinderGeometry(.122,.13,.035,24),'#6b3f5a',M(0,.02,0));HT(new THREE.ConeGeometry(.04,.1,10),'#2b2438',M(.03,.36,0,0,0,-.5));
    P.add(rbox(.08,.48,.014,.006),'#9b3f33',M(-2.21,F+1.18,1.705,0,0,.04));P.add(rbox(.08,.4,.014,.006),'#9b3f33',M(-2.24,F+1.2,1.72,0,0,-.05));
    circ(x,z,.15,'coattree')}
-  {const m=new THREE.Mesh(new THREE.PlaneGeometry(.62,.46),new THREE.MeshStandardMaterial({map:T.sheep,transparent:true,alphaTest:.4,roughness:1}));m.rotation.set(-Math.PI/2,0,.2);m.position.set(-1.0,F+.006,1.08);m.receiveShadow=true;g.add(m)}
+  {setBand(HOME);const m=new THREE.Mesh(new THREE.PlaneGeometry(.62,.46),new THREE.MeshStandardMaterial({map:T.sheep,transparent:true,alphaTest:.4,roughness:1}));m.rotation.set(-Math.PI/2,0,.2);m.position.set(-1.0,F+.006,1.08);m.receiveShadow=true;g.add(m);setBand(BAND)}
+
   {const x=-1.78,z=1.6;DK.add(rbox(.62,.3,.3,.015),cD(),M(x,F+.17,z));W.add(rbox(.64,.07,.32,.015),cW(),M(x,F+.355,z));for(const dx of[-.2,.2]){IR.add(BX(.035,.32,.006),'#1e1c1b',M(x+dx,F+.19,z-.152));IR.add(BX(.035,.006,.33),'#1e1c1b',M(x+dx,F+.392,z))}
    MT.add(rbox(.06,.07,.012,.004),BRASS,M(x,F+.3,z-.158));P.add(rbox(.4,.06,.24,.02),'#4f6a4a',M(x-.06,F+.42,z));P.add(SPH,'#b5783a',M(x+.18,F+.43,z-.03,0,0,0,.04));
    rect(-2.1,-1.46,1.44,1.785,'trunk')}
@@ -1533,7 +1579,13 @@ function buildInterior(g){
   {const tx=-.55,tz=.45,ty=F+.455;W.add(rbox(1.4,.05,.75,.012),jitter('#8a5e38',.04),M(tx,F+.43,tz));
    for(const[a,b]of[[-.62,-.3],[.62,-.3],[-.62,.3],[.62,.3]])DK.add(lathe([[0,0],[.028,0],[.032,.05],[.022,.1],[.034,.2],[.022,.3],[.03,.36],[.03,.405],[0,.405]],12),cD(),M(tx+a,F,tz+b));
    for(const sd of[-1,1]){DK.add(rbox(1.2,.07,.025,.006),cD(),M(tx,F+.37,tz+sd*.3));DK.add(rbox(.025,.07,.56,.006),cD(),M(tx+sd*.62,F+.37,tz))}
-   chair(tx,-.24,0);chair(-1.45,.42,Math.PI/2);
+    chair(tx,-.24,0);
+    setBand(BARE);
+    P.add(new THREE.CylinderGeometry(.075,.065,.01,14),'#9a9a95',M(tx+.28,ty+.005,tz+.02));
+    P.add(lathe([[0,0],[.035,0],[.042,.045],[.04,.052],[.032,.045],[.028,.008],[0,.008]],14),'#8f8a82',M(tx-.2,ty+.005,tz-.12));
+    setBand(HOME);
+    chair(-1.45,.42,Math.PI/2);
+
    {const x=tx+.32,z=tz+.06;P.add(lathe([[0,0],[.055,0],[.08,.03],[.085,.065],[.07,.1],[.035,.115],[0,.118]],20),'#3d6a8f',M(x,ty+.004,z));P.add(lathe([[0,0],[.03,0],[.03,.012],[.012,.03],[0,.035]],12),'#3d6a8f',M(x,ty+.12,z));
     P.add(new THREE.CylinderGeometry(.007,.013,.1,8),'#3d6a8f',M(x+.1,ty+.08,z,0,0,-.85));P.add(new THREE.TorusGeometry(.035,.008,6,14,Math.PI*1.2),'#3d6a8f',M(x-.085,ty+.065,z,0,0,1.95))}
    cup(tx+.15,ty,tz-.24,'#e8e0cc');cup(tx-.55,ty,tz+.02,'#e8e0cc');
@@ -1543,6 +1595,8 @@ function buildInterior(g){
    P.add(lathe([[0,0],[.035,0],[.045,.06],[.025,.12],[.03,.14]],14),'#a65a3a',M(tx-.42,ty+.004,tz-.08));for(let k=0;k<7;k++)P.add(new THREE.CylinderGeometry(.0025,.0025,.2,3),'#7a8a5a',M(tx-.42+rand(-.02,.02),ty+.24,tz-.08+rand(-.02,.02),rand(-.3,.3),0,rand(-.3,.3)));for(let k=0;k<9;k++)P.add(SPH,'#8a6ab0',M(tx-.42+rand(-.06,.06),ty+.32+rand(.04),tz-.08+rand(-.06,.06),0,0,0,.012,.03,.012));
    P.add(lathe([[0,0],[.03,0],[.035,.05],[.025,.06],[.028,.07],[0,.07]],12),'#d9a441',M(tx+.5,ty+.004,tz-.15));W.add(new THREE.CylinderGeometry(.004,.004,.1,5),'#8a6a40',M(tx+.5,ty+.08,tz-.15,0,0,.3));
    rug(2.1,1.35,tx,tz,T.rug);
+    setBand(BAND);
+
    const lx=-.65,lz=tz;IR.add(BX(.004,.24,.004),'#2a2522',M(lx,1.935,lz));IR.add(new THREE.TorusGeometry(.012,.003,5,10),'#2a2522',M(lx,1.81,lz));IR.add(new THREE.ConeGeometry(.075,.06,4),'#1e1c1b',M(lx,1.78,lz,0,Math.PI/4,0));
    for(const[a,b]of[[-.045,-.045],[.045,-.045],[-.045,.045],[.045,.045]])IR.add(BX(.006,.15,.006),'#1e1c1b',M(lx+a,1.68,lz+b));IR.add(BX(.1,.012,.1),'#1e1c1b',M(lx,1.6,lz));
    const lan=new THREE.Mesh(BX(.08,.13,.08),new THREE.MeshStandardMaterial({color:'#3a2c1c',emissive:'#ffb15a',emissiveIntensity:0,transparent:true,opacity:.8}));lan.position.set(lx,1.68,lz);g.add(lan);anim.lantern=lan;flame(lx,1.67,lz,.07);
@@ -1552,23 +1606,27 @@ function buildInterior(g){
   {const dx=1.56,dz=1.57,ty=F+.52;W.add(rbox(.88,.04,.4,.01),jitter('#8a5e38',.04),M(dx,F+.5,dz));
    DK.add(rbox(.3,.46,.38,.01),cD(),M(dx+.27,F+.24,dz));for(let k=0;k<3;k++){W.add(rbox(.26,.12,.015,.005),cW(),M(dx+.27,F+.39-k*.14,dz-.193));MT.add(SPH,BRASS,M(dx+.27,F+.39-k*.14,dz-.205,0,0,0,.011))}
    for(const b of[-.17,.17])DK.add(rbox(.045,.48,.045,.008),cD(),M(dx-.41,F+.24,dz+b));DK.add(rbox(.5,.22,.02,.005),cD(),M(dx-.14,F+.37,dz+.18));
+    setBand(WITCH);
+
    P.add(lathe([[0,0],[.03,0],[.032,.03],[.015,.045],[.015,.055],[0,.055]],14),'#1c2026',M(dx-.3,ty,dz+.1));P.add(new THREE.PlaneGeometry(.035,.2),'#f2efe6',M(dx-.29,ty+.1,dz+.1,0,.5,-.25));
    for(let k=0;k<3;k++)P.add(BX(.15,.002,.2),'#efe2c4',M(dx+.05+k*.02,ty+.002+k*.002,dz+.08,0,rand(-.3,.3),0));P.add(BX(.14,.003,.09),'#e6d6b0',M(dx+.1,ty+.009,dz+.06,0,.4,0));P.add(new THREE.CylinderGeometry(.013,.013,.004,12),'#a8262a',M(dx+.1,ty+.012,dz+.06));
    const jr=new THREE.Mesh(new THREE.PlaneGeometry(.3,.2),new THREE.MeshStandardMaterial({map:T.spell,roughness:.9}));jr.rotation.set(-Math.PI/2,0,.08);jr.position.set(dx-.06,ty+.006,dz-.08);g.add(jr);P.add(rbox(.31,.008,.21,.003),'#5a3a2a',M(dx-.06,ty+.002,dz-.08,0,.08,0));
    MT.add(new THREE.TorusGeometry(.035,.005,6,18),BRASS,M(dx+.06,ty+.012,dz-.1,Math.PI/2,0,0));DK.add(new THREE.CylinderGeometry(.008,.008,.08,6),cD(),M(dx+.11,ty+.012,dz-.14,0,0,Math.PI/2));
    for(let k=0;k<3;k++)P.add(rbox(.2,.04,.14,.006),pick(bookCols),M(dx+.3,ty+.02+k*.042,dz+.06,0,rand(-.15,.15),0));
    {const ax=dx-.36,az=dz-.06;MT.add(lathe([[0,0],[.045,0],[.04,.015],[.01,.03],[.008,.09],[0,.09]],12),BRASS,M(ax,ty,az));for(const[rx,rz]of[[0,0],[Math.PI/2,0],[1.1,.5]])MT.add(new THREE.TorusGeometry(.055,.003,5,28),BRASS,M(ax,ty+.15,az,rx,0,rz));P.add(new THREE.SphereGeometry(.018,12,8),'#5e7f8a',M(ax,ty+.15,az))}
-   candle(dx-.31,ty,dz-.12,.1);chair(dx,1.06,0);
+    candle(dx-.31,ty,dz-.12,.1);setBand(BAND);chair(dx,1.06,0);
+
    rect(1.12,2.0,1.37,1.785,'desk');rect(1.38,1.74,.89,1.23,'deskchair')}
   // a tall bookshelf in the corner by the desk
-  {const sx=2.31,z0=1.3,z1=1.76,zc=(z0+z1)/2,ln=z1-z0,shy=[.06,.4,.74,1.08,1.42];DK.add(rbox(.28,1.72,.03,.006),cD(),M(sx,F+.86,z0+.015));DK.add(rbox(.28,1.72,.03,.006),cD(),M(sx,F+.86,z1-.015));DK.add(rbox(.3,.05,ln+.04,.008),cD(),M(sx,F+1.72,zc));DK.add(rbox(.015,1.7,ln,.004),'#35241a',M(sx+.135,F+.86,zc));
+  {setBand(WITCH);const sx=2.31,z0=1.3,z1=1.76,zc=(z0+z1)/2,ln=z1-z0,shy=[.06,.4,.74,1.08,1.42];DK.add(rbox(.28,1.72,.03,.006),cD(),M(sx,F+.86,z0+.015));DK.add(rbox(.28,1.72,.03,.006),cD(),M(sx,F+.86,z1-.015));DK.add(rbox(.3,.05,ln+.04,.008),cD(),M(sx,F+1.72,zc));DK.add(rbox(.015,1.7,ln,.004),'#35241a',M(sx+.135,F+.86,zc));
    for(const y of shy)W.add(rbox(.27,.025,ln-.06,.005),cW(),M(sx,F+y,zc));
-   for(const y of shy){let z=z0+.04;while(z<z1-.05){const t=rand(.025,.05),h=rand(.15,.27),lean=rng()<.1?rand(.12,.3):0;if(rng()<.08){z+=rand(.05,.1);continue}if(z+t>z1-.04)break;BKS.push(M(sx-.02,F+y+.0125+h/2,z+t/2,lean,0,0,rand(.16,.2),h,t));z+=t+.004}}
+   for(const y of shy){let z=z0+.04;while(z<z1-.05){const t=rand(.025,.05),h=rand(.15,.27),lean=rng()<.1?rand(.12,.3):0;if(rng()<.08){z+=rand(.05,.1);continue}if(z+t>z1-.04)break;BKS_W.push(M(sx-.02,F+y+.0125+h/2,z+t/2,lean,0,0,rand(.16,.2),h,t));z+=t+.004}}
    P.add(lathe([[0,0],[.05,0],[.06,.08],[.065,.09],[0,.09]],12),'#b8643a',M(sx,F+1.745,z0+.12));for(let k=0;k<8;k++){const a=k/8*6.283;P.add(new THREE.ConeGeometry(.02,.22,4),'#4f7433',M(sx+Math.cos(a)*.03,F+1.92,z0+.12+Math.sin(a)*.03,Math.sin(a)*.5,0,-Math.cos(a)*.5))}
-   candle(sx,F+1.745,z1-.12,.08);rect(2.16,2.485,1.3,1.785,'shelf')}
+    candle(sx,F+1.745,z1-.12,.08);setBand(BAND);rect(2.16,2.485,1.3,1.785,'shelf')}
 
   // ---- reading nook: the Blender armchair faces the room; a pedestal table with a crystal ball, a knitting basket, a round rug, a hanging ivy
-  {rug(.62,0,1.85,.1,T.round,true);
+  {setBand(TOWER);rug(.62,0,1.85,.1,T.round,true);
+
    const tx=2.06,tz=.72;DK.add(lathe([[0,0],[.13,0],[.13,.02],[.05,.04],[.035,.1],[.03,.45],[.045,.5],[.04,.53],[0,.53]],14),cD(),M(tx,F,tz));W.add(new THREE.CylinderGeometry(.2,.2,.03,24),cW(),M(tx,F+.545,tz));
    MT.add(lathe([[0,0],[.055,0],[.05,.015],[.03,.04],[.04,.065],[0,.065]],14),BRASS,M(tx,F+.56,tz-.05));
    const orb=new THREE.Mesh(new THREE.SphereGeometry(.07,24,16),new THREE.ShaderMaterial({uniforms:{uT:U.time},transparent:true,vertexShader:'varying vec3 vP,vN,vV;void main(){vP=position;vN=normalize(normalMatrix*normal);vec4 mv=modelViewMatrix*vec4(position,1.);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}',
@@ -1576,7 +1634,8 @@ function buildInterior(g){
    cup(tx+.09,F+.56,tz+.1,'#c4704a');P.add(rbox(.13,.03,.18,.006),'#3a3550',M(tx-.08,F+.575,tz+.1,0,.6,0));
    const kx=1.82,kz=-.5;W.add(lathe([[0,0],[.12,0],[.14,.13],[.15,.14],[.13,.14],[.11,.02],[0,.02]],18),'#8a6a40',M(kx,F,kz));for(const[a,b,c]of[[0,0,'#b5783a'],[.06,.05,'#6b8f4e'],[-.05,.04,'#7a4b6e']])P.add(new THREE.SphereGeometry(.05,12,10),c,M(kx+a,F+.12,kz+b));for(const sd of[-1,1])W.add(new THREE.CylinderGeometry(.004,.004,.3,5),'#c49a66',M(kx+sd*.02,F+.22,kz,.3,0,sd*.3));
    const ix=1.85,iz=.25;IR.add(BX(.004,.3,.004),'#2a2522',M(ix,1.905,iz));P.add(lathe([[0,0],[.07,0],[.09,.09],[.095,.1],[0,.1]],14),'#b8643a',M(ix,1.66,iz));for(let k=0;k<5;k++){const a=k/5*6.283;for(let j=0;j<5;j++)P.add(SPH,j%2?'#4f7433':'#5d8a3c',M(ix+Math.cos(a)*(.08+j*.012),1.75-j*.07,iz+Math.sin(a)*(.08+j*.012),0,0,0,.024,.016,.024))}
-   rect(1.66,2.44,-.32,.48,'armchair');circ(tx,tz,.2,'sidetable');circ(kx,kz,.16,'basket')}
+    setBand(BAND);rect(1.66,2.44,-.32,.48,'armchair');circ(tx,tz,.2,'sidetable');circ(kx,kz,.16,'basket')}
+
 
   // ---- by the door: coat pegs with a cloak and a basket, the house broom; a clock; a dried wreath; curtain rods
   {const wz=1.8;DK.add(rbox(.44,.06,.03,.006),cD(),M(-.79,1.4,wz));for(const x of[-.95,-.79,-.63])DK.add(new THREE.CylinderGeometry(.012,.014,.08,8),cD(),M(x,1.42,wz-.05,-Math.PI/2+.3,0,0));
@@ -1585,25 +1644,55 @@ function buildInterior(g){
    {const b=new THREE.Group();b.position.set(-.6,F,1.66);g.add(b);anim.hbroom=b;anim.hbroomHome=b.position.clone();const sm=(c,r=.8)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
     const hd=new THREE.Mesh(new THREE.CylinderGeometry(.013,.016,1.15,8),sm('#7a5a3a'));hd.position.set(0,.62,0);hd.rotation.x=.12;const br=new THREE.Mesh(new THREE.ConeGeometry(.12,.32,12),sm('#c29a58',.95));br.position.set(0,.16,-.02);br.rotation.x=.12;const bd=new THREE.Mesh(new THREE.TorusGeometry(.04,.006,5,12),sm('#2a2522',.5));bd.position.set(0,.32,-.015);bd.rotation.x=Math.PI/2+.12;for(const m of[hd,br,bd]){m.castShadow=true;b.add(m)}}
    circ(-.6,1.66,.13,'broom');
+   setBand(WITCH);
    W.add(new THREE.CylinderGeometry(.11,.11,.035,28),'#6b4a30',M(.79,1.55,1.79,Math.PI/2,0,0));P.add(new THREE.CircleGeometry(.092,28),'#efe2c4',M(.79,1.55,1.771,0,Math.PI,0));
    for(let k=0;k<12;k++){const a=k/12*6.283;P.add(BX(.004,.012,.002),'#3a2a1a',M(.79+Math.cos(a)*.08,1.55+Math.sin(a)*.08,1.769,0,0,a+Math.PI/2))}
    IR.add(BX(.006,.06,.003),'#1e1c1b',M(.79+.012,1.575,1.767,0,0,-.45));IR.add(BX(.005,.08,.003),'#1e1c1b',M(.79-.02,1.58,1.766,0,0,.6));W.add(new THREE.CylinderGeometry(.004,.004,.2,4),'#c09a52',M(.79,1.36,1.775));MT.add(new THREE.CylinderGeometry(.03,.03,.006,14),BRASS,M(.79,1.26,1.775,Math.PI/2,0,0));
    P.add(new THREE.TorusGeometry(.14,.035,8,26),'#5d7a52',M(0,2.03,1.775));for(let k=0;k<14;k++){const a=k/14*6.283;P.add(SPH,pick(['#c4704a','#d9a441','#8a7a9a','#efe2c4']),M(Math.cos(a)*.14,2.03+Math.sin(a)*.14,1.74,0,0,0,.022))}for(const sd of[-1,1])P.add(rbox(.06,.035,.012,.005),'#9b3f33',M(sd*.035,1.88,1.74,0,0,sd*.5));
+   setBand(BAND);
+   setBand(HOME);
    for(const cx of[-1.55,1.55]){IR.add(new THREE.CylinderGeometry(.009,.009,1.16,8),'#2a2522',M(cx,1.885,1.72,0,0,Math.PI/2));for(const sd of[-1,1]){MT.add(SPH,BRASS,M(cx+sd*.59,1.885,1.72,0,0,0,.018));IR.add(BX(.012,.012,.09),'#2a2522',M(cx+sd*.5,1.885,1.765))}}
    IR.add(new THREE.CylinderGeometry(.009,.009,1.18,8),'#2a2522',M(-2.43,1.855,1.1,Math.PI/2,0,0));for(const sd of[-1,1]){MT.add(SPH,BRASS,M(-2.43,1.855,1.1+sd*.6,0,0,0,.018));IR.add(BX(.08,.012,.012),'#2a2522',M(-2.47,1.855,1.1+sd*.5))}}
+   setBand(BAND);
 
   // ---- herbs drying on the tie beams
-  {const bundles=[];for(const x of[-1.9,-.65,.6])for(let z=-1.5;z<=1.6;z+=.34){if(x==-.65&&Math.abs(z-.45)<.25)continue;if(x==.6&&z<-1.3)continue;bundles.push([x+rand(-.03,.03),z+rand(-.04,.04)])}
+  {setBand(WITCH);const bundles=[];for(const x of[-1.9,-.65,.6])for(let z=-1.5;z<=1.6;z+=.34){if(x==-.65&&Math.abs(z-.45)<.25)continue;if(x==.6&&z<-1.3)continue;bundles.push([x+rand(-.03,.03),z+rand(-.04,.04)])}
    for(let z=.6;z<=1.7;z+=.36)bundles.push([1.85+rand(-.03,.03),z]);
    for(const[x,z]of bundles){const L=rand(.05,.1),c=pick(['#6f7d45','#8a7a9a','#7a6a3a','#5d7a52','#9a8a4a','#a07a8a']);IR.add(BX(.003,L,.003),'#5a4a30',M(x,2.055-L/2,z));P.add(new THREE.ConeGeometry(.045,.2,7),c,M(x,2.055-L-.1,z,Math.PI,rand(3),0));P.add(new THREE.CylinderGeometry(.011,.011,.035,6),'#c8b89a',M(x,2.055-L-.005,z));
      for(let k=0;k<4;k++)P.add(SPH,c,M(x+rand(-.03,.03),2.055-L-.17-rand(.04),z+rand(-.03,.03),0,0,0,.018,.03,.018))}}
 
-  // every book in the house is one instanced mesh
-  {const bm=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({map:T.book,roughness:.8}),BKS.length);BKS.forEach((m,i)=>{bm.setMatrixAt(i,m);bm.setColorAt(i,col(pick(bookCols)).multiplyScalar(rand(.75,1.15)))});bm.castShadow=bm.receiveShadow=true;g.add(bm)}
+  // ---- tier 4+: a seat and comforts for a guest
+   {setBand(GUEST);
+    P.add(BX(.74,.006,.48),'#8a3f33',M(-1.0,F+.006,1.52));for(let k=0;k<5;k++)P.add(BX(.045,.007,.48),'#e8dcc0',M(-1.3+k*.15,F+.009,1.52));
+    for(let k=0;k<5;k++)BKS_G.push(M(2.42,F+.025+k*.045,1.12,0,rand(-.2,.2),0,.22,.042,.16));
+    for(let k=0;k<5;k++)BKS_G.push(M(2.45,1.07+k*.04,.8,0,rand(-.2,.2),0,.2,.04,.15));
+    circ(2.42,1.12,.13,'guestbooks');
+    P.add(lathe([[0,0],[.1,0],[.12,.16],[.13,.18],[.11,.18],[.1,.02],[0,.02]],14),'#b8643a',M(1.0,F,1.68));
+    for(let k=0;k<9;k++){const a=k/9*6.283;P.add(SPH,'#4f7433',M(1.0+Math.cos(a)*.08,F+.24+rand(-.05,.06),1.68+Math.sin(a)*.08,0,-a,.5,.05,.012,.03))}
+    circ(1.0,1.68,.14,'fern');
+    IR.add(BX(.004,.3,.004),'#2a2522',M(1.35,1.92,-.4));P.add(lathe([[0,0],[.07,0],[.09,.09],[.095,.1],[0,.1]],14),'#b8643a',M(1.35,1.7,-.4));
+    for(let k=0;k<6;k++){const a=k/6*6.283;P.add(SPH,'#5d8a3c',M(1.35+Math.cos(a)*.07,1.63-rand(0,.08),-.4+Math.sin(a)*.07,0,0,0,.03,.015,.02))}
+    circ(2.15,.92,.3,'guestseat');
+    setBand(BAND);}
+
+  // one instanced mesh per non-empty book band, sharing one geometry and material
+   {const bg=new THREE.BoxGeometry(1,1,1),bm=new THREE.MeshStandardMaterial({map:T.book,roughness:.8});
+    for(const[k,list]of[['always',BKS],['witchy',BKS_W],['tower',BKS_T],['guest',BKS_G]])if(list.length){setBand(IB[k]);const im=new THREE.InstancedMesh(bg,bm,list.length);list.forEach((m,i)=>{im.setMatrixAt(i,m);im.setColorAt(i,col(pick(bookCols)).multiplyScalar(rand(.75,1.15)))});im.castShadow=im.receiveShadow=true;g.add(im)}
+    setBand(BAND);}
+
   // the hearth and the cauldron light the room around them
+
   const wpos=(x,y,z)=>{const q=hl(x,z);return new V3(q[0],H.y+y*HS,q[1])};
   anim.hearthL=new THREE.PointLight('#ff9a4a',0,5,2);anim.hearthL.position.copy(wpos(-2.0,.62,-.5));anim.brewL=new THREE.PointLight('#7dffb0',0,4.5,2);anim.brewL.position.copy(wpos(HOUSE.tower[0],1.2,HOUSE.tower[1]));scene.add(anim.hearthL,anim.brewL);
-  for(const B of[W,DK,ST,P,IR,MT,PS])B.build(g);
+  // one mesh per interior material: band geometries are concatenated in this fixed order and revealed by draw range,
+  // so the tiers visible at t=0..5 form one contiguous run (bare..always, dusty..homely, storeroom..witchy, always..tower, always..guest)
+  const IORDER=['bare','dusty','storeroom','always','homely','witchy','tower','guest'],IKEYS=['W','DK','ST','PS','P','IR','MT'];
+  const IM={bands:IORDER.map(k=>({k,from:IB[k].range[0],to:IB[k].range[1]})),meshes:[]};
+  for(let t=0;t<6;t++){const v=IM.bands.map((b,i)=>t>=b.from&&t<b.to?i:-1).filter(i=>i>=0);for(let j=1;j<v.length;j++)if(v[j]!==v[j-1]+1)console.warn('interior bands not contiguous at tier',t,v)}
+  for(const key of IKEYS){const parts=[],ranges=[];let start=0;
+    for(const bd of IM.bands){const arr=IB[bd.k][key].g;let n=0;for(const geo of arr){parts.push(geo);n+=geo.attributes.position.count}ranges.push({start,count:n});start+=n}
+    if(!parts.length)continue;const mesh=new THREE.Mesh(mergeGeometries(parts),IB['bare'][key].mat);mesh.castShadow=mesh.receiveShadow=true;Inner.g.add(mesh);IM.meshes.push({mesh,ranges})}
+  anim.innerMerge=IM;
 }
 // the soft furnishings were modelled and cloth-simulated in Blender (blender/soft_furnishings.py)
 async function loadSoft(){try{window.__daoSoft=null;await loadScript('dao-soft.js');const b=atob(window.__daoSoft),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);window.__daoSoft=null;
@@ -1613,7 +1702,12 @@ async function loadSoft(){try{window.__daoSoft=null;await loadScript('dao-soft.j
     Curtain:new THREE.MeshStandardMaterial({map:T.curtain,roughness:.9,side:THREE.DoubleSide}),Cushion:new THREE.MeshStandardMaterial({map:T.plaid,roughness:.95})};
   gltf.scene.traverse(o=>{if(!o.isMesh)return;o.castShadow=o.receiveShadow=true;const set=m=>mats[m.name]||m;o.material=Array.isArray(o.material)?o.material.map(set):set(o.material)});
   const ch=gltf.scene.getObjectByName('Armchair');if(ch){ch.position.set(1.98,.3,.08);ch.rotation.set(0,-Math.PI/2,0)}
-  anim.houseG.add(gltf.scene);anim.soft=gltf.scene;Inner.scan();anim.quiltDay=gltf.scene.getObjectByName('Quilt');anim.quiltNight=gltf.scene.getObjectByName('QuiltSleep');anim.blanket=gltf.scene.getObjectByName('Blanket');if(anim.quiltNight){anim.quiltNight.visible=!!anim.tucked;anim.quiltDay.visible=anim.blanket.visible=!anim.tucked}}catch(e){console.warn('soft furnishings unavailable',e)}}
+  anim.houseG.add(gltf.scene);anim.soft=gltf.scene;Inner.scan();
+  const IB=anim.innerBands,qd=gltf.scene.getObjectByName('Quilt'),qn=gltf.scene.getObjectByName('QuiltSleep'),bl=gltf.scene.getObjectByName('Blanket');
+  for(const n of['Quilt','QuiltSleep','Blanket','Pillow1','Pillow2','ChairCushion','CatCushion','Runner','Curtains']){const o=gltf.scene.getObjectByName(n);if(o)IB.homely.grp.attach(o)}
+  if(ch){const gc=ch.clone();gc.position.set(2.15,.3,.92);gc.rotation.set(0,-Math.PI/2,0);IB.guest.grp.add(gc)}
+  anim.quiltDay=qd;anim.quiltNight=qn;anim.blanket=bl;if(anim.quiltNight){anim.quiltNight.visible=!!anim.tucked;anim.quiltDay.visible=anim.blanket.visible=!anim.tucked}
+  if(anim.houseApplied)GrowArt.apply('house')}catch(e){console.warn('soft furnishings unavailable',e)}}
 
 const furn={pumpkins:[]};
 function buildYard(){
@@ -2507,9 +2601,12 @@ const GrowArt={bands:{},hooks:{},
     return bad}};
 /** keep the shared world points and the movable parts in step with the shown tier */
 GrowArt.hooks.house=t=>{
+  anim.houseApplied=true;
   if(anim.chimneyTop&&anim.chimneyLow)anim.chimneyTop.copy(t>=2?anim.chimneyHigh:anim.chimneyLow);
   if(anim.signG){anim.signG.visible=t>0;anim.signG.position.set(1.05,t===1?1.25:1.36,t===1?2.55:HOUSE.porch-.06)}
-  if(anim.doorPane)anim.doorPane.visible=t<5};
+  if(anim.doorPane)anim.doorPane.visible=t<5;
+  const IM=anim.innerMerge;if(IM){const v=IM.bands.map((b,i)=>t>=b.from&&t<b.to?i:-1).filter(i=>i>=0);
+    for(const M of IM.meshes){if(!v.length){M.mesh.geometry.setDrawRange(0,0);continue}const a=M.ranges[v[0]],b=M.ranges[v[v.length-1]];M.mesh.geometry.setDrawRange(a.start,b.start+b.count-a.start)}}};
 function makePlan(){const r=Math.random,one=a=>a[Math.floor(r()*a.length)],wd=(W.day-1)%7;let letter=r()<.3;
   const p={late:r()<.2,morning:one(W.wood>=15?['practice','gather','laundry','sweep']:['chop','chop','gather','laundry','sweep']),a:one(['read','practice','nap','study','knit','brew']),b:one(['fish','harvest','brew','gather','play']),c:'tea',fly:r()<.7,eve:one(['stars','night','scope','knit']),wd};
   if(wd==0){p.morning='sweep';p.eve='wards'}else if(wd==1){p.morning='gather';p.a='brew'}else if(wd==2){p.morning='practice';p.a='study'}else if(wd==3){p.morning='gather';p.b='fish'}else if(wd==4){p.a='bake'}else if(wd==5){p.b='fish';p.c='picnic';p.late=r()<.5;letter=false}
