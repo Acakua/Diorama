@@ -41,3 +41,19 @@ until 2026-12-17, so a free builder did it.
 - **Old save without `grow`** (legacy): it gets today's tiers and level 5. The island looks as before
   (`old-save-today-tiers.jpg`).
 - **Open finding, carried to E4:** `Mun.cant('harvest')` is empty at garden tier 0, so "Hái bí" is still offered.
+
+## E5 playtest (orchestrator, `__dao.simStart(10)` in the page after E4)
+
+| Day | Built |
+|---|---|
+| 1 | Wood store |
+| 2 | Garden, meadow, paths |
+| 4 | House |
+| 5 | Wheel |
+| 6 | Coop, yard |
+| 7 | Bridge |
+| 8 | Dock |
+| 10 | Second wood rack |
+
+Level 2 on day 1, level 3 on day 2, level 5 on day 7. Coins never stall. Levels come fast; money is what paces the
+builds.

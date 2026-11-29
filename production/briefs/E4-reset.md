@@ -47,6 +47,18 @@ the banner text when the cloud doc is a fresh reset (`day 1` and every tier 0, o
 
 "Giữ bản này" keeps V8's behaviour: it uploads this machine's save.
 
+## Carry-over from E3 (small, do it too)
+1. **Harvest is not gated.** At garden tier 0, `Mun.cant('harvest')` returns '', so "Hái bí" is still offered in
+   "Nhờ Linh". It must return "Cần vườn bí." the way fish and eggs do, and it must be hidden or disabled the same way
+   in the list and on the spot card.
+2. **Wording for building from nothing.**
+   - The ledger tab "Sửa đảo" and its heading "SỬA ĐẢO" become "Xây đảo" and "XÂY ĐẢO".
+   - In "Cách chơi":
+     - "Nhờ Linh chặt củi, câu cá, nhặt trứng… rồi gửi hàng theo đơn hạc giấy để lấy xu." becomes "Nhờ Linh chặt
+       củi, pha thuốc… rồi gửi hàng theo đơn hạc giấy để lấy xu."
+     - "Dùng xu và củi dựng và sửa đảo;" becomes "Dùng xu và củi xây đảo từ một bãi đất trống;".
+   - Check the help panel (`?`) for the same old wording.
+
 ## Must not break
 - V8's cloud rules: no write while pending, read before each write, the pagehide rule.
 - On localhost (no `window.claude`), the reset is local only and says so in the confirm box: "Chỉ xoá trên máy này."

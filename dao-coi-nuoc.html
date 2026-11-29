@@ -179,6 +179,17 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--glass-on);outli
 #menu button[aria-pressed="true"]{background:#f4efe21f;color:var(--ink);border-color:var(--ink-dim);box-shadow:inset 0 -2px 0 var(--glass-on)}
 #menu button[hidden]{display:none}
 #cloudStatus{padding:6px 10px;font:400 12px/1.35 var(--ui);color:var(--ink-dim)}
+#bReset{color:var(--ink-dim);font-size:12px;padding:6px 10px;border-color:transparent;background:transparent}
+#bReset:hover{background:#f4efe21a;border-color:var(--ink-faint)}
+#resetBox{margin-top:4px;padding:8px 10px;border-top:1px solid var(--ink-faint);font:400 12px/1.45 var(--ui);color:var(--ink-dim)}
+#resetBox[hidden]{display:none}
+#resetBox p{margin:0 0 8px}
+#resetBox input{width:100%;box-sizing:border-box;padding:6px 8px;background:#0d1615;color:var(--ink);border:1px solid var(--ink-faint);border-radius:3px;font:400 13px/1.3 var(--ui)}
+#resetBox .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+#resetBox .acts button{width:auto;flex:1;font-size:12px;padding:6px 8px}
+#menu #resetGo{color:#fff2ee;border-color:#d07a68;background:#b4513f;white-space:nowrap}
+#menu #resetGo:disabled{opacity:.45;background:#6c5f5b;border-color:var(--ink-faint);color:var(--ink-dim)}
+#menu #resetGo:not(:disabled):hover{background:#c46350}
 #help{left:auto;right:0;max-width:min(300px, calc(100vw - 32px));width:max-content;padding:12px 14px}
 #help h3{font:500 13px/1.3 var(--ui);margin:0 0 8px;color:var(--ink)}
 #help ul{list-style:none;margin:0;padding:0}
@@ -263,6 +274,16 @@ body.viewMode .day{display:block}
             <button id="bView" role="menuitemcheckbox" aria-checked="false" aria-pressed="false">Chế độ ngắm</button>
             <button id="bGlide" role="menuitemcheckbox" aria-checked="true" aria-pressed="true">Tự xem chỗ vừa làm</button>
             <div id="cloudStatus" role="status" aria-live="polite">Chỉ lưu trên máy này</div>
+            <button id="bReset" role="menuitem">Chơi lại từ đầu…</button>
+            <div id="resetBox" role="dialog" aria-label="Chơi lại từ đầu" hidden>
+              <p id="resetMsg"></p>
+              <div id="reset2" hidden><input id="resetType" type="text" aria-label="CHƠI LẠI" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+              <div class="acts">
+                <button id="resetCancel" type="button">Huỷ</button>
+                <button id="resetNext" type="button">Tiếp tục</button>
+                <button id="resetGo" type="button" disabled hidden>Xoá và chơi lại</button>
+              </div>
+            </div>
             <button id="bHat" role="menuitemcheckbox" aria-checked="true" aria-pressed="true" hidden>Mũ phù thủy</button>
             <button id="bModel" role="menuitem">Nạp mô hình VRoid khác</button>
           </div>
@@ -293,8 +314,8 @@ body.viewMode .day{display:block}
   <h2>Sổ của Mun<svg class="paw" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="5.6" cy="10" rx="2.2" ry="2.8"/><ellipse cx="9.6" cy="5.6" rx="2.2" ry="2.8"/><ellipse cx="14.4" cy="5.6" rx="2.2" ry="2.8"/><ellipse cx="18.4" cy="10" rx="2.2" ry="2.8"/><path d="M12 11.2c-3.2 0-6 3.3-6 6.1 0 1.9 1.4 2.9 3.1 2.9 1.2 0 2-.6 2.9-.6s1.7.6 2.9.6c1.7 0 3.1-1 3.1-2.9 0-2.8-2.8-6.1-6-6.1z"/></svg></h2>
   <section id="lGuide" hidden aria-label="Cách chơi"><h3>Cách chơi</h3>
     <p>Linh tự sống trên đảo. Bạn là Mun: giữ sổ, nhờ việc và lo cho cô.</p>
-    <p>Nhờ Linh chặt củi, câu cá, nhặt trứng… rồi gửi hàng theo đơn hạc giấy để lấy xu.</p>
-    <p>Dùng xu và củi dựng và sửa đảo; nấu món ở bếp để bán giá cao hoặc ăn trước đêm.</p>
+    <p>Nhờ Linh chặt củi, pha thuốc… rồi gửi hàng theo đơn hạc giấy để lấy xu.</p>
+    <p>Dùng xu và củi xây đảo từ một bãi đất trống; nấu món ở bếp để bán giá cao hoặc ăn trước đêm.</p>
     <p>Đêm xuống ma sương leo lên mép đảo. Dựng tháp, nâng vòm ở mục Phòng thủ. Thua cũng không mất gì.</p>
     <p>Tắt trang cũng được: đảo vẫn chạy tối đa một ngày, Mun sẽ kể lại.</p>
     <button id="lGuideOk" class="cta">Đã hiểu</button>
@@ -304,7 +325,7 @@ body.viewMode .day{display:block}
     <button id="lTab-today" class="lTab" role="tab" data-tab="today" aria-selected="true" aria-controls="lPanel-today">Hôm nay</button>
     <button id="lTab-trade" class="lTab" role="tab" data-tab="trade" aria-selected="false" aria-controls="lPanel-trade">Buôn bán</button>
     <button id="lTab-kitchen" class="lTab" role="tab" data-tab="kitchen" aria-selected="false" aria-controls="lPanel-kitchen">Bếp</button>
-    <button id="lTab-upg" class="lTab" role="tab" data-tab="upg" aria-selected="false" aria-controls="lPanel-upg">Sửa đảo</button>
+    <button id="lTab-upg" class="lTab" role="tab" data-tab="upg" aria-selected="false" aria-controls="lPanel-upg">Xây đảo</button>
     <button id="lTab-def" class="lTab" role="tab" data-tab="def" aria-selected="false" aria-controls="lPanel-def">Phòng thủ</button>
   </div>
   <div id="lPanel-today" role="tabpanel" aria-labelledby="lTab-today">
@@ -328,7 +349,7 @@ body.viewMode .day{display:block}
     <details class="how"><summary>Cách tính</summary><p>Linh nấu lần lượt từng món trong hàng. Nguyên liệu trừ ngay khi dặn nấu; chọn bữa tối trước đêm để được thêm sức.</p></details>
   </div>
   <div id="lPanel-upg" role="tabpanel" aria-labelledby="lTab-upg" hidden>
-    <h3>Sửa đảo</h3><div id="lGrowLv" class="gLv"></div><div class="gBar"><i id="lGrowBar"></i></div><p class="pNote gNext" id="lGrowNote"></p>
+    <h3>Xây đảo</h3><div id="lGrowLv" class="gLv"></div><div class="gBar"><i id="lGrowBar"></i></div><p class="pNote gNext" id="lGrowNote"></p>
     <h3>Làm được ngay</h3><ul id="lUpg"></ul>
     <details class="how"><summary>Đảo đang giúp</summary><div id="lGrowFx" class="gFx"></div></details>
     <details class="how"><summary>Album đảo</summary><div id="lGrowAlbum" class="gAlbum"></div></details>
@@ -3317,12 +3338,13 @@ function makePlan(){const r=Math.random,one=a=>a[Math.floor(r()*a.length)],wd=(W
 function rainy(){if(W.wxWant)return W.wxWant=='rain'||W.wxWant=='storm'||W.wxWant=='snow';return raining||(W.rain&&hour>W.rain[0]&&hour<W.rain[1])}
 function logJ(t){W.journal.unshift({d:W.day,h:fmt(hour),t});if(W.journal.length>60)W.journal.pop();renderJ()}
 function renderJ(){const el=$('jList');if(!el||$('journal').hidden)return;el.textContent='';let d=null;for(const e of W.journal){if(e.d!==d){d=e.d;const h=document.createElement('h3');h.textContent='Ngày '+d;el.appendChild(h)}const p=document.createElement('p'),b=document.createElement('b');b.textContent=e.h+' ';p.append(b,e.t);el.appendChild(p)}}
-function saveW(){try{localStorage.setItem('dao-world',JSON.stringify({day:W.day,hour:+hour.toFixed(2),at:Date.now(),wood:W.wood,stock:W.stock,fish:W.fish,pump:furn.pumpkins.map(q=>+q.g.toFixed(3)),journal:W.journal.slice(0,40),eggs:W.eggs||0,potions:W.potions||0,seaWant:W.seaWant??-1,wxWant:W.wxWant||null,snowman:W.snowman||0,sown:W.sown||0,pileDay:W.pileDay||0,
+function saveW(){if(Cloud.resetting)return;try{localStorage.setItem('dao-world',JSON.stringify({day:W.day,hour:+hour.toFixed(2),at:Date.now(),wood:W.wood,stock:W.stock,fish:W.fish,pump:furn.pumpkins.map(q=>+q.g.toFixed(3)),journal:W.journal.slice(0,40),eggs:W.eggs||0,potions:W.potions||0,seaWant:W.seaWant??-1,wxWant:W.wxWant||null,snowman:W.snowman||0,sown:W.sown||0,pileDay:W.pileDay||0,
   def:{tw:W.def.tw.slice(),ward:W.def.ward,charm:W.def.charm,charms:W.def.charms.slice(),cry:W.def.cry,core:W.def.core,nights:W.def.nights,lvl:W.def.lvl,calm:W.def.calm,ate:W.def.ate,ateK:W.def.ateK},
   dish:{...W.dish},dishEver:{...W.dishEver},cookQ:W.cookQ.map(q=>({k:q.k,left:+q.left.toFixed(3)})),meal:W.meal,
   coins:W.coins||0,tasks:W.tasks.map(t=>({a:t.a,done:t.done?1:0,n:t.n,d:t.d,w:t.w||''})),orders:W.orders.map(o=>({id:o.id,t:o.t,need:o.need,pay:o.pay,d:o.d})),orderN:W.orderN||0,upg:Object.keys(W.upg),guide:W.guide||0,
   sent:W.sent||0,mkt:{day:W.mkt.day,n:W.mkt.n},goals:W.goals.slice(),grow:W.grow}))}catch(e){}Cloud.mark()}
-function loadW(){try{const q=JSON.parse(localStorage.getItem('dao-world')||'null');if(!q||typeof q!='object')return;
+function loadW(){if(BOOT_RESET){try{localStorage.removeItem('dao-world')}catch(e){}return}
+  try{const raw=localStorage.getItem('dao-world')||'';if(raw===RESET_S)return;const q=JSON.parse(raw||'null');if(!q||typeof q!='object')return;
   // a save edited by hand or left by another version must never stop the page: keep only values of the right kind, inside their range
   const num=(v,d,lo,hi)=>v===null||v===''||!Number.isFinite(+v)?d:Math.min(hi,Math.max(lo,+v)),int=(v,d,lo,hi)=>Math.round(num(v,d,lo,hi));
   W.day=int(q.day,1,1,1e6);W.wood=num(q.wood,5,0,1e3);W.stock=num(q.stock,1,0,1e3);W.fish=num(q.fish,0,0,1e4);W.eggs=num(q.eggs,0,0,1e4);W.potions=num(q.potions,0,0,1e4);hour=num(q.hour,8,0,24);
@@ -3368,9 +3390,26 @@ function loadW(){try{const q=JSON.parse(localStorage.getItem('dao-world')||'null
   if(Array.isArray(q.pump))q.pump.forEach((g,i)=>{const p=furn.pumpkins[i];if(p)p.g=num(g,p.g,0,1)})}catch(e){}}
 function saveString(){try{return localStorage.getItem('dao-world')||''}catch(e){return ''}}
 function saveAt(){try{const q=JSON.parse(saveString()||'null');return q&&typeof q.at=='number'&&Number.isFinite(q.at)?q.at:NaN}catch(e){return NaN}}
+const RESET_S='{"reset":1}';
+const REMOVE_KEYS=['dao-world','dao-away','dao-last-seen','dao-ledger-day'];
+const BOOT_RESET=(()=>{let v=false;try{v=sessionStorage.getItem('dao-reset')==='1';if(v)sessionStorage.removeItem('dao-reset')}catch(e){}return v})();
+async function resetGame(){
+  if(Cloud.resetting)return false;
+  if(Cloud.ready&&Cloud.ref){const ok=await Cloud.resetWrite();if(!ok){if(typeof note=='function')note('Chưa xoá được bản lưu đám mây, hãy thử lại',5,false);return false}}
+  Cloud.resetting=true;
+  try{
+    const old=saveString();
+    if(old)localStorage.setItem('dao-world-before-reset',old);
+    for(const k of REMOVE_KEYS)localStorage.removeItem(k);
+    try{sessionStorage.removeItem('dao-cloud-adopt')}catch(e){}
+    sessionStorage.setItem('dao-reset','1');
+  }catch(e){Cloud.resetting=false;return false}
+  location.reload();
+  return true
+}
 function cloudTimeout(p,ms){return new Promise((res,rej)=>{const t=setTimeout(()=>rej({code:'timeout',message:'timeout'}),ms);p.then(v=>{clearTimeout(t);res(v)},e=>{clearTimeout(t);rej(e)})})}
 const Cloud={
-  ready:false,bound:false,writing:false,dirty:false,pending:false,waitFrom:'',showBanner:null,ref:null,timer:0,t:0,hiddenAt:0,lastWrite:0,knownAt:0,readAt:0,readClean:false,syncedS:'',msg:'Chỉ lưu trên máy này',
+  ready:false,resetting:false,bound:false,writing:false,dirty:false,pending:false,waitFrom:'',showBanner:null,ref:null,timer:0,t:0,hiddenAt:0,lastWrite:0,knownAt:0,readAt:0,readClean:false,syncedS:'',msg:'Chỉ lưu trên máy này',
   hhmm(at){const d=new Date(at),p=n=>String(n).padStart(2,'0');return p(d.getHours())+':'+p(d.getMinutes())},
   ago(at){const s=Math.max(0,Math.floor((Date.now()-at)/1000));if(s<60)return s+' giây';const m=Math.floor(s/60);if(m<60)return m+' phút';const h=Math.floor(m/60);return h<24?h+' giờ':Math.floor(h/24)+' ngày'},
   status(){return this.msg},
@@ -3390,6 +3429,31 @@ const Cloud={
     }
   },
   valid(o){return !!(o&&typeof o=='object'&&typeof o.at=='number'&&Number.isFinite(o.at)&&typeof o.s=='string'&&o.s.length>0&&o.s.length<=240000)},
+  isReset(o){
+    if(!o||typeof o!='object'||typeof o.s!='string')return false;
+    if(o.s===RESET_S)return true;
+    if(o.day!==1)return false;
+    try{const q=JSON.parse(o.s);if(!q||typeof q!='object')return false;
+      if(q.reset===1)return true;
+      if(!q.grow||typeof q.grow!='object'||!q.grow.t)return false;
+      for(const k in q.grow.t)if(q.grow.t[k])return false;
+      return true
+    }catch(e){return false}
+  },
+  async resetWrite(){
+    if(!this.ready||!this.ref)return false;
+    clearTimeout(this.t);this.writing=true;
+    try{
+      await this.call(()=>this.ref.get());
+      const at=Date.now();
+      await this.call(()=>this.ref.set({v:1,at,day:1,lv:1,s:RESET_S}));
+      this.syncedS=RESET_S;this.lastWrite=Date.now();this.knownAt=at;this.readAt=Date.now();this.readClean=true;
+      this.pending=false;this.showBanner=null;
+      const el=document.getElementById('cloudBanner');if(el)el.remove();
+      return true
+    }catch(e){this.stop(e);return false}
+    finally{this.writing=false}
+  },
   saw(o){
     this.readAt=Date.now();
     const at=o&&typeof o.at=='number'&&Number.isFinite(o.at)?o.at:NaN;
@@ -3404,7 +3468,7 @@ const Cloud={
     this.banner(o)
   },
   async flush(force){
-    if(!this.ready||this.writing||!this.dirty||this.pending)return;
+    if(!this.ready||this.writing||!this.dirty||this.pending||this.resetting)return;
     const s=saveString();
     if(!s||s.length>240000||s===this.syncedS){this.dirty=false;return}
     if(force!==true&&force!=='pagehide'){
@@ -3440,11 +3504,11 @@ const Cloud={
     let el=document.getElementById('cloudBanner');
     if(!el){el=document.createElement('div');el.id='cloudBanner';document.body.appendChild(el)}
     el.textContent='';
-    const day=typeof o.day=='number'?o.day:'?',lv=typeof o.lv=='number'?o.lv:'?';
+    const reset=this.isReset(o),day=typeof o.day=='number'?o.day:'?',lv=typeof o.lv=='number'?o.lv:'?';
     const p=document.createElement('p');
-    p.textContent='Có bản lưu mới hơn từ máy khác — ngày '+day+', cấp '+lv+', lưu '+this.ago(o.at)+' trước.';
+    p.textContent=reset?'Đảo đã được chơi lại từ đầu trên máy khác.':'Có bản lưu mới hơn từ máy khác — ngày '+day+', cấp '+lv+', lưu '+this.ago(o.at)+' trước.';
     const yes=document.createElement('button'),no=document.createElement('button');
-    yes.textContent='Dùng bản đó';no.textContent='Giữ bản này';
+    yes.textContent=reset?'Dùng đảo mới':'Dùng bản đó';no.textContent='Giữ bản này';
     yes.onclick=()=>{el.remove();this.pending=false;this.setStatus('resume');this.adopt(o,true)};
     no.onclick=()=>{el.remove();this.pending=false;this.setStatus('resume');this.syncedS='';this.lastWrite=0;this.dirty=true;this.flush()};
     el.append(p,yes,no)
@@ -3459,7 +3523,12 @@ const Cloud={
   fromDoc(o){
     if(!this.valid(o)){this.stop();return}
     this.saw(o);
+    if(BOOT_RESET){this.readClean=true;return}
     const at=o.at,la=saveAt(),hasLocal=Number.isFinite(la)&&!!saveString();
+    if(this.isReset(o)){
+      if(!hasLocal||(W.day===1&&Grow.level()<=1)){this.readClean=true;return}
+      this.banner(o);return
+    }
     if(!hasLocal||at>la+5000){
       if(!hasLocal||(W.day===1&&Grow.level()<=1)){this.adopt(o,false);return}
       this.banner(o);return
@@ -3514,6 +3583,26 @@ const Cloud={
     await this.init(db,user)
   }
 };
+(()=>{
+  const box=document.getElementById('resetBox'),b=document.getElementById('bReset'),msg=document.getElementById('resetMsg'),step2=document.getElementById('reset2'),type=document.getElementById('resetType'),cancel=document.getElementById('resetCancel'),next=document.getElementById('resetNext'),go=document.getElementById('resetGo');
+  if(!box||!b||!msg||!step2||!type||!cancel||!next||!go||typeof box.addEventListener!='function')return;
+  const first='Bắt đầu lại từ một hòn đảo trống? Mọi công trình, tiền, đồ trong kho, nhật ký và đơn hàng sẽ mất. Bản lưu đám mây cũng bị thay bằng đảo mới, nên các máy khác cũng sẽ bắt đầu lại. Không hoàn tác được.';
+  const local=' Chỉ xoá trên máy này.';
+  const close=()=>{box.hidden=true;step2.hidden=true;msg.textContent='';type.value='';go.disabled=true;go.hidden=true;next.hidden=false};
+  const open=()=>{msg.textContent=first+(!window.claude?local:'');box.hidden=false;step2.hidden=true;next.hidden=false;go.hidden=true;go.disabled=true;type.value='';cancel.focus()};
+  type.addEventListener('input',()=>{go.disabled=type.value.normalize('NFC').trim().toLowerCase().replace(/\s+/g,' ')!=='chơi lại'.normalize('NFC')});
+  type.addEventListener('keydown',e=>{if(e.key=='Enter'&&!go.disabled){e.preventDefault();go.click()}});
+  const second=()=>{msg.textContent='Gõ CHƠI LẠI để xác nhận';step2.hidden=false;next.hidden=true;go.hidden=false;go.disabled=true;type.value='';type.focus()};
+  b.addEventListener('click',e=>{e.stopPropagation();if(box.hidden)open();else close()},true);
+  box.addEventListener('click',e=>{
+    e.stopPropagation();
+    if(e.target===cancel)close();
+    else if(e.target===next)second();
+    else if(e.target===go&&!go.disabled){go.disabled=true;resetGame().then(ok=>{if(!ok){go.disabled=false;type.value=''}})}
+  },true);
+  addEventListener('pointerdown',e=>{if(!box.hidden&&!box.contains(e.target)&&e.target!==b)close()},true);
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden){e.stopPropagation();close()}},true);
+})();
 function newDay(){W.day++;const w=Grow.fx('wood.morning');if(w)W.wood=Math.min(woodMax(),W.wood+w);const p=Grow.fx('potion.morning');if(p)W.potions=(W.potions||0)+p;newDayLife2();if(Grow.has('coop'))for(const e of Crit.eggs||[])e.visible=true;makePlan();Mun.newDay();Orders.newDay();const x=W.plan;{const t=W.wx&&W.wx.t;logJ(x.late?'Hôm nay Linh dậy muộn.':t=='rain'?'Trời có vẻ sắp mưa.':t=='storm'?'Mây đen kéo về từ sớm, chắc hôm nay có giông.':t=='snow'?'Trời lạnh hẳn, có lẽ tuyết sẽ rơi.':t=='fog'?'Sáng nay sương mù phủ kín đảo.':t=='cloudy'?'Trời nhiều mây.':'Một ngày mới trên đảo.')}saveW()}
 /* ---------- Mun's ledger: the shared stores and the day's tasks ---------- */
 // Mun keeps the stores and writes down up to three tasks a day. Linh fits each one into a free slot of her day and does it her way; her meals,
@@ -3883,7 +3972,7 @@ const RECIPE={
 const ING={stock:'bí',wood:'củi',fish:'cá',eggs:'trứng',potions:'thuốc',cry:'tinh thể'};
 const INGU={stock:'quả bí',wood:'khúc củi',fish:'con cá',eggs:'quả trứng',potions:'chai thuốc',cry:'tinh thể'};
 const DISHU={soup:'bát súp bí',pie:'chiếc bánh cá',omelet:'đĩa trứng chiên',tea:'ấm trà sương'};
-const NEED_Z={eggs:'coop',fish:'dock',stock:'garden'},NEED_WHY={coop:'Cần chuồng gà.',dock:'Cần cầu tàu.',garden:'Cần vườn bí.'};
+const NEED_Z={eggs:'coop',fish:'dock',stock:'garden',harvest:'garden'},NEED_WHY={coop:'Cần chuồng gà.',dock:'Cần cầu tàu.',garden:'Cần vườn bí.'};
 function needWhy(k){if(Object.hasOwn(RECIPE,k)){for(const i in RECIPE[k].need){const why=needWhy(i);if(why)return why}return''}const z=NEED_Z[k];return z&&!Grow.has(z)?NEED_WHY[z]:''}
 const Kitchen={sig:'',
   /** Crystals are kept with the ward; every other ingredient lives in Mun's stores. */
@@ -4961,7 +5050,7 @@ window.__dao.interiorCheck=(r=.12)=>{const B=anim.blk,SEATS={tableS:['chair1'],d
   return out};
 buildTerrain(TX);buildBowl();buildDepths();buildWater();buildTrees();buildGrass();buildHouse();buildCamp();buildYard();buildZones();buildAtmos();buildPerson();buildMagic();loadW();Away.init();makePlan();Mun.bind();buildLife();buildHens();buildCreatures();buildPlaces();buildDefence();buildCreatures2();buildLife2();buildSpots();Mun.build();Orders.build();Upg.build();Def.build();Kitchen.build();Market.build();Goals.build();LedgerUI.build();Away.show();
 Cloud.boot();
-Object.assign(window.__dao,{mun:Mun,card:Card,spots:SPOTS,spotAt,TASK,SLOTS,cloud:{init:(db,u)=>Cloud.init(db,u),flush:(force)=>Cloud.flush(force),status:()=>Cloud.status()}});
+Object.assign(window.__dao,{mun:Mun,card:Card,spots:SPOTS,spotAt,TASK,SLOTS,cloud:{init:(db,u)=>Cloud.init(db,u),flush:(force)=>Cloud.flush(force),status:()=>Cloud.status(),reset:()=>resetGame()}});
 for(const u of[aoQ,prepQ]){u.material.uniforms.near.value=camera.near;u.material.uniforms.far.value=camera.far}
 Seas.build();perfInit();Inner.scan();trimCasters();window.__dao.perf.fold=foldRigid();window.__dao.perf.frozen=freezeStatic(window.__dao.perf.fold.held);buildWeather();WxUI.build();Sea.step(0);plan(schedule(hour,false),true);AG.y=groundAt(AG.x,AG.z);
 applyTime(hour,-1);refreshEnv(true);
