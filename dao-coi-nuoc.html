@@ -672,21 +672,19 @@ const hw3=(x,y,z)=>{const q=hl(x,z);return new V3(q[0],H.y+y*HS,q[1])};
 function buildPlaces(){const std=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.8,...o}),q=new THREE.Quaternion(),up=new V3(0,1,0);
   const glowT=canvasTex(64,(c,S)=>{const r=c.createRadialGradient(S/2,S/2,0,S/2,S/2,S/2);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.3,'rgba(255,255,255,.4)');r.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=r;c.fillRect(0,0,S,S)},true,false);Place.glowT=glowT;
   // ---- the windmill on the south-east meadow above the lake
-  {const x=7.1,z=7.6,y=hAt(x,z),g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=-.9;island.add(g);const ST=new Batch(stoneMat),WD=new Batch(woodMat),P=new Batch(plainMat);
+  {const x=7.1,z=7.6,y=hAt(x,z),g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=-.9;island.add(g);const body=growBand('mill',1,Infinity,g),ST=body.S,WD=body.W,P=body.P;
    for(let c=0;c<9;c++){const r=lerp(.62,.44,c/9),n=Math.round(6.283*r/.24);for(let k=0;k<n;k++){const a=(k+(c%2)*.5)/n*6.283;ST.add(rbox(6.283*r/n*.94,.27,.2,.03),jitter(pick(['#c8bca6','#b5a890','#d6cbb4']),.06),Mq(Math.cos(a)*r,.15+c*.28,Math.sin(a)*r,Math.PI/2-a))}}
    ST.add(new THREE.CylinderGeometry(.42,.6,2.5,16),'#a89a84',M(0,1.25,0));
    WD.add(new THREE.ConeGeometry(.66,.85,12),'#6b4a30',M(0,2.95,0));WD.add(new THREE.CylinderGeometry(.62,.62,.12,16),'#4d3221',M(0,2.55,0));
    WD.add(rbox(.34,.56,.06,.02),'#5a3b24',M(0,.3,.6));P.add(new THREE.CircleGeometry(.11,12),'#2a2420',M(0,1.6,.5,0,0,0));WD.add(rbox(.26,.04,.08,.01),'#4d3221',M(0,1.47,.52));
-    WD.add(new THREE.CylinderGeometry(.06,.06,.5,10),'#3a2a1c',M(0,2.62,.6,Math.PI/2,0,0));ST.build(g);WD.build(g);P.build(g);
-    const hub=new THREE.Group();hub.position.set(0,2.62,.86);g.add(hub);
-    const sailLow=growBand('mill',0,1,hub),sailHigh=growBand('mill',1,Infinity,hub),CL0=new Batch(clothMat),CL1=new Batch(clothMat);
-    for(const B of[sailLow,sailHigh])B.W.add(new THREE.CylinderGeometry(.09,.09,.12,10),'#3a2a1c',M(0,0,0,Math.PI/2,0,0));
-    for(let k=0;k<4;k++){const f=new THREE.Matrix4().makeRotationZ(k/4*6.283),A=(B,geo,c,m)=>B.add(geo,c,f.clone().multiply(m)),broken=k%2===0,B=broken?sailLow:sailHigh,CL=broken?CL0:CL1;
-      if(broken){A(B.W,BX(.06,.85,.04),'#6b4a30',M(0,.45,0));for(let r=0;r<3;r++)A(B.W,BX(.3,.025,.025),'#7a5636',M(.12,.25+r*.22,0));A(B.W,BX(.025,.75,.025),'#7a5636',M(.29,.62,0));
-        A(CL,new THREE.PlaneGeometry(.12,.62),'#d6cdb8',M(.14,.55,-.02));for(let r=0;r<3;r++)A(CL,BX(.028,.3,.006),'#ded4bd',M(.16,.2+r*.21,.01,rand(-.5,.5),0,rand(-.4,.4)))}
-      else{A(B.W,BX(.06,1.9,.04),'#6b4a30',M(0,.98,0));for(let r=0;r<6;r++)A(B.W,BX(.42,.025,.025),'#7a5636',M(.14,.35+r*.29,0));A(B.W,BX(.025,1.5,.025),'#7a5636',M(.33,1.12,0));
-        A(CL,new THREE.PlaneGeometry(.3,1.38),jitter('#efe6d2',.04),M(.18,1.12,-.02));if(k===1||k===3)A(CL,BX(.11,.15,.006),k===1?'#c46a4a':'#d9b25a',M(.18,1.12,.005))}}
-    CL0.build(sailLow.grp);CL1.build(sailHigh.grp);sailLow.build();sailHigh.build();
+     WD.add(new THREE.CylinderGeometry(.06,.06,.5,10),'#3a2a1c',M(0,2.62,.6,Math.PI/2,0,0));body.build();
+     const hub=new THREE.Group();hub.position.set(0,2.62,.86);g.add(hub);
+     const sailHigh=growBand('mill',1,Infinity,hub),CL1=new Batch(clothMat);
+     sailHigh.W.add(new THREE.CylinderGeometry(.09,.09,.12,10),'#3a2a1c',M(0,0,0,Math.PI/2,0,0));
+     for(let k=1;k<4;k+=2){const f=new THREE.Matrix4().makeRotationZ(k/4*6.283),A=(B,geo,c,m)=>B.add(geo,c,f.clone().multiply(m));
+       A(sailHigh.W,BX(.06,1.9,.04),'#6b4a30',M(0,.98,0));for(let r=0;r<6;r++)A(sailHigh.W,BX(.42,.025,.025),'#7a5636',M(.14,.35+r*.29,0));A(sailHigh.W,BX(.025,1.5,.025),'#7a5636',M(.33,1.12,0));
+       A(CL1,new THREE.PlaneGeometry(.3,1.38),jitter('#efe6d2',.04),M(.18,1.12,-.02));A(CL1,BX(.11,.15,.006),k===1?'#c46a4a':'#d9b25a',M(.18,1.12,.005))}
+     CL1.build(sailHigh.grp);sailHigh.build();
     const grass=growBand('mill',0,1,g);for(let i=0;i<12;i++)grass.P.add(new THREE.ConeGeometry(.05,.32,5),pick(['#5f7a34','#6f8238','#4f7433']),M(rand(-.32,.32),.16,rand(.52,1.0),rand(-.2,.2),0,rand(-.2,.2)));grass.build();
     const grind=growBand('mill',2,Infinity,g);
     for(const[dx,dz]of[[-.42,.82],[.36,.88],[0,1.14]]){grind.P.add(lathe([[0,0],[.09,0],[.11,.14],[.07,.24],[0,.26]],10),'#e8dcc0',M(dx,.02,dz));grind.P.add(BX(.06,.05,.01),'#c9b48a',M(dx,.16,dz+.1))}
@@ -699,9 +697,9 @@ function buildPlaces(){const std=(c,o={})=>new THREE.MeshStandardMaterial({color
     feast.P.add(new THREE.CylinderGeometry(.018,.024,.24,6),'#4a3a2a',M(3.2,.11,1.1));
     for(let i=0;i<14;i++){const[x,y,z]=ropeAt(i/13);feast.P.add(new THREE.ConeGeometry(.07,.16,3),flagCols[i%4],M(x,y-.07,z,Math.PI,0,0))}
     for(let i=0;i<20;i++){const a=i/20*6.283;feast.P.add(SPH,i%3?'#d98aa6':'#5d8a3c',M(Math.cos(a)*.63,1.85+Math.sin(a*3)*.1,Math.sin(a)*.63,0,0,0,.05,.035,.05))}feast.build();
-    Place.mill={g,hub,stop:0,spin:1};}
+    Place.mill={g,hub,stop:0,spin:1};siteMarker('mill',x,z,1.4,1.4,-.9);}
   // ---- crystal lamps along the paths: dark iron posts with a caged crystal; they wake at dusk and sleep when she does
-  {const IR=new Batch(ironMat),lamps=[],cands=[['doorOut','yard'],['yard','gate'],['bE','yard'],['bW','wj'],['dj','dbank'],['wj','bj'],['bj','bench'],['wj','circle'],['ej','wood'],['nj','nj2'],['nj2','grove'],['sj','spr'],['hj','deck'],['gate','ej']];
+  {const posts=growBand('paths',1,Infinity,island),IR=posts.IR,lamps=[],cands=[['doorOut','yard'],['yard','gate'],['bE','yard'],['bW','wj'],['dj','dbank'],['wj','bj'],['bj','bench'],['wj','circle'],['ej','wood'],['nj','nj2'],['nj2','grove'],['sj','spr'],['hj','deck'],['gate','ej']];
    const segD=(x,z,a,b)=>{const dx=b[0]-a[0],dz=b[1]-a[1],t=clamp(((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz||1));return Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t)};
    cands.forEach(([a,b],i)=>{if(!N[a]||!N[b])return;const A=N[a],B=N[b],dx=B[0]-A[0],dz=B[1]-A[1],L=Math.hypot(dx,dz)||1;for(const sd of[1,-1]){const x=(A[0]+B[0])/2-dz/L*.6*sd*(i%2?1:-1),z=(A[1]+B[1])/2+dx/L*.6*sd*(i%2?1:-1);
      if(E.some(e=>segD(x,z,N[e[0]],N[e[1]])<.42)||samp(GW,x,z)<.16||isBlocked(x,z,.3)||TREES.some(t=>Math.hypot(x-t.x,z-t.z)<.7)||PINES.some(t=>Math.hypot(x-t.x,z-t.z)<.8)||Math.hypot(x,z)>R-.8)continue;lamps.push([x,groundAt(x,z),z]);break}});
@@ -712,7 +710,7 @@ function buildPlaces(){const std=(c,o={})=>new THREE.MeshStandardMaterial({color
     const warm=col('#ffcf7a'),ratio=c=>new THREE.Color(c.r/warm.r,c.g/warm.g,c.b/warm.b);
     Place.lampTint={warm:ratio(warm),violet:ratio(col('#b46cff')),teal:ratio(col('#54d2c4'))};
     Place.lampGlowCols=[new THREE.Color(1.6,1.2,.6),new THREE.Color(1.5,.4,2.2),new THREE.Color(.35,1.8,1.6)];
-    const dark=growBand('paths',0,Infinity,island),ivy=growBand('paths',0,1,island),baskets=growBand('paths',4,Infinity,island);
+    const dark=growBand('paths',1,Infinity,island),ivy=growBand('paths',0,1,island),baskets=growBand('paths',4,Infinity,island);
     for(const[x,y,z]of lamps){IR.add(new THREE.CylinderGeometry(.035,.05,1.0,8),'#2a2624',M(x,y+.5,z));IR.add(new THREE.CylinderGeometry(.1,.12,.06,8),'#2a2624',M(x,y+.03,z));IR.add(new THREE.ConeGeometry(.1,.1,4),'#2a2624',M(x,y+1.24,z,0,Math.PI/4,0));
       for(let k=0;k<4;k++){const a=k/4*6.283+.785;IR.add(BX(.012,.2,.012),'#2a2624',M(x+Math.cos(a)*.065,y+1.09,z+Math.sin(a)*.065))}IR.add(BX(.14,.015,.14),'#2a2624',M(x,y+.99,z));
       dark.P.add(new THREE.OctahedronGeometry(.045,0),'#fff2d0',M(x,y+1.09,z,0,0,0,.88,1.4,.88));
@@ -721,17 +719,17 @@ function buildPlaces(){const std=(c,o={})=>new THREE.MeshStandardMaterial({color
       for(let k=0;k<4;k++)baskets.P.add(SPH,pick(['#d98aa6','#f2c86a','#8a6ab0']),M(x+.11+rand(-.05,.05),y+.94+rand(-.02,.04),z+rand(-.05,.05),0,0,0,.03,.02,.03))}
     const ci=new THREE.InstancedMesh(new THREE.OctahedronGeometry(.045,0),cM,lamps.length),gp=[],gc=[],o=new THREE.Object3D();
     lamps.forEach(([x,y,z],i)=>{o.position.set(x,y+1.09,z);o.scale.set(1,1.6,1);o.updateMatrix();ci.setMatrixAt(i,o.matrix);ci.setColorAt(i,Place.lampTint.warm);gp.push(x,y+1.09,z);const c=Place.lampGlowCols[0];gc.push(c.r,c.g,c.b)});
-    island.add(ci);Place.lampInst=ci;
+    island.add(ci);GrowArt.add('paths',1,Infinity,ci);Place.lampInst=ci;
     const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.Float32BufferAttribute(gp,3));bg.setAttribute('color',new THREE.Float32BufferAttribute(gc,3));
-    const pts=new THREE.Points(bg,new THREE.PointsMaterial({map:glowT,size:.8,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0}));island.add(pts);Place.lampGlow.push(pts);
-    IR.build(island);dark.build();ivy.build();baskets.build();Place.lamps=lamps}
+    const pts=new THREE.Points(bg,new THREE.PointsMaterial({map:glowT,size:.8,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0}));island.add(pts);GrowArt.add('paths',1,Infinity,pts);Place.lampGlow.push(pts);
+    posts.build();dark.build();ivy.build();baskets.build();Place.lamps=lamps}
   // ---- the moon garden in front of the house: moonflowers that open at night, bellflowers that ring as she passes, one bad-tempered flytrap
-  {const cx=-2.6,cz=3.3,ry=.55,g=new THREE.Group();g.position.set(cx,hAt(cx,cz),cz);g.rotation.y=ry;island.add(g);const ST=new Batch(stoneMat),P=new Batch(plainMat);
+  {const cx=-2.6,cz=3.3,ry=.55,g=new THREE.Group();g.position.set(cx,hAt(cx,cz),cz);g.rotation.y=ry;island.add(g);const bed=growBand('garden',1,Infinity,g),ST=bed.S,P=bed.P;
    for(let k=0;k<22;k++){const t=k/22,per=2*(1.7+1.1),d=t*per;let x,z;if(d<1.7){x=-.85+d;z=-.55}else if(d<2.8){x=.85;z=-.55+(d-1.7)}else if(d<4.5){x=.85-(d-2.8);z=.55}else{x=-.85;z=.55-(d-4.5)}ST.add(pick(ROCKS),jitter('#9a9184',.1),M(x,.05,z,rand(3),rand(3),rand(3),.11,.08,.1))}
    P.add(BX(1.62,.06,1.02),'#6a4a34',M(0,.02,0));for(let k=0;k<26;k++)P.add(SPH,jitter('#5a3e2a',.15),M(rand(-.75,.75),.055,rand(-.45,.45),0,rand(3),0,rand(.03,.06),.015,rand(.03,.06)));
    const moonM=std('#f4f6ff',{emissive:'#d8e6ff',emissiveIntensity:0,side:THREE.DoubleSide,roughness:.5}),bellM=std('#8a7ad8',{emissive:'#6a5aff',emissiveIntensity:.15,side:THREE.DoubleSide});Place.moonM=moonM;Place.bellM=bellM;
    const trumpet=lathe([[0,0],[.012,0],[.02,.04],[.05,.08],[.075,.1],[.078,.105]],12);Place.moon=[];
-   const mLow=growBand('garden',0,3,g),mHigh=growBand('garden',3,Infinity,g);
+   const mLow=growBand('garden',1,3,g),mHigh=growBand('garden',3,Infinity,g);
    [[-.55,-.25],[-.25,.2],[.05,-.3],[.4,.15],[.6,-.2]].forEach(([x,z],k)=>{const B=k<2?mLow:mHigh;B.P.add(new THREE.CylinderGeometry(.008,.01,.38,5),'#4f7433',M(x,.21,z));for(let j=0;j<3;j++)B.P.add(SPH,'#4f7a3a',M(x+Math.cos(j*2)*.06,.14+j*.06,z+Math.sin(j*2)*.06,0,j*2,.5,.06,.012,.035));
      const f=new THREE.Mesh(trumpet,moonM);f.position.set(x,.4,z);f.rotation.set(rand(-.3,.3),rand(3),rand(-.3,.3));B.grp.add(f);Place.moon.push(f)})
    const bellG=lathe([[0,0],[.014,0],[.022,.012],[.026,.035],[.024,.04],[0,.042]],10);Place.bells=[];
@@ -744,7 +742,7 @@ function buildPlaces(){const std=(c,o={})=>new THREE.MeshStandardMaterial({color
       j.add(new THREE.Mesh(mergeGeometries([0,1,2,3,4,5,6].map(k=>{const an=(k/6-.5)*2.6;return new THREE.ConeGeometry(.006,.035,4).applyMatrix4(M(Math.sin(an)*.07,sd*.012,Math.cos(an)*.07,sd*Math.PI/2,0,0))})),std('#e8f0c0')));jaws.push({j,sd})}
     for(let k=0;k<5;k++)P.add(SPH,'#5a8a32',M(Math.cos(k*1.26)*.12-.1,.06,Math.sin(k*1.26)*.12-.1,0,k*1.26,0,.08,.015,.03));Place.trap={ft,head,jaws,t:rand(4),snap:0};GrowArt.add('garden',3,Infinity,ft)}
       const sign=new THREE.Mesh(new THREE.BoxGeometry(.32,.16,.02),new THREE.MeshStandardMaterial({map:canvasTex(256,(c,S)=>{c.fillStyle='#6b4a30';c.fillRect(0,0,S,S);c.fillStyle='#f0e1b8';c.font='bold 54px serif';c.textAlign='center';c.fillText('Vườn trăng',S/2,S*.62);c.strokeStyle='#3b2718';c.lineWidth=10;c.strokeRect(5,5,S-10,S-10)},true,false),roughness:.8}));
-   sign.position.set(.95,.34,.62);sign.rotation.y=.4;g.add(sign);P.add(BX(.025,.34,.025),'#4d3221',M(.95,.17,.62));ST.build(g);P.build(g);mLow.build();mHigh.build();Place.garden={g,x:cx,z:cz}}
+   sign.position.set(.95,.34,.62);sign.rotation.y=.4;g.add(sign);P.add(BX(.025,.34,.025),'#4d3221',M(.95,.17,.62));bed.build();mLow.build();mHigh.build();Place.garden={g,x:cx,z:cz};siteMarker('garden',cx,cz,1.62,1.02,ry)}
   // ---- a swing on a low branch of the old maple, and the tea table: both arrive with their meadow tier
   {const tx=-1.9,tz=7.7,y0=hAt(tx,tz),branch=growBand('meadow',2,Infinity,island),pts=[],rr=[];for(let i=0;i<=8;i++){const t=i/8;pts.push(new V3(lerp(tx+.12,-.55,t),y0+2.4+t*.45-t*t*.15,lerp(tz-.05,7.45,t)));rr.push(lerp(.13,.04,t))}branch.W.add(taperTube(pts,rr,6),'#4a3322');branch.build();
     const sw=new THREE.Group(),bx=-.95,bz=7.5;sw.position.set(bx,y0+2.68,bz);island.add(sw);GrowArt.add('meadow',2,Infinity,sw);const R2=new Batch(plainMat),S2=new Batch(woodMat),gy=hAt(bx,bz)+.5,Lr=sw.position.y-gy;
@@ -1183,9 +1181,9 @@ function buildHouse(){
     const b={grp,W:new Batch(woodMat),DK:new Batch(woodMat),ST:new Batch(stoneMat),PS:new Batch(plasterMat),P:new Batch(plainMat),IR:new Batch(ironMat)};
     Object.assign(b,{LD:b.DK,LW:b.W,LS:b.ST,LSL:b.ST,LP:b.PS,LI:b.IR,LPl:b.P});
     b.glass=(w,h,m)=>glassAt(w,h,m,grp);b.build=()=>{for(const k of['W','DK','ST','PS','P','IR'])b[k].build(grp)};bands.push(b);return b};
-  const wreck=band(0,1,false),wreckL=band(0,1,true),roofHoles=band(1,3,true),roofOld=band(3,Infinity,true),
-    tired=band(0,2,false),signPost=band(1,2,false),boxes=band(1,Infinity,false),porch=band(2,Infinity,false),
-    dormerBand=band(2,Infinity,true),dormerFill=band(0,2,true),chimneyTop=band(2,Infinity,false),tarp=band(0,3,true),
+  const roofHoles=band(1,3,true),roofOld=band(3,Infinity,true),
+    tired=band(1,2,false),signPost=band(1,2,false),boxes=band(1,Infinity,false),porch=band(2,Infinity,false),
+    dormerBand=band(2,Infinity,true),dormerFill=band(1,2,true),chimneyTop=band(2,Infinity,false),tarp=band(1,3,true),
     towerTop=band(3,Infinity,true),leanBand=band(4,Infinity,false),balcony=band(4,Infinity,true),boxesAll=band(4,Infinity,false),
     witch=band(5,Infinity,false),witchL=band(5,Infinity,true);
   const signG=new THREE.Group();signG.position.set(1.05,1.36,HOUSE.porch-.06);g.add(signG);anim.signG=signG;
@@ -1239,16 +1237,6 @@ function buildHouse(){
       FA(FB.DK,rbox(w+.06,.13,.15,.01),cD(),M(0,-h/2-.12,.17));for(let i=0;i<14;i++)FA(FB.P,SPH,pick(['#d84a33','#e9c23f','#f0e6d0','#c46ab0','#4f7433','#4f7433','#5d8a3c']),M(rand(-w/2,w/2),-h/2-.04+rand(.05),.17+rand(-.05,.05),0,0,0,rand(.03,.05)));
       for(let i=0;i<5;i++)FA(FB.P,new THREE.CylinderGeometry(.008,.004,rand(.12,.22),4),'#4f7433',M(rand(-w/2,w/2),-h/2-.2,.24,rand(-.3,.3),0,rand(-.3,.3)))}}
 
-  // ---- tier 0: two crossed boards over the left front window, patches of fallen plaster
-   {const bt=new THREE.Matrix4().makeTranslation(-1.55,1.39,hz+.2);
-     wreck.DK.add(rbox(1.02,.1,.035,.01),'#8a8378',bt.clone().multiply(M(0,0,0,0,0,.62)));
-     wreck.DK.add(rbox(1.02,.1,.035,.01),'#7d766e',bt.clone().multiply(M(0,0,0,0,0,-.62)));
-     for(const[dx,dy]of[[-.293,.209],[.293,-.209],[-.293,-.209],[.293,.209]])wreck.IR.add(SPH,'#1f1d1c',M(-1.55+dx,1.39+dy,hz+.225,0,0,0,.018))}
-   {const bare=(u,y,z,face,i)=>wreck.PS.add(rbox(rand(.22,.38),rand(.18,.34),.01,.004),i%2?'#b8a27a':'#9b8f80',
-       face=='front'?M(u,y,hz+.035,0,0,rand(-.15,.15)):M(face=='west'?-hx-.035:hx+.035,y,z,0,Math.PI/2,rand(-.15,.15)));
-     bare(-2.28,1.25,0,'front',0);bare(-.82,1.95,0,'front',1);bare(.85,1.1,0,'front',2);bare(2.3,1.85,0,'front',3);
-     bare(0,1.4,-1.2,'west',4);bare(0,1.9,1.68,'west',5);bare(0,1.5,-1.35,'east',6);bare(0,1.95,1.62,'east',7)}
-
   // ---- arched front door on a hinge, in a heavy frame
   {const dw=.42,dh=1.03,sh=new THREE.Shape();sh.moveTo(-dw,0);sh.lineTo(dw,0);sh.lineTo(dw,dh);sh.absarc(0,dh,dw,0,Math.PI,false);sh.lineTo(-dw,0);
    const fr=new THREE.Shape();fr.moveTo(-dw-.12,0);fr.lineTo(dw+.12,0);fr.lineTo(dw+.12,dh);fr.absarc(0,dh,dw+.12,0,Math.PI,false);fr.lineTo(-dw-.12,0);const hole=new THREE.Path();hole.moveTo(-dw,0);hole.lineTo(dw,0);hole.lineTo(dw,dh);hole.absarc(0,dh,dw,0,Math.PI,false);hole.lineTo(-dw,0);fr.holes.push(hole);
@@ -1298,9 +1286,6 @@ function buildHouse(){
     LD.add(rbox(RL*2+.05,.12,.04,.01),cD(),M(0,APEX-drop-.03,sd*(run+.02),sd*A,0,0));
     for(const x of[-RL-.02,RL+.02])LD.add(rbox(.06,.18,len+.06,.012),cD(),M(x,APEX-drop/2-.03,sd*run/2,sd*A,0,0))}
   LD.add(new THREE.CylinderGeometry(.075,.075,RL*2+.12,12),'#4b3220',M(0,APEX+.04,0,0,0,Math.PI/2));
-  // tier 0: three bundles of grey boards laid over the shingles, one on the back slope
-  for(const[x,z,n]of[[-2.02,.85,4],[2.02,.78,3],[-1.2,-1.0,3]]){const sd=Math.sign(z)||1;
-    for(let k=0;k<n;k++){const zz=z+(k-(n-1)/2)*.21;wreckL.W.add(rbox(.5,.03,.17,.01),pick(['#8f8880','#7d766e']),M(x+rand(-.05,.05),roofY(zz)+.05,zz,sd*Math.atan(slope),rand(-.09,.09),rand(-.09,.09)))}}
    for(const dx of dormers){const zf=1.12,yb=roofY(zf),wd=.84,hh=.56,yr=yb+hh,zr=(APEX-yr-.02)/slope,ln=zf-zr,dA=.62;
      dormerBand.LP.add(rbox(wd,hh,.08,.01),cP(),M(dx,yb+hh/2,zf));for(const sd of[-1,1]){dormerBand.LP.add(slopedBox(ln,0,hh,.06),cP(),M(dx+sd*(wd/2-.03),yb,zf-ln/2,0,-Math.PI/2,0));dormerBand.LD.add(rbox(.07,hh+.04,.1,.01),cD(),M(dx+sd*(wd/2),yb+hh/2,zf+.01))}
      const wb=new THREE.Matrix4().makeTranslation(dx,yb+hh/2+.02,zf+.045);dormerBand.glass(.38,.3,wb);for(const m of[M(-.21,0,.01),M(.21,0,.01)])dormerBand.LD.add(rbox(.04,.36,.05,.006),'#3a281b',wb.clone().multiply(m));dormerBand.LD.add(rbox(.46,.04,.05,.006),'#3a281b',wb.clone().multiply(M(0,.17,.01)));dormerBand.LD.add(rbox(.46,.04,.05,.006),'#3a281b',wb.clone().multiply(M(0,-.17,.01)));dormerBand.LD.add(rbox(.02,.3,.04,.004),'#3a281b',wb.clone().multiply(M(0,0,.012)));
@@ -1365,17 +1350,16 @@ function buildHouse(){
     {const bx=2.25,bz=2.2;P.add(new THREE.CylinderGeometry(.22,.19,.55,18),'#7a5232',M(bx,.3,bz));for(const y of[.12,.48])IR.add(new THREE.TorusGeometry(.215,.012,6,24),'#2a2522',M(bx,y,bz,Math.PI/2,0,0));P.add(new THREE.CylinderGeometry(.2,.2,.02,18),'#2c4a52',M(bx,.55,bz))}
     W.add(new THREE.CylinderGeometry(.014,.016,1.1,8),'#7a5a3a',M(.68,FLO+.52,hz+.12,-.12,0,-.08));P.add(new THREE.ConeGeometry(.12,.3,10),'#c29a58',M(.7,FLO+.1,hz+.18,-.12,0,-.08))}
 
-  // ---- the waterwheel on the west wall: the intact paddle and the stuck-wheel wear live in bands
-  {const wh=new THREE.Group();wh.position.set(HOUSE.wheel[0],.61,HOUSE.wheel[1]);g.add(wh);anim.wheel=wh;const WB=new Batch(woodMat),wr=.95,wd=.22;
+  // ---- the waterwheel on the west wall: the wheel body and its paddle live in from-1 bands
+  {const wh=new THREE.Group();wh.position.set(HOUSE.wheel[0],.61,HOUSE.wheel[1]);g.add(wh);anim.wheel=wh;const wheelBody=growBand('wheel',1,Infinity,wh),WB=wheelBody.W,wr=.95,wd=.22;
    const paddle=(B,i,tilt)=>{const a=i/18*6.283+.1;return B.add(rbox(wd*2+.04,.04,.24,.006),jitter('#8f5f3a',.12),M(0,Math.sin(a)*(wr+.02),Math.cos(a)*(wr+.02),-a+.3+tilt,0,0))};
    for(const sx of[-wd,wd]){WB.add(new THREE.TorusGeometry(wr,.038,8,64),'#7d4f30',M(sx,0,0,0,Math.PI/2,0));WB.add(new THREE.TorusGeometry(wr*.62,.026,6,40),'#6b4228',M(sx,0,0,0,Math.PI/2,0));
      for(let i=0;i<8;i++){const a=i/8*6.283;WB.add(rbox(.04,.05,wr,.008),jitter('#6f4629',.12),M(sx,Math.sin(a)*wr/2,Math.cos(a)*wr/2,-a,0,0))}}
    for(let i=1;i<18;i++)paddle(WB,i,0);
-   WB.add(new THREE.CylinderGeometry(.08,.08,.52,14),'#3f2c1f',M(0,0,0,0,0,Math.PI/2));WB.build(wh);
-   const intact=growBand('wheel',1,Infinity,wh),stuck=growBand('wheel',0,1,wh);
-   paddle(intact.W,0,0);paddle(stuck.W,0,25*Math.PI/180);
-   for(let i=0;i<10;i++){const a=(i+.5)/10*6.283;stuck.W.add(BX(.05,.012,.1),i%2?'#8a6a3a':'#a07a40',M((i%3-1)*.08,Math.sin(a)*wr*.92,Math.cos(a)*wr*.92,-a,rand(-.2,.2),0))}
-   stuck.build();intact.build();
+   WB.add(new THREE.CylinderGeometry(.08,.08,.52,14),'#3f2c1f',M(0,0,0,0,0,Math.PI/2));wheelBody.build();
+   const intact=growBand('wheel',1,Infinity,wh);
+   paddle(intact.W,0,0);intact.build();
+   siteMarker('wheel',WC[0],WC[1],2,1,H.rot);
    const ax0=HOUSE.wheel[0],az=HOUSE.wheel[1];DK.add(new THREE.CylinderGeometry(.045,.045,(-hx-ax0)+.14,12),'#2f2218',M((ax0-hx)/2+.06,.61,az,0,0,Math.PI/2));
    DK.add(rbox(.2,.24,.24,.02),cD(),M(-hx-.12,.61,az));DK.add(rbox(.12,1.2,.12,.015),cD(),M(ax0-.36,.05,az-.1,0,0,.08));DK.add(rbox(.12,1.2,.12,.015),cD(),M(ax0-.36,.05,az+.1,0,0,.08));DK.add(rbox(.12,.12,.4,.015),cD(),M(ax0-.34,.6,az))
    // tier 2+: a short flume on X trestles to a round cistern tub by the west corner
@@ -1466,6 +1450,8 @@ function buildHouse(){
   W.build(g);DK.build(g);ST.build(g);PS.build(g);P.build(g);IR.build(g);
   for(const B of[LD,LW,LS,LP,LSL,LI,LPl])B.build(lift);
   anim.roofMeshes=[];lift.traverse(o=>{if(o.isMesh)anim.roofMeshes.push(o)});
+  GrowArt.add('house',1,Infinity,g);
+  siteMarker('house',H.x,H.z,HOUSE.hx*2*HS,HOUSE.hz*2*HS,H.rot,{stones:true,openSide:2});
 }
 
 
@@ -1520,7 +1506,7 @@ function buildInterior(g,band){
   const F=.3;
   if(!Inner.g){Inner.g=new THREE.Group();Inner.g.name='inner';root.add(Inner.g)}
   const IB={};const ib=(k,from,to)=>{const b=band(from,to,false);Inner.g.add(b.grp);b.MT=new Batch(metalMat);b.range=[from,to];b.build=()=>{};return IB[k]=b};
-  const BAND=ib('always',0,Infinity),BARE=ib('bare',0,1),STORE=ib('storeroom',0,3),DUST=ib('dusty',0,2),HOME=ib('homely',1,Infinity),WITCH=ib('witchy',2,Infinity),TOWER=ib('tower',3,Infinity),GUEST=ib('guest',4,Infinity);anim.innerBands=IB;
+  const BAND=ib('always',1,Infinity),STORE=ib('storeroom',1,3),DUST=ib('dusty',1,2),HOME=ib('homely',1,Infinity),WITCH=ib('witchy',2,Infinity),TOWER=ib('tower',3,Infinity),GUEST=ib('guest',4,Infinity);anim.innerBands=IB;
   let cur=BAND;const setBand=b=>{cur=b;g=b.grp};
   const W={add:(...a)=>cur.W.add(...a)},DK={add:(...a)=>cur.DK.add(...a)},ST={add:(...a)=>cur.ST.add(...a)},P={add:(...a)=>cur.P.add(...a)},IR={add:(...a)=>cur.IR.add(...a)},MT={add:(...a)=>cur.MT.add(...a)},PS={add:(...a)=>cur.PS.add(...a)};
   const cW=()=>jitter(pick(['#a0704c','#915f40','#aa7a55']),.08),cD=()=>jitter(pick(['#4d3221','#563925','#432c1d']),.08),cS=()=>jitter(pick(['#8f8880','#7d766e','#9b8f80']),.09),BRASS='#c09a52',COPPER='#c0703f';
@@ -1730,9 +1716,7 @@ function buildInterior(g,band){
    const hb=new THREE.Shape();hb.moveTo(-.325,.14);hb.lineTo(.325,.14);hb.lineTo(.325,.6);hb.quadraticCurveTo(0,.78,-.325,.6);hb.lineTo(-.325,.14);
    DK.add(new THREE.ExtrudeGeometry(hb,{depth:.03,bevelEnabled:true,bevelThickness:.006,bevelSize:.006,bevelSegments:2,curveSegments:16}),cD(),M(-2.465,F,zc,0,Math.PI/2,0));
    MT.add(new THREE.TorusGeometry(.065,.009,8,28,4.0),BRASS,M(-2.425,F+.48,zc,0,Math.PI/2,.75));MT.add(new THREE.OctahedronGeometry(.018,0),BRASS,M(-2.428,F+.53,zc-.11,0,0,0,.4,1,1));
-   for(const z of[.66,1.34])DK.add(rbox(1.1,.12,.04,.008),cD(),M(-1.88,F+.22,z));
-    setBand(BARE);
-    P.add(rbox(.54,.15,.66,.05),'#c9b27a',M(-2.15,F+.25,zc,0,.06,.05));P.add(rbox(.54,.14,.66,.05),'#c9b27a',M(-1.63,F+.24,zc,0,-.05,-.04));P.add(rbox(.34,.05,.5,.02),'#7d7a72',M(-1.68,F+.35,zc+.12,0,-.12,.06));
+    for(const z of[.66,1.34])DK.add(rbox(1.1,.12,.04,.008),cD(),M(-1.88,F+.22,z));
     setBand(HOME);
    const mat=new THREE.Mesh(rbox(1.1,.15,.68,.04),new THREE.MeshStandardMaterial({map:T.tick,roughness:.95}));mat.position.set(-1.89,F+.245,zc);mat.castShadow=mat.receiveShadow=true;g.add(mat);
     setBand(BAND);
@@ -1761,9 +1745,6 @@ function buildInterior(g,band){
    for(const[a,b]of[[-.62,-.3],[.62,-.3],[-.62,.3],[.62,.3]])DK.add(lathe([[0,0],[.028,0],[.032,.05],[.022,.1],[.034,.2],[.022,.3],[.03,.36],[.03,.405],[0,.405]],12),cD(),M(tx+a,F,tz+b));
    for(const sd of[-1,1]){DK.add(rbox(1.2,.07,.025,.006),cD(),M(tx,F+.37,tz+sd*.3));DK.add(rbox(.025,.07,.56,.006),cD(),M(tx+sd*.62,F+.37,tz))}
     chair(tx,-.24,0);
-    setBand(BARE);
-    P.add(new THREE.CylinderGeometry(.075,.065,.01,14),'#9a9a95',M(tx+.28,ty+.005,tz+.02));
-    P.add(lathe([[0,0],[.035,0],[.042,.045],[.04,.052],[.032,.045],[.028,.008],[0,.008]],14),'#8f8a82',M(tx-.2,ty+.005,tz-.12));
     setBand(HOME);
     chair(-1.45,.42,Math.PI/2);
 
@@ -1866,13 +1847,13 @@ function buildInterior(g,band){
   const wpos=(x,y,z)=>{const q=hl(x,z);return new V3(q[0],H.y+y*HS,q[1])};
   anim.hearthL=new THREE.PointLight('#ff9a4a',0,5,2);anim.hearthL.position.copy(wpos(-2.0,.62,-.5));anim.brewL=new THREE.PointLight('#7dffb0',0,4.5,2);anim.brewL.position.copy(wpos(HOUSE.tower[0],1.2,HOUSE.tower[1]));scene.add(anim.hearthL,anim.brewL);
   // one mesh per interior material: band geometries are concatenated in this fixed order and revealed by draw range,
-  // so the tiers visible at t=0..5 form one contiguous run (bare..always, dusty..homely, storeroom..witchy, always..tower, always..guest)
-  const IORDER=['bare','dusty','storeroom','always','homely','witchy','tower','guest'],IKEYS=['W','DK','ST','PS','P','IR','MT'];
+  // so the tiers visible at t=1..5 form one contiguous run (dusty..homely, storeroom..witchy, always..tower, always..guest)
+  const IORDER=['dusty','storeroom','always','homely','witchy','tower','guest'],IKEYS=['W','DK','ST','PS','P','IR','MT'];
   const IM={bands:IORDER.map(k=>({k,from:IB[k].range[0],to:IB[k].range[1]})),meshes:[]};
   for(let t=0;t<6;t++){const v=IM.bands.map((b,i)=>t>=b.from&&t<b.to?i:-1).filter(i=>i>=0);for(let j=1;j<v.length;j++)if(v[j]!==v[j-1]+1)console.warn('interior bands not contiguous at tier',t,v)}
   for(const key of IKEYS){const parts=[],ranges=[];let start=0;
     for(const bd of IM.bands){const arr=IB[bd.k][key].g;let n=0;for(const geo of arr){parts.push(geo);n+=geo.attributes.position.count}ranges.push({start,count:n});start+=n}
-    if(!parts.length)continue;const mesh=new THREE.Mesh(mergeGeometries(parts),IB['bare'][key].mat);mesh.castShadow=mesh.receiveShadow=true;Inner.g.add(mesh);IM.meshes.push({mesh,ranges})}
+    if(!parts.length)continue;const mesh=new THREE.Mesh(mergeGeometries(parts),IB['dusty'][key].mat);mesh.castShadow=mesh.receiveShadow=true;Inner.g.add(mesh);IM.meshes.push({mesh,ranges})}
   anim.innerMerge=IM;
 }
 // the soft furnishings were modelled and cloth-simulated in Blender (blender/soft_furnishings.py)
@@ -1926,17 +1907,12 @@ function buildYard(){
    for(const dx of[-1.05,1.05])for(let i=0;i<5;i++){const x=BRX+dx,y=by(BRX+dx)+.15+i*.19,z=BRZ-.42;
      roofed.P.add(SPH,'#4f7433',M(x,y,z,0,0,0,.045,.03,.045));if(i%2)roofed.P.add(SPH,'#d98aa6',M(x+.02,y+.03,z,0,0,0,.025))}
    roofed.build();WaterPieces.push(['bridge-roof',BRX,BRZ,1.2,'bridge'])}
-  // dock: 0 three rough planks, 1 today's deck and basket, 2 longer deck, 3 stool, 4 boathouse
+  // dock: 1 today's deck and basket, 2 longer deck, 3 stool, 4 boathouse
   const da=N.dbank,db=N.dockEnd,dx=db[0]-da[0],dz=db[1]-da[1],dl=Math.hypot(dx,dz),rot=Math.atan2(dx,dz);furn.dockY=.68;
   const ex=[db[0]+dx/dl*.28,db[1]+dz/dl*.28],sa=[da[0]-dx/dl*.2,da[1]-dz/dl*.2];
-  const planks=growBand('dock',0,1,island),deck=growBand('dock',1,Infinity,island),longer=growBand('dock',2,Infinity,island);
+  const deck=growBand('dock',1,Infinity,island),longer=growBand('dock',2,Infinity,island);
   // the nested dock bands share one wood mesh; the hook switches its draw range by tier
   const dockWood=new Batch(woodMat),dn=()=>{let n=0;for(const q of dockWood.g)n+=q.attributes.position.count;return n};dockWoodArt.r=[0];
-  for(let k=0;k<3;k++){const off=(k-1)*.24,tEnd=k==2?.78:1.02;
-    for(let t=0;t<=tEnd;t+=.14){const tt=Math.min(t,tEnd),x=lerp(sa[0],ex[0],tt)+Math.cos(rot)*off,z=lerp(sa[1],ex[1],tt)-Math.sin(rot)*off;
-      planks.W.add(BOX,'#7a6a55',M(x,furn.dockY,z,0,rot,0,.215,.055,.16+rand(-.01,.01)))}}
-  for(const t of[.3,.65])for(const sd of[-1,1]){const x=lerp(sa[0],ex[0],t)+sd*Math.cos(rot)*.34,z=lerp(sa[1],ex[1],t)-sd*Math.sin(rot)*.34;planks.W.add(new THREE.CylinderGeometry(.04,.045,.9,8),dk(),M(x,furn.dockY-.28,z))}
-  planks.build();WaterPieces.push(['dock-planks',db[0],db[1],.75,'dbank-dockEnd']);
   for(let t=0;t<=1.001;t+=.082){const x=lerp(sa[0],ex[0],t),z=lerp(sa[1],ex[1],t);dockWood.add(BOX,md(),M(x,furn.dockY,z,0,rot,0,.72+rand(-.04,.04),.04,.115))}
   for(const t of[.3,.65,1])for(const sd of[-1,1]){const x=lerp(sa[0],ex[0],t)+sd*Math.cos(rot)*.34,z=lerp(sa[1],ex[1],t)-sd*Math.sin(rot)*.34;dockWood.add(new THREE.CylinderGeometry(.04,.045,.9,8),dk(),M(x,furn.dockY-.28,z))}
   deck.P.add(new THREE.CylinderGeometry(.13,.1,.16,10),'#b89664',M(ex[0]-dz/dl*.25,furn.dockY+.1,ex[1]+dx/dl*.25));furn.basket=new V3(ex[0]-dz/dl*.25,furn.dockY+.1,ex[1]+dx/dl*.25);deck.build();dockWoodArt.r.push(dn());
@@ -1960,7 +1936,8 @@ function buildYard(){
     for(const sd of[-1,1])shingleSlope(dockWood,bhM,0,1.42,0,1.7,.78,.3,sd);
     put(rbox(1,.18,.34,.08),'#8a6a40',M(0,.12,0));for(const x of[-.25,.25])put(BX(.3,.03,.3),'#a07a40',M(x,.22,0));put(BX(.006,.01,.3),'#b8a888',M(.45,.5,.2));
     BP.build(fourth.grp,false);fourth.build();dockWoodArt.r.push(dn());WaterPieces.push(['boathouse',bx,bz,1])}
-  GrowArt.add('dock',0,Infinity,dockWoodArt.mesh=dockWood.build(island,false));
+  GrowArt.add('dock',1,Infinity,dockWoodArt.mesh=dockWood.build(island,false));
+  siteMarker('dock',da[0]+Math.cos(rot)*.7,da[1]-Math.sin(rot)*.7,.9,1.2,rot);
   // chop block + wood pile: today's parts stay in the yard wood mesh, other tiers use draw ranges
   const cb=CHOP,cby=at(cb[0],cb[1]);
   const Yw=new Batch(woodMat),wW=growBand('wood',0,Infinity,island),wL=growBand('wood',3,Infinity,island);
@@ -2000,8 +1977,8 @@ function buildYard(){
   wL.L.add(BX(.1,.14,.1),'#f2d9a6',M(lx,lry+1,lz));
   const W2=vc(wW.W);
   FarmPieces.push(['wheelbarrow',bx,bz,.55],['kindling',kx,kz,.2],['wood-lantern',lx,lz,.13]);
-  anim.woodDraw={y:{r:[[0,Y1],[0,Y2],[0,Y2],[0,Y3]]},w:{mesh:wW.W.build(wW.grp,false),r:[[0,W0],[0,0],[W0,W1],[W0,W2]]}};
-  wL.build();
+  anim.woodDraw={y:{r:[[0,Y1],[0,Y2],[0,Y2],[0,Y3]]},w:{mesh:wW.W.build(wW.grp,false),r:[[0,0],[0,0],[W0,W1],[W0,W2]]}};
+  wL.build();siteMarker('wood',wpx,wpz,1.8,1.1,0);
   furn.chop=new V3(cb[0],cby+.45,cb[1]);
   // stump to read on & sunset bench
   const tr=N.tree;Y.add(new THREE.CylinderGeometry(.24,.3,.36,12),'#6a4a30',M(tr[0],at(tr[0],tr[1])+.16,tr[1]));
@@ -2062,20 +2039,15 @@ function buildYard(){
   for(const z of[gz-.45,gz+.45])for(let k=0;k<3;k++){P.add(SPH,'#4f7433',M(x0-.05,at(x0,z)+1.25+k*.28,z,.5,0,.4,.09,.04,.07));P.add(SPH,'#e88aa8',M(x0-.06,at(x0,z)+1.35+k*.25,z,0,0,0,.036))}
   const px=6.4,pz=1.7,py=at(px,pz);P.add(lathe([[0,0],[.1,0],[.14,.17],[.145,.18],[.12,.18],[.105,.02],[0,.02]],12),'#b8643a',M(px,py,pz));P.add(CYL,'#4a3322',M(px,py+.17,pz,0,0,0,.105,.012,.105));
   const GP4=vc(P);FarmPieces.push(['trap-pot',px,pz,.14]);
-  // tier 0 flat beds, dandelions and the torn hat live last so only tier 0 draws them
-  for(let k=0;k<10;k++){const x=x0+.4+rand(0,x1-x0-.8),z=z0+.25+rand(0,2.35);P.add(SPH,'#5f8a3c',M(x,at(x,z)+.035,z,0,0,0,.07,.02,.055))}
-  for(let k=0;k<6;k++){const x=x0+.75+(k%3)*1.05,z=z0+.4+Math.floor(k/3)*2.05,y=at(x,z),h=.42+rand(.12,.26);
-    P.add(CYL,'#a1a03f',M(x,y+h/2,z,0,0,0,.012,h,.012));for(let j=0;j<7;j++){const a=j/7*6.283;P.add(SPH,k%2?'#e8e4d2':'#d8c24a',M(x+Math.cos(a)*.075,y+h,z+Math.sin(a)*.075,rand(.5),a,0,.035,.012,.035))}}
-  P.add(new THREE.ConeGeometry(.14,.1,9),'#c9ad69',M(sx,sy+1.03,sz,.22,0,.38));
   const GP5=vc(P);
   for(let i=0;i<12;i++){const x=x0+.6+(i%6)*.46,z=z0+.45+Math.floor(i/6)*.9;motes.P.add(SPH,'#d8e86a',M(x,at(x,z)+.52+rand(-.05,.05),z,0,0,0,.021))}
   motes.build();anim.moteG=motes.grp;
-  anim.gardenDraw={w:{mesh:gW.W.build(gW.grp,false),r:[[0,GW0],[GW0,GW1],[GW0,GW2],[GW0,GW3],[GW0,GW4]]},p:{r:[[GP4,GP5],[0,GP1],[0,GP2],[0,GP3],[0,GP4]]}};
+  anim.gardenDraw={w:{mesh:gW.W.build(gW.grp,false),r:[[0,0],[GW0,GW1],[GW0,GW2],[GW0,GW3],[GW0,GW4]]},p:{r:[[GP4,GP5],[0,GP1],[0,GP2],[0,GP3],[0,GP4]]}};
+  siteMarker('garden',G.x,G.z,G.hx*2,G.hz*2,0,{openSide:3});
   // well-worn laundry line
   const la=[7.6,-6.4],lb=[8.4,-5.4],ly=Math.max(at(la[0],la[1]),at(lb[0],lb[1]));
-  for(const q of[la,lb])Y.add(CYLT,dk(),M(q[0],(at(q[0],q[1])+ly+1.4)/2,q[1],0,0,0,.035,ly+1.4-at(q[0],q[1])+.02,.035));
   {const rope=(B,sag)=>{const pts=[],rr=[];for(let i=0;i<=8;i++){const t=i/8;pts.push(new V3(lerp(la[0],lb[0],t),ly+1.32-sag*Math.sin(t*Math.PI),lerp(la[1],lb[1],t)));rr.push(.006)}B.W.add(taperTube(pts,rr,4),'#d7ccb4')};
-    const empty=growBand('yard',0,1,island),strung=growBand('yard',1,Infinity,island);rope(empty,.24);rope(strung,.08);empty.build();strung.build()}
+    const strung=growBand('yard',1,Infinity,island);for(const q of[la,lb])strung.W.add(CYLT,dk(),M(q[0],(at(q[0],q[1])+ly+1.4)/2,q[1],0,0,0,.035,ly+1.4-at(q[0],q[1])+.02,.035));rope(strung,.08);strung.build()}
   anim.cloth=[];const lr=Math.atan2(lb[0]-la[0],lb[1]-la[1])-Math.PI/2;
   for(const[t,c,w,h]of[[.22,'#c9543c',.34,.5],[.5,'#e8e2cf',.4,.42],[.76,'#3f5f87',.3,.55]]){const g=new THREE.PlaneGeometry(w,h,8,8);const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:c,roughness:.95,side:THREE.DoubleSide}));m.position.set(lerp(la[0],lb[0],t),ly+1.26-h/2,lerp(la[1],lb[1],t));m.rotation.y=lr;m.castShadow=true;m.receiveShadow=true;island.add(m);anim.cloth.push({m,g,h,base:g.attributes.position.array.slice(),ph:rand(6),p0:m.position.clone(),r0:lr,done:true})}
   {const extra=growBand('yard',1,Infinity,island),CLx=new Batch(clothMat),t=.62,x=lerp(la[0],lb[0],t),z=lerp(la[1],lb[1],t);
@@ -2085,7 +2057,7 @@ function buildYard(){
   const C2=new Batch(woodMat);
   C2.add(BOX,md(),M(0,.32,0,0,0,0,.8,.4,.55));C2.add(BOX,'#2b1e16',M(.05,.26,.28,0,0,0,.2,.22,.03));C2.add(BOX,dk(),M(0,.6,.15,.55,0,0,.95,.04,.42));C2.add(BOX,dk(),M(0,.6,-.15,-.55,0,0,.95,.04,.42));
   for(const[a,b]of[[-.35,.22],[.35,.22],[-.35,-.22],[.35,-.22]])C2.add(BOX,dk(),M(a,.07,b,0,0,0,.05,.16,.05));C2.add(BOX,md(),M(.05,.09,.46,-.42,0,0,.18,.02,.4));C2.build(coopG);
-  {const cr=growBand('coop',0,1,island),y=at(cx,cz);cr.W.add(BX(.95,.65,.9),'#8d6743',M(cx,y+.33,cz,0,-2.8,0));cr.W.add(BX(.28,.34,.025),'#2b1e16',M(cx-.15,y+.35,cz-.42,0,-2.8,0));cr.build()}
+  siteMarker('coop',cx,cz,1,.95,-2.8,{pile:'left'});
   const cwt=(x,z)=>[cx+Math.cos(-2.8)*x+Math.sin(-2.8)*z,cz-Math.sin(-2.8)*x+Math.cos(-2.8)*z];
   {const cw=growBand('coop',2,Infinity,coopG);
    cw.W.add(BOX,md(),M(.72,.32,0,0,0,0,.7,.4,.55));for(const sd of[-1,1])shingleSlope(cw.W,null,.72,.68,0,1,.3,.16,sd);
@@ -3099,6 +3071,10 @@ const GrowArt={bands:{},hooks:{},
   applyAll(){for(const z in this.bands)this.apply(z);this.apply('pals');this.apply('marks')},
   /** test hook: show tier t of zone z without saving (screenshots); apply(z) puts it back */
   preview(z,t){this.apply(z,t)},
+  /** test hook: preview every structure zone at tier t, capped at its tier count; -1 restores saved tiers */
+  allTo(t){const ZS=['house','wheel','garden','wood','coop','dock','mill','bridge','yard','paths'];
+    if(t<0){for(const z of ZS)this.apply(z);return}
+    for(const z of ZS)this.apply(z,Math.min(t,GROW.zones[z].tiers.length))},
   /** one-off layout check: walkable edges and work spots against the tier-4 lean-to footprint, in house units */
   pathCheck(){const x0=HOUSE.hx,x1=x0+.7,z0=0,z1=1.8,bad=[];
     const hit=(x,z)=>{const[lx,lz]=hinv(x,z);return lx>=x0&&lx<=x1&&lz>=z0&&lz<=z1};
@@ -3114,6 +3090,27 @@ const growBand=(zone,from,to,parent)=>{
   const b={grp,W:new Batch(woodMat),S:new Batch(stoneMat),P:new Batch(plainMat),IR:new Batch(ironMat),MT:new Batch(metalMat),L:new Batch(lanternMat)};
   b.build=(cast=false)=>{for(const k of['W','S','P','IR','MT','L'])b[k].build(grp,cast)};return b;
 };
+const Sites=[];
+/** tier-0 building site: four tilted stakes, a hemp string loop, and a stack of planks (or a stone pile) */
+const siteMarker=(zone,cx,cz,w,d,yaw=0,opts={})=>{
+  const b=growBand(zone,0,1,island),S=b.S,P=b.P,c=Math.cos(yaw),s=Math.sin(yaw),put=(u,v)=>[cx+u*c+v*s,cz-u*s+v*c],pu=opts.pile==='left'?-1:1;
+  const hw=w/2,hd=d/2,cs=[put(-hw,-hd),put(hw,-hd),put(hw,hd),put(-hw,hd)];
+  for(const p of cs){const y=hAt(p[0],p[1]);S.add(BX(.05,.45,.05),'#a0704c',M(p[0],y+.225,p[1],rand(-.12,.12),rand(-.12,.12),rand(-.12,.12)))}
+  for(let i=0;i<4;i++){if(i===opts.openSide)continue;const A=cs[i],B=cs[(i+1)%4],dx=B[0]-A[0],dz=B[1]-A[1],L=Math.hypot(dx,dz);
+    P.add(BX(.012,.012,L),'#b9a27a',M((A[0]+B[0])/2,(hAt(A[0],A[1])+hAt(B[0],B[1]))/2+.32,(A[1]+B[1])/2,0,Math.atan2(dx,dz),0))}
+  if(opts.stones)for(let k=0;k<6;k++){const p=put(pu*(hw+.3)+rand(-.12,.12),-hd+.12+k*.12);S.add(ROCKS[k%ROCKS.length],'#8f8880',M(p[0],hAt(p[0],p[1])+.07,p[1],rand(3),rand(3),rand(3),.11,.075,.1))}
+  else for(let k=0;k<4;k++){const p=put(pu*(hw+.34+k*.02),-hd+.12+k*.18);S.add(BX(.9,.04,.14),'#a0704c',M(p[0],hAt(p[0],p[1])+.035+k*.04,p[1],yaw,rand(-.1,.1),0))}
+  S.build(b.grp);P.build(b.grp,false);Sites.push({zone,cx,cz,w,d,yaw,cs,open:opts.openSide,q:put(pu*(hw+.34),-hd+.48)});return b.grp;
+};
+/** one-off console check: site stakes, string and plank pile against walkable edges and paths */
+GrowArt.sitePathCheck=()=>{const bad=[],near=(x,z,a,b,r)=>{const dx=b[0]-a[0],dz=b[1]-a[1],L=dx*dx+dz*dz,t=L?clamp(((x-a[0])*dx+(z-a[1])*dz)/L,0,1):0;return Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t)<r};
+  for(const s of Sites)for(let i=0;i<4;i++){if(i===s.open)continue;const A=s.cs[i],B=s.cs[(i+1)%4],L=Math.hypot(B[0]-A[0],B[1]-A[1]);
+    for(let t=0;t<=L;t+=.05){const x=lerp(A[0],B[0],t/L),z=lerp(A[1],B[1],t/L);
+      for(const e of E)if(near(x,z,N[e[0]],N[e[1]],.132)){bad.push(s.zone+':edge:'+e.join('-'));break}
+      for(const[a,b]of PATHS)if(near(x,z,a,b,.132)){bad.push(s.zone+':path');break}}}
+  for(const s of Sites){for(const e of E)if(near(s.q[0],s.q[1],N[e[0]],N[e[1]],.45)){bad.push(s.zone+':planks:edge:'+e.join('-'));break}
+    for(const[a,b]of PATHS)if(near(s.q[0],s.q[1],a,b,.45)){bad.push(s.zone+':planks:path');break}}
+  return [...new Set(bad)]};
 /** one-off console check: new water pieces against walkable edges, paths and the fishing spot */
 GrowArt.waterPathCheck=()=>{
   const bad=[];
@@ -3133,8 +3130,10 @@ GrowArt.hooks.wheel=t=>{anim.wheelSpin=t>=1};
 GrowArt.hooks.dock=t=>{const n=[2,4,4,6,8][Math.min(t,4)];for(let i=0;i<Crit.koi.length;i++)Crit.koi[i].g.visible=i<n||(i===4&&!!W.goldKoi);
   const A=dockWoodArt;if(A.mesh){const k=Math.max(0,Math.min(t,4)),end=A.r[k]||0;A.mesh.geometry.setDrawRange(0,end)}};
 GrowArt.hooks.bridge=t=>{const C=anim.bridgeCobble;if(C)C.mesh.count=C.bank+(t>=2?C.bridge:0)};
+let houseOn=true;
 GrowArt.hooks.house=t=>{
-  anim.houseApplied=true;
+  anim.houseApplied=true;houseOn=t>=1;U.houseOn.value=houseOn?1:0;
+  if(Life.pile)Life.pile.visible=houseOn;
   if(anim.chimneyTop&&anim.chimneyLow)anim.chimneyTop.copy(t>=2?anim.chimneyHigh:anim.chimneyLow);
   if(anim.signG){anim.signG.visible=t>0;anim.signG.position.set(1.05,t===1?1.25:1.36,t===1?2.55:HOUSE.porch-.06)}
   if(anim.doorPane)anim.doorPane.visible=t<5;
@@ -3144,15 +3143,17 @@ GrowArt.hooks.house=t=>{
 /** garden look: contiguous draw ranges, pumpkin size, moon creatures and the mote bob */
 GrowArt.hooks.garden=t=>{const i=Math.min(Math.max(t,0),4),D=anim.gardenDraw;
   if(D)for(const k of['w','p']){const B=D[k],r=B.r[i];if(B.mesh)B.mesh.geometry.setDrawRange(r[0],r[1]-r[0])}
+  if(Life.pump)Life.pump.visible=t>=1;
+  if(D&&D.p&&D.p.mesh)D.p.mesh.visible=t>=1;
   const F=Place.trap&&Place.trap.ft,GG=Place.garden&&Place.garden.g;
   if(F&&GG){if(t>=4){GG.updateWorldMatrix(true,false);F.position.copy(GG.worldToLocal(new V3(6.4,hAt(6.4,1.7)+island.position.y+.05,1.7)))}else F.position.set(-.1,.05,-.1)}
-  anim.mandWalk=t>=3;anim.canFly=t>=3;anim.pumpScale=t===0?.6:1;anim.pumpPale=t===0;updGarden()};
+  anim.mandWalk=t>=3;anim.canFly=t>=3;anim.pumpScale=1;anim.pumpPale=false;updGarden()};
 /** wood look: the stump stays, the rest of the shed grows through draw ranges */
 GrowArt.hooks.wood=t=>{const i=Math.min(Math.max(t,0),3),D=anim.woodDraw;
   if(D)for(const k of['y','w']){const B=D[k],r=B.r[i];if(B.mesh)B.mesh.geometry.setDrawRange(r[0],r[1]-r[0])}};
 /** coop look: tier 0 swaps the crate for the raised coop; hidden hens do not tick */
 GrowArt.hooks.coop=t=>{if(anim.coopBody)anim.coopBody.visible=t>=1;
-  const n=[2,5,6,6][Math.min(Math.max(t,0),3)];for(let i=0;i<hens.length;i++)hens[i].g.visible=i<n;
+  const n=[0,5,6,6][Math.min(Math.max(t,0),3)];for(let i=0;i<hens.length;i++)hens[i].g.visible=i<n;
   if(Crit.henTails)Crit.henTails.count=n*7;if(Crit.henCombs)Crit.henCombs.count=n*3;
   const D=anim.coopDraw,j=t>=3?1:0;if(D)for(const k of['w','p']){const B=D[k],r=B.r[j];if(B.mesh)B.mesh.geometry.setDrawRange(r[0],r[1]-r[0])}};
 /** porch-hung props need both the yard tier and the house tier that carries the roof */
@@ -3162,7 +3163,7 @@ function yardRoofLook(){const ok=Grow.tier('yard')>=2&&Grow.tier('house')>=2;
 GrowArt.hooks.mill=t=>{const i=Math.min(Math.max(t|0,0),3),M=Place.mill;M.spin=[0,.5,1,1][i];
   const P=Crit2.perch,B=Crit2.birds;if(P&&B){const s=P.length-1,b=B[5];if(i>=3){if(b.pi!==s){b.pi=s;b.state='perch';b.st=rand(2,6);b.p.copy(P[s]());b.g.position.copy(b.p)}}else if(b.pi===s){b.pi=15;b.state='perch';b.st=rand(2,6);b.p.copy(P[15]());b.g.position.copy(b.p)}}};
 /** paths look: lit lamp count and colour are uniform or instance-colour changes, never new meshes */
-GrowArt.hooks.paths=t=>{const i=Math.min(Math.max(t|0,0),4),n=Math.min([3,6,10,14,14][i],Place.lamps.length),ci=Place.lampInst,T=Place.lampTint;
+GrowArt.hooks.paths=t=>{const i=Math.min(Math.max(t|0,0),4),n=Math.min([0,6,10,14,14][i],Place.lamps.length),ci=Place.lampInst,T=Place.lampTint;
   if(ci&&T){ci.count=n;for(let k=0;k<Place.lamps.length;k++)ci.setColorAt(k,i===1?T.violet:i===2?(k%2?T.teal:T.violet):T.warm);
     if(ci.instanceColor)ci.instanceColor.needsUpdate=true}
   const gp=Place.lampGlow[0];if(gp){gp.geometry.setDrawRange(0,n);const C=gp.geometry.getAttribute('color'),GC=Place.lampGlowCols;
@@ -4592,7 +4593,7 @@ const WXO=[{clear:.45,cloudy:.25,rain:.2,storm:.05,fog:.05},{clear:.55,cloudy:.1
 const SEAP={leaf:[['#9fd46b','#b5df79','#8ccb5b','#c8e98a','#a9d971'],['#4d8c39','#5c9b41','#437e33','#68a548','#3c7230'],null,['#8a6a4a','#7a5c40','#9a7a58']],bloom:['#f4a6c2','#f8c2d5','#fde0ea','#ffffff'],
   grass:[[.8,1.16,.74],[.84,1.1,.78],[1,1,1],[.93,.95,1.02]],fire:[.5,1,.35,0],flowers:[1,1,.4,0],sun:[1,1.05,1,.9],petal:['#f7c6d6','#fbe1ea','#ffffff','#f0b8cc']};
 const seasonOf=d=>(Math.floor((d-1)/7)+2)%4,seasonNow=()=>W.seaWant>=0?W.seaWant:seasonOf(W.day),wxType=()=>W.wxWant||(W.wx&&W.wx.t)||'clear';
-U.snow={value:0};U.grassT={value:new THREE.Color(1,1,1)};
+U.snow={value:0};U.grassT={value:new THREE.Color(1,1,1)};U.houseOn={value:1};
 {const[tx,tz]=hl(HOUSE.tower[0],HOUSE.tower[1]);U.house={value:new THREE.Vector4(H.x,H.z,H.c,H.s)};U.houseE={value:new THREE.Vector4(HOUSE.hx*HS+.12,(HOUSE.hz+.6)*HS,H.y+1.75*HS,0)};U.tower={value:new THREE.Vector4(tx,tz,HOUSE.tower[2]*HS,0)}}
 let ovK=0,snowK=0,fogK=0,stormK=0,flashK=0;
 const hash=i=>{let x=Math.imul(i^0x9e3779b9,0x85ebca6b);x^=x>>>13;x=Math.imul(x,0xc2b2ae35);return((x^x>>>16)>>>0)/4294967296},pickH=(a,h)=>a[Math.floor(h*a.length)%a.length];
@@ -4600,11 +4601,11 @@ function rollWeather(){const o=WXO[seasonNow()];let r=Math.random(),t='clear';fo
   W.wx={t,a:t=='fog'?0:a,b:t=='fog'?9.5+Math.random()*1.5:t=='cloudy'?24:a+2+Math.random()*3};W.rain=t=='rain'||t=='storm'||t=='snow'?[W.wx.a,W.wx.b]:null}
 // snow settles on whatever faces the sky, except under the house roof and inside the tower
 function addSnow(m){if(!m||m.userData.snow)return;m.userData.snow=1;const prev=m.onBeforeCompile;
-  m.onBeforeCompile=(s,r)=>{if(prev)prev.call(m,s,r);s.uniforms.uSnow=U.snow;s.uniforms.uHouse=U.house;s.uniforms.uHouseE=U.houseE;s.uniforms.uTower=U.tower;
+  m.onBeforeCompile=(s,r)=>{if(prev)prev.call(m,s,r);s.uniforms.uSnow=U.snow;s.uniforms.uHouse=U.house;s.uniforms.uHouseE=U.houseE;s.uniforms.uTower=U.tower;s.uniforms.uHouseOn=U.houseOn;
     s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vSnW;').replace('#include <worldpos_vertex>','#include <worldpos_vertex>\nvSnW=worldPosition.xyz;');
-    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float uSnow;uniform vec4 uHouse,uHouseE,uTower;varying vec3 vSnW;')
+    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float uSnow,uHouseOn;uniform vec4 uHouse,uHouseE,uTower;varying vec3 vSnW;')
       .replace('#include <lights_physical_fragment>',`if(uSnow>.001){vec3 wn=inverseTransformDirection(normal,viewMatrix);vec2 d=vSnW.xz-uHouse.xy,l=vec2(d.x*uHouse.z-d.y*uHouse.w,d.x*uHouse.w+d.y*uHouse.z);
-        float under=clamp(step(abs(l.x),uHouseE.x)*step(abs(l.y),uHouseE.y)+step(length(vSnW.xz-uTower.xy),uTower.z),0.,1.)*step(vSnW.y,uHouseE.z);
+        float under=clamp(step(abs(l.x),uHouseE.x)*step(abs(l.y),uHouseE.y)+step(length(vSnW.xz-uTower.xy),uTower.z),0.,1.)*step(vSnW.y,uHouseE.z)*uHouseOn;
         float sn=uSnow*smoothstep(.5,.85,wn.y)*(1.-under);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.9,.93,.97),sn);roughnessFactor=mix(roughnessFactor,.78,sn);}
       #include <lights_physical_fragment>`)};
   m.customProgramCacheKey=()=>'snow|'+(prev?prev.toString():'');m.needsUpdate=true}
@@ -4767,21 +4768,21 @@ function frame(now,manual){if(!manual){requestAnimationFrame(frame);if(Bench.on|
   const fireOn=(hour>18.7&&hour<22.2)||(hour>5.6&&hour<7.6)||rainy()||(AG.cur=='bake'&&!AG.walking);
   const flick=.86+.14*Math.sin(U.time.value*11)*Math.sin(U.time.value*7.3+1);
   const inside=(fireOn?1:0)*flick*(.55+.45*night)+(inhab&&night>.3?.5:0),win=Math.max(inside,awake?.65*sstep(.15,.55,night):0);
-  anim.glass.emissiveIntensity=damp(anim.glass.emissiveIntensity,win*2.4*Math.max(night,.04),3,dt);
-  inLight.intensity=damp(inLight.intensity,(win*14*Math.max(night,.08))+(roofLift>.1?9*roofLift:0),4,dt);
-  const pOn=awake?sstep(.3,.6,night):0;anim.lamp.material.emissiveIntensity=damp(anim.lamp.material.emissiveIntensity,pOn*7,3,dt);lanternMat.emissiveIntensity=anim.lamp.material.emissiveIntensity;porch.intensity=damp(porch.intensity,pOn*3.2*flick,3,dt);
+  anim.glass.emissiveIntensity=damp(anim.glass.emissiveIntensity,win*2.4*Math.max(night,.04)*(houseOn?1:0),3,dt);
+  inLight.intensity=damp(inLight.intensity,((win*14*Math.max(night,.08))+(roofLift>.1?9*roofLift:0))*(houseOn?1:0),4,dt);
+  const pOn=awake?sstep(.3,.6,night):0;anim.lamp.material.emissiveIntensity=damp(anim.lamp.material.emissiveIntensity,pOn*7*(houseOn?1:0),3,dt);lanternMat.emissiveIntensity=anim.lamp.material.emissiveIntensity;porch.intensity=damp(porch.intensity,pOn*3.2*flick*(houseOn?1:0),3,dt);
   if(anim.runeM)anim.runeM.opacity=damp(anim.runeM.opacity,((AG.cur=='practice'||AG.cur=='wards')&&!AG.walking)?.95:.14*night,3,dt);if(anim.shroomM)anim.shroomM.emissiveIntensity=night*1.3;
-  pool.fire.s.material.opacity=damp(pool.fire.s.material.opacity,fireOn?.9*flick:0,4,dt);pool.fire.s.scale.setScalar(.26+.05*Math.sin(U.time.value*13));
+  pool.fire.s.material.opacity=damp(pool.fire.s.material.opacity,fireOn&&houseOn?.9*flick:0,4,dt);pool.fire.s.scale.setScalar(.26+.05*Math.sin(U.time.value*13));
   // embers, candles, the lantern over the table, the cauldron and the potion shelf
-  if(anim.ember){const k=fireOn?flick:0,cl=inhab&&night>.3?1:0,tt=U.time.value;anim.ember.material.emissiveIntensity=damp(anim.ember.material.emissiveIntensity,.2+k*3,3,dt);anim.hearthL.intensity=damp(anim.hearthL.intensity,k*(2.5+4*night),3,dt);
-    anim.candleM.opacity=damp(anim.candleM.opacity,cl,2,dt);for(const f of anim.flames)f.scale.setScalar(f.userData.s*(.82+.18*Math.sin(tt*9+f.userData.p)*Math.sin(tt*5.3+f.userData.p*2)));anim.lantern.material.emissiveIntensity=damp(anim.lantern.material.emissiveIntensity,cl*5,3,dt);
-    anim.brewK=damp(anim.brewK||0,AG.cur=='brew'&&!AG.walking?1:0,1.5,dt);const bk=anim.brewK;anim.brewM.uniforms.uK.value=.3+1.1*bk;anim.coal.material.emissiveIntensity=.15+2.2*bk*flick;anim.brewRing.material.color.setRGB(.28+.9*bk,.28+2.6*bk,.25+1.3*bk);anim.brewL.intensity=bk*5*flick;
+  if(anim.ember){const k=fireOn?flick:0,cl=inhab&&night>.3?1:0,tt=U.time.value;anim.ember.material.emissiveIntensity=damp(anim.ember.material.emissiveIntensity,(.2+k*3)*(houseOn?1:0),3,dt);anim.hearthL.intensity=damp(anim.hearthL.intensity,k*(2.5+4*night)*(houseOn?1:0),3,dt);
+    anim.candleM.opacity=damp(anim.candleM.opacity,cl*(houseOn?1:0),2,dt);for(const f of anim.flames)f.scale.setScalar(f.userData.s*(.82+.18*Math.sin(tt*9+f.userData.p)*Math.sin(tt*5.3+f.userData.p*2)));anim.lantern.material.emissiveIntensity=damp(anim.lantern.material.emissiveIntensity,cl*5*(houseOn?1:0),3,dt);
+    anim.brewK=damp(anim.brewK||0,AG.cur=='brew'&&!AG.walking?1:0,1.5,dt);const bk=anim.brewK*(houseOn?1:0);anim.brewM.uniforms.uK.value=.3+1.1*bk;anim.coal.material.emissiveIntensity=.15+2.2*bk*flick;anim.brewRing.material.color.setRGB(.28+.9*bk,.28+2.6*bk,.25+1.3*bk);anim.brewL.intensity=bk*5*flick;
     anim.liqM.color.setScalar(.45+.55*Math.max(night,bk));anim.jarFlies.material.opacity=.55+.45*Math.sin(tt*2.3)}
   // in bed she lies under the night quilt (cloth-simulated over her in Blender); the skirt and bodice hide beneath it
   {const q=hl(-1.9,1.0),tucked=AG.cur=='sleep'&&!AG.walking&&Math.hypot(AG.x-q[0],AG.z-q[1])<.2;if(tucked!==!!anim.tucked){anim.tucked=tucked;if(anim.quiltNight){anim.quiltNight.visible=tucked;anim.quiltDay.visible=anim.blanket.visible=!tucked}
     if(tucked){anim.hid=[];P_.root.traverse(o=>{if(o.visible&&o.isMesh&&P_.skirts.some(k=>k.g===o.geometry))anim.hid.push(o)});if(P_.robeG&&P_.robeG.visible)anim.hid.push(P_.robeG);for(const o of anim.hid)o.visible=false}else{for(const o of anim.hid||[])o.visible=true;anim.hid=[]}}}
   // smoke
-  smokeT-=dt;const smokeRate=fireOn?.32:(awake?1.2:99);if(smokeT<=0){smokeT=smokeRate;tmpV.copy(anim.chimneyTop);tmpV.y+=island.position.y;const lit=sky0.c1;const it=pool.smoke.find(i=>i.life<=0);if(it)it.s.material.color.copy(lit).multiplyScalar(.82);spawnSprite(pool.smoke,tmpV,new V3(.17+rand(-.05,.05),.52,.05+rand(-.05,.05)),7,.16,.2,fireOn?.42:.2)}
+  smokeT-=dt;const smokeRate=houseOn?(fireOn?.32:(awake?1.2:99)):99;if(smokeT<=0){smokeT=smokeRate;tmpV.copy(anim.chimneyTop);tmpV.y+=island.position.y;const lit=sky0.c1;const it=pool.smoke.find(i=>i.life<=0);if(it)it.s.material.color.copy(lit).multiplyScalar(.82);spawnSprite(pool.smoke,tmpV,new V3(.17+rand(-.05,.05),.52,.05+rand(-.05,.05)),7,.16,.2,fireOn?.42:.2)}
   tickSprites(pool.smoke,dt);
   mistT-=dt;if(mistT<=0){mistT=.17;const top=rng()<.5,base=top?anim.fallTop:anim.fallBot;tmpV.copy(base).add(new V3(rand(-.32,.32),rand(-.25,.3)+(top?-1.2:0),rand(-.3,.3)));const it=pool.mist.find(i=>i.life<=0);if(it)it.s.material.color.copy(sky0.c1).multiplyScalar(.98);spawnSprite(pool.mist,tmpV,new V3(rand(-.1,.1),top?-.8:-.5,rand(-.1,.1)),top?1.8:3,top?.3:.6,.34,top?.3:.2)}
   tickSprites(pool.mist,dt);
