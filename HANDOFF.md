@@ -67,19 +67,22 @@ ban đêm** (AFK). Kế hoạch và trạng thái: `production/plans/game-v1.md`
 - Còn mở: Gemini duyệt mỹ thuật trận đêm (≈03/12); vắng nhà ngắn qua 19:00 vẫn có thể trừ 1 củi;
   luống trồng theo mùa hoãn.
 
-## 5. Sửa đảo, kế hoạch v3 (29/11/2026): đã xong V0–V6
+## 5. Sửa đảo, kế hoạch v3 (29/11/2026): đã xong V0–V8
 - Kế hoạch: `production/plans/visual-progression.md`. Brief: `production/briefs/V*.md`; luật chung cho thợ vẽ, ngân sách lượt vẽ và luật "không tự mở trình duyệt" nằm trong `V-art-common.md`.
 - Trong code:
   - `GROW`, `Grow`, `GrowArt` (`bands`, `hooks`, `preview(z,t)`, `apply(z)`).
   - Bạn đảo theo `W.grow.pal`; `apply('pals')` dùng giá trị này, không dùng `Grow.tier`.
   - Dấu vết thời gian ở `GrowArt.hooks.marks`.
 - Bằng chứng: `production/qa/evidence/V0a…V6`. Số cân bằng 30 ngày và số đo GPU ở `V6/notes.md`.
-- Artifact đã đăng lại, version 2 (1795957321-b977).
+- V7: hiệu ứng vật mới theo ảnh 14a (`Grow.reveal/step/finishReveal`, `REVEAL_OFF`, `__dao.revealTest(z)`), bằng chứng `V7/`.
+- V8: lưu chung nhiều máy qua kho `db` riêng của artifact (`const Cloud`, tài liệu `data/users/<id>/world`), bằng chứng `V8/`. Trên localhost chỉ lưu tại máy.
+- Artifact đã đăng lại, version 3 (1795962935-1898), khai báo `capabilities: {db:{}, user:{}}`. Lần đăng sau bỏ qua `capabilities` để giữ nguyên.
 - Còn treo:
-  - Ảnh hiệu ứng vật mới 14a: người dùng sẽ gửi sau.
-  - Chưa xem bằng ảnh: chuồng gà bậc 3 (hàng rào sân, máng) và các dấu vết V5 (tháp, đèn hiên, vạch đếm, mũ Linh, vòng cổ Mun).
+  - Đã xem sơ bằng ảnh chuồng gà bậc 3 và đèn hiên (`V8/coop-tier3.jpg`, `V8/porch-night-marks.jpg`); vạch đếm, mũ Linh, vòng cổ Mun mới kiểm bằng số.
+  - Lưu chung chưa thử trên artifact thật: mở artifact một lần rồi xem `ArtifactData list data/users/me`.
   - Gemini art director hết quota tới khoảng 03/12: khi có lại, nhờ duyệt ảnh `V6/max-day*.jpg`.
 - Mẹo thử:
   - Sửa `W.def.nights` hoặc `W.sent` bằng tay sẽ làm save thử lên cấp; nhớ trả `W.grow.lv`/`pal` về như cũ.
   - Bench dài trong khung ẩn đôi khi ra khung đen (GL 1286); tải lại trang.
   - Đóng tab 3D sau mỗi lần duyệt, vì nó ngốn RAM.
+  - Khung ẩn không chạy rAF: đẩy khung bằng `__dao.bench(n)` (n khung, mỗi khung 1/60 s), rồi vẽ `canvas.toDataURL` đè lên trang để chụp đúng thời điểm.
