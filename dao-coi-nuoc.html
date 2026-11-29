@@ -178,6 +178,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--glass-on);outli
 #menu button:hover{background:#f4efe21a;border-color:var(--ink-faint)}
 #menu button[aria-pressed="true"]{background:#f4efe21f;color:var(--ink);border-color:var(--ink-dim);box-shadow:inset 0 -2px 0 var(--glass-on)}
 #menu button[hidden]{display:none}
+#cloudStatus{padding:6px 10px;font:400 12px/1.35 var(--ui);color:var(--ink-dim)}
 #help{left:auto;right:0;max-width:min(300px, calc(100vw - 32px));width:max-content;padding:12px 14px}
 #help h3{font:500 13px/1.3 var(--ui);margin:0 0 8px;color:var(--ink)}
 #help ul{list-style:none;margin:0;padding:0}
@@ -190,6 +191,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--glass-on);outli
 .toast[data-kind="gold"]{border-left-color:var(--glass-on)}
 .toast[data-kind="violet"]{border-left-color:#b79bff}
 @media (prefers-reduced-motion:reduce){.toast{transform:none}}
+#cloudBanner{position:fixed;left:50%;top:104px;transform:translateX(-50%);width:min(420px,calc(100vw - 32px));background:#14201fe6;border:1px solid var(--ink-faint);border-left:3px solid #b79bff;border-radius:3px;padding:10px 12px;font:400 13px/1.4 var(--ui);color:var(--ink);text-shadow:0 1px 6px #0009;box-shadow:0 8px 24px #0006;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:9}
+#cloudBanner p{margin:0 0 8px}#cloudBanner button{font:500 12px/1.3 var(--ui);color:var(--ink);background:#f4efe21a;border:1px solid var(--ink-faint);border-radius:3px;padding:6px 10px;margin-right:6px;cursor:pointer}
+#cloudBanner button:hover{background:#f4efe233}@media (max-width:700px){#cloudBanner{top:auto;bottom:120px}}
 .day{display:none}
 .viewHint{display:block;font:500 12px/1.3 var(--ui);color:var(--ink-dim);margin-bottom:4px}
 body.viewMode .day{display:block}
@@ -258,6 +262,7 @@ body.viewMode .day{display:block}
             <button id="bRoof" role="menuitemcheckbox" aria-checked="false" aria-pressed="false">Mở mái nhà</button>
             <button id="bView" role="menuitemcheckbox" aria-checked="false" aria-pressed="false">Chế độ ngắm</button>
             <button id="bGlide" role="menuitemcheckbox" aria-checked="true" aria-pressed="true">Tự xem chỗ vừa sửa</button>
+            <div id="cloudStatus" role="status" aria-live="polite">Chỉ lưu trên máy này</div>
             <button id="bHat" role="menuitemcheckbox" aria-checked="true" aria-pressed="true" hidden>Mũ phù thủy</button>
             <button id="bModel" role="menuitem">Nạp mô hình VRoid khác</button>
           </div>
@@ -3237,7 +3242,7 @@ function saveW(){try{localStorage.setItem('dao-world',JSON.stringify({day:W.day,
   def:{tw:W.def.tw.slice(),ward:W.def.ward,charm:W.def.charm,charms:W.def.charms.slice(),cry:W.def.cry,core:W.def.core,nights:W.def.nights,lvl:W.def.lvl,calm:W.def.calm,ate:W.def.ate,ateK:W.def.ateK},
   dish:{...W.dish},dishEver:{...W.dishEver},cookQ:W.cookQ.map(q=>({k:q.k,left:+q.left.toFixed(3)})),meal:W.meal,
   coins:W.coins||0,tasks:W.tasks.map(t=>({a:t.a,done:t.done?1:0,n:t.n,d:t.d,w:t.w||''})),orders:W.orders.map(o=>({id:o.id,t:o.t,need:o.need,pay:o.pay,d:o.d})),orderN:W.orderN||0,upg:Object.keys(W.upg),guide:W.guide||0,
-  sent:W.sent||0,mkt:{day:W.mkt.day,n:W.mkt.n},goals:W.goals.slice(),grow:W.grow}))}catch(e){}}
+  sent:W.sent||0,mkt:{day:W.mkt.day,n:W.mkt.n},goals:W.goals.slice(),grow:W.grow}))}catch(e){}Cloud.mark()}
 function loadW(){try{const q=JSON.parse(localStorage.getItem('dao-world')||'null');if(!q||typeof q!='object')return;
   // a save edited by hand or left by another version must never stop the page: keep only values of the right kind, inside their range
   const num=(v,d,lo,hi)=>v===null||v===''||!Number.isFinite(+v)?d:Math.min(hi,Math.max(lo,+v)),int=(v,d,lo,hi)=>Math.round(num(v,d,lo,hi));
@@ -3282,6 +3287,154 @@ function loadW(){try{const q=JSON.parse(localStorage.getItem('dao-world')||'null
       g.legacy=Grow.built();g.bought=Object.keys(W.upg).length;g.lv=Grow.level();g.pal=g.lv}
     Grow.dirty=true}
   if(Array.isArray(q.pump))q.pump.forEach((g,i)=>{const p=furn.pumpkins[i];if(p)p.g=num(g,p.g,0,1)})}catch(e){}}
+function saveString(){try{return localStorage.getItem('dao-world')||''}catch(e){return ''}}
+function saveAt(){try{const q=JSON.parse(saveString()||'null');return q&&typeof q.at=='number'&&Number.isFinite(q.at)?q.at:NaN}catch(e){return NaN}}
+function cloudTimeout(p,ms){return new Promise((res,rej)=>{const t=setTimeout(()=>rej({code:'timeout',message:'timeout'}),ms);p.then(v=>{clearTimeout(t);res(v)},e=>{clearTimeout(t);rej(e)})})}
+const Cloud={
+  ready:false,bound:false,writing:false,dirty:false,pending:false,waitFrom:'',showBanner:null,ref:null,timer:0,t:0,hiddenAt:0,lastWrite:0,knownAt:0,readAt:0,readClean:false,syncedS:'',msg:'Chỉ lưu trên máy này',
+  hhmm(at){const d=new Date(at),p=n=>String(n).padStart(2,'0');return p(d.getHours())+':'+p(d.getMinutes())},
+  ago(at){const s=Math.max(0,Math.floor((Date.now()-at)/1000));if(s<60)return s+' giây';const m=Math.floor(s/60);if(m<60)return m+' phút';const h=Math.floor(m/60);return h<24?h+' giờ':Math.floor(h/24)+' ngày'},
+  status(){return this.msg},
+  setStatus(kind,at){
+    this.msg=kind=='saved'?('Lưu đám mây: đã lưu '+this.hhmm(at)):kind=='connecting'?'Lưu đám mây: đang kết nối…':kind=='waiting'?'Lưu đám mây: chờ bạn chọn bản lưu':kind=='resume'?(this.waitFrom||'Chỉ lưu trên máy này'):'Chỉ lưu trên máy này';
+    const el=document.getElementById('cloudStatus');if(el)el.textContent=this.msg
+  },
+  wait(){if(!this.pending){this.waitFrom=this.msg;this.pending=true}this.setStatus('waiting')},
+  mark(){this.dirty=true},
+  stop(){this.ready=false;this.dirty=false;clearTimeout(this.t);this.setStatus('local')},
+  async call(fn){
+    for(let i=0;i<2;i++){
+      try{return await fn()}catch(e){
+        if(e&&e.code==='unavailable'&&i===0){await new Promise(r=>setTimeout(r,2000+Math.random()*2000));continue}
+        throw e
+      }
+    }
+  },
+  valid(o){return !!(o&&typeof o=='object'&&typeof o.at=='number'&&Number.isFinite(o.at)&&typeof o.s=='string'&&o.s.length>0&&o.s.length<=240000)},
+  saw(o){
+    this.readAt=Date.now();
+    const at=o&&typeof o.at=='number'&&Number.isFinite(o.at)?o.at:NaN;
+    if(!Number.isFinite(at)){this.readClean=true;return null}
+    const newer=at>this.knownAt;
+    this.knownAt=at;this.readClean=!newer;
+    return newer?o:null
+  },
+  conflict(o){
+    this.wait();
+    if(document.hidden){this.showBanner=o;return}
+    this.banner(o)
+  },
+  async flush(force){
+    if(!this.ready||this.writing||!this.dirty||this.pending)return;
+    const s=saveString();
+    if(!s||s.length>240000||s===this.syncedS){this.dirty=false;return}
+    if(force!==true&&force!=='pagehide'){
+      const wait=60000-(Date.now()-this.lastWrite);
+      if(wait>0){clearTimeout(this.t);this.t=setTimeout(()=>this.flush(),wait);return}
+    }
+    clearTimeout(this.t);this.writing=true;
+    if(force==='pagehide'){
+      if(Date.now()-this.readAt>=60000||!this.readClean){this.writing=false;return}
+    }else{
+      let d;
+      try{d=await this.call(()=>this.ref.get())}catch(e){this.stop(e);this.writing=false;return}
+      if(!this.ready){this.writing=false;return}
+      let o=null;
+      try{o=d&&d.exists&&typeof d.data=='function'?d.data():null}catch(e){this.stop(e);this.writing=false;return}
+      const newer=this.saw(o);
+      if(newer){this.conflict(newer);this.writing=false;return}
+    }
+    const at=saveAt(),payload={v:1,at,day:W.day,lv:Grow.level(),s};
+    let again=false;
+    try{
+      await this.call(()=>this.ref.set(payload));
+      this.syncedS=s;this.lastWrite=Date.now();this.knownAt=at;this.readAt=Date.now();this.readClean=true;
+      if(saveString()===s)this.dirty=false;
+      this.setStatus('saved',at);
+      if(this.dirty)again=true
+    }catch(e){this.stop(e)}
+    finally{this.writing=false}
+    if(again)this.flush()
+  },
+  banner(o){
+    this.wait();this.showBanner=null;
+    let el=document.getElementById('cloudBanner');
+    if(!el){el=document.createElement('div');el.id='cloudBanner';document.body.appendChild(el)}
+    el.textContent='';
+    const day=typeof o.day=='number'?o.day:'?',lv=typeof o.lv=='number'?o.lv:'?';
+    const p=document.createElement('p');
+    p.textContent='Có bản lưu mới hơn từ máy khác — ngày '+day+', cấp '+lv+', lưu '+this.ago(o.at)+' trước.';
+    const yes=document.createElement('button'),no=document.createElement('button');
+    yes.textContent='Dùng bản đó';no.textContent='Giữ bản này';
+    yes.onclick=()=>{el.remove();this.pending=false;this.setStatus('resume');this.adopt(o,true)};
+    no.onclick=()=>{el.remove();this.pending=false;this.setStatus('resume');this.syncedS='';this.lastWrite=0;this.dirty=true;this.flush()};
+    el.append(p,yes,no)
+  },
+  adopt(o,force){
+    let flagged=false;try{flagged=sessionStorage.getItem('dao-cloud-adopt')==='1'}catch(e){}
+    if(flagged&&!force){this.banner(o);return}
+    try{localStorage.setItem('dao-world',o.s)}catch(e){this.stop();return}
+    try{sessionStorage.setItem('dao-cloud-adopt','1')}catch(e){}
+    location.reload()
+  },
+  fromDoc(o){
+    if(!this.valid(o)){this.stop();return}
+    this.saw(o);
+    const at=o.at,la=saveAt(),hasLocal=Number.isFinite(la)&&!!saveString();
+    if(!hasLocal||at>la+5000){
+      if(!hasLocal||(W.day===1&&Grow.level()<=1)){this.adopt(o,false);return}
+      this.banner(o);return
+    }
+    if(hasLocal&&la>at){this.dirty=true;this.flush()}
+  },
+  async recheck(){
+    if(!this.ready||this.pending)return;
+    let d;
+    try{d=await cloudTimeout(this.call(()=>this.ref.get()),10000)}catch(e){this.stop(e);return}
+    if(!this.ready||!d||!d.exists||typeof d.data!='function')return;
+    let o;try{o=d.data()}catch(e){this.stop(e);return}
+    if(!this.valid(o))return;
+    this.saw(o);
+    const la=saveAt();
+    if(!Number.isFinite(la)||o.at>la+5000)this.conflict(o)
+  },
+  bind(){
+    if(this.bound)return;this.bound=true;
+    document.addEventListener('visibilitychange',()=>{
+      if(document.hidden){this.hiddenAt=Date.now();saveW();this.flush(true)}
+      else{const gap=this.hiddenAt?Date.now()-this.hiddenAt:0;this.hiddenAt=0;
+        if(this.showBanner){const o=this.showBanner;this.showBanner=null;this.banner(o)}
+        else if(gap>=60000)this.recheck()}
+    });
+    addEventListener('pagehide',()=>{saveW();this.flush('pagehide')});
+    this.timer=setInterval(()=>this.flush(),60000)
+  },
+  async init(db,user){
+    this.setStatus('connecting');
+    if(!db||!user||typeof db.doc!='function'||typeof user.id!='function'){this.stop();return}
+    let id;
+    try{id=await this.call(()=>user.id())}catch(e){this.stop(e);return}
+    if(!id){this.stop();return}
+    this.bind();
+    let ref;
+    try{ref=db.doc('data/users/'+id+'/world')}catch(e){this.stop(e);return}
+    this.ref=ref;this.ready=true;
+    let d;
+    try{d=await cloudTimeout(this.call(()=>ref.get()),10000)}catch(e){this.stop(e);return}
+    if(!this.ready)return;
+    if(!d||!d.exists||typeof d.data!='function'){this.saw(null);this.dirty=true;this.flush();return}
+    let o;try{o=d.data()}catch(e){this.stop(e);return}
+    if(this.ready)this.fromDoc(o)
+  },
+  async boot(){
+    const C=window.claude;
+    if(!C||!C.use)return;
+    this.setStatus('connecting');
+    let db=null,user=null;
+    try{db=await C.use('db');user=await C.use('user')}catch(e){this.stop(e);return}
+    await this.init(db,user)
+  }
+};
 function newDay(){W.day++;const w=Grow.fx('wood.morning');if(w)W.wood=Math.min(woodMax(),W.wood+w);const p=Grow.fx('potion.morning');if(p)W.potions=(W.potions||0)+p;newDayLife2();for(const e of Crit.eggs||[])e.visible=true;makePlan();Mun.newDay();Orders.newDay();const x=W.plan;{const t=W.wx&&W.wx.t;logJ(x.late?'Hôm nay Linh dậy muộn.':t=='rain'?'Trời có vẻ sắp mưa.':t=='storm'?'Mây đen kéo về từ sớm, chắc hôm nay có giông.':t=='snow'?'Trời lạnh hẳn, có lẽ tuyết sẽ rơi.':t=='fog'?'Sáng nay sương mù phủ kín đảo.':t=='cloudy'?'Trời nhiều mây.':'Một ngày mới trên đảo.')}saveW()}
 /* ---------- Mun's ledger: the shared stores and the day's tasks ---------- */
 // Mun keeps the stores and writes down up to three tasks a day. Linh fits each one into a free slot of her day and does it her way; her meals,
@@ -4698,7 +4851,8 @@ window.__dao.interiorCheck=(r=.12)=>{const B=anim.blk,SEATS={tableS:['chair1'],d
     if(!q.at)continue;const p=q.at(),h=seg(L(q.node),hinv(p[0],p[1]),SEATS[q.node]||[]);if(h)out.acts.push(id+':'+h)}
   return out};
 buildTerrain(TX);buildBowl();buildDepths();buildWater();buildTrees();buildGrass();buildHouse();buildYard();buildZones();buildAtmos();buildPerson();buildMagic();loadW();Away.init();makePlan();Mun.bind();buildLife();buildHens();buildCreatures();buildPlaces();buildDefence();buildCreatures2();buildLife2();buildSpots();Mun.build();Orders.build();Upg.build();Def.build();Kitchen.build();Market.build();Goals.build();LedgerUI.build();Away.show();
-Object.assign(window.__dao,{mun:Mun,card:Card,spots:SPOTS,spotAt,TASK,SLOTS});
+Cloud.boot();
+Object.assign(window.__dao,{mun:Mun,card:Card,spots:SPOTS,spotAt,TASK,SLOTS,cloud:{init:(db,u)=>Cloud.init(db,u),flush:(force)=>Cloud.flush(force),status:()=>Cloud.status()}});
 for(const u of[aoQ,prepQ]){u.material.uniforms.near.value=camera.near;u.material.uniforms.far.value=camera.far}
 Seas.build();perfInit();Inner.scan();trimCasters();window.__dao.perf.fold=foldRigid();window.__dao.perf.frozen=freezeStatic(window.__dao.perf.fold.held);buildWeather();WxUI.build();Sea.step(0);plan(schedule(hour,false),true);AG.y=groundAt(AG.x,AG.z);
 applyTime(hour,-1);refreshEnv(true);
