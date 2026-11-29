@@ -1075,16 +1075,28 @@ function buildTrees(){
     for(const sd of[-1,1])band.P.add(SPH,pick(['#6f8238','#7a943c']),M(x+sd*.25,y+1.04,z+sd*.09,0,0,0,.15,.09,.13));
     if(ribbon){band.P.add(BX(.13,.05,.008),'#b8282c',M(x,y+.66,z,0,.5,.1));band.P.add(BX(.04,.15,.008),'#b8282c',M(x+.06,y+.58,z,0,.5,-.25))}
     anim.meadowPieces.push(['sapling',x,z,.14])};
-  const[px,pz]=hl(2.1,2.9);
+  const[px,pz]=[-6.25,4.5];
   const sap=growBand('meadow',1,Infinity,island);sapling(sap,px,pz,true);sap.build();anim.meadowSap=sap.grp;
   const sap2=growBand('meadow',2,Infinity,island);sapling(sap2,-4.0,6.7,false);sap2.build();
   const tree=growBand('meadow',4,Infinity,island),ty=hAt(px,pz);
   {const pts=[new V3(px,ty,pz),new V3(px+.04,ty+1.4,pz),new V3(px-.03,ty+2.7,pz+.03),new V3(px,ty+3.6,pz)];
     tree.W.add(taperTube(pts,[.15,.12,.085,.035],8),'#5a3d28');
+    const lv=[],cen=new V3(px,ty+3.2,pz);
     for(const[a,h]of[[.4,3.2],[2.5,3.35],[4.1,3.05],[5.5,3.5]]){const bx=px+Math.cos(a)*.72,bz=pz+Math.sin(a)*.72;
       tree.W.add(taperTube([new V3(px,ty+h-.5,pz),new V3(bx,ty+h,pz+(bz-pz)*.2)], [.055,.018],5),'#5a3d28');
-      for(let k=0;k<3;k++)tree.P.add(SPH,pick(['#c46a4a','#d9a441','#b8582e']),M(bx+rand(-.22,.22),ty+h+rand(-.16,.2),bz+rand(-.2,.2),0,0,0,rand(.32,.5),rand(.26,.4),rand(.3,.46)))}
-    anim.meadowPieces.push(['young tree',px,pz,.4])}
+      const c=new V3(bx,ty+h,bz);
+      for(let k=0;k<30;k++){const u=unit(),q=c.clone().addScaledVector(u,.5*Math.pow(rand(),.45));
+        const out=q.clone().sub(cen),rn=clamp(out.length()/1.6);
+        const nrm=out.normalize().multiplyScalar(.75).add(u.multiplyScalar(.35)).add(new V3(0,.35,0)).normalize();
+        lv.push({q,n:nrm,s:rand(.5,.85)*.84,c:col(pick(k%2?PAL[0]:PAL[2])).multiplyScalar((.5+.62*rn)*(.76+.32*clamp(nrm.y*.5+.5))*rand(.86,1.1))})}}
+    anim.meadowPieces.push(['young tree',px,pz,.4]);
+    const tg=new THREE.PlaneGeometry(1,1),na=new Float32Array(lv.length*3),tm=new THREE.Object3D();
+    const ti=new THREE.InstancedMesh(tg,anim.leaves.inst.material,lv.length);
+    lv.forEach((l,i)=>{tm.position.copy(l.q);tm.rotation.set(rand(6.283),rand(6.283),rand(6.283));tm.scale.setScalar(l.s);tm.updateMatrix();ti.setMatrixAt(i,tm.matrix);ti.setColorAt(i,l.c);na[i*3]=l.n.x;na[i*3+1]=l.n.y;na[i*3+2]=l.n.z});
+    tg.setAttribute('aN',new THREE.InstancedBufferAttribute(na,3));
+    ti.customDepthMaterial=anim.leaves.inst.customDepthMaterial;
+    ti.castShadow=true;ti.receiveShadow=true;ti.frustumCulled=false;
+    tree.grp.add(ti)}
   tree.build();
   for(const[from,n]of[[1,34],[3,68]]){const f=growBand('meadow',from,Infinity,island);
     for(let i=0;i<n;i++){const x=rand(-7.5,7.5),z=rand(-5,9);if(!clear(x,z,.05))continue;const y=hAt(x,z)+rand(.2,.4);
