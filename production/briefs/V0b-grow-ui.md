@@ -20,7 +20,8 @@ tab; 12 px minimum; reasons shown as `.why`).
 `dao-coi-nuoc.html` only: `Upg.render`, the `lPanel-upg` markup, CSS for the new classes,
 `LedgerUI.badge` (one new rule), `Status` (one chip), `Away.show` (one line), `#menu` (one item and
 its handler), and `Grow` (add `view(z)`, `reveal(z)`, `lastInput`; set `Grow.onBuild` /
-`Grow.onLevel` to call them). No rule, price or effect change.
+`Grow.onLevel` to call them), plus the four small fixes in Spec 9–12 (`Grow.points`, one number in
+`GROW`, `Market.render`, the how-to card). No other rule, price or effect change.
 
 ## Spec
 1. **Tab layout** (`#lPanel-upg`, heading "Sửa đảo"), top to bottom:
@@ -56,6 +57,18 @@ its handler), and `Grow` (add `view(z)`, `reveal(z)`, `lastInput`; set `Grow.onB
 7. **Level up** (`onLevel`): one gentle violet toast is already shown by V0a; add nothing else.
 8. **Away**: when the island levelled while away, `Away.show` adds `Đảo lên cấp N: mở K chỗ sửa mới.`
    (compare the level stored before `Away.init` ran; keep it in `Away`).
+
+### Fixes found in the V0a review (do these too)
+9. **Points count bought projects, not free tiers.** In `Grow.points()` replace `4*this.built()` with
+   `4*W.grow.bought`. Today an old save gets ~31 free tiers and jumps to level 8 on day 12. For the old
+   save migration keep `lv=Grow.level()` and `pal=lv` (now computed with the new points). A fresh game
+   is unchanged (bought equals built there).
+10. **Silver rod**: in `GROW.zones.dock.tiers[1].fx` set `'fish.rate':.35` (was .3) so an old save
+    with the rod keeps its 13 s bite period (20/1.55). Change only that number.
+11. **Market room text**: `Market.render` still writes the fixed `15` in its "đã nhận đủ … món" line;
+    use `Market.room()` (or the value `room()` returns) instead.
+12. **How-to card**: in the ledger's "Cách chơi" box the line `Dùng xu mua nâng cấp; …` becomes
+    `Dùng xu và củi sửa đảo; …` (keep the rest of that sentence).
 
 ## Constraints
 - No per-frame work when no reveal is running. Text Vietnamese, 12 px minimum. Keyboard reachable.
