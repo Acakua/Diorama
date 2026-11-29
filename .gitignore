@@ -31,3 +31,6 @@ Thumbs.db
 
 # Worker orchestra runtime (logs, screenshots, feedback)
 .orchestra/
+
+# Full-size concept art lives only on this machine; small copies are in design/concept/ref/
+design/concept/*.png
