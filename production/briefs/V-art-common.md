@@ -54,3 +54,8 @@ brief; the task brief wins where they differ.
 ## Return
 The AGENTS.md report block, the path check result, and `__dao.bench(30)` draw calls with the task's
 zones all at tier 0 and all at their highest tier.
+
+## Testing
+Do not start your own Chrome, CDP script or http server. The orchestrator tests in its own browser,
+and a worker that tried this ran out of time and left servers running. Use `check-page` and static
+reading, and write "not seen" for anything you could not look at.
