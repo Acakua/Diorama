@@ -69,8 +69,10 @@ Nếu chỉ được nói một câu với nhà thiết kế, bạn nói gì?
 - Khám phá (Discovery): …
 
 ## Khoảnh khắc thích nhất (tối đa 3)
-## Lúc bối rối (tôi không hiểu game muốn gì / nút làm gì) — mỗi lần: lúc nào, tôi nghĩ gì, đáng lẽ cần gì
+## 30 giây đầu (khi lượt chơi bắt đầu từ đảo mới) — mắt tôi nhìn vào đâu trước, tôi bấm gì đầu tiên, sau bao lâu tôi biết mình đang làm gì
+## Lúc bối rối (tôi không hiểu game muốn gì / nút làm gì) — mỗi lần: lúc nào, tôi nghĩ gì, đáng lẽ cần gì. Ghi thêm nó thiếu lớp nào: báo trước (Pre), đáp ngay (Immediate) hay cho thấy kết quả (Post) — xem `design/game-craft.md` §2
 ## Lúc chán hoặc bực — mỗi lần: lúc nào, kéo dài bao lâu, vì sao
+## Điều đang chạy tốt, đừng sửa (tối đa 3)
 ## Giao diện và câu chữ (theo năm điểm "Gu thiết kế" trong AGENTS.md) — mỗi chỗ vướng: ảnh, chữ nguyên văn, điểm nào
 (ví dụ: chữ quá nhỏ để đọc, hai kiểu nút khác nhau, màu hổ phách ở chỗ không bấm được, chuyển động giật hoặc nảy,
 nhật ký câu nào cũng kết bằng một câu đùa, cùng một việc mà nói hai kiểu)

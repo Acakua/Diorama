@@ -95,6 +95,15 @@ Khi soát vòng đó, orchestrator đối chiếu ảnh chụp với danh sách 
 script của taste-skill trên trang game. Khôi phục bộ tham chiếu trên máy mới bằng
 `bash tools/orchestra/fetch-design-refs.sh`.
 
+Brief về thiết kế, cảm giác hay thế giới (không chỉ giao diện) thì:
+- nêu trong `Read first` mục của `design/game-craft.md` liên quan (ví dụ §2 trực giác, §5 thế giới, §9 hiệu năng);
+- ghi trong `Done when`: "the five game-craft checks in AGENTS.md pass".
+
+Bộ kỹ năng và bài học dùng chung cho mọi dự án game nằm ở `~/.game-kit` (repo git cục bộ, xem README của nó). Máy mới:
+`bash ~/.game-kit/install.sh --project <thư mục dự án>`. Bài học sai hay skill dẫn lệch thì ghi một dòng vào
+`~/.game-kit/FEEDBACK.md`; bài học hay hơn thì sửa `~/.game-kit/lessons/GAME-CRAFT.md` rồi chép tay sang
+`design/game-craft.md`.
+
 ## 5. Quy trình một vòng
 
 1. Chia việc theo file/đoạn code; một người sửa `dao-coi-nuoc.html` mỗi vòng.

@@ -15,7 +15,7 @@ not a change.
 
 | Source | Pinned commit | Where | Who reads it |
 |---|---|---|---|
-| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) 2.5.1, MIT | `952435f` | `tools/vendor/taste-skill/` | Claude via `.claude/skills/design-taste-frontend`; Codex via `.agents/skills/design-taste-frontend` |
+| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) 2.5.1, MIT | `952435f` | `tools/vendor/taste-skill/` | every agent via `~/.claude/skills` and `~/.agents/skills` (installed by `~/.game-kit`) |
 | [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md), MIT | `fcc7028` | `tools/vendor/awesome-design-md/design-md/<site>/DESIGN.md` | reference for the DESIGN.md format |
 
 - **Restoring them on another machine:** run `bash tools/orchestra/fetch-design-refs.sh`.

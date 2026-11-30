@@ -21,10 +21,19 @@ file instead.
   `design/ui-taste.md`, under the art bible §7:
   - its checklist covers one system, readable text, colour that means something, motion, and words that do not read as
     machine-made;
-  - the reasons behind those rules are in `.agents/skills/design-taste-frontend/references/` (`system.md`, `motion.md`,
+  - the reasons behind those rules are in `~/.agents/skills/design-taste-frontend/references/` (`system.md`, `motion.md`,
     `copy-tells.md`);
   - that skill is a website kit: judge by its reasons, never by its website-only rules. "Never violet" does not apply,
     because Linh's magic is violet.
+- **For design, feel and world questions**, use the game-craft lessons `design/game-craft.md` and the skills it names
+  in §0 (installed for you in `~/.agents/skills`, from `~/.game-kit`):
+  - pick the lens by the question and name it in the finding, for example "intuition audit item 5 (Pre-feedback)",
+    "feedback-loop-review: a dampener that closes a door", "evidence ladder step 2";
+  - a whole-game review scores the intuition audit (10 items, 0/1/2, a reason for each, "n of m assessed" when some
+    cannot be seen), names the one or two root causes, and ends with what already works and must not be touched;
+  - severity follows the consequence for the player (P0 trust or quitting, P1 hurts but playable, P2 polish), not
+    how often it happens;
+  - the pillars and the GD1 priorities still decide. A lesson that fights a pillar loses, and you say so.
 
 ## What a finding must have
 Never report a finding you have not checked in the code, a screenshot or a report. "Might" is not a finding. Each

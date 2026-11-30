@@ -97,3 +97,25 @@ RISKS: điều có thể hỏng hoặc chưa xong
 ```
 
 `DONE` nghĩa là mọi tiêu chí "Done when" trong bản giao việc đã được kiểm và bạn thấy chúng qua.
+
+<!-- game-kit:begin (from ~/.game-kit/lessons/agents-section.md; rerun install.sh --project to add, edit freely after) -->
+## Game craft (game-kit)
+
+The lessons are in `design/game-craft.md`; the full methods are skills installed for every agent
+(`~/.game-kit`, listed in its §0). Read the section your task touches, not the whole file.
+
+Before you report DONE on anything a player sees or reads, check these five:
+1. **Real thing first.** If something looked possible but was not (or the reverse), you changed the
+   thing itself or its look before adding a label. Text is the last resort.
+2. **Three-layer feedback.** The action or event you touched has a warning before (Pre), an answer
+   within 100 ms (Immediate) and a visible result (Post), or the report says which one is missing.
+3. **At most 4 new things at once** reach the player from your change.
+4. **True to the save.** No text names a place, item or person this save does not have yet; every event
+   line says who, why and what came of it.
+5. **Honest evidence.** The report says which shortcuts the check used (time jump, injected state,
+   granted items) and what they could not prove.
+
+Reviews and playtests name the lens they use (for example "intuition audit item 5, Pre-feedback") and
+rank findings P0/P1/P2 by what happens to the player, not by how often. Every review also names what
+already works and must not be touched.
+<!-- game-kit:end -->
