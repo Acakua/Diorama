@@ -26,7 +26,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const BASE = join(ROOT, '.orchestra', 'playtest');
-const PORT = +(process.env.PT_PORT || 9334), WEB = 8765, W = 1600, H = 900; // PT_PORT lets the orchestrator run a second browser beside a tester's
+const PORT = +(process.env.PT_PORT || 9334), WEB = 8765, W = +(process.env.PT_W || 1600), H = +(process.env.PT_H || 900); // PT_W/PT_H set the viewport; PT_PORT lets the orchestrator run a second browser beside a tester's
 const CUR = join(BASE, PORT === 9334 ? 'current.json' : `current-${PORT}.json`);
 const PAGE = `http://localhost:${WEB}/dao-coi-nuoc.html`;
 const CHROMES = [
