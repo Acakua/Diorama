@@ -115,3 +115,40 @@ Người dùng muốn ván mới bắt đầu từ đảo trống và tự xây 
   - maxWalk ở bậc 0 đôi khi khoảng 47 s.
   - Cấp đảo lên nhanh (cấp 3 vào ngày 2).
 - **Worker:** BytePlus hết hạn mức tháng đến 2026-12-17. Dùng `free-builder free-coder reserve`.
+
+## 7. Vòng phản biện GD1/GD2 (30/11–01/12/2026): Codex ROUND OK, không còn phàn nàn
+
+Chỉ thị người dùng: làm liên tục, test toàn bộ, phản biện với Codex tới khi Claude, Codex và worker hết phàn nàn,
+rồi mới tới lượt người dùng test.
+
+- **Game-kit** (`~/.game-kit`, `design/game-craft.md`, mục "Game craft" trong `AGENTS.md`): 22 skill thiết kế game
+  dùng chung cho mọi dự án sau; `bash ~/.game-kit/install.sh --project <dir>`.
+- **Đã sửa** (mỗi mục có brief trong `production/briefs/`, bằng chứng trong `production/qa/evidence/`):
+  - R7: chữ chỉ nhắc chỗ đã dựng; thẻ "để mai" nói đúng lý do.
+  - R8: hạc giấy bay rõ khi gửi đơn.
+  - UI1: một thang chữ, không chữ nào dưới 13px.
+  - N1: nút "Ngủ tới sáng" (đêm chạy 30×); tin lên cấp chờ tới sáng.
+  - U1: danh sách Xây đảo chỉ hiện nhà và hai lựa chọn.
+  - P1, P2, P3: lá và hoa theo mức; địa hình nhẹ hơn ở Thấp và Vừa; Vừa bỏ MSAA. Số đo trong
+    `production/reviews/GD2-perf-data.md`.
+  - B1: ở 6× và 30× Linh làm đúng như ở 1× (trước đó cô bị giới hạn 3×, pha thuốc trong nhà ở 30× không bao giờ
+    xong). Bếp ghi đúng giá chợ.
+  - U2: sổ báo trước khi hôm nay Linh hết giờ rảnh.
+  - T2: lý do "để mai" nêu đúng việc ghi trước.
+- **Phản biện:** `production/reviews/GD2-codex-1..6.md` và `GD2-defense-1..6.md`. Vòng 6: 0 BLOCKER, 0 MAJOR,
+  0 MINOR, ROUND OK.
+- **Chơi thử:**
+  - `PT-GD2-R3`: tester hết giờ trước khi viết, orchestrator tổng hợp từ log.
+  - `PT-GD2-R4`: orchestrator tự chơi, chỉ đo khoảng chờ.
+- **Smoke test:** `tools/orchestra/smoke-page.js` (đọc kết quả bằng `smoke-summary.mjs`). Kiểm mọi việc ở 1× và
+  30×, có và không có công trình.
+- **Còn mở:**
+  - Chưa có tester "mắt mới" chơi sau B1 để đo sự dễ hiểu: R4 do orchestrator chơi, đã biết mã.
+  - Chưa đo trên GPU yếu thật.
+  - Thời gian tải thêm do dựng ba lưới địa hình chưa đo.
+  - Hai repo trong game-kit không ghi giấy phép: không chép `vendor/` hay `build/` vào repo công khai.
+- **Worker:**
+  - Ngày 01/12 opencode miễn phí không trả lời; agy hết hạn mức tới khoảng 03/12; BytePlus hết tới 17/12.
+  - Codex CLI (`codex exec -s workspace-write`) làm worker cho B1, P2, P3, U2, T2. Lần đầu của U2 lưu thiếu và sai
+    một dòng, đã hoàn lại và làm lại. Luôn xem `git diff` trước khi tin báo cáo.
+  - Codex không mở được trình duyệt trong sandbox, nên không làm tester được.
