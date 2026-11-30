@@ -93,6 +93,10 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--glass-on);outli
 #ledger #lPanel-upg .glyph{width:14px;height:14px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;color:var(--ink-dim)}
 #ledger #lPanel-upg button.link{background:transparent;border-color:transparent;padding:4px 8px;color:var(--ink-dim)}
 #ledger #lPanel-upg button.link:hover{color:var(--ink);text-decoration:underline}
+#ledger #lPanel-upg li.fold{padding:6px 0}
+#ledger #lPanel-upg li.fold button{font:500 var(--fs-label)/1.35 var(--ui);color:var(--ink-dim);padding:4px 0}
+#ledger #lPanel-upg li.fold button:hover{color:var(--ink);text-decoration:underline}
+#ledger #lPanel-upg .row .newMark{font:500 var(--fs-label)/1 var(--ui);color:var(--ink-dim);border:1px solid var(--ink-faint);border-radius:3px;padding:1px 5px;letter-spacing:.02em;vertical-align:1px}
 #ledger #lPanel-upg .gFx p{display:flex;align-items:center;gap:6px}
 #ledger #lPanel-upg .gAlbum .alRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:4px 0;border-bottom:1px solid var(--ink-faint);font:400 var(--fs-read)/1.45 var(--ui);color:var(--ink-dim)}
 #ledger #lPanel-upg .gAlbum .alRow .nm{flex:1 1 auto;min-width:0;color:var(--ink)}
@@ -2908,7 +2912,7 @@ async function takeFile(file){if(!file)return;if(!/\.vrm$/i.test(file.name)){mod
   try{await loadVRM(await file.arrayBuffer(),true)}catch(e){console.error(e);modelMsg('Không đọc được file này. Hãy xuất lại từ VRoid Studio dưới dạng VRM rồi thử lại.')}}
 
 /* ---------- life: days differ, the world remembers ---------- */
-const W={day:1,wood:6,stock:0,fish:0,eggs:0,potions:0,pump:null,plan:null,rain:null,journal:[],coins:10,tasks:[],orders:[],orderN:0,upg:{},grow:{v:1,t:{},lv:1,pal:0,acc:{w:0,p:0},bought:0,legacy:0},def:{tw:[1,0,0],ward:1,charm:'bolt',charms:['bolt'],cry:0,core:0,nights:0,lvl:0,calm:0,ate:0,ateK:''},dish:{soup:0,pie:0,omelet:0,tea:0},dishEver:{},cookQ:[],meal:null,sent:0,mkt:{day:1,n:0},goals:[]};
+const W={day:1,wood:6,stock:0,fish:0,eggs:0,potions:0,pump:null,plan:null,rain:null,journal:[],coins:10,tasks:[],orders:[],orderN:0,upg:{},grow:{v:1,t:{},lv:1,pal:0,acc:{w:0,p:0},bought:0,legacy:0,seen:[]},def:{tw:[1,0,0],ward:1,charm:'bolt',charms:['bolt'],cry:0,core:0,nights:0,lvl:0,calm:0,ate:0,ateK:''},dish:{soup:0,pie:0,omelet:0,tea:0},dishEver:{},cookQ:[],meal:null,sent:0,mkt:{day:1,n:0},goals:[]};
 const W_FRESH=JSON.parse(JSON.stringify(W));
 function has(k){return k=='rack'?Grow.tier('wood')>=2:k=='coop'?Grow.tier('coop')>=2:k=='patch'?Grow.tier('garden')>=2:k=='rod'?Grow.tier('dock')>=2:k=='kettle'?Grow.tier('house')>=3:false}
 function woodMax(){return 18+Grow.fx('wood.cap')}
@@ -2948,7 +2952,7 @@ const GROW={
   },
   zones:{
     house:{name:'Nhà',at:[.8,-3.6],today:3,tiers:[
-      {lv:1,name:'Dựng nhà gỗ',cost:{coins:40,wood:12},fx:{'order.slots':1},opens:'Mở ra: Linh dọn vào nhà, có giường, bếp lò và tháp pha thuốc.'},
+      {lv:1,act:1,name:'Dựng nhà gỗ',cost:{coins:40,wood:12},fx:{'order.slots':1},opens:'Mở ra: Linh dọn vào nhà, có giường, bếp lò và tháp pha thuốc.'},
       {lv:3,name:'Mái hiên',cost:{coins:45,wood:12},fx:{'order.pay':.1}},
       {lv:5,name:'Tháp tầng hai',cost:{coins:140,wood:15},fx:{'potion.batch':1}},
       {lv:7,name:'Chái thảo dược',cost:{coins:180,wood:20},fx:{'cook.slots':1}},
@@ -2959,7 +2963,7 @@ const GROW={
       {lv:8,name:'Kè đá, đèn suối',cost:{coins:150,wood:10},fx:{'fish.rate':.15}},
       {lv:10,name:'Guồng thứ hai',cost:{coins:220,wood:25},fx:{'night.cry':.1}}]},
     garden:{name:'Vườn',at:[8.0,1.2],today:3,tiers:[
-      {lv:1,name:'Dựng vườn',cost:{coins:22,wood:6},fx:{'stock.rate':.2},opens:'Mở ra: luống bí — việc Hái bí, đơn hàng bí và món Súp bí.'},
+      {lv:1,act:1,name:'Dựng vườn',cost:{coins:22,wood:6},fx:{'stock.rate':.2},opens:'Mở ra: luống bí — việc Hái bí, đơn hàng bí và món Súp bí.'},
       {lv:3,name:'Phân bón phép',cost:{coins:120},fx:{'stock.rate':.4}},
       {lv:5,name:'Vườn trăng',cost:{coins:90,wood:6},fx:{'potion.morning':1}},
       {lv:8,name:'Cổng vòm hoa',cost:{coins:160,wood:10},fx:{'price.stock':3}}]},
@@ -2968,16 +2972,16 @@ const GROW={
       {lv:3,name:'Giá củi thứ hai',cost:{coins:50},fx:{'wood.cap':6}},
       {lv:6,name:'Xe cút kít, rìu phép',cost:{coins:110,cry:10},fx:{'wood.rate':.3}}]},
     coop:{name:'Chuồng gà',at:[5.8,3.6],today:1,tiers:[
-      {lv:2,name:'Dựng chuồng gà',cost:{coins:30,wood:8},fx:{'eggs.morning':1},opens:'Mở ra: đàn gà — trứng mỗi sáng, việc Nhặt trứng, đơn hàng trứng và món Trứng chiên.'},
+      {lv:2,act:1,name:'Dựng chuồng gà',cost:{coins:30,wood:8},fx:{'eggs.morning':1},opens:'Mở ra: đàn gà — trứng mỗi sáng, việc Nhặt trứng, đơn hàng trứng và món Trứng chiên.'},
       {lv:4,name:'Ổ rơm êm',cost:{coins:80},fx:{'eggs.morning':1}},
       {lv:7,name:'Sân gà',cost:{coins:130,wood:15},fx:{'eggs.morning':1}}]},
     dock:{name:'Bến câu',at:[3.9,5.5],today:1,tiers:[
-      {lv:2,name:'Dựng cầu tàu',cost:{coins:32,wood:10},fx:{'fish.rate':.2},opens:'Mở ra: câu cá — việc Câu cá, đơn hàng cá và món Bánh cá.'},
+      {lv:2,act:1,name:'Dựng cầu tàu',cost:{coins:32,wood:10},fx:{'fish.rate':.2},opens:'Mở ra: câu cá — việc Câu cá, đơn hàng cá và món Bánh cá.'},
       {lv:4,name:'Cần câu bạc',cost:{coins:100},fx:{'fish.rate':.35}},
       {lv:7,name:'Ghế câu, koi vàng',cost:{coins:120},fx:{'price.fish':1}},
       {lv:9,name:'Nhà thuyền',cost:{coins:200,wood:25},fx:{'order.slots':1}}]},
     bridge:{name:'Cầu',at:[-2.4,.55],today:2,tiers:[
-      {lv:3,name:'Bắc cầu ván',cost:{coins:26,wood:10},fx:{'order.kinds':1},opens:'Mở ra: cầu ván qua suối — thêm bạn hàng mới gửi đơn.'},
+      {lv:3,act:1,name:'Bắc cầu ván',cost:{coins:26,wood:10},fx:{'order.kinds':1},opens:'Mở ra: cầu ván qua suối — thêm bạn hàng mới gửi đơn.'},
       {lv:6,name:'Tay vịn sơn đỏ',cost:{coins:60,wood:8},fx:{'order.pay':.1}},
       {lv:9,name:'Cầu có mái',cost:{coins:150,wood:15},fx:{'wraith.slow':.1}}]},
     paths:{name:'Lối đi và đèn',at:[1.9,1.4],today:3,tiers:[
@@ -3465,11 +3469,12 @@ function loadW(){if(BOOT_RESET){try{localStorage.removeItem('dao-world')}catch(e
   W.sent=int(q.sent,0,0,1e6);W.mkt={day:int(q.mkt&&q.mkt.day,W.day,1,1e6),n:int(q.mkt&&q.mkt.n,0,0,15)};
   W.goals=Array.isArray(q.goals)?[...new Set(q.goals.filter(k=>typeof k=='string'&&Goals.IDS.includes(k)))]:[];
   // island projects: only known zones and whole tiers survive; an old save starts at today's look for free
-  {const g=W.grow={v:1,t:{},lv:1,pal:0,acc:{w:0,p:0},bought:0,legacy:0},qg=q.grow&&typeof q.grow=='object'?q.grow:null;
+  {const g=W.grow={v:1,t:{},lv:1,pal:0,acc:{w:0,p:0},bought:0,legacy:0,seen:[]},qg=q.grow&&typeof q.grow=='object'?q.grow:null;
     if(qg){for(const z in GROW.zones)g.t[z]=int(qg.t&&qg.t[z],0,0,GROW.zones[z].tiers.length);
       g.lv=int(qg.lv,1,1,GROW.levels.length);g.pal=int(qg.pal,0,0,GROW.pals.length);
       const a=qg.acc&&typeof qg.acc=='object'?qg.acc:{};g.acc={w:num(a.w,0,0,1e6),p:num(a.p,0,0,1e6)};
-      g.bought=int(qg.bought,0,0,1e6);g.legacy=int(qg.legacy,0,0,500)}
+      g.bought=int(qg.bought,0,0,1e6);g.legacy=int(qg.legacy,0,0,500);
+      g.seen=Array.isArray(qg.seen)?[...new Set(qg.seen.filter(k=>typeof k=='string'&&/^[a-z]+:\d+$/.test(k)))]:[]}
     else{const old={rack:['wood',2],coop:['coop',2],patch:['garden',2],rod:['dock',2],kettle:['house',3]};
       for(const z in GROW.zones)g.t[z]=GROW.zones[z].today;
       for(const k in old){const [z,t]=old[k];if(W.upg[k])g.t[z]=Math.max(g.t[z],t)}
@@ -3834,7 +3839,7 @@ const UPG={
   rod:{name:'Cần câu bạc',cost:100,desc:'Cần câu bạc nên cá cắn câu nhanh hơn.'},
   kettle:{name:'Vạc đồng lớn',cost:140,desc:'Vạc đồng lớn hơn, mỗi mẻ thuốc được hai chai.'}
 };
-const Upg={sig:'',
+const Upg={sig:'',fold:false,
   build(){this.sig='';this.render(true)},
   /** Island level, the projects open now, the summed effects and every corner's album; redraws only on a change. */
   render(force){const L=$('lUpg');if(!L)return;const G=Grow,pts=G.points(),lv=W.grow.lv,
@@ -3855,14 +3860,23 @@ const Upg={sig:'',
     if(note){note.textContent='';
       if(lv<GROW.levels.length){const names=G.opensAt(lv+1);
         let txt='Lên cấp '+(lv+1)+' sẽ mở: '+names.join(', ');const p=GROW.pals.find(x=>x.lv===lv+1);if(p)txt+=' · bạn mới: '+p.name;note.textContent=txt}}
-    const open=G.open().sort((a,b)=>((a.t.cost.coins||0)+(a.t.cost.wood||0)+(a.t.cost.cry||0))-((b.t.cost.coins||0)+(b.t.cost.wood||0)+(b.t.cost.cry||0)));
-    for(const {z,t} of open){const li=document.createElement('li'),name=document.createElement('span'),meta=document.createElement('span'),info=document.createElement('span'),whyCell=document.createElement('span'),acts=document.createElement('div'),btn=document.createElement('button'),view=document.createElement('button'),why=G.can(z),cost=G.cost(t);
+    const costOf=t=>(t.cost.coins||0)+(t.cost.wood||0)+(t.cost.cry||0);
+    const open=G.open().sort((a,b)=>(b.t.act?1:0)-(a.t.act?1:0)||costOf(a.t)-costOf(b.t));
+    const pinIdx=open.findIndex(o=>o.z==='house'&&o.i===0);
+    const pin=pinIdx>=0?open.splice(pinIdx,1)[0]:null;
+    const shown=lv>=2&&open.length>2&&!this.fold?2:open.length;
+    const rows=pin?[pin,...open.slice(0,shown)]:open.slice(0,shown);
+    for(const {z,i,t} of rows){const li=document.createElement('li'),name=document.createElement('span'),meta=document.createElement('span'),info=document.createElement('span'),whyCell=document.createElement('span'),acts=document.createElement('div'),btn=document.createElement('button'),view=document.createElement('button'),why=G.can(z),cost=G.cost(t),key=z+':'+i,fresh=lv>=2&&t.lv===lv&&!(W.grow.seen||[]).includes(key);
       li.className='row';name.className='name';name.textContent=t.name;
+      if(fresh){const nb=document.createElement('span');nb.className='newMark';nb.textContent='mới';name.append(' ',nb)}
+      const markSeen=()=>{if(!fresh)return;const s=W.grow.seen||(W.grow.seen=[]);if(!s.includes(key)){s.push(key);saveW();Upg.render(true)}};
       meta.className='meta';meta.textContent=GROW.zones[z].name;info.className='info';if(t.opens){const op=document.createElement('span');op.className='opens';op.textContent=t.opens;info.append(op)}info.append(icon(Object.keys(t.fx)[0]),document.createTextNode(G.line(t)));whyCell.className='why';acts.className='acts';
       btn.textContent=(G.tier(z)?'Sửa':'Dựng')+' · '+cost;btn.disabled=!!why;btn.title=why;whyCell.textContent=why;if(!why)btn.classList.add('cta');btn.onclick=()=>G.build(z);
-      view.className='link';view.textContent='Xem chỗ';view.setAttribute('aria-label','Xem chỗ '+GROW.zones[z].name);view.onclick=()=>G.view(z);
+      view.className='link';view.textContent='Xem chỗ';view.setAttribute('aria-label','Xem chỗ '+GROW.zones[z].name);view.onclick=()=>{markSeen();G.view(z)};
+      li.onclick=markSeen;
       acts.append(btn,view);li.append(name,meta,info,whyCell,acts);L.append(li)}
-    if(!open.length){const li=document.createElement('li');li.className='empty';li.textContent='Chưa có chỗ nào dựng được. Lên cấp đảo để mở thêm.';L.append(li)}
+    if(open.length>shown){const li=document.createElement('li');li.className='fold';const b=document.createElement('button');b.className='link';b.textContent='Còn '+(open.length-shown)+' công trình khác ▾';b.setAttribute('aria-label','Mở thêm '+(open.length-shown)+' công trình khác');b.onclick=()=>{Upg.fold=true;Upg.render(true)};li.append(b);L.append(li)}
+    if(!rows.length){const li=document.createElement('li');li.className='empty';li.textContent='Chưa có chỗ nào dựng được. Lên cấp đảo để mở thêm.';L.append(li)}
     const fxBox=$('lGrowFx');if(fxBox){fxBox.textContent='';
       for(const kind in GROW.kinds)for(const k in GROW.keys){if(GROW.keys[k].k!==kind)continue;const v=G.fx(k);if(!v)continue;
         const line=document.createElement('p');line.append(icon(k),document.createTextNode(GROW.keys[k].t(v)));fxBox.append(line)}}
