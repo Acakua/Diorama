@@ -96,3 +96,11 @@ Screenshots: `production/qa/evidence/GD2-P2-garden-{low,mid,high}.jpg` (close vi
 garden plot and the paths are softer because the vertex colours blend over larger triangles. Not measured: the
 extra load time of the two smaller builds (about 31% more terrain vertices built once), and any weak-GPU device.
 Smoke test passes after the change (0 console errors).
+
+## GD2-P3 (2026-12-01): Vừa without MSAA
+
+Side-by-side at Vừa, 1600×900, fence and grass crop scaled 3× (`production/qa/evidence/GD2-P3-msaa-cmp.png`, left
+MSAA ×2, right off): without MSAA the grass blades are sharper, the fence ropes show a faint stair step. Under
+SwiftShader MSAA was the largest Vừa cost (7.0–7.6 s → 4.1 s per frame, After GD2-P1). On the GTX the difference is
+inside the noise (bench 4.7 ms with MSAA off vs 3.9–4.2 ms with it on in an earlier run of the same view): the GTX is
+not fill-bound at Vừa. `QUAL.mid.msaa` is now 0; Cao keeps ×4. After view: `GD2-P3-mid.jpg`.
