@@ -80,8 +80,8 @@ const LOOK_JS = `(() => {
     for (let e = el; e; e = e.parentElement) { const s = getComputedStyle(e); if (s.display === 'none' || s.visibility === 'hidden' || +s.opacity === 0) return false; }
     return true; };
   const els = [...document.querySelectorAll('button,[role=button],a[href],input,select,summary,[role=tab]')].filter(vis);
-  window.__pt = els;
   const label = el => (el.getAttribute('aria-label') || el.innerText || el.value || el.title || el.placeholder || el.tagName).replace(/\\s+/g, ' ').trim().slice(0, 70);
+  window.__pt = els; window.__ptL = els.map(label); // labels too: the ledger re-renders and replaces the elements
   const btns = els.map((el, i) => { const r = el.getBoundingClientRect(); const st = [];
     if (el.disabled) st.push('disabled'); if (el.getAttribute('aria-pressed') === 'true' || el.getAttribute('aria-selected') === 'true') st.push('on');
     if (el.tagName === 'INPUT') st.push('field ' + (el.type || 'text'));
@@ -176,7 +176,10 @@ try {
     else if (cmd === 'click') {
       const q = a.join(' ');
       const pos = await c.evaluate(`(() => { const q = ${JSON.stringify(q)}; let el = null;
-        if (/^\\d+$/.test(q)) el = (window.__pt || [])[+q - 1];
+        if (/^\\d+$/.test(q)) { const i = +q - 1; el = (window.__pt || [])[i];
+          if (el && !el.isConnected) { const want = (window.__ptL || [])[i]; const same = (window.__ptL || []).slice(0, i).filter(l => l === want).length;
+            const lab = e => (e.getAttribute('aria-label') || e.innerText || e.value || e.title || e.placeholder || e.tagName).replace(/\\s+/g, ' ').trim().slice(0, 70);
+            el = [...document.querySelectorAll('button,[role=button],a[href],input,select,summary,[role=tab]')].filter(e => lab(e) === want)[same] || null; } }
         else { const L = q.toLowerCase(); const all = [...document.querySelectorAll('button,[role=button],a[href],input,select,summary,[role=tab]')];
           const lab = e => (e.getAttribute('aria-label') || e.innerText || e.value || e.title || '').replace(/\\s+/g, ' ').trim().toLowerCase();
           const ok = e => { const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 && getComputedStyle(e).visibility !== 'hidden'; };
