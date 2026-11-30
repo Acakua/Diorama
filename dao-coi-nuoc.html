@@ -197,7 +197,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--glass-on);outli
 #help li{font:400 12px/1.45 var(--ui);color:var(--ink-dim);margin:0 0 4px}
 #help button{display:block;width:100%;white-space:nowrap;margin-top:8px}
 @media (max-width:700px){.popWrap{position:static}.row2{position:relative}#menu,#help{left:0;right:0;width:auto;max-width:none}}
-#toasts{position:absolute;left:50%;top:max(16px,env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(420px,calc(100vw - 32px));display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;z-index:4}
+#toasts{position:absolute;left:50%;top:var(--toolbar-h,110px);transform:translateX(-50%);width:min(420px,calc(100vw - 32px));display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;z-index:4}
 .toast{width:100%;background:#14201fe6;border:1px solid var(--ink-faint);border-left:3px solid var(--ink-faint);border-radius:3px;padding:8px 12px;font:400 13px/1.4 var(--ui);color:var(--ink);text-shadow:0 1px 6px #0009;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s}
 .toast.on{opacity:1;transform:none}
 .toast[data-kind="gold"]{border-left-color:var(--glass-on)}
@@ -215,6 +215,10 @@ body.viewMode .day{display:block}
   #ledger::before,#journal::before{content:"";position:absolute;left:50%;top:6px;width:36px;height:4px;border-radius:2px;background:var(--ink-faint);transform:translateX(-50%)}
 }
 @media (max-width:700px){body:has(#ledger:not([hidden])) .bottom,body:has(#journal:not([hidden])) .bottom{display:none}body:has(#ledger:not([hidden])) #ledger,body:has(#journal:not([hidden])) #journal{top:calc(var(--toolbar-h,110px) + 70px)!important;height:auto;max-height:none}}
+#ledger{transition:transform .35s ease,opacity .35s ease}
+body.revealing #ledger{transform:translateX(calc(100% + 24px));opacity:0;pointer-events:none}
+@media (prefers-reduced-motion: reduce){#ledger{transition:opacity .35s ease}body.revealing #ledger{transform:none}}
+@media (max-width:700px){body.revealing #ledger{transform:translateY(calc(100% + 24px))}}
 </style>
 
 <canvas id="w" aria-label="Hòn đảo nổi có cối nước và cô gái phép thuật tên Linh đang sống trên đó. Kéo để xoay."></canvas>
@@ -3054,8 +3058,7 @@ const Grow={
     updStore();saveW();if(!this.onBuild(z,i+1))GrowArt.apply(z);Upg.render(true)},
   /** Raises the island one level at a time and welcomes the pal of each new level. */
   check(){const lv=this.level();while(lv>W.grow.lv){const n=W.grow.lv+1;W.grow.lv=n;W.grow.pal=n;this.dirty=true;const k=this.opensAt(n).length;
-    Toast.show('Đảo lên cấp '+n+': mở '+k+' chỗ làm mới','gold',8);
-    const p=GROW.pals.find(x=>x.lv===n);if(p){const line=this.line(p);logJ(p.name+' dọn về đảo. '+line+'.');Toast.show('Bạn mới: '+p.name+' · '+line,'violet',6)}
+    const p=GROW.pals.find(x=>x.lv===n);if(p){const line=this.line(p);logJ(p.name+' dọn về đảo. '+line+'.');Toast.show('Đảo lên cấp '+n+' — Bạn mới: '+p.name+' · '+line,'gold',8)}else Toast.show('Đảo lên cấp '+n+': mở '+k+' chỗ làm mới','gold',8)
     this.onLevel(n);saveW();Upg.render(true)}GrowArt.apply('pals')},
   /** Flies the camera to a project corner at distance 9, or under the island for the deep zone. */
   view(z){const zz=GROW.zones[z];if(!zz)return;follow=false;setPressed($('bFollow'),false);
@@ -3069,6 +3072,8 @@ const Grow={
     if(this.rvGlow)this.rvGlow.visible=false;
     if(this.rvCrane)this.rvCrane.visible=false;
     if(hard)for(const i of r.parts){const it=Magic.items[i];if(it){it.life=0;it.s=0}}
+    document.body.classList.remove('revealing');
+    if(this.ledgerAsideTimer){clearTimeout(this.ledgerAsideTimer);this.ledgerAsideTimer=null}
     this.rv=null},
   /** Starts the reveal and glides there after five idle seconds; false means nobody is watching. */
   reveal(z){const zz=GROW.zones[z];if(!zz)return false;
@@ -3107,6 +3112,7 @@ const Grow={
         const ca=Math.cos(50*Math.PI/180),sa=Math.sin(50*Math.PI/180);
         r.fx=(ux*ca+uz*sa)*3;r.fz=(uz*ca-ux*sa)*3;
         this.rvCrane.scale.setScalar(1.5);this.rvCrane.rotation.y=Math.atan2(r.fx,r.fz)}
+    if(!$('ledger').hidden){document.body.classList.add('revealing');if(this.ledgerAsideTimer)clearTimeout(this.ledgerAsideTimer);this.ledgerAsideTimer=setTimeout(()=>{document.body.classList.remove('revealing');this.ledgerAsideTimer=null},6000)}
     return true},
   /** Emits a few sparkles per frame; the new tier is shown at 1.0 s and settles over 0.5 s. */
   step(dt){const r=this.rv;if(!r)return;r.t+=dt;
@@ -3166,7 +3172,7 @@ const Grow={
   onBuild(z,t){const r=this.reveal(z);if(z==='house')moveBrewSpot();if(z==='coop'||z==='dock'||z==='garden'){Mun.build();Mun.render(true)}return r},
   /** Island level up: refresh the earned marks. */
   onLevel(n){GrowArt.apply('marks')},
-  lastInput:-1e9,rv:null,rvP:new V3(),rvV:new V3(),rvPos:null,rvCols:null,rvPts:null,
+  lastInput:-1e9,rv:null,ledgerAsideTimer:null,rvP:new V3(),rvV:new V3(),rvPos:null,rvCols:null,rvPts:null,
   cache:null,dirty:true
 };
 
@@ -3734,7 +3740,7 @@ const Mun={sig:'',
     for(const b of $('lAdd').querySelectorAll('button')){const why=this.cant(b.dataset.a);b.disabled=!!why;b.title=why;
       const old=b.nextElementSibling;if(old&&old.classList.contains('why'))old.remove();
       if(why){const w=document.createElement('span');w.className='why';w.textContent=why;b.after(w)}}}};
-const Orders={sig:'',
+const Orders={sig:'',craneG:null,craneL:null,craneR:null,crane:null,
   K:['eggs','fish','stock','potions','wood','soup','pie','omelet','tea'],
   UNIT:{eggs:'quả trứng',fish:'con cá',stock:'quả bí',potions:'chai thuốc',wood:'khúc củi',soup:'bát súp bí',pie:'chiếc bánh cá',omelet:'đĩa trứng chiên',tea:'ấm trà sương'},
   ORDER_T:[
@@ -3764,7 +3770,10 @@ const Orders={sig:'',
   have(k){return Object.hasOwn(RECIPE,k)?Math.floor(W.dish[k]||0):Math.floor(W[k]||0)},
   spend(k,n){if(Object.hasOwn(RECIPE,k))W.dish[k]=Math.max(0,(W.dish[k]||0)-n);else W[k]=Math.max(0,(W[k]||0)-n)},
   can(o){const miss=[];for(const k in o.need){const n=o.need[k]-this.have(k);if(n>0)miss.push('Còn thiếu '+n+' '+this.UNIT[k])}return miss.join(', ')},
-  send(i){const o=W.orders[i];if(!o||this.can(o))return;for(const k in o.need)this.spend(k,o.need[k]);W.coins+=o.pay;W.sent++;GrowArt.apply('marks');W.orders.splice(i,1);if(typeof updStore=='function')updStore();logJ('Linh buộc gói hàng vào chân hạc giấy gửi '+this.ORDER_T[o.t].from+'. Mun ghi thêm '+o.pay+' xu.');saveW()},
+  send(i){const o=W.orders[i];if(!o||this.can(o))return;for(const k in o.need)this.spend(k,o.need[k]);W.coins+=o.pay;W.sent++;GrowArt.apply('marks');W.orders.splice(i,1);if(typeof updStore=='function')updStore();this.launchCrane();if(typeof Mun!=='undefined'&&typeof Mun.render=='function')Mun.render(true);logJ('Linh buộc gói hàng vào chân hạc giấy gửi '+this.ORDER_T[o.t].from+'. Mun ghi thêm '+o.pay+' xu.');saveW()},
+  launchCrane(){if(document.hidden)return false;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return false;if(!this.craneG){const g=Crit.mail.g.clone();g.visible=false;scene.add(g);this.craneG=g;this.craneL=g.children[1];this.craneR=g.children[2]}const hx=Math.sin(AG.heading),hz=Math.cos(AG.heading);this.crane={t:0,sx:AG.x,sy:AG.y+1.3,sz:AG.z,dx:hx*10,dz:hz*10};this.craneG.visible=true;this.craneG.position.set(this.crane.sx,this.crane.sy,this.crane.sz);this.craneG.scale.setScalar(1.5);this.craneG.rotation.y=Math.atan2(this.crane.dx,this.crane.dz);return true},
+  stepCrane(dt){const c=this.crane;if(!c||!this.craneG)return;if(document.hidden){this.craneG.visible=false;this.crane=null;return}c.t+=dt;const u=Math.min(1,c.t/3),e=fade(u);this.craneG.position.set(c.sx+c.dx*e,c.sy+6*e,c.sz+c.dz*e);this.craneG.visible=true;this.craneG.scale.setScalar(1.5*(1-fade(Math.max(0,(c.t-2.4)/.6))));const f=Math.sin(c.t*6)*.6;this.craneL.rotation.z=f;this.craneR.rotation.z=-f;if(c.t>=3){this.craneG.visible=false;this.crane=null}},
+  step(dt){this.stepCrane(dt)},
   drop(i){if(!W.orders[i])return;W.orders.splice(i,1);saveW()},
   render(force){const L=$('lOrders');if(!L)return;
       const sig=W.orders.map(o=>o.id+':'+o.t+':'+Object.entries(o.need).map(([k,n])=>k+n).join(',')+':'+o.pay+':'+o.d).join('|')+'|'+this.K.map(k=>this.have(k)).join();
@@ -4072,7 +4081,7 @@ const Status={ready:false,vals:null,osig:-1,sendable:0,
     for(const b of menu.querySelectorAll('button'))b.addEventListener('click',()=>closeMenu());
     $('bHelpGuide').onclick=()=>{closeHelp();if($('ledger').hidden)$('bLedger').click();$('lGuide').hidden=false};
     addEventListener('pointerdown',e=>{if(!menu.hidden&&!menu.contains(e.target)&&!bMenu.contains(e.target))closeMenu(true);if(!help.hidden&&!help.contains(e.target)&&!bHelp.contains(e.target))closeHelp()});
-    addEventListener('keydown',e=>{if(e.key=='Escape'){if(!menu.hidden)closeMenu(true);if(!help.hidden)closeHelp()}});
+    addEventListener('keydown',e=>{if(e.key=='Escape'){document.body.classList.remove('revealing');if(Grow.ledgerAsideTimer){clearTimeout(Grow.ledgerAsideTimer);Grow.ledgerAsideTimer=null}if(!menu.hidden)closeMenu(true);if(!help.hidden)closeHelp()}});
     const sync=()=>{for(const id of['bWx','bSound','bPerf','bRoof','bHat']){const b=$(id),v=b.getAttribute('aria-pressed')==='true'?'true':'false';if(b.getAttribute('aria-checked')!==v)b.setAttribute('aria-checked',v)}};
     sync();new MutationObserver(sync).observe(menu,{attributes:true,attributeFilter:['aria-pressed'],subtree:true});
     this.ready=true;
@@ -4111,7 +4120,7 @@ const Toast={
   nodes:null,timers:null,seq:0,
   view:(()=>{const v=$('bView');if(!v)return()=>{};const set=q=>{v.setAttribute('aria-checked',q?'true':'false');v.setAttribute('aria-pressed',q?'true':'false');document.body.classList.toggle('viewMode',q);try{localStorage.setItem('dao-view',q?'1':'0')}catch(e){}};let q=false;try{q=localStorage.getItem('dao-view')==='1'}catch(e){}set(q);v.addEventListener('click',()=>set(v.getAttribute('aria-checked')!=='true'));return set})(),
   init(){const c=$('toasts');if(!c||this.nodes)return;this.nodes=[];this.timers=[];for(let i=0;i<3;i++){const d=document.createElement('div');d.className='toast';d.hidden=true;c.appendChild(d);this.nodes.push(d);this.timers.push({a:0,b:0})}},
-  show(t,kind='info',sec=4){this.init();if(!this.nodes)return;const i=this.seq++%3,d=this.nodes[i],tm=this.timers[i];clearTimeout(tm.a);clearTimeout(tm.b);d.dataset.kind=kind;d.textContent=t;d.hidden=false;void d.offsetWidth;d.classList.add('on');tm.a=setTimeout(()=>{d.classList.remove('on');tm.b=setTimeout(()=>{d.hidden=true},260)},sec*1000)}
+  show(t,kind='info',sec=4){this.init();if(!this.nodes)return;if(this.nodes.some(d=>!d.hidden&&d.textContent===t))return;const i=this.seq++%3,d=this.nodes[i],tm=this.timers[i];clearTimeout(tm.a);clearTimeout(tm.b);d.dataset.kind=kind;d.textContent=t;d.hidden=false;void d.offsetWidth;d.classList.add('on');tm.a=setTimeout(()=>{d.classList.remove('on');tm.b=setTimeout(()=>{d.hidden=true},260)},sec*1000)}
 };
 (()=>{const b=$('bGlide');if(!b)return;const set=q=>{b.setAttribute('aria-checked',q?'true':'false');b.setAttribute('aria-pressed',q?'true':'false');try{localStorage.setItem('dao-glide',q?'1':'0')}catch(e){}};let q=true;try{q=localStorage.getItem('dao-glide')!=='0'}catch(e){}set(q);b.addEventListener('click',()=>set(b.getAttribute('aria-checked')!=='true'))})();
 const LedgerUI={
@@ -4576,7 +4585,7 @@ $('bCine').onclick=()=>{Cine.on=!Cine.on;setPressed($('bCine'),Cine.on);Cine.t=0
 $('bJournal').onclick=()=>{const j=$('journal');j.hidden=!j.hidden;setPressed($('bJournal'),!j.hidden);renderJ();if(!j.hidden)placePanel(j);if(!j.hidden){$('perf').hidden=true;PerfUI.open=false;setPressed($('bPerf'),false);$('wxp').hidden=true;setPressed($('bWx'),false);shutLedger()}};
 // Mun's ledger opens like the journal and closes the other panels
 function shutLedger(){$('ledger').hidden=true;setPressed($('bLedger'),false)}
-$('bLedger').onclick=()=>{const p=$('ledger');p.hidden=!p.hidden;setPressed($('bLedger'),!p.hidden);if(p.hidden)return;LedgerUI.setH();placePanel(p);p.style.maxHeight=Math.max(160,innerHeight-parseFloat(p.style.top)-16)+'px';Mun.render(true);
+$('bLedger').onclick=()=>{document.body.classList.remove('revealing');if(Grow.ledgerAsideTimer){clearTimeout(Grow.ledgerAsideTimer);Grow.ledgerAsideTimer=null}const p=$('ledger');p.hidden=!p.hidden;setPressed($('bLedger'),!p.hidden);if(p.hidden)return;LedgerUI.setH();placePanel(p);p.style.maxHeight=Math.max(160,innerHeight-parseFloat(p.style.top)-16)+'px';Mun.render(true);
   $('journal').hidden=true;setPressed($('bJournal'),false);$('perf').hidden=true;PerfUI.open=false;setPressed($('bPerf'),false);$('wxp').hidden=true;setPressed($('bWx'),false)};
 $('lClose').onclick=()=>$('bLedger').click();
 // ---- the workplaces on the island: a hand over one, and a click opens a card to ask Linh for its task (a double click still flies the camera there)
@@ -4652,7 +4661,7 @@ function simStart(days=10){
   }finally{Math.random=rand;Grow.onBuild=ob;for(const k in W)delete W[k];Object.assign(W,keep);Grow.cache=null;Grow.dirty=true;saveW()}
   return rows
 }
-window.__dao={get ev(){return Ev},get crit2(){return Crit2},get place(){return Place},set anchor(v){anchor=v},get deep(){return Deep},get crit(){return Crit},get V(){return V},get P(){return P_},get anim(){return anim},get life(){return Life},get orders(){return Orders},get upg(){return Upg},get grow(){return Grow},admireTest:z=>{W.visit={z,t:Grow.tier(z),d:W.day};return schedule(hour,false)},revealTest:z=>{Grow.finishReveal(true);const t=Grow.tier(z);GrowArt.apply(z,Math.max(0,t-1));if(!Grow.reveal(z))GrowArt.apply(z)},get growArt(){return GrowArt},get market(){return Market},get goals(){return Goals},get away(){return Away},get def(){return Def},get kitchen(){return Kitchen},get hens(){return hens},get world(){return{STREAM,N,TREES,PINES,HOUSE,H,HS,FLOOR,GARDEN,COOP,HENS,RING,CIRCLE,DECK,R,hAt,groundAt,hl,hinv,samp,GW}},setHour:h=>{hour=h;plan(schedule(hour,rainy()),true);applyTime(hour,-1)},get agent(){return AG},setView:(p,t)=>{camera.position.set(...p);controls.target.set(...t);controls.update()},toggleRoof:v=>{roofManual=v},unload:()=>unloadVRM(false),reload:()=>loadBundled(),W,Cine,newDay,simStart,goto:id=>plan(id,false),loadUrl:async u=>{const r=await fetch(u);await loadVRM(await r.arrayBuffer(),false);return{v0:V.v0,s:V.s,name:V.vrm.meta?.name}},settle:(n=60)=>{for(let i=0;i<n;i++){simT+=.05;stepAgent(.05,simT);stepHens(.05,simT,hour);Magic.tick(.05)}focus=camera.position.distanceTo(controls.target);roofLift=roofManual?1:0;anim.roof.position.set(0,roofLift*4.2,-roofLift*1.7);anim.roof.rotation.x=-roofLift*.3;},
+window.__dao={get ev(){return Ev},get crit2(){return Crit2},get place(){return Place},set anchor(v){anchor=v},get deep(){return Deep},get crit(){return Crit},get V(){return V},get P(){return P_},get anim(){return anim},get life(){return Life},get orders(){return Orders},get upg(){return Upg},get grow(){return Grow},craneTest:()=>Orders.launchCrane(),ledgerAside:()=>document.body.classList.contains('revealing'),admireTest:z=>{W.visit={z,t:Grow.tier(z),d:W.day};return schedule(hour,false)},revealTest:z=>{Grow.finishReveal(true);const t=Grow.tier(z);GrowArt.apply(z,Math.max(0,t-1));if(!Grow.reveal(z))GrowArt.apply(z)},get growArt(){return GrowArt},get market(){return Market},get goals(){return Goals},get away(){return Away},get def(){return Def},get kitchen(){return Kitchen},get hens(){return hens},get world(){return{STREAM,N,TREES,PINES,HOUSE,H,HS,FLOOR,GARDEN,COOP,HENS,RING,CIRCLE,DECK,R,hAt,groundAt,hl,hinv,samp,GW}},setHour:h=>{hour=h;plan(schedule(hour,rainy()),true);applyTime(hour,-1)},get agent(){return AG},setView:(p,t)=>{camera.position.set(...p);controls.target.set(...t);controls.update()},toggleRoof:v=>{roofManual=v},unload:()=>unloadVRM(false),reload:()=>loadBundled(),W,Cine,newDay,simStart,goto:id=>plan(id,false),loadUrl:async u=>{const r=await fetch(u);await loadVRM(await r.arrayBuffer(),false);return{v0:V.v0,s:V.s,name:V.vrm.meta?.name}},settle:(n=60)=>{for(let i=0;i<n;i++){simT+=.05;stepAgent(.05,simT);stepHens(.05,simT,hour);Magic.tick(.05)}focus=camera.position.distanceTo(controls.target);roofLift=roofManual?1:0;anim.roof.position.set(0,roofLift*4.2,-roofLift*1.7);anim.roof.rotation.x=-roofLift*.3;},
   layoutCheck:(spd=1.2)=>{const out={far:[],nodesWater:[],edgeWater:[],edgeHouse:[],edgeGarden:[],edgeTrees:[],unreach:[],timing:null};
     const okWater=new Set(['bE|bW','dbank|dockEnd']);const gateOK=new Set(['gate|gIn','gIn|g1','g1|g2','g2|g3']);
     for(const k in N){const[x,z]=N[k];if(Math.hypot(x,z)>R-.9)out.far.push(k);if(k!=='dockEnd'&&samp(GW,x,z)<.06&&!insideHouse(x,z))out.nodesWater.push(k)}
@@ -5015,6 +5024,7 @@ function frame(now,manual){if(!manual){requestAnimationFrame(frame);if(Bench.on|
   if(id!=AG.cur&&!scrubbing)plan(id,speed>=30);
   if(speed>0)stepAgent(sdt,simT);
   Grow.step(dt);
+  Orders.step(dt);
   Magic.tick(dt);{const q=sun.position.clone().normalize().transformDirection(camera.matrixWorldInverse);U.hairL.value.copy(q);U.hairC.value.copy(sun.color).multiplyScalar(Math.min(1.1,sun.intensity/3));Magic.pts.material.uniforms.uH.value=innerHeight*pr*.3}
   stepHens(sdt,simT,hour);stepCreatures(dt,sdt,hour);stepDepths(dt,hour);stepPlaces(dt,sdt,hour);stepCreatures2(dt,sdt,hour);stepMood(dt,sdt,hour);stepEvents(dt,sdt,hour);Seas.step(dt,sdt,hour);healStaticSlice();
   // door & roof
