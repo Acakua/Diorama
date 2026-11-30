@@ -135,7 +135,9 @@ async function start(name, flags) {
   const profile = join(BASE, PORT === 9334 ? 'profile' : `profile-${PORT}`);
   if (flags.includes('--fresh') && !flags.includes('--keep-save')) rmSync(profile, { recursive: true, force: true });
   const ch = spawn(exe, ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, `--window-size=${W},${H}`,
-    '--ignore-gpu-blocklist', '--enable-gpu', '--use-angle=d3d11', '--mute-audio', '--no-first-run', '--no-default-browser-check',
+    // PT_ANGLE=swiftshader draws on the CPU: a stand-in for a weak GPU when judging cost (orchestrator only)
+    '--ignore-gpu-blocklist', '--enable-gpu', `--use-angle=${process.env.PT_ANGLE || 'd3d11'}`,
+    ...(process.env.PT_ANGLE === 'swiftshader' ? ['--enable-unsafe-swiftshader'] : []), '--mute-audio', '--no-first-run', '--no-default-browser-check',
     '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', 'about:blank'],
     { detached: true, stdio: 'ignore', windowsHide: true });
   ch.unref();
