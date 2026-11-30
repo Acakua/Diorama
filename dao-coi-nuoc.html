@@ -2794,12 +2794,12 @@ function stepActs(dt,t,here,air,T,fwd){const C=Magic.C,id=AG.cur,on=here&&!air,[
   Crit.visit=(id=='gather'||id=='party')&&on;
   if(id=='admire'&&on){
     if(AG.mt<0){AG.mt=0;const z=W.visit&&W.visit.z;if(z&&GROW.zones[z]){const f=admireFront(z);for(let i=0;i<12;i++){q1.set(AG.x,AG.y+1.1,AG.z);q2.set((f.x-AG.x)*(.2+Math.random()*.15),1.1+Math.random()*.7,(f.z-AG.z)*(.2+Math.random()*.15));Magic.emit(q1,q2,i%2?Magic.C.violet:Magic.C.gold,rand(1.2,1.9),.22,-.02,.985)}}}
-    if((AG.lt||0)>20*Math.min(speed,3)/Math.max(1,speed)&&!AG.ev){AG.ev=1;const z=W.visit&&W.visit.z,tt=W.visit&&W.visit.t;logJ(admireLine(z,tt));moodAdd(.3);W.visit=null;saveW()}}
+    if((AG.lt||0)>20&&!AG.ev){AG.ev=1;const z=W.visit&&W.visit.z,tt=W.visit&&W.visit.t;logJ(admireLine(z,tt));moodAdd(.3);W.visit=null;saveW()}}
   if(id=='sleep'&&Grow.has('house')&&!W.movedIn&&on){logJ('Đêm đầu tiên trong nhà mới: Linh treo mũ lên cái đinh cạnh cửa, kéo chăn tới tận mũi và cười một mình trong bóng tối.');moodAdd(.4);W.movedIn=1;saveW()}
   // brewing: bubbles, then the brew turns and is bottled
   if((id=='brew'&&on&&AG.spot>=1)||(id=='campBrew'&&on)){const c=id=='campBrew'?q1.set(anim.campCauldron.x,anim.campCauldron.y+island.position.y,anim.campCauldron.z):anim.houseG.localToWorld(q1.copy(anim.cauldron));if(k<.05)anim.brewM.uniforms.uC.value.setRGB(.35,1.5,.7);
     if(Math.random()<dt*14)Magic.emit(q2.set(c.x+rand(-.22,.22),c.y+.02,c.z+rand(-.22,.22)),q3.set(0,rand(.15,.35),0),Math.random()<.7?C.green:C.violet,rand(.8,1.6),.05,-.05,.97);
-    if(k>(id=='campBrew'?20*Math.min(speed,3)/Math.max(1,speed):20)&&!AG.ev){AG.ev=1;let n=1+Grow.fx('potion.batch');W.grow.acc.p+=Grow.fx('potion.rate');while(W.grow.acc.p>=1){W.grow.acc.p--;n++}const P=AG.pots||(AG.pots=[{n:'thuốc ngủ ngon',col:'màu tím oải hương',c:new THREE.Color(.9,.5,1.6),k:C.violet},{n:'thuốc mọc rễ cho vườn bí',col:'màu xanh lá non',c:new THREE.Color(.4,1.6,.5),k:C.green},{n:'thuốc chống mưa',col:'màu xanh biển',c:new THREE.Color(.35,.9,1.8),k:C.aqua},{n:'thuốc phát sáng',col:'màu vàng mật ong',c:new THREE.Color(1.8,1.3,.3),k:C.gold}]),p0=pick(P),p=(!Grow.has('garden')&&p0.n==='thuốc mọc rễ cho vườn bí')?{...p0,n:'thuốc mọc rễ cho cây non'}:p0;
+    if(k>20&&!AG.ev){AG.ev=1;let n=1+Grow.fx('potion.batch');W.grow.acc.p+=Grow.fx('potion.rate');while(W.grow.acc.p>=1){W.grow.acc.p--;n++}const P=AG.pots||(AG.pots=[{n:'thuốc ngủ ngon',col:'màu tím oải hương',c:new THREE.Color(.9,.5,1.6),k:C.violet},{n:'thuốc mọc rễ cho vườn bí',col:'màu xanh lá non',c:new THREE.Color(.4,1.6,.5),k:C.green},{n:'thuốc chống mưa',col:'màu xanh biển',c:new THREE.Color(.35,.9,1.8),k:C.aqua},{n:'thuốc phát sáng',col:'màu vàng mật ong',c:new THREE.Color(1.8,1.3,.3),k:C.gold}]),p0=pick(P),p=(!Grow.has('garden')&&p0.n==='thuốc mọc rễ cho vườn bí')?{...p0,n:'thuốc mọc rễ cho cây non'}:p0;
       anim.brewM.uniforms.uC.value.copy(p.c);c.y+=.25;burst(c,p.k,46,1.1);W.potions=(W.potions||0)+n;moodAdd(.2);note('Vạc thuốc chuyển sang '+p.col+': mẻ '+p.n+' đã xong, Linh rót vào chai.',6);Mun.got('brew',n);saveW()}}
   if(id=='campBrew'&&on&&anim.campCauldron){const c=anim.campCauldron;if(Math.random()<dt*16)Magic.emit(q2.set(c.x+rand(-.18,.18),c.y+island.position.y+.02,c.z+rand(-.18,.18)),q3.set(0,rand(.3,.7),0),Math.random()<.7?C.violet:C.gold,rand(.8,1.4),.05,-.05,.97)}
   // gathering: herbs and mushrooms float up into the basket; the mosslings come to watch
@@ -4086,10 +4086,10 @@ const Def={
 };
 /* Linh's kitchen: raw stores become dishes, which sell better and can be eaten before a night */
 const RECIPE={
-  soup:{name:'Súp bí',need:{stock:1,wood:1},cook:1,sell:26,desc:'Tháp bắn mạnh thêm 20%.'},
-  pie:{name:'Bánh cá',need:{fish:2,eggs:1,wood:1},cook:1.5,sell:34,desc:'Phép bắn nhanh hơn 25%.'},
-  omelet:{name:'Trứng chiên thảo mộc',need:{eggs:3,wood:1},cook:.5,sell:22,desc:'Vòm dày thêm 20%.'},
-  tea:{name:'Trà sương',need:{potions:1,cry:3},cook:1,sell:40,desc:'Ma sương leo chậm hơn 15%.'}
+  soup:{name:'Súp bí',need:{stock:1,wood:1},cook:1,desc:'Tháp bắn mạnh thêm 20%.'},
+  pie:{name:'Bánh cá',need:{fish:2,eggs:1,wood:1},cook:1.5,desc:'Phép bắn nhanh hơn 25%.'},
+  omelet:{name:'Trứng chiên thảo mộc',need:{eggs:3,wood:1},cook:.5,desc:'Vòm dày thêm 20%.'},
+  tea:{name:'Trà sương',need:{potions:1,cry:3},cook:1,desc:'Ma sương leo chậm hơn 15%.'}
 };
 const ING={stock:'bí',wood:'củi',fish:'cá',eggs:'trứng',potions:'thuốc',cry:'tinh thể'};
 const INGU={stock:'quả bí',wood:'khúc củi',fish:'con cá',eggs:'quả trứng',potions:'chai thuốc',cry:'tinh thể'};
@@ -4120,7 +4120,7 @@ const Kitchen={sig:'',
     const Q=$('lCook');Q.textContent='';if(!W.cookQ.length){const li=document.createElement('li');li.className='empty';li.textContent='Bếp đang rảnh.';Q.append(li)}
     else W.cookQ.forEach((q,i)=>{const li=document.createElement('li'),n=document.createElement('span'),w=document.createElement('span');n.textContent=(i?'chờ · ':'')+RECIPE[q.k].name;w.className='wh';w.textContent='còn '+Math.max(0,Math.ceil(q.left*60))+' phút';li.append(n,w);Q.append(li)});
     const R=$('lRecipes');R.textContent='';for(const k in RECIPE){const li=document.createElement('li'),name=document.createElement('span'),info=document.createElement('span'),whyCell=document.createElement('span'),acts=document.createElement('div'),b=document.createElement('button'),why=this.can(k),ing=Object.entries(RECIPE[k].need).map(([i,n])=>n+' '+ING[i]).join(', ');
-      li.className='row';name.className='name';name.textContent=RECIPE[k].name;info.className='info';info.textContent=ing+' · '+String(RECIPE[k].cook).replace('.',',')+' giờ · bán '+RECIPE[k].sell+' xu';whyCell.className='why';whyCell.textContent=why;acts.className='acts';
+      li.className='row';name.className='name';name.textContent=RECIPE[k].name;info.className='info';info.textContent=ing+' · '+String(RECIPE[k].cook).replace('.',',')+' giờ · chợ trả '+Market.price(k)+' xu';whyCell.className='why';whyCell.textContent=why;acts.className='acts';
       b.textContent='Nấu';b.title=why||RECIPE[k].desc;b.disabled=!!why;if(!why)b.classList.add('cta');b.onclick=()=>{this.queue(k);this.render(true)};
       acts.append(b);li.append(name,info,whyCell,acts);R.append(li)}
     const M=$('lMeal');M.textContent='';for(const k of['Không',...Object.keys(RECIPE).filter(k=>f(W.dish[k])>=1)]){const b=document.createElement('button');b.textContent=k=='Không'?'Không':RECIPE[k].name;b.setAttribute('aria-pressed',(k=='Không'?!W.meal:W.meal==k)?'true':'false');b.title=k=='Không'?'Không ăn gì trước đêm.':RECIPE[k].desc;b.onclick=()=>{this.choose(k=='Không'?null:k);this.render(true)};M.append(b)}
@@ -4744,18 +4744,18 @@ window.__dao={get ev(){return Ev},get crit2(){return Crit2},get place(){return P
         const walk=L/spd,avail=(seq[i+1][0]-seq[i][0])*DAY_S/24,ratio=walk/avail;n++;if(ratio>worst){worst=ratio;worstAt=seq[i-1][1]+' -> '+seq[i][1]+' ('+walk.toFixed(1)+'s / '+avail.toFixed(1)+'s)'}}}
     W.plan=keep;out.timing={worst:+worst.toFixed(2),worstAt,pairs:n};return out},
    taskWhy:()=>W.tasks.filter(t=>!t.done).map(t=>({a:t.a,slot:t.slot,state:Mun.state(t)})),
-   taskTest:(a,hours=2)=>{
+   taskTest:(a,hours=2,spd=1)=>{
     const good={chop:'wood',brew:'potions',fish:'fish',eggs:'eggs',harvest:'stock'}[a];
     if(!good||!Object.hasOwn(TASK,a))return{before:0,after:0,done:false,cur:AG.cur};
-    const snap={day:W.day,wood:W.wood,stock:W.stock,fish:W.fish,eggs:W.eggs,potions:W.potions,tasks:W.tasks.map(t=>({...t})),plan:W.plan?{...W.plan,tk:{...(W.plan.tk||{})}}:null,journal:W.journal.slice(),mood:W.mood,moodKind:W.moodKind,acc:{...W.grow.acc}},ag={...AG,path:AG.path.slice()},save=saveW,spd=speed,h0=hour,sim=simT;
-    saveW=()=>{};speed=1;
+    const snap={day:W.day,wood:W.wood,stock:W.stock,fish:W.fish,eggs:W.eggs,potions:W.potions,tasks:W.tasks.map(t=>({...t})),plan:W.plan?{...W.plan,tk:{...(W.plan.tk||{})}}:null,journal:W.journal.slice(),mood:W.mood,moodKind:W.moodKind,acc:{...W.grow.acc}},ag={...AG,path:AG.path.slice()},save=saveW,oldSpeed=speed,h0=hour,sim=simT;
+    saveW=()=>{};speed=spd;
     try{
       if(!W.plan)W.plan={};const t=Mun.add(a);if(!t)return{before:W[good]||0,after:W[good]||0,done:false,cur:AG.cur};
       hour=SLOTS[SLOTI[t.slot]||0][1];Mun.bind();plan(schedule(hour,rainy()),true);const before=W[good]||0;
-      const steps=Math.ceil(hours*DAY_S/24/.05);
-      for(let i=0;i<steps;i++){hour=(hour+.05*24/DAY_S)%24;simT+=.05;Mun.step(.05);const id=schedule(hour,rainy());if(id!==AG.cur)plan(id,true);stepAgent(.05,simT)}
-      return{before,after:W[good]||0,done:!!t.done,cur:AG.cur};
-    }finally{for(const k of Object.keys(AG))if(!(k in ag))delete AG[k];Object.assign(AG,ag);Object.assign(W,snap);W.grow.acc=snap.acc;saveW=save;speed=spd;hour=h0;simT=sim}
+      const steps=Math.ceil(hours*DAY_S/24/(.05*spd));
+      for(let i=0;i<steps;i++){hour=(hour+.05*spd*24/DAY_S)%24;simT+=.05*Math.min(spd,3);Mun.step(.05);const id=schedule(hour,rainy());if(id!==AG.cur)plan(id,true);{const n=Math.ceil(spd/3),h=.05*spd/n;for(let j=0;j<n;j++){AG.t=(AG.t||0)+h;stepAgent(h,AG.t)}}}
+      return{before,after:W[good]||0,done:!!t.done,cur:AG.cur,spd};
+    }finally{for(const k of Object.keys(AG))if(!(k in ag))delete AG[k];Object.assign(AG,ag);Object.assign(W,snap);W.grow.acc=snap.acc;saveW=save;speed=oldSpeed;hour=h0;simT=sim}
   },
   audit:()=>{const log=[];const h0=hour;let h=0,cur=null,walkT=0,maxWalk=0;AG.x=N.bedS[0];AG.z=N.bedS[1];plan('sleep',true);for(let i=0;i<24*60*4;i++){h=i/(60*4);const id=schedule(h,false);if(id!=AG.cur)plan(id,false);simT+=.0625;stepAgent(.0625,simT);if(AG.walking){walkT+=.0625;maxWalk=Math.max(maxWalk,walkT)}else walkT=0;if(id!=cur){if(cur)log.push(cur+' -> '+id+' at '+h.toFixed(2));cur=id}if(!isFinite(AG.x)||!isFinite(AG.y))return 'NaN at '+h}hour=h0;plan(schedule(hour,false),true);return{maxWalk,log}},
   auditAt:(t=0)=>{const ZS=['house','wheel','garden','wood','coop','dock','mill','bridge','yard','paths'],sv={};for(const z of ZS){sv[z]=W.grow.t[z]||0;W.grow.t[z]=Math.min(t,GROW.zones[z].tiers.length);GrowArt.apply(z)}Grow.dirty=true;const r=window.__dao.audit();for(const z of ZS){W.grow.t[z]=sv[z];GrowArt.apply(z)}Grow.dirty=true;return r}};
@@ -5086,7 +5086,7 @@ function frame(now,manual){if(!manual){requestAnimationFrame(frame);if(Bench.on|
   Def.step(speed>0&&!scrubbing?dt*speed:0,hour);Def.draw(dt);if(speed>0&&!scrubbing)Kitchen.step(dt);
   const id=schedule(hour,rainy());
   if(id!=AG.cur&&!scrubbing)plan(id,speed>=30);
-  if(speed>0)stepAgent(sdt,simT);
+  if(speed>0){const n=Math.ceil(speed/3),h=dt*speed/n;for(let i=0;i<n;i++){AG.t=(AG.t||0)+h;stepAgent(h,AG.t)}}
   Grow.step(dt);
   Orders.step(dt);
   Magic.tick(dt);{const q=sun.position.clone().normalize().transformDirection(camera.matrixWorldInverse);U.hairL.value.copy(q);U.hairC.value.copy(sun.color).multiplyScalar(Math.min(1.1,sun.intensity/3));Magic.pts.material.uniforms.uH.value=innerHeight*pr*.3}

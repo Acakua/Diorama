@@ -20,6 +20,27 @@
     const r = await step('task.' + a, () => d.taskTest(a, 3));
     if (r && !(r.after > r.before) && !r.done) notes['task.' + a + '.why'] = 'no gain (needs a building or full store?)';
   }
+  // 1b. The same tasks at 30x, before and after the house (GD2-B1: a task must finish at the same island hour at every speed).
+  for (const a of ['chop', 'brew', 'fish']) {
+    const r = await step('task30.' + a, () => d.taskTest(a, 3, 30)), one = notes['task.' + a];
+    if (r && one && one.after > one.before && !(r.after - r.before >= (one.after - one.before) * 0.6))
+      fail.push('task30.' + a + ': 30x got ' + (r.after - r.before) + ', 1x got ' + (one.after - one.before));
+  }
+  // With the buildings each task needs (injected tier 1, restored after): every task gains at 1x, and 30x gets at least 60% of 1x.
+  await step('taskBuilt', () => {
+    const Z = ['house', 'dock', 'coop', 'garden'], t0 = {}; for (const z of Z) { t0[z] = d.W.grow.t[z] || 0; d.W.grow.t[z] = Math.max(1, t0[z]); d.growArt.apply(z) }
+    const out = {};
+    try {
+      for (const a of ['brew', 'fish', 'eggs', 'harvest', 'chop']) {
+        const r1 = d.taskTest(a, 3, 1), r30 = d.taskTest(a, 3, 30), g1 = r1.after - r1.before, g30 = r30.after - r30.before;
+        out[a] = { g1, g30, cur1: r1.cur, cur30: r30.cur };
+        if (!(g1 > 0) && r1.done) out[a].note = 'closed with nothing to gain (a new garden has nothing ripe)';
+        else if (!(g1 > 0)) fail.push('taskBuilt.' + a + ': nothing gained at 1x ' + JSON.stringify(r1));
+        else if (!(g30 >= g1 * 0.6)) fail.push('taskBuilt.' + a + ': 30x got ' + g30 + ', 1x got ' + g1);
+      }
+    } finally { for (const z of Z) { d.W.grow.t[z] = t0[z]; d.growArt.apply(z) } }
+    return out;
+  });
   // 2. Linh's day: the schedule audit at the bare island and at every tier built.
   await step('audit.t0', () => { const r = d.auditAt(0); return typeof r === 'object' ? JSON.parse(JSON.stringify(r)) : r });
   await step('audit.tmax', () => { const r = d.auditAt(9); return typeof r === 'object' ? JSON.parse(JSON.stringify(r)) : r });
