@@ -53,3 +53,26 @@ renderer, as a stand-in for a weak GPU. The results will be added to the defense
   - 35 k grass blades;
   - a 327 k-triangle ground.
 - Nothing at Vừa or Thấp touches the leaves or the terrain.
+
+## After GD2-P1 (2026-11-30): leaves and flowers by level
+
+Fresh island, 10:00, `__dao.bench`, same machine. GTX 1660 SUPER: 3 runs of 60 frames, ms per frame.
+SwiftShader (`PT_ANGLE=swiftshader`, a stand-in for a weak GPU, CPU-bound and noisy with machine load): 3 frames.
+
+| Level | leaves drawn | tris | calls | GTX ms (before → after) | SwiftShader ms (before → after) | SwiftShader / Cao (before → after) |
+|---|---|---|---|---|---|---|
+| Thấp | 5,876 | 0.99M | 287 | – → 6.1 | 3027 → 3353 | 0.34 → 0.21 |
+| Vừa | 11,752 | 1.14M | 291 | 13.9 → 6.8 | 7331 → 8334 | 0.82 → 0.53 |
+| Cao | 23,504 | 1.56M | 291 | – → 11.5 | 8936 → 15636 | 1 |
+| Tối đa | 23,504 | 1.56M | 288 | – → 14.9 | – | – |
+
+- The absolute SwiftShader numbers moved with machine load between sessions (Cao 8.9 s then 15.6 s per frame with no
+  change at Cao), so compare the ratios: Vừa now costs about half of Cao, Thấp a fifth.
+- Screenshots: `production/qa/evidence/GD2-P1-{low,mid,high}.jpg`. Every crown keeps its shape; Vừa reads slightly
+  sparser, Thấp visibly thinner but still full trees.
+- Vừa under SwiftShader, one setting removed at a time (ms per frame): as is 7010–7589; no depth of field 6888;
+  also no light shafts 6889; also no AO 6843; **also no MSAA 4133**. On a software or fill-bound GPU, Vừa's MSAA ×2 is
+  the next big cost, far above AO, DOF and shafts. The lesson order (translucent planes, then screen effects, then
+  resolution) holds for the GTX; for a fill-bound device the anti-aliasing comes first. Next round GD2-P2 decides it
+  with a side-by-side screenshot.
+- Triangles stay at 1M even at Thấp: the terrain (GD2 C11, step 2) is now the largest fixed cost.

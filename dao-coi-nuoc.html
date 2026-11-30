@@ -1077,6 +1077,7 @@ function buildTrees(){
   for(const t of PINES){const y=hAt(t.x,t.z)-.08;const pts=[],rad=[];for(let i=0;i<=5;i++){pts.push(new V3(t.x+rand(-.02,.02),y+t.h*.9*i/5,t.z+rand(-.02,.02)));rad.push(lerp(t.h*.035,.015,i/5))}bark.add(taperTube(pts,rad,7),jitter('#3f2c20',.12));
     const layers=Math.round(t.h*4);for(let l=0;l<layers;l++){const f=l/layers,yy=y+t.h*(.16+.84*f),rr=t.h*.27*(1-f)+.05,cnt=Math.round(22+70*(1-f));for(let i=0;i<cnt;i++){const a=rand(6.283),rad2=rr*Math.sqrt(rand(.12,1)),q=new V3(t.x+Math.cos(a)*rad2,yy-rad2*.45+rand(-.05,.05),t.z+Math.sin(a)*rad2);const nrm=new V3(Math.cos(a)*.8,.65,Math.sin(a)*.8).normalize();const shade=.5+.7*(rad2/(rr+.01))*(.6+.4*f);{const s=rand(.55,.85),pc=pick(['#2c4f33','#23442f','#3a5d35']);leaves.push({q,n:nrm,s,c:col(pc).multiplyScalar(shade),f:shade,k:1})}}}}
   bark.build(island);
+  const sr=mulberry(1777);for(let i=leaves.length-1;i>0;i--){const j=Math.floor(sr()*(i+1));const tmp=leaves[i];leaves[i]=leaves[j];leaves[j]=tmp}
   const tex=leafTex(),m=foliageMaterial(tex,.022),g=new THREE.PlaneGeometry(1,1),nA=new Float32Array(leaves.length*3);
   const inst=new THREE.InstancedMesh(g,m,leaves.length),o=new THREE.Object3D();
   leaves.forEach((l,i)=>{o.position.copy(l.q);o.rotation.set(rand(6.28),rand(6.28),rand(6.28));o.scale.setScalar(l.s);o.updateMatrix();inst.setMatrixAt(i,o.matrix);inst.setColorAt(i,l.c);nA[i*3]=l.n.x;nA[i*3+1]=l.n.y;nA[i*3+2]=l.n.z});
@@ -4775,14 +4776,14 @@ controls.addEventListener('change',()=>{Pace.idle=0});
 // quality levels, measured at 1080p on a GTX 1660 SUPER with the Windows GPU counters at 30 frames a second:
 // Tối đa (the old look: 4096 shadow map redrawn every frame) ~11 ms of GPU a frame, Cao ~10, Vừa ~6, Thấp ~3.5. The shadow map is redrawn about shadowHz times a second.
 // mp: the most megapixels a level draws; a large window is drawn smaller and stretched back with a light sharpen, so a 1440p screen costs about what 1080p does
-const QUAL={low:{scale:.75,mp:1.0,msaa:0,ao:0,dof:0,shafts:0,shadow:2048,shadowHz:10,grass:.55},mid:{scale:.9,mp:1.6,msaa:2,ao:1,dof:1,shafts:12,shadow:2048,shadowHz:15,grass:.85},high:{scale:1,mp:2.4,msaa:4,ao:1,dof:1,shafts:18,shadow:2048,shadowHz:24,grass:1},max:{scale:1,mp:0,msaa:4,ao:1,dof:1,shafts:18,shadow:4096,shadowHz:1e3,grass:1}};
+const QUAL={low:{scale:.75,mp:1.0,msaa:0,ao:0,dof:0,shafts:0,shadow:2048,shadowHz:10,grass:.3,leaf:.25,leafShadow:0},mid:{scale:.9,mp:1.6,msaa:2,ao:1,dof:1,shafts:12,shadow:2048,shadowHz:15,grass:.5,leaf:.5,leafShadow:0},high:{scale:1,mp:2.4,msaa:4,ao:1,dof:1,shafts:18,shadow:2048,shadowHz:24,grass:1,leaf:1,leafShadow:1},max:{scale:1,mp:0,msaa:4,ao:1,dof:1,shafts:18,shadow:4096,shadowHz:1e3,grass:1,leaf:1,leafShadow:1}};
 const QNAME={low:'Thấp',mid:'Vừa',high:'Cao',max:'Tối đa'},STAGE={sceneS:'Cảnh + vẽ lại bóng đổ',scene:'Cảnh (dùng lại bóng)',ao:'Đổ bóng góc (AO)',dof:'Độ sâu trường ảnh',bloom:'Phát sáng',shafts:'Tia nắng',final:'Chỉnh màu cuối'};
 let qWant='auto',qLevel='high',dyn=1,shadowN=99;const Q={...QUAL.high,shadowEvery:1};
 function applyQ(o){Object.assign(Q,o);const b=Math.min(devicePixelRatio||1,1.5),nat=innerWidth*innerHeight*b*b;pr=b*Math.min(Q.scale,Q.mp?Math.sqrt(Q.mp*1e6/nat):1)*dyn;
   if(rtScene.samples!==Q.msaa){rtScene.samples=Q.msaa;rtScene.dispose()}
   useAO=!!Q.ao;prepQ.material.uniforms.useAO.value=useAO?1:0;useDof=!!Q.dof;finalQ.material.uniforms.shN.value=Q.shafts;
   if(sun.shadow.mapSize.x!==Q.shadow){sun.shadow.mapSize.set(Q.shadow,Q.shadow);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}
-  if(anim.grass)anim.grass.count=Math.floor(anim.grassMax*Q.grass);shadowN=99;resize()}
+  if(anim.grass)anim.grass.count=Math.floor(anim.grassMax*Q.grass);if(anim.leaves){const L=anim.leaves;L.inst.count=Math.max(1,Math.floor(L.k.length*Q.leaf));L.inst.castShadow=!!Q.leafShadow}if(anim.flowers){const si=Sea.cur>=0?Sea.cur:seasonNow();anim.flowers.count=Math.round(anim.flowersMax*SEAP.flowers[si]*Q.leaf)};shadowN=99;resize()}
 function setLevel(l){qLevel=l;applyQ(QUAL[l]);PerfUI.mark()}
 // "auto" starts high; it steps down only when the GPU is clearly the slower side and needs more than ~60% of each frame, and back up when it idles
 const Auto={t:0,hi:0,lo:0,
@@ -4931,7 +4932,7 @@ const Sea={cur:-1,started:false,
         else if(si!=2)c.set(si==0&&h<.16?pickH(SEAP.bloom,h*7):pickH(SEAP.leaf[si],h*13)).multiplyScalar(L.f[i]);
         ci[i*3]=c.r;ci[i*3+1]=c.g;ci[i*3+2]=c.b}
       L.inst.instanceColor.needsUpdate=L.inst.instanceMatrix.needsUpdate=true}
-    U.grassT.value.setRGB(...SEAP.grass[si]);if(si!=0)W.sown=0;Seas.season(si);if(anim.flowers)anim.flowers.count=Math.round(anim.flowersMax*SEAP.flowers[si]);
+    U.grassT.value.setRGB(...SEAP.grass[si]);if(si!=0)W.sown=0;Seas.season(si);if(anim.flowers)anim.flowers.count=Math.round(anim.flowersMax*SEAP.flowers[si]*Q.leaf);
     // autumn sheds leaves, spring sheds petals, summer and winter shed nothing
     const F=anim.fallLeaves;if(F){F.off=si==1||si==3;const ci=F.mesh.instanceColor.array;if(si==0)for(let i=0;i<F.items.length;i++){const c=new THREE.Color(pickH(SEAP.petal,hash(i+77)));ci[i*3]=c.r;ci[i*3+1]=c.g;ci[i*3+2]=c.b}else ci.set(F.c0);F.mesh.instanceColor.needsUpdate=true}},
   step(dt){const si=seasonNow();if(si!==this.cur){const first=this.cur<0;this.cur=si;this.apply(si);if(!first)logJ(['Mùa xuân về trên đảo, cây trổ lộc non và hoa nở hồng cả tán.','Mùa hạ tới: lá xanh đậm, đêm đêm đom đóm bay khắp đồng cỏ.','Mùa thu về, lá chuyển vàng cam và bắt đầu rụng.','Mùa đông đến, cây trút sạch lá. Linh lấy thêm chăn ra phơi.'][si]);WxUI.mark()}
