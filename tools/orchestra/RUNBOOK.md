@@ -104,6 +104,21 @@ Brief mỹ thuật luôn dẫn tới `design/art-bible.md` và nêu ảnh nào t
 8. **Commit** (Conventional Commits, kèm mã brief), push `main` khi người dùng cho phép.
    Ảnh bằng chứng cuối vào `production/qa/evidence/<mã>/` (CLAUDE.md: bằng chứng phải giữ lại).
 
+## 6. Chơi thử và phản biện (người dùng chốt, 2026-11-30)
+
+- **Tester (worker):** brief `PT-*.md` → `run-retry.sh` (vai có thị giác, ví dụ `free-builder`). Tester chơi qua
+  `tools/orchestra/playtest.mjs` (Chrome ẩn, bấm/nhìn/tua) theo `TESTER.md` và viết báo cáo cảm giác vào
+  `production/qa/playtests/`. Trưởng phòng soát ảnh trước khi tin báo cáo. Chạy trình duyệt thứ hai bằng
+  `PT_PORT=9335`.
+- **Codex (người phản biện):** `bash tools/orchestra/codex-review.sh <mã> <commit-gốc> "[trọng tâm]"`. Codex chạy chỉ
+  đọc theo `CRITIC.md` và ghi `production/reviews/<mã>-codex-<n>.md`.
+  1. Trưởng phòng viết `production/reviews/<mã>-defense-<n>.md`. Mỗi phát hiện trả lời ACCEPT, REJECT hoặc PARTIAL,
+     kèm bằng chứng. Cái được nhận thì thành brief cho worker.
+  2. Chạy `codex-review.sh <mã> --rebut`.
+  3. Lặp tới khi Codex ghi `VERDICT: ROUND OK`. Bất đồng còn lại sau 3 lượt thì hỏi người dùng.
+- **Một vòng đầy đủ:** worker sửa → trưởng phòng kiểm → commit → Codex soi → bảo vệ → sửa những gì đã nhận → tester
+  chơi lại ở mốc lớn.
+
 ## 7. Chụp ảnh
 
 - Server: `preview_start` cấu hình `dao` (cổng 8765), mở `/dao-coi-nuoc.html`, chờ Linh tải.
