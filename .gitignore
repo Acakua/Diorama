@@ -34,3 +34,8 @@ Thumbs.db
 
 # Full-size concept art lives only on this machine; small copies are in design/concept/ref/
 design/concept/*.png
+
+# Design references (design/ui-taste.md): restore with tools/orchestra/fetch-design-refs.sh
+tools/vendor/
+.claude/skills/design-taste-frontend
+.agents/

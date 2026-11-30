@@ -87,6 +87,14 @@ Brief bằng **tiếng Anh**, 50–100 dòng, trong `production/briefs/`:
 
 Brief mỹ thuật luôn dẫn tới `design/art-bible.md` và nêu ảnh nào trong `.orchestra/shots/<vòng>/`.
 
+**Brief chạm giao diện HTML hay câu chữ người chơi đọc** phải làm hai việc:
+- ghi trong `Done when`: "the five taste checks in AGENTS.md pass";
+- nêu trong `Read first` mục nào của `design/ui-taste.md` liên quan.
+
+Khi soát vòng đó, orchestrator đối chiếu ảnh chụp với danh sách kiểm cuối `design/ui-taste.md`. Không bao giờ chạy
+script của taste-skill trên trang game. Khôi phục bộ tham chiếu trên máy mới bằng
+`bash tools/orchestra/fetch-design-refs.sh`.
+
 ## 5. Quy trình một vòng
 
 1. Chia việc theo file/đoạn code; một người sửa `dao-coi-nuoc.html` mỗi vòng.

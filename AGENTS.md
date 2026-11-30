@@ -14,6 +14,36 @@ Bạn không quyết định hướng thiết kế hay hướng mỹ thuật. Kh
 chọn cách đơn giản nhất phù hợp với `design/game-brief.md` và `design/art-bible.md`, làm tiếp, và
 ghi lựa chọn đó vào mục QUESTIONS của báo cáo. Không ai trả lời nếu bạn hỏi rồi ngồi chờ.
 
+## Gu thiết kế (khi việc chạm giao diện HTML hay câu chữ người chơi đọc)
+Nguồn: `design/ui-taste.md`, đứng sau `design/art-bible.md` §7. Khi hai bên khác nhau, art bible thắng.
+Trước khi báo DONE, tự kiểm năm điều:
+1. **Một hệ thống.**
+   - Dùng đúng kính tối `--glass`, màu nhấn hổ phách `--glass-on`, bo góc 3px và hai font sẵn có.
+   - Không thêm kiểu nút, kiểu thẻ hay màu mới.
+   - Mỗi khung nhìn chỉ có một nút tô màu cho hành động chính.
+2. **Chữ đọc được.**
+   - Không chữ nào dưới 13px.
+   - Chữ để đọc phải tương phản rõ. Chữ mờ `--ink-dim` chỉ dùng cho nhãn, giờ và chú thích.
+   - Mỗi loại phần tử chỉ một cỡ chữ.
+3. **Màu có nghĩa.** Hổ phách chỉ mang nghĩa "đang bật" hoặc "bấm ở đây", không dùng để trang trí.
+4. **Chuyển động nhỏ, nhanh, không nảy.**
+   - Chỉ animate `transform` và `opacity` (đổi màu khi hover thì được).
+   - Thời gian khoảng 150ms khi vào, 120ms khi ra, 90ms khi nhấn.
+   - Không bounce, không overshoot.
+   - Có vòng focus và có trạng thái nghỉ khi `prefers-reduced-motion`.
+   - Mỗi chuyển động có một lý do nói được bằng vài chữ.
+5. **Câu chữ không giống máy viết.**
+   - Câu kết thúc bằng thông tin, không phải bằng một câu đùa.
+   - Chỉ dùng con số có thật trong trạng thái game.
+   - Một sự việc chỉ một cách nói, ở mọi chỗ nó xuất hiện.
+   - Câu báo trống và câu từ chối viết bằng giọng Mun hoặc Linh.
+
+Skill `design-taste-frontend` (trong `.agents/skills/`) là bộ dựng **website**, không phải game.
+- Bạn chỉ được đọc `references/` của nó để hiểu lý do.
+- **Không** chạy script của nó, không chép `assets/` của nó vào trang.
+- **Không** áp luật chỉ dành cho website: một section mỗi màn hình, ảnh thật, nav/footer, "cấm tím". Màu tím là phép
+  của Linh và phải giữ.
+
 ## Dự án
 
 - **Đảo Cối Nước**: diorama three.js một trang, phù thủy Linh sống trên đảo nổi, có ngày đêm,

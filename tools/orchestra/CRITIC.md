@@ -17,6 +17,14 @@ file instead.
   - three.js r170;
   - the VRM model is never edited;
   - non-commercial.
+- **For the HTML layer** (HUD, ledger, toasts, buttons, status line, journal and other UI text), use the taste lens
+  `design/ui-taste.md`, under the art bible §7:
+  - its checklist covers one system, readable text, colour that means something, motion, and words that do not read as
+    machine-made;
+  - the reasons behind those rules are in `.agents/skills/design-taste-frontend/references/` (`system.md`, `motion.md`,
+    `copy-tells.md`);
+  - that skill is a website kit: judge by its reasons, never by its website-only rules. "Never violet" does not apply,
+    because Linh's magic is violet.
 
 ## What a finding must have
 Never report a finding you have not checked in the code, a screenshot or a report. "Might" is not a finding. Each

@@ -71,6 +71,9 @@ Nếu chỉ được nói một câu với nhà thiết kế, bạn nói gì?
 ## Khoảnh khắc thích nhất (tối đa 3)
 ## Lúc bối rối (tôi không hiểu game muốn gì / nút làm gì) — mỗi lần: lúc nào, tôi nghĩ gì, đáng lẽ cần gì
 ## Lúc chán hoặc bực — mỗi lần: lúc nào, kéo dài bao lâu, vì sao
+## Giao diện và câu chữ (theo năm điểm "Gu thiết kế" trong AGENTS.md) — mỗi chỗ vướng: ảnh, chữ nguyên văn, điểm nào
+(ví dụ: chữ quá nhỏ để đọc, hai kiểu nút khác nhau, màu hổ phách ở chỗ không bấm được, chuyển động giật hoặc nảy,
+nhật ký câu nào cũng kết bằng một câu đùa, cùng một việc mà nói hai kiểu)
 ## Lỗi — mỗi lỗi: bước tái hiện, mong đợi, thực tế, ảnh, `state` lúc đó
 ## Câu trả lời cho các câu hỏi trong brief
 ## Ba đề xuất (nhỏ, cụ thể, theo thứ tự quan trọng)
