@@ -3722,7 +3722,7 @@ const wetDay=()=>['rain','storm','snow'].includes(W.wxWant);
 const Mun={sig:'',
   /** The free slot covering hour h, or null. */
   slotAt(h){for(const s of SLOTS)if(h>=s[1]&&h<s[2])return s;return null},
-  /** Whether task activity a may take slot s at hour h: her own plan for it is neither special nor the same thing, enough of it is left, and no rain is due over outdoor work. */
+  /** Whether task activity a may take slot s at hour h: her own plan for it is not one of her appointments (KEEP), enough of it is left, and no rain is due over outdoor work. */
    fits(s,a,h){const own=(W.plan||{})[s[0]],from=Math.max(h,s[1]);if(KEEP.includes(own)||s[2]-from<TASK[a].min)return false;
     if(DRY.includes(a))return true;if(wetDay())return false;const r=W.wxWant?null:W.rain;return!(r&&r[0]<s[2]&&r[1]>from)},
   /** Places every open task: one under way in the current slot keeps it, the rest take the earliest slot that fits, in the order Mun wrote them; with none left today they wait for tomorrow. */
@@ -3771,7 +3771,7 @@ const Mun={sig:'',
       const usable=SLOTS.filter(s=>!(s!==now2&&s[1]<=hour)&&s[2]-Math.max(hour,s[1])>=TASK[t.a].min);
       if(!usable.length)return'để mai · hôm nay hết giờ rảnh';
       const freeUsable=usable.filter(s=>!taken.has(s[0]));
-      if(freeUsable.length&&freeUsable.every(s=>KEEP.includes((W.plan||{})[s[0]])))return'để mai · chiều nay Linh có hẹn '+keepNames[(W.plan||{})[freeUsable[0][0]]];
+      if(freeUsable.length&&freeUsable.every(s=>KEEP.includes((W.plan||{})[s[0]])))return usable.some(s=>taken.has(s[0]))?'để mai · giờ rảnh đã có việc ghi trước':'để mai · chiều nay Linh có hẹn '+keepNames[(W.plan||{})[freeUsable[0][0]]];
       if(!DRY.includes(t.a)&&(wetDay()||(!W.wxWant&&W.rain&&free.some(s=>{const from=Math.max(hour,s[1]);return W.rain[0]<s[2]&&W.rain[1]>from}))))return'để mai · trời sắp mưa';
       if(usable.length&&usable.every(s=>taken.has(s[0])))return'để mai · hôm nay Linh đã kín việc';
       return'để mai · hôm nay hết giờ rảnh'},
