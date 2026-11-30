@@ -250,7 +250,7 @@ body.revealing #ledger{transform:translateX(calc(100% + 24px));opacity:0;pointer
         <button id="bJournal" aria-pressed="false">Nhật ký</button>
       </div>
       <div class="row row2">
-        <button id="bAnchor" aria-pressed="true" aria-label="Góc neo" title="Góc neo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M12 7v13M9 10h6M5 13a7 7 0 0 0 14 0M5 13l-1 4M19 13l1 4"/></svg></button>
+        <button id="bAnchor" aria-pressed="true" aria-label="Về toàn đảo" title="Về toàn đảo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M12 7v13M9 10h6M5 13a7 7 0 0 0 14 0M5 13l-1 4M19 13l1 4"/></svg></button>
         <button id="bCine" aria-pressed="false" aria-label="Góc phim" title="Góc phim"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/></svg></button>
         <button id="bFollow" aria-pressed="false" aria-label="Đi theo Linh" title="Đi theo Linh"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.5c1.8 0 2.6 1.6 2.6 3.2s-.6 2.7-2 3.4c-1.3.7-3 .6-4-.3-1-.9-1.3-2.4-.8-3.9C4.3 5.6 6.2 4.5 8 4.5zM16.5 12.5c1.8 0 3.2 1.3 3.2 3s-.8 2.6-2.1 3.1c-1.3.5-2.9.2-3.8-.8-.9-1-1-2.5-.3-3.8.7-1.3 1.9-2.5 3-2.5z"/></svg></button>
         <span class="gap" aria-hidden="true"></span>
@@ -3062,8 +3062,27 @@ const Grow={
     this.onLevel(n);saveW();Upg.render(true)}GrowArt.apply('pals')},
   /** Flies the camera to a project corner at distance 9, or under the island for the deep zone. */
   view(z){const zz=GROW.zones[z];if(!zz)return;follow=false;setPressed($('bFollow'),false);
-    const at=zz.at;if(zz.deep)camGoal={pos:new V3(0,-14,22),target:new V3(0,-6,0),t:1.4};
-    else{const t=new V3(at[0],hAt(at[0],at[1])+.5,at[1]),d=camera.position.clone().sub(controls.target);d.setLength(9);camGoal={pos:t.clone().add(d),target:t,t:1.4}}},
+    this.savedView={pos:camera.position.clone(),target:controls.target.clone()};this.viewLastInput=this.lastInput;
+    const at=zz.at;if(zz.deep){camGoal={pos:new V3(0,-14,22),target:new V3(0,-6,0),t:1.4};this.lastView={pos:new V3(0,-14,22),target:new V3(0,-6,0),inside:false};return}
+    const ground=hAt(at[0],at[1]);const targetY=ground+(z==='house'?1.6:.8);const target=new V3(at[0],targetY,at[1]);
+    let dist=11;if(z==='garden'||z==='mill'||z==='meadow')dist=13;if(z==='house')dist=16;
+    const baseAz=Math.atan2(HERO_DIR.x,HERO_DIR.z);
+    const d=camera.position.clone().sub(controls.target);const playerAz=Math.atan2(d.x,d.z);
+    let diff=playerAz-baseAz;while(diff>Math.PI)diff-=Math.PI*2;while(diff<-Math.PI)diff+=Math.PI*2;
+    const maxRot=35*Math.PI/180;diff=Math.max(-maxRot,Math.min(maxRot,diff));const az=baseAz+diff;
+    const hx=Math.sin(az),hz=Math.cos(az);
+    let pitch=40*Math.PI/180,pos=null,inside=false;
+    for(let attempt=0;attempt<4;attempt++){
+      const horiz=dist*Math.cos(pitch),vert=dist*Math.sin(pitch);
+      pos=new V3(target.x+hx*horiz,target.y+vert,target.z+hz*horiz);
+      inside=false;
+      for(const t of TREES)if(Math.hypot(pos.x-t.x,pos.z-t.z)<2.2)inside=true;
+      for(const t of PINES)if(Math.hypot(pos.x-t.x,pos.z-t.z)<2.2)inside=true;
+      const gnd=hAt(pos.x,pos.z);if(pos.y-gnd<3)inside=true;
+      if(!inside)break;pitch+=8*Math.PI/180}
+    camGoal={pos:pos.clone(),target:target.clone(),t:1.4};
+    this.lastView={pos:camGoal.pos.clone(),target:camGoal.target.clone(),inside};},
+  isInsideCanopy(p){for(const t of TREES)if(Math.hypot(p.x-t.x,p.z-t.z)<2.2)return true;for(const t of PINES)if(Math.hypot(p.x-t.x,p.z-t.z)<2.2)return true;const g=hAt(p.x,p.z);if(p.y-g<3)return true;return false},
   /** Finishes a running reveal at once: shows the tier, restores scales and clears its props. */
   finishReveal(hard){const r=this.rv;if(!r)return;
     if(!r.applied){GrowArt.apply(r.z);r.applied=true}
@@ -3074,6 +3093,16 @@ const Grow={
     if(hard)for(const i of r.parts){const it=Magic.items[i];if(it){it.life=0;it.s=0}}
     document.body.classList.remove('revealing');
     if(this.ledgerAsideTimer){clearTimeout(this.ledgerAsideTimer);this.ledgerAsideTimer=null}
+    if(!hard&&this.savedView){
+      if(this.returnTimer)clearTimeout(this.returnTimer);
+      const touchedBase=this.viewLastInput;
+      this.returnTimer=setTimeout(()=>{
+        this.returnTimer=null;if(!this.savedView)return;
+        if(touchedBase!==this.lastInput){this.savedView=null;return}
+        const sv=this.savedView;let pos,target;
+        if(this.isInsideCanopy(sv.pos)){pos=HERO_DIR.clone().multiplyScalar(startDist).add(HOME_T);target=HOME_T.clone()}
+        else{pos=sv.pos.clone();target=sv.target.clone()}
+        camGoal={pos,target,t:1.6};this.savedView=null},1500)}
     this.rv=null},
   /** Starts the reveal and glides there after five idle seconds; false means nobody is watching. */
   reveal(z){const zz=GROW.zones[z];if(!zz)return false;
@@ -3172,7 +3201,7 @@ const Grow={
   onBuild(z,t){const r=this.reveal(z);if(z==='house')moveBrewSpot();if(z==='coop'||z==='dock'||z==='garden'){Mun.build();Mun.render(true)}return r},
   /** Island level up: refresh the earned marks. */
   onLevel(n){GrowArt.apply('marks')},
-  lastInput:-1e9,rv:null,ledgerAsideTimer:null,rvP:new V3(),rvV:new V3(),rvPos:null,rvCols:null,rvPts:null,
+  lastInput:-1e9,rv:null,ledgerAsideTimer:null,returnTimer:null,savedView:null,viewLastInput:-1e9,lastView:null,rvP:new V3(),rvV:new V3(),rvPos:null,rvCols:null,rvPts:null,
   cache:null,dirty:true
 };
 
@@ -4630,7 +4659,7 @@ $('bRoof').onclick=()=>{roofManual=!roofManual;setPressed($('bRoof'),roofManual)
 // the anchored view keeps the hero composition: a gentle orbit around it, low enough to see under the island; off means free rotation
 let anchor=true;const AZ0=Math.atan2(HERO_DIR.x,HERO_DIR.z);
 function applyAnchor(){const lim=anchor&&!follow&&!Cine.on&&!camGoal&&!roofManual;controls.minAzimuthAngle=lim?AZ0-.5:-Infinity;controls.maxAzimuthAngle=lim?AZ0+.5:Infinity;controls.minPolarAngle=lim?.55:0;controls.maxPolarAngle=lim?1.85:Math.PI}
-$('bAnchor').onclick=()=>{anchor=!anchor;setPressed($('bAnchor'),anchor);if(anchor)camGoal={pos:HERO_DIR.clone().multiplyScalar(startDist).add(HOME_T),target:HOME_T.clone(),t:1.6}};
+$('bAnchor').onclick=()=>{anchor=true;setPressed($('bAnchor'),true);camGoal={pos:HERO_DIR.clone().multiplyScalar(startDist).add(HOME_T),target:HOME_T.clone(),t:1.6}};
 $('bSound').onclick=()=>{Sound.on=!Sound.on;setPressed($('bSound'),Sound.on);Sound.on?Sound.start():Sound.stop()};
 $('bModel').onclick=()=>{if(V.custom){V.custom=false;idbDel();loadBundled()}else $('fVrm').click()};
 $('fVrm').addEventListener('change',e=>{takeFile(e.target.files[0]);e.target.value=''});
@@ -4661,7 +4690,7 @@ function simStart(days=10){
   }finally{Math.random=rand;Grow.onBuild=ob;for(const k in W)delete W[k];Object.assign(W,keep);Grow.cache=null;Grow.dirty=true;saveW()}
   return rows
 }
-window.__dao={get ev(){return Ev},get crit2(){return Crit2},get place(){return Place},set anchor(v){anchor=v},get deep(){return Deep},get crit(){return Crit},get V(){return V},get P(){return P_},get anim(){return anim},get life(){return Life},get orders(){return Orders},get upg(){return Upg},get grow(){return Grow},craneTest:()=>Orders.launchCrane(),ledgerAside:()=>document.body.classList.contains('revealing'),admireTest:z=>{W.visit={z,t:Grow.tier(z),d:W.day};return schedule(hour,false)},revealTest:z=>{Grow.finishReveal(true);const t=Grow.tier(z);GrowArt.apply(z,Math.max(0,t-1));if(!Grow.reveal(z))GrowArt.apply(z)},get growArt(){return GrowArt},get market(){return Market},get goals(){return Goals},get away(){return Away},get def(){return Def},get kitchen(){return Kitchen},get hens(){return hens},get world(){return{STREAM,N,TREES,PINES,HOUSE,H,HS,FLOOR,GARDEN,COOP,HENS,RING,CIRCLE,DECK,R,hAt,groundAt,hl,hinv,samp,GW}},setHour:h=>{hour=h;plan(schedule(hour,rainy()),true);applyTime(hour,-1)},get agent(){return AG},setView:(p,t)=>{camera.position.set(...p);controls.target.set(...t);controls.update()},toggleRoof:v=>{roofManual=v},unload:()=>unloadVRM(false),reload:()=>loadBundled(),W,Cine,newDay,simStart,goto:id=>plan(id,false),loadUrl:async u=>{const r=await fetch(u);await loadVRM(await r.arrayBuffer(),false);return{v0:V.v0,s:V.s,name:V.vrm.meta?.name}},settle:(n=60)=>{for(let i=0;i<n;i++){simT+=.05;stepAgent(.05,simT);stepHens(.05,simT,hour);Magic.tick(.05)}focus=camera.position.distanceTo(controls.target);roofLift=roofManual?1:0;anim.roof.position.set(0,roofLift*4.2,-roofLift*1.7);anim.roof.rotation.x=-roofLift*.3;},
+window.__dao={get ev(){return Ev},get crit2(){return Crit2},get place(){return Place},set anchor(v){anchor=v},get deep(){return Deep},get crit(){return Crit},get V(){return V},get P(){return P_},get anim(){return anim},get life(){return Life},get orders(){return Orders},get upg(){return Upg},get grow(){return Grow},craneTest:()=>Orders.launchCrane(),ledgerAside:()=>document.body.classList.contains('revealing'),admireTest:z=>{W.visit={z,t:Grow.tier(z),d:W.day};return schedule(hour,false)},revealTest:z=>{Grow.finishReveal(true);const t=Grow.tier(z);GrowArt.apply(z,Math.max(0,t-1));if(!Grow.reveal(z))GrowArt.apply(z)},viewTest:z=>{Grow.view(z);if(!camGoal)return null;return{pos:[camGoal.pos.x,camGoal.pos.y,camGoal.pos.z],target:[camGoal.target.x,camGoal.target.y,camGoal.target.z],inside:!!(Grow.lastView&&Grow.lastView.inside)}},get growArt(){return GrowArt},get market(){return Market},get goals(){return Goals},get away(){return Away},get def(){return Def},get kitchen(){return Kitchen},get hens(){return hens},get world(){return{STREAM,N,TREES,PINES,HOUSE,H,HS,FLOOR,GARDEN,COOP,HENS,RING,CIRCLE,DECK,R,hAt,groundAt,hl,hinv,samp,GW}},setHour:h=>{hour=h;plan(schedule(hour,rainy()),true);applyTime(hour,-1)},get agent(){return AG},setView:(p,t)=>{camera.position.set(...p);controls.target.set(...t);controls.update()},toggleRoof:v=>{roofManual=v},unload:()=>unloadVRM(false),reload:()=>loadBundled(),W,Cine,newDay,simStart,goto:id=>plan(id,false),loadUrl:async u=>{const r=await fetch(u);await loadVRM(await r.arrayBuffer(),false);return{v0:V.v0,s:V.s,name:V.vrm.meta?.name}},settle:(n=60)=>{for(let i=0;i<n;i++){simT+=.05;stepAgent(.05,simT);stepHens(.05,simT,hour);Magic.tick(.05)}focus=camera.position.distanceTo(controls.target);roofLift=roofManual?1:0;anim.roof.position.set(0,roofLift*4.2,-roofLift*1.7);anim.roof.rotation.x=-roofLift*.3;},
   layoutCheck:(spd=1.2)=>{const out={far:[],nodesWater:[],edgeWater:[],edgeHouse:[],edgeGarden:[],edgeTrees:[],unreach:[],timing:null};
     const okWater=new Set(['bE|bW','dbank|dockEnd']);const gateOK=new Set(['gate|gIn','gIn|g1','g1|g2','g2|g3']);
     for(const k in N){const[x,z]=N[k];if(Math.hypot(x,z)>R-.9)out.far.push(k);if(k!=='dockEnd'&&samp(GW,x,z)<.06&&!insideHouse(x,z))out.nodesWater.push(k)}

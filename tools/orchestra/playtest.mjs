@@ -157,7 +157,8 @@ async function start(name, flags) {
 
 async function stop() {
   const cur = readCur();
-  try { const c = await connect(); await c.send('Browser.close').catch(() => {}); c.close(); } catch {}
+  // Chrome may close before it answers Browser.close: never wait for that reply for long
+  if (await up(`http://127.0.0.1:${PORT}/json/version`)) try { const c = await connect(); await Promise.race([c.send('Browser.close').catch(() => {}), sleep(1500)]); c.close(); } catch {}
   await sleep(800);
   if (cur?.chromePid) { try { execFileSync('taskkill', ['/PID', String(cur.chromePid), '/T', '/F'], { stdio: 'ignore' }); } catch {} }
   if (cur?.serverPid) { try { execFileSync('taskkill', ['/PID', String(cur.serverPid), '/T', '/F'], { stdio: 'ignore' }); } catch {} }
