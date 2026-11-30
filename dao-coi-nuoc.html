@@ -3754,7 +3754,7 @@ const Mun={sig:'',
      if(t.slot)return'khoảng '+fmt(SLOTS[SLOTI[t.slot]][1]);
      const taken=new Set(W.tasks.filter(u=>u!==t&&u.slot).map(u=>u.slot)),now2=this.slotAt(hour),free=SLOTS.filter(s=>!taken.has(s[0])&&!(s!==now2&&s[1]<=hour)),keepNames={letter:'viết thư',picnic:'đi dã ngoại',bake:'nướng bánh',sow:'gieo hạt',rake:'cào lá',snowman:'đắp người tuyết'};
      if(free.length&&free.every(s=>KEEP.includes((W.plan||{})[s[0]])))return'để mai · chiều nay Linh có hẹn '+keepNames[(W.plan||{})[free[0][0]]];
-     if(!DRY.includes(t.a)&&wetDay())return'để mai · trời sắp mưa';
+      if(!DRY.includes(t.a)&&(wetDay()||(!W.wxWant&&W.rain&&free.some(s=>{const from=Math.max(hour,s[1]);return W.rain[0]<s[2]&&W.rain[1]>from}))))return'để mai · trời sắp mưa';
      return'để mai · hôm nay hết giờ rảnh'},
   /** The same as a sentence, for the workplace card just after Mun writes the task down. */
    when(t){const s=this.state(t);if(s.startsWith('để mai ·'))return s;if(s=='đang trú mưa')return'Trời đang mưa, Linh chờ tạnh rồi làm.';if(s=='sắp làm'||s.startsWith('đang'))return'Linh đi làm ngay.';if(s.startsWith('khoảng'))return'Linh sẽ làm '+s+'.';return s},
