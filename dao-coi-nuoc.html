@@ -2597,7 +2597,8 @@ const ACT={
   campCook:{node:'camp',at:()=>[CAMP.fx-.05,CAMP.fz-.5,.2],cast:1,txt:'đang khuấy nồi cháo trên lửa trại, chiếc muôi tự gõ vào thành vạc.',go:'đến vạc lửa trại nấu ăn',pose:stirPose},
   campBrew:{node:'camp',at:()=>[CAMP.fx-.05,CAMP.fz-.5,.2],hat:1,cast:1,prop:'paddle',txt:'đang pha thuốc trong vạc trại, những tia tím bốc lên theo hơi nóng.',go:'đến vạc trại pha thuốc',pose:stirPose},
   campRead:{node:'campSeat',at:()=>[CAMP.sx,CAMP.sz,1.2],book:1,txt:'đang ngồi trên khúc gỗ, cuốn sách tự lật trang bên đống lửa.',go:'mang sách ra bếp lửa',pose:readPose},
-  campTidy:{node:'camp',at:()=>[CAMP.fx+.2,CAMP.fz+.4,0],hat:1,cast:1,txt:'đang búng tay quét sạch đất lá quanh lửa trại, bụi bay lấp lánh.',go:'dọn mát trại trước cửa lều',pose:t=>cast(t,.55)},
+   campTidy:{node:'camp',at:()=>[CAMP.fx+.2,CAMP.fz+.4,0],hat:1,cast:1,txt:'đang búng tay quét sạch đất lá quanh lửa trại, bụi bay lấp lánh.',go:'dọn mát trại trước cửa lều',pose:t=>cast(t,.55)},
+   admire:{node:()=>{const z=W.visit&&W.visit.z;if(!z||!GROW.zones[z])return 'yard';const f=admireFront(z);return admireNode(f.x,f.z)},at:()=>{const z=W.visit&&W.visit.z;if(!z||!GROW.zones[z])return [N.yard[0],N.yard[1],0];const f=admireFront(z);const n=admireNode(f.x,f.z);return [N[n][0],N[n][1],Math.atan2(f.x-N[n][0],f.z-N[n][1])]},dwell:40,hat:1,txt:'đang ngắm công trình mới, mắt sáng lên.',go:'đi xem công trình mới',pose:t=>{const k=AG.lt||0;return k<2*Math.min(speed,3)/Math.max(1,speed)?cast(t,.6):playPose(t)}},
 };
 function eat(t){const s=Math.max(0,Math.sin(t*1.25));return{...sit,rsx:-.72-.35*s,re:-1.0-.75*s,rsz:.1,lsx:-.75,le:-1.05,lsz:-.15,lean:.07,hx:.13+.1*(1-s)}}
 function readPose(t){return{...sit,lsx:-.5,le:-.9,lsz:-.08,rsx:-.75+.1*Math.sin(t*.4),re:-.9,rsz:.12,lean:.05,hx:.3,hy:.06*Math.sin(t*.5)}}
@@ -2616,6 +2617,25 @@ function kneadPose(t){const s=Math.sin(t*3.2);return{lean:.28,hx:.38,hy:.05*Math
 function picnicPose(t){return{hip:.14,lh:-1.5,lk:.25,rh:-1.4,rk:.35,lean:-.12,hx:.32,hy:.06*Math.sin(t*.5),lsx:-.55,le:-.9,lsz:-.08,rsx:-.75,re:-.9,rsz:.1}}
 function fishPose(t){const u=(t%20)/20,pull=sstep(.86,.9,u)*(1-sstep(.97,1,u));return{hip:.1,lh:-1.45,lk:1.25+.1*Math.sin(t*.8),rh:-1.45,rk:1.25-.1*Math.sin(t*.8),rsx:-.9-.65*pull,re:-.5-.3*pull,rsz:-.08,lsx:-.7-.8*pull,le:-.7,lsz:-.08,lean:.03-.14*pull,hx:.12}}
 const DRY=['breakfast','lunch','cook','dinner','night','sleep','brew','knit','study','reply','sweep','tea','letter','bake'];
+/** Front point of a structure: its site moved toward the usual camera side by REVEAL_OFF. */
+function admireFront(z){const zz=GROW.zones[z],at=zz.at,off=zz.deep?0:(REVEAL_OFF[z]||0),hl=Math.hypot(HERO_DIR.x,HERO_DIR.z)||1,ux=HERO_DIR.x/hl,uz=HERO_DIR.z/hl;return{x:at[0]+ux*off,z:at[1]+uz*off}}
+function admireNode(x,z){let b=null,bd=1e9;for(const k in N){if(Grow.tier('house')<1&&HOUSE_NODES.has(k))continue;const d=Math.hypot(N[k][0]-x,N[k][1]-z);if(d<bd){bd=d;b=k}}return b||nearestNode(x,z)}
+const ADMIRES={
+  house:{1:'Linh chạm tay vào khung cửa mới, rồi chạy vào chạy ra ba lần chỉ để nghe tiếng bản lề kêu.',h:'Linh đi một vòng quanh nhà mới, gật gù như thể chính cô đã dựng nó.'},
+  wheel:{1:'Linh vỗ vào guồng nước mới, nước bắn tung tóe; cô cười khanh khách rồi vắt lại tóc.',h:'Linh đi một vòng quanh cối nước, gật gù như thể chính cô đã dựng nó.'},
+  wood:{1:'Linh xếp lại mấy khúc củi mới trong kho, gõ gõ cho ngay hàng rồi đếm lại ba lần.',h:'Linh đi một vòng quanh kho củi, gật gù như thể chính cô đã dựng nó.'},
+  garden:{1:'Linh vùi tay xuống luống đất mới, hít một hơi thật sâu: mùi đất ẩm, mùi bí sắp mọc.',h:'Linh đi một vòng quanh vườn, gật gù như thể chính cô đã dựng nó.'},
+  coop:{1:'Linh ngồi xổm trước chuồng gà mới, đặt tên cho từng con — con nào cũng tên là Trứng.',h:'Linh đi một vòng quanh chuồng gà, gật gù như thể chính cô đã dựng nó.'},
+  dock:{1:'Linh nhảy thử lên cầu tàu, ván kêu cót két; cô reo lên rồi suýt rơi tõm xuống ao.',h:'Linh đi một vòng quanh cầu tàu, gật gù như thể chính cô đã dựng nó.'},
+  bridge:{1:'Linh bước thử qua cầu ván mới, ván kêu cót két; cô cúi xuống ngắm nước suối chảy dưới chân.',h:'Linh đi một vòng quanh cầu ván, gật gù như thể chính cô đã dựng nó.'},
+  paths:{1:'Linh bước từng phiến đá lối đi, vừa đi vừa nhún chân như đang nhảy lò cò.',h:'Linh đi một vòng quanh lối đá, gật gù như thể chính cô đã dựng nó.'},
+  mill:{1:'Linh đứng dưới cối xay gió mới, gió thổi váy cô bay phành phạch; cô dang tay đón gió.',h:'Linh đi một vòng quanh cối xay gió, gật gù như thể chính cô đã dựng nó.'},
+  meadow:{1:'Linh lăn một vòng trên đồng cỏ mới, đứng dậy với mấy bông cỏ dính trên tóc.',h:'Linh đi một vòng quanh đồng cỏ, gật gù như thể chính cô đã dựng nó.'},
+  stones:{1:'Linh đặt tay lên vòng đá mới, đá khẽ rung lên một tiếng trầm; cô rùng mình nhưng vẫn cười.',h:'Linh đi một vòng quanh vòng đá, gật gù như thể chính cô đã dựng nó.'},
+  yard:{1:'Linh phơi thử mấy chiếc áo lên dây mới, gió thổi chúng bay phần phật; cô vỗ tay.',h:'Linh đi một vòng quanh sân trước cửa, gật gù như thể chính cô đã dựng nó.'},
+  deep:{1:'Linh leo xuống gầm đảo, đặt tay lên tinh thể mới; ánh sáng tím chạy dọc đá và cô thì thầm một câu thần chú.',h:'Linh đi một vòng quanh gầm đảo, gật gù như thể chính cô đã dựng nó.'}
+};
+function admireLine(z,t){const o=ADMIRES[z];if(!o)return 'Linh ngắm công trình mới, mắt sáng lên.';return (t<=1?o[1]:o.h)}
 /** Map an activity onto one the island's current tiers can actually support. */
 function fitAct(id){
   if(!Grow.has('house')){
@@ -2640,7 +2660,25 @@ function isTaskAct(t){return AG.cur===t.a||AG.cur===fitAct(t.a)}
 
 // a free slot she has given to one of Mun's tasks (W.plan.tk, filled by Mun.bind) takes that task instead of her own plan for it
 function schedule(h,rain){const D=W.plan||{},T=D.tk||{},late=D.late,S=[[late?6.5:5.75,'wash'],[late?7.2:6.75,'breakfast'],[late?8.05:7.6,'water'],[8.75,'eggs'],[9.75,T.morning||D.morning||'chop'],[11.75,'lunch'],[12.75,T.a||D.a||'read'],[14.5,T.b||D.b||'fish'],[15.85,T.c||D.c||'tea'],[16.75,'feed'],[17.4,D.fly===false?'sunset':'fly'],[18.2,'sunset'],[18.9,'cook'],[19.75,'dinner'],[20.5,D.eve||'night'],[22,'sleep']];
-  let id='sleep';for(const[t,a]of S)if(h>=t)id=a;if(rain&&!DRY.includes(id))id='shelter';return fitAct(id)}
+  let id='sleep';for(const[t,a]of S)if(h>=t)id=a;if(rain&&!DRY.includes(id))id='shelter';
+  // Linh notices a new build: at most one visit per build, only in free hours
+  let v=W.visit;
+  if(v&&typeof v==='object'){
+    if(!GROW.zones[v.z]||!Number.isInteger(v.t)||!Number.isInteger(v.d))W.visit=null;
+    else{
+      if(v.d<W.day-1||(v.d===W.day-1&&h>20.5))W.visit=null;
+      v=W.visit;
+    }
+  }
+  if(v){
+    const slot=Mun.slotAt(h);
+    const taskInSlot=!!slot&&W.tasks.some(t=>!t.done&&t.slot===slot[0]);
+    const eating=id==='breakfast'||id==='lunch'||id==='dinner'||id==='campEat';
+    const sleeping=id==='sleep'||id==='campSleep';
+    const inKeep=KEEP.includes(id);
+    if(h>=6.5&&h<=20.5&&!taskInSlot&&!rainy()&&!eating&&!sleeping&&!inKeep)return 'admire';
+  }
+  return fitAct(id)}
 /* graph routing */
 const G={};for(const k in N)G[k]=[];for(const e of E){const d=Math.hypot(N[e[0]][0]-N[e[1]][0],N[e[0]][1]-N[e[1]][1]);G[e[0]].push([e[1],d]);G[e[1]].push([e[0],d])}
 function route(a,b){const skip=Grow.tier('house')<1,dist={},prev={},Q=new Set();for(const k in N)if(!skip||!HOUSE_NODES.has(k)||k===a||k===b)Q.add(k);for(const k of Q)dist[k]=1e9;dist[a]=0;while(Q.size){let u=null;for(const k of Q)if(u===null||dist[k]<dist[u])u=k;Q.delete(u);if(u==b)break;for(const[v,d]of G[u])if(Q.has(v)&&dist[u]+d<dist[v]){dist[v]=dist[u]+d;prev[v]=u}}const out=[];let c=b;while(c&&c!==a){out.unshift(c);c=prev[c]}return out}
@@ -2657,7 +2695,7 @@ function groundAt(x,z){const[lx,lz]=hinv(x,z);
   if(Grow.tier('dock')>0){const a=N.dbank,b=N.dockEnd,dx=b[0]-a[0],dz=b[1]-a[1],t=((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz);if(t>-.1&&t<1.2&&Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t)<.42)return furn.dockY+.02}
   return hAt(x,z)}
 const AG={x:N.gIn[0],z:N.gIn[1],y:0,heading:0,cur:'water',path:[],final:null,walking:false,t:0,phase:0,spot:0,spotT:0,chopped:0,inside:false,flyT:0,fished:-1};
-function plan(id,teleport){AG.fitFrom=id;id=fitAct(id);const a=ACT[id];AG.cur=id;AG.spot=0;AG.spotT=0;AG.flyT=teleport?7:0;let at=a.spots?{n:a.spots[0][0],q:a.spots[0][1]}:{n:a.node,q:a.at?a.at():null};
+function plan(id,teleport){AG.fitFrom=id;id=fitAct(id);const a=ACT[id];AG.cur=id;AG.spot=0;AG.spotT=0;AG.flyT=teleport?7:0;const anode=typeof a.node==='function'?a.node():a.node;let at=a.spots?{n:a.spots[0][0],q:a.spots[0][1]}:{n:anode,q:a.at?a.at():null};
   if(Grow.tier('house')<1&&(id==='tea'||id==='letter')){at.n='campSeat';at.q=[CAMP.sx,CAMP.sz,Math.atan2(CAMP.fx-CAMP.sx,CAMP.fz-CAMP.sz)]}
   if(teleport){const q=at.q||[...N[at.n],0];AG.x=q[0];AG.z=q[1];AG.heading=q[2]||0;AG.y=groundAt(AG.x,AG.z);AG.path=[];AG.walking=false;AG.final=null;if(at.q)AG.final=at.q;return}
   AG.path=route(nearestNode(AG.x,AG.z),at.n);AG.final=at.q;AG.walking=true}
@@ -2741,6 +2779,10 @@ function stepAgent(dt,t){
 const AQ=[new V3(),new V3(),new V3(),new V3()];
 function stepActs(dt,t,here,air,T,fwd){const C=Magic.C,id=AG.cur,on=here&&!air,[q1,q2,q3,q4]=AQ;if(AG.actId!==id){AG.actId=id;AG.lt=0;AG.ev=0;AG.mt=-1}if(on)AG.lt+=dt;const k=AG.lt;
   Crit.visit=(id=='gather'||id=='party')&&on;
+  if(id=='admire'&&on){
+    if(AG.mt<0){AG.mt=0;const z=W.visit&&W.visit.z;if(z&&GROW.zones[z]){const f=admireFront(z);for(let i=0;i<12;i++){q1.set(AG.x,AG.y+1.1,AG.z);q2.set((f.x-AG.x)*(.2+Math.random()*.15),1.1+Math.random()*.7,(f.z-AG.z)*(.2+Math.random()*.15));Magic.emit(q1,q2,i%2?Magic.C.violet:Magic.C.gold,rand(1.2,1.9),.22,-.02,.985)}}}
+    if((AG.lt||0)>20*Math.min(speed,3)/Math.max(1,speed)&&!AG.ev){AG.ev=1;const z=W.visit&&W.visit.z,tt=W.visit&&W.visit.t;logJ(admireLine(z,tt));moodAdd(.3);W.visit=null;saveW()}}
+  if(id=='sleep'&&Grow.has('house')&&!W.movedIn&&on){logJ('Đêm đầu tiên trong nhà mới: Linh treo mũ lên cái đinh cạnh cửa, kéo chăn tới tận mũi và cười một mình trong bóng tối.');moodAdd(.4);W.movedIn=1;saveW()}
   // brewing: bubbles, then the brew turns and is bottled
   if((id=='brew'&&on&&AG.spot>=1)||(id=='campBrew'&&on)){const c=id=='campBrew'?q1.set(anim.campCauldron.x,anim.campCauldron.y+island.position.y,anim.campCauldron.z):anim.houseG.localToWorld(q1.copy(anim.cauldron));if(k<.05)anim.brewM.uniforms.uC.value.setRGB(.35,1.5,.7);
     if(Math.random()<dt*14)Magic.emit(q2.set(c.x+rand(-.22,.22),c.y+.02,c.z+rand(-.22,.22)),q3.set(0,rand(.15,.35),0),Math.random()<.7?C.green:C.violet,rand(.8,1.6),.05,-.05,.97);
@@ -3006,6 +3048,7 @@ const Grow={
   /** Pays for and builds the next project of zone z, then announces its effect. */
   build(z){if(this.can(z))return;const zz=GROW.zones[z],i=this.tier(z),t=zz.tiers[i],c=t.cost,line=this.line(t);
     W.coins-=c.coins||0;W.wood-=c.wood||0;W.def.cry-=c.cry||0;W.grow.t[z]=i+1;W.grow.bought++;this.dirty=true;
+    W.visit={z,t:i+1,d:W.day};
     logJ('Mun ghi: '+(i===0?'dựng xong':'sửa xong')+' '+t.name+' ở '+zz.name+'. '+line+'.');
     Toast.show('Đảo vừa đổi khác: '+t.name+' · '+line,'gold',6);
     updStore();saveW();if(!this.onBuild(z,i+1))GrowArt.apply(z);Upg.render(true)},
@@ -3342,11 +3385,11 @@ function makePlan(){const r=Math.random,one=a=>a[Math.floor(r()*a.length)],wd=(W
 function rainy(){if(W.wxWant)return W.wxWant=='rain'||W.wxWant=='storm'||W.wxWant=='snow';return raining||(W.rain&&hour>W.rain[0]&&hour<W.rain[1])}
 function logJ(t){W.journal.unshift({d:W.day,h:fmt(hour),t});if(W.journal.length>60)W.journal.pop();renderJ()}
 function renderJ(){const el=$('jList');if(!el||$('journal').hidden)return;el.textContent='';let d=null;for(const e of W.journal){if(e.d!==d){d=e.d;const h=document.createElement('h3');h.textContent='Ngày '+d;el.appendChild(h)}const p=document.createElement('p'),b=document.createElement('b');b.textContent=e.h+' ';p.append(b,e.t);el.appendChild(p)}}
-function saveW(){if(Cloud.resetting)return;try{localStorage.setItem('dao-world',JSON.stringify({day:W.day,hour:+hour.toFixed(2),at:Date.now(),wood:W.wood,stock:W.stock,fish:W.fish,pump:furn.pumpkins.map(q=>+q.g.toFixed(3)),journal:W.journal.slice(0,40),eggs:W.eggs||0,potions:W.potions||0,seaWant:W.seaWant??-1,wxWant:W.wxWant||null,snowman:W.snowman||0,sown:W.sown||0,pileDay:W.pileDay||0,
+function saveW(){if(Cloud.resetting)return;try{localStorage.setItem('dao-world',JSON.stringify({...(W._extra||{}),day:W.day,hour:+hour.toFixed(2),at:Date.now(),wood:W.wood,stock:W.stock,fish:W.fish,pump:furn.pumpkins.map(q=>+q.g.toFixed(3)),journal:W.journal.slice(0,40),eggs:W.eggs||0,potions:W.potions||0,seaWant:W.seaWant??-1,wxWant:W.wxWant||null,snowman:W.snowman||0,sown:W.sown||0,pileDay:W.pileDay||0,
   def:{tw:W.def.tw.slice(),ward:W.def.ward,charm:W.def.charm,charms:W.def.charms.slice(),cry:W.def.cry,core:W.def.core,nights:W.def.nights,lvl:W.def.lvl,calm:W.def.calm,ate:W.def.ate,ateK:W.def.ateK},
   dish:{...W.dish},dishEver:{...W.dishEver},cookQ:W.cookQ.map(q=>({k:q.k,left:+q.left.toFixed(3)})),meal:W.meal,
   coins:W.coins||0,tasks:W.tasks.map(t=>({a:t.a,done:t.done?1:0,n:t.n,d:t.d,w:t.w||''})),orders:W.orders.map(o=>({id:o.id,t:o.t,need:o.need,pay:o.pay,d:o.d})),orderN:W.orderN||0,upg:Object.keys(W.upg),guide:W.guide||0,
-  sent:W.sent||0,mkt:{day:W.mkt.day,n:W.mkt.n},goals:W.goals.slice(),grow:W.grow}))}catch(e){}Cloud.mark()}
+  sent:W.sent||0,mkt:{day:W.mkt.day,n:W.mkt.n},goals:W.goals.slice(),grow:W.grow,movedIn:W.movedIn?1:0,visit:W.visit&&GROW.zones[W.visit.z]&&Number.isInteger(W.visit.t)&&Number.isInteger(W.visit.d)?{z:W.visit.z,t:W.visit.t,d:W.visit.d}:null}))}catch(e){}Cloud.mark()}
 function loadW(){if(BOOT_RESET){try{localStorage.removeItem('dao-world')}catch(e){}return}
   try{const raw=localStorage.getItem('dao-world')||'';if(raw===RESET_S)return;const q=JSON.parse(raw||'null');if(!q||typeof q!='object')return;
   // a save edited by hand or left by another version must never stop the page: keep only values of the right kind, inside their range
@@ -3391,7 +3434,14 @@ function loadW(){if(BOOT_RESET){try{localStorage.removeItem('dao-world')}catch(e
       for(const k in old){const [z,t]=old[k];if(W.upg[k])g.t[z]=Math.max(g.t[z],t)}
       g.legacy=Grow.built();g.bought=Object.keys(W.upg).length;g.lv=Grow.level();g.pal=g.lv}
     Grow.dirty=true}
-  if(Array.isArray(q.pump))q.pump.forEach((g,i)=>{const p=furn.pumpkins[i];if(p)p.g=num(g,p.g,0,1)})}catch(e){}}
+  if(Array.isArray(q.pump))q.pump.forEach((g,i)=>{const p=furn.pumpkins[i];if(p)p.g=num(g,p.g,0,1)})
+  // Linh notices: moved-in flag and pending visit
+  W.movedIn=q.movedIn?1:0;if(Grow.tier('house')>=1)W.movedIn=1;
+  const vv=q.visit;if(vv&&typeof vv==='object'&&GROW.zones[vv.z]&&Number.isInteger(vv.t)&&Number.isInteger(vv.d)){W.visit={z:vv.z,t:vv.t,d:vv.d}}else W.visit=null;
+  // preserve unknown save fields
+  W._extra={};const KNOWN=new Set(['day','hour','at','wood','stock','fish','pump','journal','eggs','potions','seaWant','wxWant','snowman','sown','pileDay','def','dish','dishEver','cookQ','meal','coins','tasks','orders','orderN','upg','guide','sent','mkt','goals','grow','movedIn','visit','_extra']);
+  for(const k in q)if(!KNOWN.has(k))W._extra[k]=q[k];
+  }catch(e){}}
 function saveString(){try{return localStorage.getItem('dao-world')||''}catch(e){return ''}}
 function saveAt(){try{const q=JSON.parse(saveString()||'null');return q&&typeof q.at=='number'&&Number.isFinite(q.at)?q.at:NaN}catch(e){return NaN}}
 const RESET_S='{"reset":1}';
@@ -4602,7 +4652,7 @@ function simStart(days=10){
   }finally{Math.random=rand;Grow.onBuild=ob;for(const k in W)delete W[k];Object.assign(W,keep);Grow.cache=null;Grow.dirty=true;saveW()}
   return rows
 }
-window.__dao={get ev(){return Ev},get crit2(){return Crit2},get place(){return Place},set anchor(v){anchor=v},get deep(){return Deep},get crit(){return Crit},get V(){return V},get P(){return P_},get anim(){return anim},get life(){return Life},get orders(){return Orders},get upg(){return Upg},get grow(){return Grow},revealTest:z=>{Grow.finishReveal(true);const t=Grow.tier(z);GrowArt.apply(z,Math.max(0,t-1));if(!Grow.reveal(z))GrowArt.apply(z)},get growArt(){return GrowArt},get market(){return Market},get goals(){return Goals},get away(){return Away},get def(){return Def},get kitchen(){return Kitchen},get hens(){return hens},get world(){return{STREAM,N,TREES,PINES,HOUSE,H,HS,FLOOR,GARDEN,COOP,HENS,RING,CIRCLE,DECK,R,hAt,groundAt,hl,hinv,samp,GW}},setHour:h=>{hour=h;plan(schedule(hour,rainy()),true);applyTime(hour,-1)},get agent(){return AG},setView:(p,t)=>{camera.position.set(...p);controls.target.set(...t);controls.update()},toggleRoof:v=>{roofManual=v},unload:()=>unloadVRM(false),reload:()=>loadBundled(),W,Cine,newDay,simStart,goto:id=>plan(id,false),loadUrl:async u=>{const r=await fetch(u);await loadVRM(await r.arrayBuffer(),false);return{v0:V.v0,s:V.s,name:V.vrm.meta?.name}},settle:(n=60)=>{for(let i=0;i<n;i++){simT+=.05;stepAgent(.05,simT);stepHens(.05,simT,hour);Magic.tick(.05)}focus=camera.position.distanceTo(controls.target);roofLift=roofManual?1:0;anim.roof.position.set(0,roofLift*4.2,-roofLift*1.7);anim.roof.rotation.x=-roofLift*.3;},
+window.__dao={get ev(){return Ev},get crit2(){return Crit2},get place(){return Place},set anchor(v){anchor=v},get deep(){return Deep},get crit(){return Crit},get V(){return V},get P(){return P_},get anim(){return anim},get life(){return Life},get orders(){return Orders},get upg(){return Upg},get grow(){return Grow},admireTest:z=>{W.visit={z,t:Grow.tier(z),d:W.day};return schedule(hour,false)},revealTest:z=>{Grow.finishReveal(true);const t=Grow.tier(z);GrowArt.apply(z,Math.max(0,t-1));if(!Grow.reveal(z))GrowArt.apply(z)},get growArt(){return GrowArt},get market(){return Market},get goals(){return Goals},get away(){return Away},get def(){return Def},get kitchen(){return Kitchen},get hens(){return hens},get world(){return{STREAM,N,TREES,PINES,HOUSE,H,HS,FLOOR,GARDEN,COOP,HENS,RING,CIRCLE,DECK,R,hAt,groundAt,hl,hinv,samp,GW}},setHour:h=>{hour=h;plan(schedule(hour,rainy()),true);applyTime(hour,-1)},get agent(){return AG},setView:(p,t)=>{camera.position.set(...p);controls.target.set(...t);controls.update()},toggleRoof:v=>{roofManual=v},unload:()=>unloadVRM(false),reload:()=>loadBundled(),W,Cine,newDay,simStart,goto:id=>plan(id,false),loadUrl:async u=>{const r=await fetch(u);await loadVRM(await r.arrayBuffer(),false);return{v0:V.v0,s:V.s,name:V.vrm.meta?.name}},settle:(n=60)=>{for(let i=0;i<n;i++){simT+=.05;stepAgent(.05,simT);stepHens(.05,simT,hour);Magic.tick(.05)}focus=camera.position.distanceTo(controls.target);roofLift=roofManual?1:0;anim.roof.position.set(0,roofLift*4.2,-roofLift*1.7);anim.roof.rotation.x=-roofLift*.3;},
   layoutCheck:(spd=1.2)=>{const out={far:[],nodesWater:[],edgeWater:[],edgeHouse:[],edgeGarden:[],edgeTrees:[],unreach:[],timing:null};
     const okWater=new Set(['bE|bW','dbank|dockEnd']);const gateOK=new Set(['gate|gIn','gIn|g1','g1|g2','g2|g3']);
     for(const k in N){const[x,z]=N[k];if(Math.hypot(x,z)>R-.9)out.far.push(k);if(k!=='dockEnd'&&samp(GW,x,z)<.06&&!insideHouse(x,z))out.nodesWater.push(k)}

@@ -26,8 +26,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const BASE = join(ROOT, '.orchestra', 'playtest');
-const CUR = join(BASE, 'current.json');
-const PORT = 9334, WEB = 8765, W = 1600, H = 900;
+const PORT = +(process.env.PT_PORT || 9334), WEB = 8765, W = 1600, H = 900; // PT_PORT lets the orchestrator run a second browser beside a tester's
+const CUR = join(BASE, PORT === 9334 ? 'current.json' : `current-${PORT}.json`);
 const PAGE = `http://localhost:${WEB}/dao-coi-nuoc.html`;
 const CHROMES = [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -132,7 +132,7 @@ async function start(name, flags) {
     for (let i = 0; i < 40 && !(await up(`http://localhost:${WEB}/`)); i++) await sleep(250);
   }
   const exe = CHROMES.find(existsSync) || die('no Chrome or Edge found');
-  const profile = join(BASE, 'profile');
+  const profile = join(BASE, PORT === 9334 ? 'profile' : `profile-${PORT}`);
   if (flags.includes('--fresh') && !flags.includes('--keep-save')) rmSync(profile, { recursive: true, force: true });
   const ch = spawn(exe, ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, `--window-size=${W},${H}`,
     '--ignore-gpu-blocklist', '--enable-gpu', '--use-angle=d3d11', '--mute-audio', '--no-first-run', '--no-default-browser-check',
