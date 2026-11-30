@@ -76,3 +76,23 @@ SwiftShader (`PT_ANGLE=swiftshader`, a stand-in for a weak GPU, CPU-bound and no
   resolution) holds for the GTX; for a fill-bound device the anti-aliasing comes first. Next round GD2-P2 decides it
   with a side-by-side screenshot.
 - Triangles stay at 1M even at Thấp: the terrain (GD2 C11, step 2) is now the largest fixed cost.
+
+## After GD2-P2 (2026-12-01): the ground mesh by level
+
+Ground triangles (`index.count/3`): Thấp 20,570 · Vừa 81,940 · Cao and Tối đa 327,080 (unchanged). The three
+geometries are built at load and swapped by `applyQ`; the material is shared, so the snow still works.
+
+Fresh island, 10:00, the house view (`viewTest('house')`), `__dao.bench(60)` ×3, GTX 1660 SUPER. Before = HEAD
+`7649774` measured in the same session and view. Not comparable with the table above (different view).
+
+| Level | tris before → after | ms before → after |
+|---|---|---|
+| Thấp | 974k → 667k | 4.8 → 3.3 |
+| Vừa | 1.13M → 0.88M | 5.1 → 4.1 |
+| Cao | 1.55M → 1.55M | 7.4 → 7.3 |
+
+Screenshots: `production/qa/evidence/GD2-P2-garden-{low,mid,high}.jpg` (close view) and
+`GD2-P2-wide-{low,high}.jpg` (whole island). Vừa reads like Cao. Thấp keeps the island outline; the edge of the
+garden plot and the paths are softer because the vertex colours blend over larger triangles. Not measured: the
+extra load time of the two smaller builds (about 31% more terrain vertices built once), and any weak-GPU device.
+Smoke test passes after the change (0 console errors).
