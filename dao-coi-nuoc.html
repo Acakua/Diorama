@@ -344,6 +344,7 @@ body.revealing #ledger{transform:translateX(calc(100% + 24px));opacity:0;pointer
     <div id="lStore" hidden></div>
     <h3>Việc hôm nay<span id="lCount"></span></h3><ul id="lTasks"></ul>
     <h3>Nhờ Linh</h3><div class="seg" id="lAdd" role="group" aria-label="Nhờ Linh làm việc"></div>
+    <p class="pNote" id="lAddNote" hidden>Hôm nay Linh hết giờ rảnh; việc nhờ bây giờ để sáng mai.</p>
     <details class="how"><summary>Cách tính</summary><p>Mỗi ngày ghi được 3 việc. Linh xếp việc vào lúc rảnh và làm theo cách của cô; việc chưa xong để hôm sau, không có hạn chót. Bấm vào đống củi, bến câu, chuồng gà, vườn bí hay tháp nấu thuốc trên đảo cũng được.</p></details>
   </div>
   <div id="lPanel-trade" role="tabpanel" aria-labelledby="lTab-trade" hidden>
@@ -3752,6 +3753,8 @@ const Mun={sig:'',
     if(k.once)this.bind();saveW();this.sig=''},
   /** Why task a cannot be written down now, or '' when it can. */
    cant(a){const need=needWhy(a);if(need)return need;if(W.tasks.filter(t=>!t.done).length>=3)return 'Sổ hôm nay đã đủ 3 việc.';if(W.tasks.length>=6)return 'Sổ hôm nay kín rồi.';return a=='chop'&&W.wood>=woodMax()?'Đống củi đã đầy.':''},
+  /** Whether any offered request can still fit into an untaken slot today. */
+  freeLeft(){const buttons=$('lAdd').querySelectorAll('button');return SLOTS.some(s=>s[2]>hour&&!W.tasks.some(t=>!t.done&&t.slot===s[0])&&[...buttons].some(b=>this.fits(s,b.dataset.a,hour)))},
   /** Writes a task into the book and places it in her day; returns it, or null when it cannot be written. */
   add(a){if(!Object.hasOwn(TASK,a)||this.cant(a))return null;const t={a,done:0,n:0,d:W.day,w:'',slot:null};W.tasks.push(t);this.bind();saveW();return t},
   drop(i){const t=W.tasks[i];if(!t||t.done)return;W.tasks.splice(i,1);this.bind();saveW()},
@@ -3781,7 +3784,8 @@ const Mun={sig:'',
     for(const b of $('lAdd').children)b.onclick=()=>{if(this.add(b.dataset.a))this.render(true)}},
   /** Redraws the book when it is open and something in it has changed. */
   render(force){LedgerUI.badge();const el=$('ledger');if(!el||el.hidden)return;Orders.render(force);Upg.render(force);Def.render(force);Kitchen.render(force);Market.render(force);Goals.render(force);const st=W.tasks.map(t=>this.state(t)),f=v=>Math.floor(v||0),
-      S=[['củi',f(W.wood)+'/'+woodMax()],['bí',f(W.stock)],['cá',f(W.fish)],['trứng',f(W.eggs)],['thuốc',f(W.potions)],['xu',f(W.coins)]],sig=S.join()+'|'+W.tasks.map((t,i)=>t.a+st[i]).join();
+      S=[['củi',f(W.wood)+'/'+woodMax()],['bí',f(W.stock)],['cá',f(W.fish)],['trứng',f(W.eggs)],['thuốc',f(W.potions)],['xu',f(W.coins)]],free=this.freeLeft(),sig=S.join()+'|'+W.tasks.map((t,i)=>t.a+st[i]).join()+'|'+free;
+     $('lAddNote').hidden=free;
     if(!force&&sig===this.sig)return;this.sig=sig;
     $('lStore').innerHTML=S.map(([k,v])=>`<div><b>${v}</b><span>${k}</span></div>`).join('');
      const L=$('lTasks');L.textContent='';
