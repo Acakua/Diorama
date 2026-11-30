@@ -1,7 +1,8 @@
 # Hướng dẫn cho agent làm việc (worker)
 
 File này dành cho worker nhận việc qua opencode. Nếu bạn là **art director (Gemini qua agy)**,
-đọc `tools/orchestra/ART-DIRECTOR.md` thay cho file này. Nếu bạn là phiên Claude Code điều
+đọc `tools/orchestra/ART-DIRECTOR.md` thay cho file này. Nếu bạn là **tester chơi thử** (brief `PT-*`),
+đọc `tools/orchestra/TESTER.md` thay cho file này. Nếu bạn là phiên Claude Code điều
 phối, đọc `HANDOFF.md` rồi `tools/orchestra/RUNBOOK.md`.
 
 ## Bạn là ai

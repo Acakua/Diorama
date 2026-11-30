@@ -48,7 +48,9 @@ name="$(basename "$brief" .md)"
 mkdir -p "$dir/.orchestra/logs"
 prompt="${WORKER_PROMPT:-}"
 if [ -z "$prompt" ]; then
-  if [[ "$model" == agy/* ]]; then
+  if [[ "$(basename "$brief")" == PT-* ]]; then
+    prompt="You are a playtester for this project. Read tools/orchestra/TESTER.md first and follow it exactly. Then play the session in $brief and write the report it asks for, in Vietnamese. Finish with the report block that TESTER.md asks for."
+  elif [[ "$model" == agy/* ]]; then
     prompt="You are the art director of this project. Read tools/orchestra/ART-DIRECTOR.md first and follow it. Then do the task in $brief exactly as written. Finish with the report block that ART-DIRECTOR.md asks for."
   else
     prompt="Read AGENTS.md first. Then do the task in $brief exactly as written. Finish with the report block that AGENTS.md asks for."
