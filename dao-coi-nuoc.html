@@ -120,6 +120,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--glass-on);outli
 #nightHud .nhBar i{display:block;height:100%;width:100%;background:var(--glass-on);transition:width .25s,background .25s}
 #nightHud .nhBar i.low{background:#e07a5f}
 #nightHud .nhGain{font:400 var(--fs-label)/1.35 var(--ui);color:var(--ink);font-variant-numeric:tabular-nums}
+#nightHud .nhSleep{pointer-events:auto;width:100%;margin-top:7px;padding:6px 8px;font-size:var(--fs-label);line-height:1.2}
 #ledger #lDef{font:400 13px/1.4 var(--ui)}#ledger #lDef .dSum{font:400 13px/1.4 var(--ui);color:var(--ink-dim);margin-bottom:8px}
 #ledger #lDef .dSum b{font:400 14px/1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
 #ledger #lDef .dCard{border:1px solid var(--ink-faint);border-radius:3px;padding:8px 10px;display:flex;flex-direction:column;gap:6px;margin-bottom:6px}
@@ -3062,7 +3063,7 @@ const Grow={
     updStore();saveW();if(!this.onBuild(z,i+1))GrowArt.apply(z);Upg.render(true)},
   /** Raises the island one level at a time and welcomes the pal of each new level. */
   check(){const lv=this.level();while(lv>W.grow.lv){const n=W.grow.lv+1;W.grow.lv=n;W.grow.pal=n;this.dirty=true;const k=this.opensAt(n).length;
-    const p=GROW.pals.find(x=>x.lv===n);if(p){const line=this.line(p);logJ(p.name+' dọn về đảo. '+line+'.');Toast.show('Đảo lên cấp '+n+' — Bạn mới: '+p.name+' · '+line,'gold',8)}else Toast.show('Đảo lên cấp '+n+': mở '+k+' chỗ làm mới','gold',8)
+    const p=GROW.pals.find(x=>x.lv===n);if(p){const line=this.line(p);logJ(p.name+' dọn về đảo. '+line+'.');Toast.hold('Đảo lên cấp '+n+' — Bạn mới: '+p.name+' · '+line,'gold',8)}else Toast.hold('Đảo lên cấp '+n+': mở '+k+' chỗ làm mới','gold',8)
     this.onLevel(n);saveW();Upg.render(true)}GrowArt.apply('pals')},
   /** Flies the camera to a project corner at distance 9, or under the island for the deep zone. */
   view(z){const zz=GROW.zones[z];if(!zz)return;follow=false;setPressed($('bFollow'),false);
@@ -3936,9 +3937,9 @@ const Def={
   TW:[[8.5*Math.cos(.6),8.5*Math.sin(.6)],[8.5*Math.cos(2.7),8.5*Math.sin(2.7)],[8.5*Math.cos(4.8),8.5*Math.sin(4.8)]],
   RAD:R+.4,NAME:['bolt','star','frost'],
   state:[],fx:Array.from({length:64},()=>({type:'',from:[0,0],to:[0,0],t:-1})),on:false,ward:{hp:0,max:0},wave:0,last:null,
-  active:false,lost:false,fxOn:true,hudAt:0,fxI:0,
+  active:false,lost:false,fxOn:true,hudAt:0,fxI:0,sleepFrom:null,
   pool:Array.from({length:64},()=>({a:0,p:0,hp:0,max:0,slow:0,id:0,alive:false})),
-  build(){this.sig='';const el=$('nightHud');if(el&&!this.hudTop){el.innerHTML='<div class="nhTop"></div><i class="nhBar"><i></i></i><div class="nhGain"></div>';this.hudTop=el.querySelector('.nhTop');this.hudBar=el.querySelector('.nhBar i');this.hudGain=el.querySelector('.nhGain')}this.render(true)},
+  build(){this.sig='';const el=$('nightHud');if(el&&!this.hudTop){el.innerHTML='<div class="nhTop"></div><i class="nhBar"><i></i></i><div class="nhGain"></div><button class="nhSleep" type="button" hidden title="Chạy nhanh phần còn lại của đêm, sáng ra trả lại tốc độ cũ.">Ngủ tới sáng</button>';this.hudTop=el.querySelector('.nhTop');this.hudBar=el.querySelector('.nhBar i');this.hudGain=el.querySelector('.nhGain');this.hudSleep=el.querySelector('.nhSleep');this.hudSleep.onclick=()=>{if(!this.on||speed>=30)return;this.sleepFrom=speed;speed=30;for(const b of document.querySelectorAll('.speed button'))setPressed(b,b.dataset.s==='30');this.hud()};for(const b of document.querySelectorAll('.speed button'))b.addEventListener('click',()=>{if(this.sleepFrom!==null)this.sleepFrom=null})}this.render(true)},
   nightAt(h){return h>=21||h<4.5},
   waveAt(k){return(21.5+k*1.15-21)*40},
   begin(h){const d=W.def;this.L=d.lvl;
@@ -3974,8 +3975,10 @@ const Def={
     this.last={held,kills:this.kills,cry,core};this.state.length=0;for(const w of this.pool)w.alive=false;GrowArt.apply('marks');
     if(this.fxOn){if(held)logJ('Đêm '+d.nights+': vòm cổ ngữ giữ vững, Mun nhặt được '+bonus+' tinh thể.');else logJ('Đêm qua vòm cổ ngữ vỡ, ma sương tan dần trước bình minh. Mun vẫn nhặt được '+this.kills+' tinh thể.');
       Toast.show(held?'Bình minh: vòm giữ vững · '+this.kills+' ma sương tan · +'+cry+' tinh thể':'Bình minh: vòm vỡ, kho vẫn nguyên · '+this.kills+' ma sương tan','violet',8)}
+    if(this.sleepFrom!==null){if(speed===30){speed=this.sleepFrom;for(const b of document.querySelectorAll('.speed button'))setPressed(b,+b.dataset.s===speed)}this.sleepFrom=null}
+    Toast.release()
   },
-  step(dt,h){const fight=this.nightAt(h)&&!W.def.calm;if(fight&&!this.active)this.begin(h);else if(!fight&&this.active)this.resolve();this.on=fight;
+  step(dt,h){const fight=this.nightAt(h)&&!W.def.calm;if(this.sleepFrom!==null&&speed!==30)this.sleepFrom=null;if(fight&&!this.active)this.begin(h);else if(!fight&&this.active)this.resolve();if(!fight&&this.on)Toast.release();if(!fight&&this.sleepFrom!==null){if(speed===30){speed=this.sleepFrom;for(const b of document.querySelectorAll('.speed button'))setPressed(b,+b.dataset.s===speed)}this.sleepFrom=null}this.on=fight;
     if(dt>0&&this.active&&!this.lost){let left=Math.min(dt,3);while(left>0){const d=Math.min(.1,left);this.sim(d);left-=d}}this.hud()},
   draw(dt){const D=Place.def;if(!D)return;const t=U.time.value,tm=Def.time||0,WS=1.9;
     if(tm<D.lastTime){D.seenT.fill(-9);D.seenType.fill('');D.flashT=0}
@@ -4018,7 +4021,7 @@ const Def={
     for(let i=0;i<40;i++){const w=Def.state[i],pv=D.prev[i];if(w){pv.id=w.id;pv.a=w.a;pv.p=Math.min(w.p,1);pv.on=1}else pv.on=0}},
   simNight(){this.fxOn=false;this.begin();for(let t=0;t<300;t+=.25)this.sim(.25);this.resolve();this.fxOn=true;const r=this.last;return{held:r.held,kills:r.kills,cry:r.cry,core:r.core,pot:this.pot}},
   startNight(){hour=21.45;plan(schedule(hour,rainy()),true);applyTime(hour,-1);W.def.calm=0;if(this.active)this.resolve();this.begin();this.on=true;this.hud();saveW()},
-  hud(){const el=$('nightHud');if(!el)return;if(!this.on){el.hidden=true;return}if(!this.hudTop)this.build();if(!this.hudTop)return;const now=performance.now();if(now-this.hudAt<250)return;this.hudAt=now;
+  hud(){const el=$('nightHud');if(!el)return;if(this.hudSleep){const want=!(this.on&&speed<30);if(this.hudSleep.hidden!==want)this.hudSleep.hidden=want}if(!this.on){el.hidden=true;return}if(!this.hudTop)this.build();if(!this.hudTop)return;const now=performance.now();if(now-this.hudAt<250)return;this.hudAt=now;
     const pct=this.ward.max?Math.max(0,Math.min(100,this.ward.hp/this.ward.max*100)):100;
     el.hidden=false;this.hudTop.textContent='Đêm '+(W.def.nights+1)+' · Sóng '+this.wave+'/6';this.hudBar.style.width=pct.toFixed(1)+'%';this.hudBar.classList.toggle('low',pct<35);this.hudGain.textContent='Tan '+this.kills+' · +'+this.cryGain+' tinh thể'},
   cost(k,a){const d=W.def;
@@ -4159,10 +4162,12 @@ const Status={ready:false,vals:null,osig:-1,sendable:0,
   }
 };
 const Toast={
-  nodes:null,timers:null,seq:0,
+  nodes:null,timers:null,seq:0,held:[],holdTimer:0,
   view:(()=>{const v=$('bView');if(!v)return()=>{};const set=q=>{v.setAttribute('aria-checked',q?'true':'false');v.setAttribute('aria-pressed',q?'true':'false');document.body.classList.toggle('viewMode',q);try{localStorage.setItem('dao-view',q?'1':'0')}catch(e){}};let q=false;try{q=localStorage.getItem('dao-view')==='1'}catch(e){}set(q);v.addEventListener('click',()=>set(v.getAttribute('aria-checked')!=='true'));return set})(),
   init(){const c=$('toasts');if(!c||this.nodes)return;this.nodes=[];this.timers=[];for(let i=0;i<3;i++){const d=document.createElement('div');d.className='toast';d.hidden=true;c.appendChild(d);this.nodes.push(d);this.timers.push({a:0,b:0})}},
-  show(t,kind='info',sec=4){this.init();if(!this.nodes)return;if(this.nodes.some(d=>!d.hidden&&d.textContent===t))return;const i=this.seq++%3,d=this.nodes[i],tm=this.timers[i];clearTimeout(tm.a);clearTimeout(tm.b);d.dataset.kind=kind;d.textContent=t;d.hidden=false;void d.offsetWidth;d.classList.add('on');tm.a=setTimeout(()=>{d.classList.remove('on');tm.b=setTimeout(()=>{d.hidden=true},260)},sec*1000)}
+  show(t,kind='info',sec=4){this.init();if(!this.nodes)return;if(this.nodes.some(d=>!d.hidden&&d.textContent===t))return;const i=this.seq++%3,d=this.nodes[i],tm=this.timers[i];clearTimeout(tm.a);clearTimeout(tm.b);d.dataset.kind=kind;d.textContent=t;d.hidden=false;void d.offsetWidth;d.classList.add('on');tm.a=setTimeout(()=>{d.classList.remove('on');tm.b=setTimeout(()=>{d.hidden=true},260)},sec*1000)},
+  hold(t,kind='info',sec=4){if(Def.on){if(this.held.length>=4)this.held.shift();this.held.push({t,kind,sec});return}this.show(t,kind,sec)},
+  release(){if(!this.held.length||this.holdTimer)return;const next=()=>{if(!this.held.length){this.holdTimer=0;return}const q=this.held.shift();this.show(q.t,q.kind,q.sec);this.holdTimer=setTimeout(next,2500)};this.holdTimer=setTimeout(next,2500)}
 };
 (()=>{const b=$('bGlide');if(!b)return;const set=q=>{b.setAttribute('aria-checked',q?'true':'false');b.setAttribute('aria-pressed',q?'true':'false');try{localStorage.setItem('dao-glide',q?'1':'0')}catch(e){}};let q=true;try{q=localStorage.getItem('dao-glide')!=='0'}catch(e){}set(q);b.addEventListener('click',()=>set(b.getAttribute('aria-checked')!=='true'))})();
 const LedgerUI={
