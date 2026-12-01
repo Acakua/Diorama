@@ -116,17 +116,13 @@ update the bible and judge the look when its quota returns. Do not edit `design/
 - three.js r170 only. `flatShading` is a material flag, and non-indexed geometry gives the flat normals.
 - Do not touch `dao-model-*.js`.
 
-## Look at it
-The orchestrator's web server is on port 8765. When your code passes the parse check:
-1. Run `PT_PORT=9350 node tools/orchestra/playtest.mjs start f1 --fresh`.
-2. Run `PT_PORT=9350 node tools/orchestra/playtest.mjs look whole`, then open the screenshot.
-3. Compare it with `production/qa/evidence/GD2-P1-high.jpg`, the old look. The trees should have the same size and
-   silhouette, read as soft faceted clumps, and show no holes or floating pieces.
-4. Run `PT_PORT=9350 node tools/orchestra/playtest.mjs stop`.
+## Where you work
+You work in the git worktree `C:\Users\Admin\Desktop\diorama-f1` (branch `gd3-f1`), not in the main folder: testers are
+playing the main copy. Edit only `dao-coi-nuoc.html` there. Do not commit; the orchestrator reviews the diff, looks at the
+result in a browser and commits.
 
 ## Done when
 - `node tools/orchestra/check-page.mjs dao-coi-nuoc.html` prints "0 failed".
-- You looked at the screenshot and describe in the report what the trees look like.
 - Paste `git diff --stat`.
 
 ## Return
