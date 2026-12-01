@@ -38,14 +38,16 @@ dùng và commit. Báo cáo của worker là lời khai, không phải bằng ch
 |---|---|---|---|---|
 | `art-director` | `gemini-4-hydrogen-high` | agy | có | Art bible, chấm ảnh, sửa mỹ thuật. |
 | `art-director-max` | `gemini-4-hydrogen-xhigh` | agy | có | Art bible lần đầu, ca khó. Chậm hơn. |
-| `art-gemini-fast` | `gemini-3.8-flash-high` | agy | có | Vòng chỉnh nhanh đã có lời chê cụ thể. |
+| `art-gemini-fast` | `gemini-4-hydrogen-low` | agy | có | Vòng chỉnh nhanh đã có lời chê cụ thể (flash-high đã rời agy, 2026-12-01). |
 | `coder` / `builder` | BytePlus deepseek-v4-pro / ark-code | opencode | không | Logic, hệ thống, ghép nối. |
 | `art` / `ui` / `qa` | BytePlus seed-2-0 / deepseek-flash | opencode | có | Đồ họa theo lời art director, UI, soát. |
 | `free-*`, `reserve` | opencode Zen miễn phí | opencode | tùy | Khi BytePlus hết hạn mức. |
 
 Bảng model đầy đủ: `tools/orchestra/roles.conf`. Số đo các model opencode: RUNBOOK của Game3 §2.
 
-- **BytePlus hết hạn mức tuần tới 2026-11-30 00:00 (+08).** Tới lúc đó dùng `free-*`.
+- **Kiểm lại 2026-12-01:** BytePlus hết hạn mức tháng tới 2026-12-17; agy (mọi mức Gemini) hết tới khoảng 2026-12-03 14:00.
+  Tới lúc đó dùng `free-*`. Đội free mới và số đo ngắn: chú thích trong `roles.conf`.
+  Gọi thẳng vai `free-*`: một lần thử, BytePlus treo 300 s không in gì nên cơ chế tự chuyển của `run-worker.sh` không chạy.
 - Model free hay treo khi chạy 2–3 việc cùng lúc: chạy lần lượt. Không chạy hai worker BytePlus cùng lúc.
 - Người soát phải khác họ với người viết: Gemini sửa mỹ thuật thì worker `qa` (opencode) hoặc
   trưởng phòng soát; worker opencode làm đồ họa thì art director phán.

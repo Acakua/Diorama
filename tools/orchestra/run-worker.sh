@@ -81,7 +81,7 @@ run_once() {   # $1 role label, $2 model, rest: extra args
 run_once "$role" "$model" "$@"
 
 # BytePlus Coding Plan quota hit: rerun the same brief on the free team.
-if [[ "$model" == byteplus/* ]] && grep -qE "exceeded the (5-hour|weekly) usage quota" "$log"; then
+if [[ "$model" == byteplus/* ]] && grep -qE "exceeded the (5-hour|weekly|monthly) usage quota" "$log"; then
   fb="${WORKER_FALLBACK:-free-$role}"
   fbmodel="$(awk -v r="$fb" '$1==r {print $2; exit}' "$here/roles.conf")"
   if [ "$fb" != "none" ] && [ -n "$fbmodel" ]; then
