@@ -3759,7 +3759,7 @@ const Mun={sig:'',
   /** What the book says about a task: done and what came of it, under way, or when she means to do it. */
   state(t){const k=TASK[t.a];if(t.done)return t.w=='full'?'xong · củi đã đầy':t.w=='none'?'xong · chưa có bí chín':'xong · +'+t.n+' '+k.unit;
     const now=this.slotAt(hour);if(t.slot&&now&&t.slot===now[0]){if(!isTaskAct(t))return rainy()&&!DRY.includes(t.a)?'đang trú mưa':'sắp làm';return AG.walking?'đang đi':'đang làm'+(t.n?' · +'+t.n:'')}
-     if(t.slot)return'khoảng '+fmt(SLOTS[SLOTI[t.slot]][1]);
+     if(t.slot)return hour>=SLOTS[SLOTI[t.slot]][1]?'sắp làm':'bắt đầu khoảng '+fmt(SLOTS[SLOTI[t.slot]][1]);
      const taken=new Set(W.tasks.filter(u=>u!==t&&u.slot).map(u=>u.slot)),now2=this.slotAt(hour),free=SLOTS.filter(s=>!taken.has(s[0])&&!(s!==now2&&s[1]<=hour)),keepNames={letter:'viết thư',picnic:'đi dã ngoại',bake:'nướng bánh',sow:'gieo hạt',rake:'cào lá',snowman:'đắp người tuyết'};
       const usable=SLOTS.filter(s=>!(s!==now2&&s[1]<=hour)&&s[2]-Math.max(hour,s[1])>=TASK[t.a].min);
       if(!usable.length)return'để mai · hôm nay hết giờ rảnh';
@@ -3769,7 +3769,7 @@ const Mun={sig:'',
       if(usable.length&&usable.every(s=>taken.has(s[0])))return'để mai · hôm nay Tomori đã kín việc';
       return'để mai · hôm nay hết giờ rảnh'},
   /** The same as a sentence, for the workplace card just after Nao writes the task down. */
-   when(t){const s=this.state(t);if(s.startsWith('để mai ·'))return s;if(s=='đang trú mưa')return'Trời đang mưa, Tomori chờ tạnh rồi làm.';if(s=='sắp làm'||s.startsWith('đang'))return'Tomori đi làm ngay.';if(s.startsWith('khoảng'))return'Tomori sẽ làm '+s+'.';return s},
+   when(t){const s=this.state(t);if(s.startsWith('để mai ·'))return s;if(s=='đang trú mưa')return'Trời đang mưa, Tomori chờ tạnh rồi làm.';if(s=='sắp làm'||s.startsWith('đang'))return'Tomori đi làm ngay.';if(s.startsWith('bắt đầu khoảng'))return'Tomori sẽ bắt đầu làm '+s.slice('bắt đầu '.length)+'.';return s},
   /** The store a workplace fills, for its card. */
   stock(a){const f=v=>Math.floor(v||0);return a=='chop'?'Củi trong kho: '+f(W.wood)+'/'+woodMax()+' khúc.':a=='fish'?'Cá trong kho: '+f(W.fish)+' con.':
     a=='eggs'?'Trứng trong kho: '+f(W.eggs)+' quả. Sáng nào Tomori cũng tự nhặt một lượt; Nao nhờ thì cô nhặt thêm lứa mới.':a=='harvest'?'Bí trong kho: '+f(W.stock)+' quả. Ngoài vườn có '+this.ripeN()+' quả đã chín.':'Thuốc trong kho: '+f(W.potions)+' chai.'},
@@ -4264,7 +4264,7 @@ const Market={sig:'',
   buy(){if(W.coins<40)return;W.coins-=40;W.def.cry+=10;
     logJ('Nao mua một túi mười tinh thể từ thuyền chợ, trả 40 xu.');updStore();saveW();this.render(true)},
   gift(){const g=W.gift;if(g.day===W.day)return;const item=g.given<GIFTS.length?GIFTS[g.given]:MARKET_TREATS[Math.max(0,Sea.cur>=0?Sea.cur:seasonNow())],price=g.given<GIFTS.length?Math.min(60,25+5*g.given):30;if(W.coins<price)return;
-    W.coins-=price;g.day=W.day;const seasonal=g.given>=GIFTS.length,line=seasonal?item.lines[(g.given-GIFTS.length)%2]:item.line;g.given++;g.use=seasonal?'đang thưởng thức '+item.name+' Nao mang tới.':item.use;logJ(line);note('Nao mua '+item.name+' tặng Tomori.',5,false);moodAdd(.12);updStore();saveW();this.render(true)},
+    W.coins-=price;g.day=W.day;const seasonal=g.given>=GIFTS.length,line=seasonal?item.lines[(g.given-GIFTS.length)%2]:item.line;g.given++;g.use=seasonal?'đang thưởng thức '+item.name+' Nao mang tới.':item.use;logJ(line);const asleep=['sleep','night','campSleep','nap'].includes(AG.cur),resting=AG.cur==='nap';note(asleep?(resting?'Nao để '+item.name+' cạnh chỗ Tomori ngủ trưa. Lát nữa cô sẽ thấy.':'Nao để '+item.name+' cạnh chỗ Tomori ngủ. Sáng mai cô sẽ thấy.'):'Nao mua '+item.name+' tặng Tomori.',5,false);moodAdd(.12);updStore();saveW();this.render(true)},
   build(){this.sig='';this.render(true)},
   render(force){const el=$('ledger');if(!el||el.hidden)return;const L=$('lMkt');if(!L)return;const room=this.room(),
       sig=W.day+':'+room+':'+Math.floor(W.coins)+':'+W.gift.day+':'+W.gift.given+':'+W.gift.use+':'+Math.max(0,Sea.cur>=0?Sea.cur:seasonNow())+':'+Orders.K.map(k=>Orders.have(k)).join();
@@ -5189,7 +5189,7 @@ function frame(now,manual){if(!manual){requestAnimationFrame(frame);if(Bench.on|
   hudT-=raw;if(hudT<=0){hudT=.2;Status.tick();Grow.check();clockEl.textContent=fmt(hour);dayLbl.textContent=WEEK[(W.day-1)%7]+' · ngày '+W.day+' · mùa '+SEAW[Math.max(0,Sea.cur)]+' · '+Wx.label()+' · '+moodLabel();if(!scrubbing&&document.activeElement!==scrub)scrub.value=hour.toFixed(2);
     const a=ACT[AG.cur];let _atxt=typeof a.txt==='function'?a.txt():a.txt;const _ago=typeof a.go==='function'?a.go():a.go,rest=['sunset','read','tea','campRead','campTea'];
     if(giftCaption&&giftCaption.act!==AG.cur)giftCaption=null;
-    if(!AG.walking&&rest.includes(AG.cur)&&W.gift.use){giftCaption={act:AG.cur,text:W.gift.use};W.gift.use='';saveW()}
+    if(!AG.walking&&rest.includes(AG.cur)&&W.gift.use){giftCaption={act:AG.cur,text:W.gift.use};note('Tomori '+giftCaption.text,6,false);W.gift.use='';saveW()}
     if(giftCaption&&!AG.walking&&giftCaption.act===AG.cur)_atxt=giftCaption.text;
     if(giftCaption&&giftCaption.act!==AG.cur)giftCaption=null;
     const txt=(Mun.doing()?'Việc Nao nhờ: ':'')+'Tomori '+(AG.walking?(a.spots&&AG.path.length==0?'chuyển sang luống khác':'đang '+_ago)+'.':_atxt);if(txt!=lastAct){lastAct=txt;lineEl.textContent=txt}
