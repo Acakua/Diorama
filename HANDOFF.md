@@ -171,12 +171,16 @@ quá hiện đại), đổi tên Linh→Tomori, Mun→Nao.
     - a5: lều dịu hơn, có nẹp nâu;
     - a6: sổ hẹp hơn khoảng 6%;
     - a7: đất vườn lốm đốm.
-- **Phản biện:** `production/reviews/GD3-codex-3.md`: C1 (nhịp giữa ngày) MAJOR còn mở. D5 là câu trả lời, cần chơi
-  thử `PT-GD3-R8` (brief có sẵn) rồi Codex xét lại. C5 (lựa chọn cuối game) MINOR còn mở.
-- **AD4 còn mở:**
-  - #9: thanh gỗ chuồng gà mảnh;
-  - #10: góc `yard` cắt lều;
-  - góc dock và garden: thân tán cây gần camera chiếm nhiều khung (không phải lá-card).
+- **Phản biện:** `production/reviews/GD3-codex-3.md`, trả lời ở `GD3-defense-3.md`.
+  - C1 (nhịp giữa ngày): orchestrator tự chơi `PT-GD3-R8`; 5/8 mốc giữa ngày có quyết định. Đề nghị hạ xuống MINOR;
+    cần một người chơi mắt mới khi Codex trở lại (30/12).
+  - C5 (cuối game): Phòng thủ nói rõ khi mọi thứ đã tối đa. Đề nghị đóng.
+  - Lỗi tìm ra khi chơi: gợi ý bán của thẻ xây đảo từng đề nghị bán hàng đang giữ cho đơn; đã sửa (`sellFor`).
+- **AD4:**
+  - #8 góc bến nước: `Grow.view` thử 5 hướng × 4 độ nghiêng, chọn góc không tán nào chắn hay sát ống kính
+    (`AD4/a8-*.jpg`).
+  - #9 chuồng gà, #10 góc sân: là trạng thái bãi đất chưa xây, cố ý. Khi đã xây, chúng đọc rõ.
+- **Smoke:** phần test task ghim trời nắng; trước đây mưa trùng khung việc làm smoke trượt tuỳ ngày.
 - **Worker:**
   - Codex CLI hết hạn mức tới 2026-12-30. Gemini/agy tới khoảng 03/12. BytePlus tới 17/12.
   - Worker miễn phí chạy được:
