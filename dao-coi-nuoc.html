@@ -3256,8 +3256,10 @@ function buildCamp(){
   const b=growBand('house',0,1,island),cloth=new Batch(clothMat),emberMat=lanternMat.clone(),embers=new Batch(emberMat);
   anim.campEmberMat=emberMat;anim.campCauldron=new V3(fx,fy+.62,fz);anim.campSmoke=new V3(fx,fy+.34,fz);
   const tentAngle=1.045;
-  cloth.add(BX(1.4,.02,1.1),'#c9b48a',M(tx,ty+.475,tz-.275,-tentAngle,0,0));
-  cloth.add(BX(1.4,.02,1.1),'#b9a27a',M(tx,ty+.475,tz+.275,tentAngle,0,0));
+  cloth.add(BX(1.4,.02,1.1),'#bba57e',M(tx,ty+.475,tz-.275,-tentAngle,0,0));
+  cloth.add(BX(1.4,.02,1.1),'#ab9470',M(tx,ty+.475,tz+.275,tentAngle,0,0));
+  cloth.add(BX(1.42,.035,.08),'#a0704c',M(tx,ty+.034,tz-.53,-tentAngle,0,0));
+  cloth.add(BX(1.42,.035,.08),'#a0704c',M(tx,ty+.034,tz+.53,tentAngle,0,0));
   cloth.add(new THREE.CircleGeometry(.62,3),'#b09a78',M(tx+.71,ty+.46,tz,0,Math.PI/2,0,.95,1,1));
   cloth.add(new THREE.CylinderGeometry(.07,.07,1.42,8),'#a8834f',M(tx,ty+.93,tz,0,0,Math.PI/2));
   cloth.add(new THREE.CylinderGeometry(.09,.09,.42,8),'#8a6d4e',M(tx-.71,ty+.92,tz,0,0,Math.PI/2));
