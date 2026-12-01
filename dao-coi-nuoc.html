@@ -4067,11 +4067,13 @@ const Def={
     const whySpan=t=>{const s=document.createElement('span');s.className='why';s.textContent=t;return s};
     const sum=document.createElement('div');sum.className='dSum';
     sum.innerHTML='Tinh thể <b>'+Math.floor(d.cry)+'</b> · Lõi sương <b>'+Math.floor(d.core)+'</b> · Đêm đã giữ <b>'+d.nights+'</b>';el.append(sum);
+    // a settled state once the ward, the three towers and both charms are maxed: no new defence choice is left, so say so plainly (GD3 C5)
+    if(d.ward>=12&&d.tw.every(t=>t>=10)&&d.charms.includes('star')&&d.charms.includes('frost')){const done=document.createElement('p');done.className='pNote';done.textContent='Vòm và ba tháp đã vững hết mức. Đêm nào cũng giữ được; tinh thể dư để dành cho các công trình trên đảo, hoặc bật Đêm yên để Tomori ngủ trọn đêm.';el.append(done)}
     const card=(name,lvl,max,label,k,a)=>{const c=document.createElement('div'),top=document.createElement('div'),b=document.createElement('b'),pips=document.createElement('span'),lv=document.createElement('span'),act=document.createElement('div'),btn=document.createElement('button');
       c.className='dCard';top.className='dTop';b.textContent=name;pips.className='pips';lv.className='lv';lv.textContent='cấp '+lvl+'/'+max;act.className='dAct';
       for(let i=1;i<=max;i++){const p=document.createElement('i');p.className=i<=lvl?'on':'';p.textContent=i<=lvl?'●':'○';pips.append(p)}
       top.append(b,pips,lv);btn.textContent=label;const why=this.why(k,a);btn.disabled=!!why;btn.title=why;if(!why&&/^(Nâng|Dựng)/.test(label))btn.classList.add('cta');btn.onclick=()=>this.buy(k,a);
-      act.append(btn);if(why)act.append(whySpan(why));c.append(top,act);el.append(c)};
+      act.append(btn);if(why&&why!=='Đã tối đa.')act.append(whySpan(why));c.append(top,act);el.append(c)};
     card('Vòm cổ ngữ',d.ward,12,d.ward>=12?'Đã tối đa':'Nâng · '+15*d.ward*d.ward+' tinh thể','ward');
     for(let i=0;i<3;i++){const t=d.tw[i];if(t)card('Tháp '+(i+1),t,10,t>=10?'Đã tối đa':'Nâng · '+12*t*t+' tinh thể','tw',i);
       else{const c=this.cost('build',i);card('Tháp '+(i+1),0,10,'Dựng · '+c.coins+' xu + '+c.cry+' tinh thể','build',i)}}
@@ -4292,7 +4294,8 @@ const Market={sig:'',
     giftLi.className='row';giftName.className='name';giftName.textContent='Quà cho Tomori';giftMeta.className='meta';giftMeta.textContent=price+' xu';giftInfo.className='info';giftInfo.textContent=item.name;giftWhyCell.className='why';giftWhyCell.textContent=giftWhy;giftActs.className='acts';giftBuy.textContent='Mua tặng';giftBuy.disabled=!!giftWhy;giftBuy.title=giftWhy;giftBuy.onclick=()=>this.gift();giftActs.append(giftBuy);giftLi.append(giftName,giftMeta,giftInfo,giftWhyCell,giftActs);L.append(giftLi);
     }
 };
-function sellFor(need,keep={}){const room=Market.room(),items=[];for(const k of Orders.K){if(needWhy(k))continue;const n=Math.max(0,Math.min(Orders.have(k)-(keep[k]||0),room));if(!n)continue;const price=Market.price(k),cover=Math.ceil(need/price),canCover=n*price>=need;items.push({k,n:canCover?cover:n,pay:(canCover?cover:n)*price,allPay:n*price,cover:canCover})}if(!items.length)return null;const covered=items.filter(x=>x.cover);const best=covered.length?covered.reduce((a,b)=>b.n<a.n?b:a):items.reduce((a,b)=>b.allPay>a.allPay?b:a);return {k:best.k,n:best.n,pay:best.pay}}
+function sellFor(need,cost={}){const keep={...cost};for(const o of W.orders)for(const k in o.need)keep[k]=(keep[k]||0)+o.need[k]; // never suggest selling what an open order needs
+  const room=Market.room(),items=[];for(const k of Orders.K){if(needWhy(k))continue;const n=Math.max(0,Math.min(Orders.have(k)-(keep[k]||0),room));if(!n)continue;const price=Market.price(k),cover=Math.ceil(need/price),canCover=n*price>=need;items.push({k,n:canCover?cover:n,pay:(canCover?cover:n)*price,allPay:n*price,cover:canCover})}if(!items.length)return null;const covered=items.filter(x=>x.cover);const best=covered.length?covered.reduce((a,b)=>b.n<a.n?b:a):items.reduce((a,b)=>b.allPay>a.allPay?b:a);return {k:best.k,n:best.n,pay:best.pay}}
 
 /* Island goals read the state Nao already keeps. The last one closes chapter one; the game keeps running. */
 const Goals={sig:'',fired:false,
