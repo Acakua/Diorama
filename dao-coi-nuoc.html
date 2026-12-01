@@ -546,7 +546,7 @@ function groundCol(x,z,out){const n1=fbm2(x*.3+9,z*.3+2,4),n2=vn2(x*3.1,z*3.1),n
   const sc2=Math.hypot(x-CIRCLE[0],z-CIRCLE[1]);out.lerp(C.dirt2,sstep(1.35,.85,sc2+(n2-.5)*.4)*.55);
   const gr=Math.hypot(x-RING[0],z-RING[1]);out.lerp(tmpC.copy(C.moss).multiplyScalar(.85+.3*n3),sstep(3.2,1.2,gr+(n1-.5))*.6);
   const pd=samp(GP,x,z);out.lerp(tmpC.copy(C.dirt2).lerp(C.dirt,n2).multiplyScalar(.92+.2*n3),sstep(.42,.2,pd+(n2-.5)*.18));
-  const gd=rectD(x,z,GARDEN);if(gd<0){const s=.82+.3*Math.abs(Math.sin((x-GARDEN.x)*5.2))*.8;out.lerp(tmpC.copy(C.soil).multiplyScalar(s),sstep(0,-.08,gd))}
+  const gd=rectD(x,z,GARDEN);if(gd<0){const s=(.82+.3*Math.abs(Math.sin((x-GARDEN.x)*5.2))*.8)*(.86+.28*n3);out.lerp(tmpC.copy(C.soil).lerp(C.dirt2,.35*n2).multiplyScalar(s),sstep(0,-.08,gd))}
   const w=samp(GW,x,z);out.lerp(C.sand,sstep(.42,.02,w+(n3-.5)*.14)*.8);
   out.lerp(tmpC.copy(C.bed).multiplyScalar(.7+.7*n3),sstep(.04,-.08,w));
   out.lerp(C.soil,sstep(R-.2,R-.02,r));return out}
