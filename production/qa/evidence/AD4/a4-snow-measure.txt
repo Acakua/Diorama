@@ -1,0 +1,4 @@
+AD4-fix-a4/a4b, mean 8-bit colour of the garden plot (600,350 400x250) in matched winter house shots, clear 10:00
+main:            230.2,230.3,228.2  range 143-234
+a4 tone only:    227.8,229.8,226.8  range 151-233
+a4 + a4b:        214.2,217.9,214.3  range 136-222
