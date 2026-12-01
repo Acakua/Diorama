@@ -15,6 +15,8 @@
   const nums = () => { const bad = []; for (const k of Object.keys(d.W)) { const v = d.W[k]; if (typeof v === 'number' && !Number.isFinite(v)) bad.push(k) } return bad };
   if (!d) return JSON.stringify({ pass: false, fail: ['no __dao'] });
 
+  // Task checks run under pinned clear weather: rain in a work slot sends Tomori to shelter and the check would depend on the day's roll.
+  const wx0 = d.W.wxWant; d.W.wxWant = 'clear';
   // 1. Tasks Nao can ask for, simulated off-screen for 3 island hours each.
   for (const a of ['chop', 'brew', 'fish', 'eggs', 'harvest']) {
     const r = await step('task.' + a, () => d.taskTest(a, 3));
@@ -42,6 +44,7 @@
     } finally { for (const z of Z) { d.W.grow.t[z] = t0[z]; d.growArt.apply(z) } }
     return out;
   });
+  d.W.wxWant = wx0;
   // 2. Tomori's day: the schedule audit at the bare island and at every tier built.
   await step('audit.t0', () => { const r = d.auditAt(0); return typeof r === 'object' ? JSON.parse(JSON.stringify(r)) : r });
   await step('audit.tmax', () => { const r = d.auditAt(9); return typeof r === 'object' ? JSON.parse(JSON.stringify(r)) : r });
