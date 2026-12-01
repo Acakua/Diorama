@@ -437,7 +437,7 @@ renderer.toneMapping=THREE.NoToneMapping;
 const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(26,1,.2,600);
 const aspect0=innerWidth/innerHeight;
-const startDist=aspect0<1?118:67;
+const startDist=aspect0<1?118:57;
 const HERO_DIR=new V3(-.62,.56,.69).normalize();camera.position.copy(HERO_DIR).multiplyScalar(startDist);
 const controls=new OrbitControls(camera,canvas);
 controls.target.set(0,1,0);controls.enableDamping=true;controls.dampingFactor=.06;controls.minDistance=1.6;controls.maxDistance=140;
@@ -2550,7 +2550,7 @@ function buildMagic(){
   // leaping fish
   const fish=new THREE.Group();{const b=new THREE.Mesh(SPH,std('#c9d6dc',.25,{metalness:.7}));b.scale.set(.035,.05,.12);const t=new THREE.Mesh(new THREE.ConeGeometry(.045,.07,4),std('#9fb2bb',.3,{metalness:.6}));t.rotation.x=-Math.PI/2;t.position.z=-.13;t.scale.x=.3;fish.add(b,t)}fish.visible=false;scene.add(fish);Magic.fish=fish;
   // rain shield
-  const sh=new THREE.Mesh(new THREE.SphereGeometry(1.05,32,20),new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uT:U.time,uA:{value:0}},vertexShader:`varying vec3 vN,vV,vP;void main(){vN=normalize(normalMatrix*normal);vP=position;vec4 mv=modelViewMatrix*vec4(position,1.);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}`,fragmentShader:`varying vec3 vN,vV,vP;uniform float uT,uA;void main(){float f=pow(1.-abs(dot(vN,vV)),2.6);float h=.5+.5*sin(vP.y*14.-uT*2.+sin(vP.x*9.)*1.5);gl_FragColor=vec4(vec3(.5,.42,1.4)*(f*1.6+.03+.05*h*f)*uA,1.);}`}));sh.visible=false;scene.add(sh);Magic.shield=sh;
+  const sh=new THREE.Mesh(new THREE.SphereGeometry(1.05,32,20),new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,uniforms:{uT:U.time,uA:{value:0}},vertexShader:`varying vec3 vN,vV,vP;void main(){vN=normalize(normalMatrix*normal);vP=position;vec4 mv=modelViewMatrix*vec4(position,1.);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}`,fragmentShader:`varying vec3 vN,vV,vP;uniform float uT,uA;void main(){if(vP.y<0.)discard;float f=pow(1.-abs(dot(vN,vV)),2.6);float h=.5+.5*sin(vP.y*14.-uT*2.+sin(vP.x*9.)*1.5);gl_FragColor=vec4(vec3(.5,.42,1.4)*(f*1.25+.015+.05*h*f)*uA,1.);}`}));sh.visible=false;scene.add(sh);Magic.shield=sh;
 }
 const REST={hip:.5,tilt:0,lean:0,side:0,hx:0,hy:0,lsx:0,lsz:.1,le:-.16,rsx:0,rsz:-.1,re:-.16,lh:0,lk:0,rh:0,rk:0};
 const J={...REST};
@@ -2774,7 +2774,7 @@ function stepAgent(dt,t){
   const wp=Magic.wispP;if(asleep&&AG.inside){const q=hl(-2.25,.62);mv.b.set(q[0],FLOOR+.7+Math.sin(t)*.03,q[1])}else mv.b.set(AG.x-fwd.z*.42+Math.sin(t*.9)*.12,AG.y+1.42+Math.sin(t*1.7)*.08,AG.z+fwd.x*.42+Math.cos(t*.7)*.12);wp.lerp(mv.b,1-Math.exp(-(air?5:2.2)*dt));Magic.wisp.position.copy(wp);Magic.wispL.position.copy(wp);
   const nt=clamp(1-sstep(5.2,6.6,hour)+sstep(17.8,19,hour));Magic.wisp.scale.setScalar((asleep?.14:.26+.14*nt)+.02*Math.sin(t*6));Magic.wispL.intensity=(asleep?.5:2.8)*nt;if(Math.random()<dt*5)Magic.emit(wp,mv.c.copy(unit()).multiplyScalar(.08),C.aqua,1.1,.024);
   // rain shield when caught outdoors
-  const shA=(Math.max(rainK,snowK)>.1&&!AG.inside)?Math.max(rainK,snowK):0,sm=Magic.shield;sm.material.uniforms.uA.value=damp(sm.material.uniforms.uA.value,shA,5,dt);sm.visible=sm.material.uniforms.uA.value>.02;sm.position.set(AG.x,AG.y+.75,AG.z);
+  const shA=(Math.max(rainK,snowK)>.1&&!AG.inside)?Math.max(rainK,snowK):0,sm=Magic.shield;sm.material.uniforms.uA.value=damp(sm.material.uniforms.uA.value,shA,5,dt);sm.visible=sm.material.uniforms.uA.value>.02;sm.position.set(AG.x,AG.y+1.55,AG.z);sm.scale.set(.8,.32,.8);
   // fishing line, leaping fish
   const fishNow=AG.cur=='fish'&&here&&P_.props.rod.visible;Magic.fish.visible=false;
   if(fishNow){const tip=P_.props.rod.userData.tip,tw=new V3();tip.getWorldPosition(tw);const d=fwd,u=(t%20)/20,dip=sstep(.74,.78,u)*(1-sstep(.86,.9,u));
