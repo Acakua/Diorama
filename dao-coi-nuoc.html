@@ -61,7 +61,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--glass-on);outli
 #lTasks li.done .nm{text-decoration:line-through;text-decoration-color:var(--glass-on);color:var(--ink-dim)}#lTasks li.done .wh{color:var(--glass-on)}
 #lTasks li.empty{display:block;color:var(--ink-dim);font-style:italic}#lTasks .x{align-self:center;padding:3px 8px;font-size:14px;line-height:1}
 /* one row component shared by orders, market, upgrades, goals and recipes */
-#ledger #lOrders,#ledger #lUpg,#ledger #lMkt,#ledger #lGoals{list-style:none;margin:0;padding:0}
+#ledger #lOrders,#ledger #lOffers,#ledger #lUpg,#ledger #lMkt,#ledger #lGoals{list-style:none;margin:0;padding:0}
 #ledger .row{display:grid;grid-template-columns:1fr auto;grid-template-areas:"name meta" "info info" "why acts";column-gap:8px;row-gap:2px;padding:8px 0;border-bottom:1px solid var(--ink-faint)}
 #ledger .row .name{grid-area:name;min-width:0;font:500 14px/1.35 var(--display)}
 #ledger .row .meta{grid-area:meta;font:400 var(--fs-read)/1.35 var(--ui);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
@@ -71,7 +71,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--glass-on);outli
 #ledger .row .acts{grid-area:acts;display:flex;gap:6px;justify-content:flex-end;white-space:nowrap;align-self:end}
 #ledger .row .acts button{padding:4px 8px;font-size:var(--fs-label);line-height:1}
 #ledger .row .acts button:disabled,#ledger .dAct button:disabled,#ledger .dUnlock button:disabled,#ledger #lDef .seg button:disabled{opacity:.45;cursor:default}
-#ledger #lOrders li.empty{display:block;color:var(--ink-dim);font-style:italic}
+#ledger #lOrders li.empty,#ledger #lOffers li.empty{display:block;color:var(--ink-dim);font-style:italic}
 #ledger .why{font:italic 400 var(--fs-read)/1.35 var(--ui);color:var(--ink-dim)}
 #ledger #lUpg li.empty{display:block;font:italic 400 var(--fs-read)/1.35 var(--ui);color:var(--ink-dim);padding:4px 0}
 #ledger h3{font-size:var(--fs-label)}
@@ -348,6 +348,7 @@ body.revealing #ledger{transform:translateX(calc(100% + 24px));opacity:0;pointer
     <details class="how"><summary>Cách tính</summary><p>Mỗi ngày ghi được 3 việc. Tomori xếp việc vào lúc rảnh và làm theo cách của cô; việc chưa xong để hôm sau, không có hạn chót. Bấm vào đống củi, bến câu, chuồng gà, vườn bí hay tháp nấu thuốc trên đảo cũng được.</p></details>
   </div>
   <div id="lPanel-trade" role="tabpanel" aria-labelledby="lTab-trade" hidden>
+    <h3>Hạc giấy mang tới</h3><ul id="lOffers"></ul>
     <h3>Đơn hạc giấy</h3><ul id="lOrders"></ul>
     <section id="lMktSec" aria-label="Thuyền chợ"><h3>Thuyền chợ</h3><p class="pNote" id="lMktRoom"></p><ul id="lMkt"></ul>
       <details class="how"><summary>Cách tính</summary><p>Thuyền chợ ghé mỗi ngày, mua rẻ hàng dư. Đơn hạc giấy vẫn trả hời hơn.</p></details>
@@ -2907,7 +2908,7 @@ async function takeFile(file){if(!file)return;if(!/\.vrm$/i.test(file.name)){mod
   try{await loadVRM(await file.arrayBuffer(),true)}catch(e){console.error(e);modelMsg('Không đọc được file này. Hãy xuất lại từ VRoid Studio dưới dạng VRM rồi thử lại.')}}
 
 /* ---------- life: days differ, the world remembers ---------- */
-const W={day:1,wood:6,stock:0,fish:0,eggs:0,potions:0,pump:null,plan:null,rain:null,journal:[],coins:10,tasks:[],orders:[],orderN:0,upg:{},grow:{v:1,t:{},lv:1,pal:0,acc:{w:0,p:0},bought:0,legacy:0,seen:[]},def:{tw:[1,0,0],ward:1,charm:'bolt',charms:['bolt'],cry:0,core:0,nights:0,lvl:0,calm:0,ate:0,ateK:''},dish:{soup:0,pie:0,omelet:0,tea:0},dishEver:{},cookQ:[],meal:null,sent:0,mkt:{day:1,n:0},goals:[]};
+const W={day:1,wood:6,stock:0,fish:0,eggs:0,potions:0,pump:null,plan:null,rain:null,journal:[],coins:10,tasks:[],orders:[],offers:[],orderN:0,upg:{},grow:{v:1,t:{},lv:1,pal:0,acc:{w:0,p:0},bought:0,legacy:0,seen:[]},def:{tw:[1,0,0],ward:1,charm:'bolt',charms:['bolt'],cry:0,core:0,nights:0,lvl:0,calm:0,ate:0,ateK:''},dish:{soup:0,pie:0,omelet:0,tea:0},dishEver:{},cookQ:[],meal:null,sent:0,mkt:{day:1,n:0},goals:[]};
 const W_FRESH=JSON.parse(JSON.stringify(W));
 function has(k){return k=='rack'?Grow.tier('wood')>=2:k=='coop'?Grow.tier('coop')>=2:k=='patch'?Grow.tier('garden')>=2:k=='rod'?Grow.tier('dock')>=2:k=='kettle'?Grow.tier('house')>=3:false}
 function woodMax(){return 18+Grow.fx('wood.cap')}
@@ -2928,7 +2929,7 @@ const GROW={
     'potion.morning':{k:'yield',t:v=>'+'+v+' chai thuốc mỗi sáng'},
     'order.slots':{k:'room',t:v=>'+'+v+' chỗ đơn hạc giấy'},
     'order.days':{k:'room',t:v=>'Đơn chờ thêm '+v+' ngày'},
-    'order.daily':{k:'trade',t:v=>'Mỗi sáng thêm '+v+' đơn hạc giấy'},
+    'order.daily':{k:'trade',t:v=>'Mỗi sáng thêm '+v+' lời đặt hàng'},
     'order.kinds':{k:'trade',t:v=>'Mở '+(2*v)+' bạn hàng mới'},
     'order.pay':{k:'trade',t:v=>'Đơn hạc giấy trả thêm '+Math.round(v*100)+'%'},
     'market.room':{k:'trade',t:v=>'Thuyền chợ nhận thêm '+v+' món mỗi ngày'},
@@ -3455,6 +3456,7 @@ function loadW(){if(BOOT_RESET){try{localStorage.removeItem('dao-world')}catch(e
     const keys=Object.keys(o.need);if(!keys.length||!keys.every(k=>Orders.K.includes(k)&&Number.isInteger(o.need[k])&&o.need[k]>=1&&o.need[k]<=20))return false;
     if(!Number.isInteger(o.pay)||o.pay<1||o.pay>1000||!Number.isInteger(o.d))return false;seen.add(o.t);return true})
     .slice(0,2).map(o=>({id:int(o.id,0,0,1e6),t:o.t,need:{...o.need},pay:o.pay,d:int(o.d,1,1,1e6)})):[];
+  {const offerSeen=new Set();W.offers=Array.isArray(q.offers)?q.offers.filter(o=>{if(!o||!Number.isInteger(o.t)||o.t<0||o.t>=Orders.ORDER_T.length||offerSeen.has(o.t)||!Number.isInteger(o.pay)||o.pay<1||o.pay>1000)return false;offerSeen.add(o.t);return true}).map(o=>({t:o.t,pay:o.pay})):[]}
   for(const o of W.orders)W.orderN=Math.max(W.orderN,o.id);
   // the kitchen: old saves get empty dishes, an empty queue and no supper plan
   {const dish={},ever={};for(const k in RECIPE){dish[k]=int(q.dish&&q.dish[k],0,0,99);ever[k]=(q.dishEver&&q.dishEver[k])?1:0}W.dish=dish;W.dishEver=ever;
@@ -3805,13 +3807,14 @@ const Orders={sig:'',craneG:null,craneL:null,craneR:null,crane:null,
     {from:'Tiệm bánh đảo Cối',need:{stock:2,eggs:2},pay:40,kinds:1},
     {from:'Nhà kho đảo Gió',need:{wood:6,potions:1},pay:38,kinds:1}
   ],
-  create(t){const o={id:++W.orderN,t,need:{...this.ORDER_T[t].need},pay:Math.round(this.ORDER_T[t].pay*(1+Grow.fx('order.pay'))),d:W.day};W.orders.push(o);
+  create(t,pay){const o={id:++W.orderN,t,need:{...this.ORDER_T[t].need},pay:pay??Math.round(this.ORDER_T[t].pay*(1+Grow.fx('order.pay'))),d:W.day};W.orders.push(o);
     logJ('Một con hạc giấy đậu xuống '+(Grow.has('house')?'bậu cửa':'cạnh lửa trại')+': '+this.ORDER_T[t].from+' đặt hàng.');note('Có đơn hàng mới bằng hạc giấy. Mở Sổ của Nao để xem.',5);return o},
   /** A dish order is only sent once Tomori has cooked that dish at least once. */
   cooked(k){return Object.hasOwn(RECIPE,k)?!!W.dishEver[k]:true},
-  arrive(){const kinds=Grow.fx('order.kinds');const pool=this.ORDER_T.map((_,i)=>i).filter(i=>{const t=this.ORDER_T[i];if(t.kinds&&kinds<1)return false;return!W.orders.some(o=>o.t===i)&&Object.keys(t.need).every(k=>this.cooked(k)&&!needWhy(k))});if(!pool.length)return null;return this.create(pool[Math.floor(Math.random()*pool.length)])},
-  newDay(){const lim=2+Grow.fx('order.slots');W.orders=W.orders.filter(o=>W.day-o.d<2+Grow.fx('order.days'));const n=(Math.random()<.5?2:1)+Grow.fx('order.daily');for(let i=0;i<n&&W.orders.length<lim;i++)this.arrive()},
-  build(){if(!W.orders.length&&!W.orderN){this.arrive();saveW()}},
+  offer(){const kinds=Grow.fx('order.kinds'),pool=this.ORDER_T.map((_,i)=>i).filter(i=>{const t=this.ORDER_T[i];if(t.kinds&&kinds<1)return false;return!W.orders.some(o=>o.t===i)&&Object.keys(t.need).every(k=>this.cooked(k)&&!needWhy(k))});W.offers=[];while(pool.length&&W.offers.length<3+Grow.fx('order.daily')){const j=Math.floor(Math.random()*pool.length),t=pool.splice(j,1)[0];W.offers.push({t,pay:Math.round(this.ORDER_T[t].pay*(1+Grow.fx('order.pay')))})}if(W.offers.length){logJ('Hạc giấy sáng nay mang tới '+W.offers.length+' lời đặt hàng.');note('Hạc giấy mang tới lời đặt hàng. Mở Sổ của Nao để chọn.',5)}},
+  accept(j){if(W.orders.length>=2+Grow.fx('order.slots'))return;const o=W.offers[j];if(!o)return;W.offers.splice(j,1);this.create(o.t,o.pay);saveW();this.render(true)},
+  newDay(){W.orders=W.orders.filter(o=>W.day-o.d<2+Grow.fx('order.days'));this.offer()},
+  build(){if(!W.orders.length&&!W.orderN){const kinds=Grow.fx('order.kinds'),pool=this.ORDER_T.map((_,i)=>i).filter(i=>{const t=this.ORDER_T[i];if(t.kinds&&kinds<1)return false;return!W.orders.some(o=>o.t===i)&&Object.keys(t.need).every(k=>this.cooked(k)&&!needWhy(k))});if(pool.length)this.create(pool[Math.floor(Math.random()*pool.length)]);saveW()}},
   /** Dishes are counted in the cupboard, raw goods in the shared stores. */
   have(k){return Object.hasOwn(RECIPE,k)?Math.floor(W.dish[k]||0):Math.floor(W[k]||0)},
   spend(k,n){if(Object.hasOwn(RECIPE,k))W.dish[k]=Math.max(0,(W.dish[k]||0)-n);else W[k]=Math.max(0,(W[k]||0)-n)},
@@ -3821,9 +3824,12 @@ const Orders={sig:'',craneG:null,craneL:null,craneR:null,crane:null,
   stepCrane(dt){const c=this.crane;if(!c||!this.craneG)return;if(document.hidden){this.craneG.visible=false;this.crane=null;document.body.classList.remove('revealing');if(this.ledgerAsideTimer){clearTimeout(this.ledgerAsideTimer);this.ledgerAsideTimer=null}return}c.t+=dt;const t=c.t;if(t>=5){this.craneG.visible=false;this.crane=null;document.body.classList.remove('revealing');if(this.ledgerAsideTimer){clearTimeout(this.ledgerAsideTimer);this.ledgerAsideTimer=null}return}let x,y,z;if(t<1){const u=fade(t);x=c.p0x+(c.p1x-c.p0x)*u;y=c.p0y+(c.p1y-c.p0y)*u;z=c.p0z+(c.p1z-c.p0z)*u}else if(t<3){const u=fade((t-1)/2);x=c.p1x+(c.p2x-c.p1x)*u;y=c.p1y+(c.p2y-c.p1y)*u;z=c.p1z+(c.p2z-c.p1z)*u}else{const u=fade((t-3)/2);x=c.p2x+(c.p3x-c.p2x)*u;y=c.p2y+(c.p3y-c.p2y)*u;z=c.p2z+(c.p3z-c.p2z)*u}this.craneG.position.set(x,y,z);this.craneG.visible=true;this.craneG.scale.setScalar(6*(1-fade(Math.max(0,(t-4.4)/.6))));let hx=0,hz=0;if(t>=1&&t<3){hx=c.p2x-c.p1x;hz=c.p2z-c.p1z}else if(t>=3){hx=c.p3x-c.p2x;hz=c.p3z-c.p2z}if(hx!==0||hz!==0){const hTarget=Math.atan2(hx,hz),diff=Math.atan2(Math.sin(hTarget-c.heading),Math.cos(hTarget-c.heading));c.heading+=diff*(1-Math.exp(-8*dt));let b=diff*1.5;if(b>.35)b=.35;if(b<-.35)b=-.35;c.bank=b}else{c.bank*=1-Math.min(1,4*dt)}this.craneG.rotation.y=c.heading;this.craneG.rotation.z=c.bank;const f=Math.sin(t*6)*.6;this.craneL.rotation.z=f;this.craneR.rotation.z=-f},
   step(dt){this.stepCrane(dt)},
   drop(i){if(!W.orders[i])return;W.orders.splice(i,1);saveW()},
-  render(force){const L=$('lOrders');if(!L)return;
-      const sig=W.orders.map(o=>o.id+':'+o.t+':'+Object.entries(o.need).map(([k,n])=>k+n).join(',')+':'+o.pay+':'+o.d).join('|')+'|'+this.K.map(k=>this.have(k)).join();
-    if(!force&&sig===this.sig)return;this.sig=sig;L.textContent='';
+  render(force){const L=$('lOrders'),O=$('lOffers');if(!L||!O)return;
+      const sig=W.orders.map(o=>o.id+':'+o.t+':'+Object.entries(o.need).map(([k,n])=>k+n).join(',')+':'+o.pay+':'+o.d).join('|')+'|'+W.offers.map(o=>o.t+':'+o.pay).join('|')+'|'+this.K.map(k=>this.have(k)).join();
+    if(!force&&sig===this.sig)return;this.sig=sig;L.textContent='';O.textContent='';
+    const full=W.orders.length>=2+Grow.fx('order.slots');W.offers.forEach((o,i)=>{const t=this.ORDER_T[o.t],li=document.createElement('li'),name=document.createElement('span'),meta=document.createElement('span'),info=document.createElement('span'),why=document.createElement('span'),acts=document.createElement('div'),take=document.createElement('button');
+      li.className='row';name.className='name';name.textContent=t.from;meta.className='meta';meta.textContent='+'+o.pay+' xu';info.className='info';info.textContent=Object.entries(t.need).map(([k,n])=>this.have(k)+'/'+n+' '+this.UNIT[k]).join(' · ');why.className='why';why.textContent=full?'Sổ đã đủ '+(2+Grow.fx('order.slots'))+' đơn đang nhận.':'';acts.className='acts';take.textContent='Nhận đơn';take.disabled=full;take.title=full?'Sổ đã đủ '+(2+Grow.fx('order.slots'))+' đơn đang nhận.':'';take.onclick=()=>this.accept(i);acts.append(take);li.append(name,meta,info,why,acts);O.append(li)});
+    if(!W.offers.length){const li=document.createElement('li');li.className='empty';li.textContent='Sáng mai hạc giấy lại mang lời đặt hàng tới.';O.append(li)}
     W.orders.forEach((o,i)=>{const t=this.ORDER_T[o.t],li=document.createElement('li'),name=document.createElement('span'),meta=document.createElement('span'),info=document.createElement('span'),whyCell=document.createElement('span'),acts=document.createElement('div'),go=document.createElement('button'),x=document.createElement('button');
       li.className='row';name.className='name';name.textContent=t.from;meta.className='meta';meta.textContent='+'+o.pay+' xu';info.className='info';info.textContent=Object.entries(o.need).map(([k,n])=>this.have(k)+'/'+n+' '+this.UNIT[k]).join(' · ');whyCell.className='why';acts.className='acts';
       go.textContent='Gửi hàng';const why=this.can(o);go.disabled=!!why;go.title=why;whyCell.textContent=why;if(why){const parts=[];for(const k in o.need){const n=o.need[k]-this.have(k);if(n<=0)continue;const task=({wood:'chop',potions:'brew',fish:'fish',eggs:'eggs',stock:'harvest'})[k];if(!task)continue;const ow=needWhy(task);parts.push('Thiếu '+n+' '+ING[k]+' · '+(ow?ow:'nhờ Tomori '+TASK[task].name))}if(parts.length){const br=document.createElement('br');whyCell.append(br);const span=document.createElement('span');span.textContent=parts.join(' · ');whyCell.append(span)}}if(!why)go.classList.add('cta');go.onclick=()=>{const j=W.orders.findIndex(u=>u.id===o.id);if(j>=0)this.send(j)};
@@ -3912,7 +3918,7 @@ const Away={
     while(W.cookQ.length){const head=W.cookQ[0];if(remain<head.left){head.left-=remain;break}
       remain-=head.left;const k=head.k;W.dish[k]=Math.min(99,W.dish[k]+1);W.dishEver[k]=1;cooked[k]=(cooked[k]||0)+1;W.cookQ.shift()}
     this.cooked=cooked;
-    this.sum={ih,from,to:snap(),orders:W.orders.filter(o=>!before.has(o.id)).length};
+    this.sum={ih,from,to:snap(),orders:W.orders.filter(o=>!before.has(o.id)).length,offers:W.offers.length};
     const na=cross(4.5);this.nightRes=null;for(let i=0;i<na;i++)this.nightRes=Def.simNight();
     this.lv1=Grow.level();this.capped=ih>=24;saveW();
   },
@@ -3933,7 +3939,7 @@ const Away={
     if(gains.length)line('Tomori '+gains.join(', ')+'.');
     const eat=[];if(this.eat.wood)eat.push(this.eat.wood+' khúc củi');if(this.eat.pump)eat.push(this.eat.pump+' quả bí');
     if(eat.length)line('Bếp đã dùng '+eat.join(' và ')+'.');
-    if(s.orders)line('Có '+s.orders+' đơn hàng mới bằng hạc giấy.');
+    if(s.offers)line('Hạc giấy mang tới '+s.offers+' lời đặt hàng mới.');
     const ck=this.cooked||{},done=Object.keys(ck).map(k=>ck[k]+' '+DISHU[k]);
     if(done.length)line('Bếp nấu xong '+done.join(', ')+'.');
     if(this.nightRes){const r=this.nightRes;line(r.held?'Đêm qua vòm giữ vững: '+r.kills+' ma sương tan, +'+r.cry+' tinh thể.':'Đêm qua vòm vỡ: '+r.kills+' ma sương tan, không có tiền thưởng.');if(r.pot)line('Tomori đã ném một chai thuốc vào vòm giữa đêm.')}
@@ -4711,6 +4717,7 @@ function simStart(days=10){
     for(let d=1;d<=Math.max(1,Math.floor(days));d++){
       W.day=d;W.wood=woodMax();W.potions=(W.potions||0)+1+Grow.fx('potion.batch');
       Orders.newDay();
+      while(W.offers.length&&W.orders.length<2+Grow.fx('order.slots'))Orders.accept(0);
       for(let i=W.orders.length-1;i>=0;i--)if(!Orders.can(W.orders[i]))Orders.send(i);
       if(W.wood>12)Market.sell('wood',Math.min(W.wood-12,15));
       if(W.potions>1)Market.sell('potions',Math.min(W.potions-1,15));
