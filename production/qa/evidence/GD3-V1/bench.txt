@@ -1,0 +1,5 @@
+GD3-V1 bench, __dao.bench(60) median of 3, autumn 10:00, port 9360 (bench-foliage.sh), 2026-12-01
+high default: HEAD 6.16 / 6.17 ms   V1 6.02 / 6.06 ms   (two runs each)
+high house:   HEAD 6.12 / 6.13 ms   V1 6.07 / 6.05 ms
+calls 226 both; tris HEAD 1050958, V1 1047885
+Budget was <= +0.2 ms: met.
