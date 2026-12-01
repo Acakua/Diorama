@@ -152,3 +152,37 @@ rồi mới tới lượt người dùng test.
   - Codex CLI (`codex exec -s workspace-write`) làm worker cho B1, P2, P3, U2, T2. Lần đầu của U2 lưu thiếu và sai
     một dòng, đã hoàn lại và làm lại. Luôn xem `git diff` trước khi tin báo cáo.
   - Codex không mở được trình duyệt trong sandbox, nên không làm tester được.
+
+## 8. GD3: chiều sâu và hình ảnh (01/12/2026)
+
+Chỉ thị người dùng: làm sâu cái đang có, giữ hình ảnh nhất quán, làm Tomori nổi bật hơn (quần áo đời thường, không
+quá hiện đại), đổi tên Linh→Tomori, Mun→Nao.
+
+- **Đã sửa** (brief trong `production/briefs/`, bằng chứng trong `production/qa/evidence/`):
+  - V1: tán lá ít tương phản hơn; hoàng hôn và đêm sáng hơn (AD4 #3, #4 giờ đọc rõ: `AD4/now-*.jpg`).
+  - D3: quà cho Tomori (một món mỗi ngày); D4: lời ETA rõ hơn, quà tặng lúc cô ngủ có phản hồi.
+  - D5: thuyền chợ mong một món lúc 13:00–18:00, giá ×1,5; một nút CTA trong Buôn bán.
+  - V2: lớp mùn dưới tán cây; màu lông Nao.
+  - AD4 (Codex làm art director, `production/art/AD4-review.md`):
+    - a1/a1b: camera mặc định gần hơn; khiên mưa thành ô ánh sáng nhỏ;
+    - a2: cỏ thấp và dịu quanh camp, vườn, chuồng, bến;
+    - a3/a3b: lá-card co lại khi camera ở gần (4–18 đơn vị);
+    - a4/a4b: tuyết mặt đất để lộ đất tối;
+    - a5: lều dịu hơn, có nẹp nâu;
+    - a6: sổ hẹp hơn khoảng 6%;
+    - a7: đất vườn lốm đốm.
+- **Phản biện:** `production/reviews/GD3-codex-3.md`: C1 (nhịp giữa ngày) MAJOR còn mở. D5 là câu trả lời, cần chơi
+  thử `PT-GD3-R8` (brief có sẵn) rồi Codex xét lại. C5 (lựa chọn cuối game) MINOR còn mở.
+- **AD4 còn mở:**
+  - #9: thanh gỗ chuồng gà mảnh;
+  - #10: góc `yard` cắt lều;
+  - góc dock và garden: thân tán cây gần camera chiếm nhiều khung (không phải lá-card).
+- **Worker:**
+  - Codex CLI hết hạn mức tới 2026-12-30. Gemini/agy tới khoảng 03/12. BytePlus tới 17/12.
+  - Worker miễn phí chạy được:
+    `timeout 600 opencode run --print-logs -m opencode/iceman-free "<prompt>"` từ worktree.
+    - Brief nhỏ, cho chuỗi cũ→mới chính xác.
+    - Cấm đọc file ngoài thư mục và cấm đọc cả trang.
+    - `run-worker.sh` và lệnh chạy thiếu `--print-logs` bị treo.
+  - Worker miễn phí không lái được trình duyệt: orchestrator tự chụp ảnh và chấm.
+  - Đo trước khi viết brief: khoảng cách camera, độ sáng pixel trên ảnh cùng khung.
