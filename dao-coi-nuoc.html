@@ -2908,7 +2908,7 @@ async function takeFile(file){if(!file)return;if(!/\.vrm$/i.test(file.name)){mod
   try{await loadVRM(await file.arrayBuffer(),true)}catch(e){console.error(e);modelMsg('Không đọc được file này. Hãy xuất lại từ VRoid Studio dưới dạng VRM rồi thử lại.')}}
 
 /* ---------- life: days differ, the world remembers ---------- */
-const W={day:1,wood:6,stock:0,fish:0,eggs:0,potions:0,pump:null,plan:null,rain:null,journal:[],coins:10,tasks:[],orders:[],offers:[],orderN:0,upg:{},grow:{v:1,t:{},lv:1,pal:0,acc:{w:0,p:0},bought:0,legacy:0,seen:[]},def:{tw:[1,0,0],ward:1,charm:'bolt',charms:['bolt'],cry:0,core:0,nights:0,lvl:0,calm:0,ate:0,ateK:''},dish:{soup:0,pie:0,omelet:0,tea:0},dishEver:{},cookQ:[],meal:null,sent:0,mkt:{day:1,n:0},goals:[]};
+const W={day:1,wood:6,stock:0,fish:0,eggs:0,potions:0,pump:null,plan:null,rain:null,journal:[],coins:10,tasks:[],orders:[],offers:[],orderN:0,upg:{},grow:{v:1,t:{},lv:1,pal:0,acc:{w:0,p:0},bought:0,legacy:0,seen:[]},def:{tw:[1,0,0],ward:1,charm:'bolt',charms:['bolt'],cry:0,core:0,nights:0,lvl:0,calm:0,ate:0,ateK:''},dish:{soup:0,pie:0,omelet:0,tea:0},dishEver:{},cookQ:[],meal:null,sent:0,mkt:{day:1,n:0},goals:[],gift:{day:-1,given:0,use:''}};
 const W_FRESH=JSON.parse(JSON.stringify(W));
 function has(k){return k=='rack'?Grow.tier('wood')>=2:k=='coop'?Grow.tier('coop')>=2:k=='patch'?Grow.tier('garden')>=2:k=='rod'?Grow.tier('dock')>=2:k=='kettle'?Grow.tier('house')>=3:false}
 function woodMax(){return 18+Grow.fx('wood.cap')}
@@ -3430,12 +3430,13 @@ function saveW(){if(Cloud.resetting)return;try{localStorage.setItem('dao-world',
   def:{tw:W.def.tw.slice(),ward:W.def.ward,charm:W.def.charm,charms:W.def.charms.slice(),cry:W.def.cry,core:W.def.core,nights:W.def.nights,lvl:W.def.lvl,calm:W.def.calm,ate:W.def.ate,ateK:W.def.ateK},
   dish:{...W.dish},dishEver:{...W.dishEver},cookQ:W.cookQ.map(q=>({k:q.k,left:+q.left.toFixed(3)})),meal:W.meal,
   coins:W.coins||0,tasks:W.tasks.map(t=>({a:t.a,done:t.done?1:0,n:t.n,d:t.d,w:t.w||''})),orders:W.orders.map(o=>({id:o.id,t:o.t,need:o.need,pay:o.pay,d:o.d})),orderN:W.orderN||0,upg:Object.keys(W.upg),guide:W.guide||0,
-  sent:W.sent||0,mkt:{day:W.mkt.day,n:W.mkt.n},goals:W.goals.slice(),grow:W.grow,movedIn:W.movedIn?1:0,visit:W.visit&&GROW.zones[W.visit.z]&&Number.isInteger(W.visit.t)&&Number.isInteger(W.visit.d)?{z:W.visit.z,t:W.visit.t,d:W.visit.d}:null}))}catch(e){}Cloud.mark()}
+  sent:W.sent||0,mkt:{day:W.mkt.day,n:W.mkt.n},goals:W.goals.slice(),gift:{day:W.gift.day,given:W.gift.given,use:W.gift.use},grow:W.grow,movedIn:W.movedIn?1:0,visit:W.visit&&GROW.zones[W.visit.z]&&Number.isInteger(W.visit.t)&&Number.isInteger(W.visit.d)?{z:W.visit.z,t:W.visit.t,d:W.visit.d}:null}))}catch(e){}Cloud.mark()}
 function loadW(){if(BOOT_RESET){try{localStorage.removeItem('dao-world')}catch(e){}return}
   try{const raw=localStorage.getItem('dao-world')||'';if(raw===RESET_S)return;const q=JSON.parse(raw||'null');if(!q||typeof q!='object')return;
   // a save edited by hand or left by another version must never stop the page: keep only values of the right kind, inside their range
   const num=(v,d,lo,hi)=>v===null||v===''||!Number.isFinite(+v)?d:Math.min(hi,Math.max(lo,+v)),int=(v,d,lo,hi)=>Math.round(num(v,d,lo,hi));
   W.day=int(q.day,1,1,1e6);W.wood=num(q.wood,5,0,1e3);W.stock=num(q.stock,1,0,1e3);W.fish=num(q.fish,0,0,1e4);W.eggs=num(q.eggs,0,0,1e4);W.potions=num(q.potions,0,0,1e4);hour=num(q.hour,8,0,24);
+  {const g=q.gift&&typeof q.gift=='object'?q.gift:{};W.gift=Number.isInteger(g.day)&&g.day>=-1&&g.day<=1e6&&Number.isInteger(g.given)&&g.given>=0&&g.given<=1e6?{day:g.day,given:g.given,use:typeof g.use=='string'&&g.use.length<=200?g.use:''}:{day:-1,given:0,use:''}}
   W.journal=Array.isArray(q.journal)?q.journal.filter(e=>e&&typeof e.t=='string').slice(0,60).map(e=>({d:int(e.d,1,1,1e6),h:String(e.h??''),t:e.t.replace(new RegExp('(?<![\\p{L}\\p{N}_])'+'Lin'+'h(?![\\p{L}\\p{N}_])','gu'),'Tomori').replace(/(?<![\p{L}\p{N}_])Mun(?![\p{L}\p{N}_])/gu,'Nao')})):[];
   W.seaWant=[0,1,2,3].includes(q.seaWant)?q.seaWant:-1;W.wxWant=typeof q.wxWant=='string'&&Object.hasOwn(WXN,q.wxWant)?q.wxWant:null;
   W.snowman=int(q.snowman,0,0,1e6);W.sown=int(q.sown,0,0,1e6);W.pileDay=int(q.pileDay,0,0,1e6);
@@ -3482,7 +3483,7 @@ function loadW(){if(BOOT_RESET){try{localStorage.removeItem('dao-world')}catch(e
   W.movedIn=q.movedIn?1:0;if(Grow.tier('house')>=1)W.movedIn=1;
   const vv=q.visit;if(vv&&typeof vv==='object'&&GROW.zones[vv.z]&&Number.isInteger(vv.t)&&Number.isInteger(vv.d)){W.visit={z:vv.z,t:vv.t,d:vv.d}}else W.visit=null;
   // preserve unknown save fields
-  W._extra={};const KNOWN=new Set(['day','hour','at','wood','stock','fish','pump','journal','eggs','potions','seaWant','wxWant','snowman','sown','pileDay','def','dish','dishEver','cookQ','meal','coins','tasks','orders','orderN','upg','guide','sent','mkt','goals','grow','movedIn','visit','_extra']);
+  W._extra={};const KNOWN=new Set(['day','hour','at','wood','stock','fish','pump','journal','eggs','potions','seaWant','wxWant','snowman','sown','pileDay','def','dish','dishEver','cookQ','meal','coins','tasks','orders','orderN','upg','guide','sent','mkt','goals','gift','grow','movedIn','visit','_extra']);
   for(const k in q)if(!KNOWN.has(k))W._extra[k]=q[k];
   }catch(e){}}
 function saveString(){try{return localStorage.getItem('dao-world')||''}catch(e){return ''}}
@@ -4233,6 +4234,24 @@ const LedgerUI={
     if(!W.guide&&$('ledger').hidden)$('bLedger').click()}
 };
 /* The market boat: surplus sold cheaply (paper-crane orders still pay more), coins traded for crystals. */
+const GIFTS=[
+  {id:'teapot',name:'ấm trà gốm men lam',line:'Nao mang về một chiếc ấm gốm men lam. Tomori pha trà bạc hà, nước trong như suối sau mưa.',use:'đang pha trà bạc hà bằng chiếc ấm gốm Nao tặng.'},
+  {id:'scarf',name:'khăn len mềm',line:'Nao mang về chiếc khăn len mềm còn vương mùi nắng. Tomori quàng thử, thấy hơi ấm dịu dàng quanh vai.',use:'đang quàng chiếc khăn len Nao tặng.'},
+  {id:'seeds',name:'gói hạt hoa cúc',line:'Nao mang về một gói hạt hoa cúc nhỏ. Tomori chọn một khoảnh đất ngoài đồng cỏ để gieo chúng.',use:'đang ngắm gói hạt hoa cúc Nao tặng.'},
+  {id:'herbal-book',name:'sách thảo mộc cũ',line:'Nao tìm được cuốn sách thảo mộc đã sờn gáy. Tomori nhận ra mấy chiếc lá quen trên trang đầu.',use:'đang đọc cuốn sách thảo mộc Nao tặng.'},
+  {id:'candle',name:'nến sáp ong',line:'Nao mang về cây nến sáp ong thơm dịu. Tomori thắp nó bên lửa trại, nơi ánh sáng vàng dịu hòa cùng ánh than.',use:'đang ngắm ánh nến sáp ong Nao tặng bên lửa trại.'},
+  {id:'chime',name:'chuông gió tre',line:'Nao mang về chiếc chuông gió tre. Gió khẽ lay, Tomori lắng nghe tiếng chuông mảnh mai giữa đồng cỏ.',use:'đang lắng nghe chuông gió tre Nao tặng reo trong gió.'},
+  {id:'comb',name:'lược gỗ nhỏ',line:'Nao mang về chiếc lược gỗ nhỏ, nhẵn bóng ở từng chiếc răng. Tomori chải tóc dưới trời chiều trong veo.',use:'đang chải tóc bằng chiếc lược gỗ Nao tặng.'},
+  {id:'cup',name:'tách sứ trắng',line:'Nao mang về chiếc tách sứ trắng viền xanh. Tomori rót trà, nâng niu hơi ấm vừa vặn trong lòng tay.',use:'đang nhấp trà trong chiếc tách sứ Nao tặng.'},
+  {id:'paints',name:'hộp màu nước',line:'Nao mang về hộp màu nước nhỏ cùng mấy tờ giấy dày. Tomori vẽ vệt mây đang trôi ngang đảo.',use:'đang vẽ mây bằng hộp màu nước Nao tặng.'},
+  {id:'ribbon',name:'dải ruy băng lanh',line:'Nao mang về dải ruy băng lanh mềm. Tomori cài nó lên mũ, rồi ngắm màu vải lay nhẹ trong gió.',use:'đang ngắm dải ruy băng Nao tặng lay nhẹ trên mũ.'}
+];
+const MARKET_TREATS=[
+  {name:'bánh hoa anh đào',lines:['Nao mua bánh hoa anh đào từ thuyền chợ. Tomori bẻ đôi chiếc bánh thơm mùi hoa bên lửa trại.','Nao mang về chiếc bánh hoa anh đào còn mềm. Tomori nhấm nháp một miếng dưới trời chiều.']},
+  {name:'giỏ dâu rừng',lines:['Nao mua giỏ dâu rừng chín từ thuyền chợ. Tomori rửa từng quả bên dòng suối trong.','Nao mang về giỏ dâu rừng đỏ mọng. Tomori chọn quả chín nhất để ăn trước.']},
+  {name:'túi hạt dẻ rang',lines:['Nao mua túi hạt dẻ rang từ thuyền chợ. Tomori bóc từng hạt bên lửa trại còn ấm.','Nao mang về túi hạt dẻ rang thơm bùi. Tomori nghe vỏ hạt tách nhẹ trong tay.']},
+  {name:'hũ mật ong gừng',lines:['Nao mua hũ mật ong gừng từ thuyền chợ. Tomori khuấy một thìa vào chén nước ấm bên lửa.','Nao mang về hũ mật ong gừng nhỏ. Tomori nếm vị cay dịu còn vương nơi đầu lưỡi.']}
+];
 const Market={sig:'',
   P:{wood:1,eggs:2,fish:3,stock:4,potions:7,soup:13,pie:17,omelet:11,tea:20},
   /** At most fifteen goods a day; the room resets lazily when the island day changes. */
@@ -4244,9 +4263,11 @@ const Market={sig:'',
     logJ('Nao bán '+n+' '+Orders.UNIT[k]+' cho thuyền chợ, được '+pay+' xu.');updStore();saveW();this.render(true)},
   buy(){if(W.coins<40)return;W.coins-=40;W.def.cry+=10;
     logJ('Nao mua một túi mười tinh thể từ thuyền chợ, trả 40 xu.');updStore();saveW();this.render(true)},
+  gift(){const g=W.gift;if(g.day===W.day)return;const item=g.given<GIFTS.length?GIFTS[g.given]:MARKET_TREATS[Math.max(0,Sea.cur>=0?Sea.cur:seasonNow())],price=g.given<GIFTS.length?Math.min(60,25+5*g.given):30;if(W.coins<price)return;
+    W.coins-=price;g.day=W.day;const seasonal=g.given>=GIFTS.length,line=seasonal?item.lines[(g.given-GIFTS.length)%2]:item.line;g.given++;g.use=seasonal?'đang thưởng thức '+item.name+' Nao mang tới.':item.use;logJ(line);note('Nao mua '+item.name+' tặng Tomori.',5,false);moodAdd(.12);updStore();saveW();this.render(true)},
   build(){this.sig='';this.render(true)},
   render(force){const el=$('ledger');if(!el||el.hidden)return;const L=$('lMkt');if(!L)return;const room=this.room(),
-      sig=W.day+':'+room+':'+Math.floor(W.coins)+':'+Orders.K.map(k=>Orders.have(k)).join();
+      sig=W.day+':'+room+':'+Math.floor(W.coins)+':'+W.gift.day+':'+W.gift.given+':'+W.gift.use+':'+Math.max(0,Sea.cur>=0?Sea.cur:seasonNow())+':'+Orders.K.map(k=>Orders.have(k)).join();
     if(!force&&sig===this.sig)return;this.sig=sig;L.textContent='';
     for(const k of Orders.K){if(needWhy(k))continue;const n=Orders.have(k);if(n<=0)continue;
       const li=document.createElement('li'),name=document.createElement('span'),meta=document.createElement('span'),info=document.createElement('span'),whyCell=document.createElement('span'),acts=document.createElement('div'),one=document.createElement('button'),five=document.createElement('button');
@@ -4260,6 +4281,10 @@ const Market={sig:'',
     li.className='row';name.className='name';name.textContent='Túi tinh thể · 10 tinh thể';meta.className='meta';meta.textContent='40 xu';info.className='info';info.textContent='cho vòm cổ ngữ';whyCell.className='why';whyCell.textContent=why;acts.className='acts';
     buy.textContent='Mua · 40 xu';buy.disabled=!!why;buy.title=why;if(!why)buy.classList.add('cta');buy.onclick=()=>this.buy();
     acts.append(buy);li.append(name,meta,info,whyCell,acts);L.append(li);
+    const gift=W.gift,season=MARKET_TREATS[Math.max(0,Sea.cur>=0?Sea.cur:seasonNow())],item=gift.given<GIFTS.length?GIFTS[gift.given]:season,price=gift.given<GIFTS.length?Math.min(60,25+5*gift.given):30,givenToday=gift.day===W.day;
+    const giftWhy=givenToday?'Hôm nay Nao đã tặng quà rồi.':W.coins<price?'Còn thiếu '+(price-Math.floor(W.coins))+' xu.':'';
+    const giftLi=document.createElement('li'),giftName=document.createElement('span'),giftMeta=document.createElement('span'),giftInfo=document.createElement('span'),giftWhyCell=document.createElement('span'),giftActs=document.createElement('div'),giftBuy=document.createElement('button');
+    giftLi.className='row';giftName.className='name';giftName.textContent='Quà cho Tomori';giftMeta.className='meta';giftMeta.textContent=price+' xu';giftInfo.className='info';giftInfo.textContent=item.name;giftWhyCell.className='why';giftWhyCell.textContent=giftWhy;giftActs.className='acts';giftBuy.textContent='Mua tặng';giftBuy.disabled=!!giftWhy;giftBuy.title=giftWhy;giftBuy.onclick=()=>this.gift();giftActs.append(giftBuy);giftLi.append(giftName,giftMeta,giftInfo,giftWhyCell,giftActs);L.append(giftLi);
     const roomEl=$('lMktRoom');if(roomEl)roomEl.textContent='Hôm nay thuyền còn nhận '+room+' món.'}
 };
 function sellFor(need,keep={}){const room=Market.room(),items=[];for(const k of Orders.K){if(needWhy(k))continue;const n=Math.max(0,Math.min(Orders.have(k)-(keep[k]||0),room));if(!n)continue;const price=Market.price(k),cover=Math.ceil(need/price),canCover=n*price>=need;items.push({k,n:canCover?cover:n,pay:(canCover?cover:n)*price,allPay:n*price,cover:canCover})}if(!items.length)return null;const covered=items.filter(x=>x.cover);const best=covered.length?covered.reduce((a,b)=>b.n<a.n?b:a):items.reduce((a,b)=>b.allPay>a.allPay?b:a);return {k:best.k,n:best.n,pay:best.pay}}
@@ -5071,7 +5096,7 @@ const Seas={chore:['sow','fireflies','rake','snowman'],last:'',done:{},ff:false,
 
 /* ---------- main loop ---------- */
 const fmt=h=>{const H_=Math.floor(h)%24,m=Math.floor((h%1)*60);return String(H_).padStart(2,'0')+':'+String(m).padStart(2,'0')};
-const lineEl=$('line'),clockEl=$('clock'),dayLbl=$('dayLbl');
+const lineEl=$('line'),clockEl=$('clock'),dayLbl=$('dayLbl');let giftCaption=null;
 let fpsN=0,fpsT=0,saveTick=0,prevNow=performance.now(),hudT=0,last=performance.now(),smokeT=0,mistT=0,perfN=0,perfMs=0,focus=40,roofLift=0,doorOpen=0,chirpT=2,prevId='',smokeV=new V3();
 const tmpV=new V3(),o3=new THREE.Object3D();
 function frame(now,manual){if(!manual){requestAnimationFrame(frame);if(Bench.on||!Pace.ok(now))return}
@@ -5162,7 +5187,12 @@ function frame(now,manual){if(!manual){requestAnimationFrame(frame);if(Bench.on|
   // HUD
   fpsN++;fpsT+=raw;PerfUI.tick(raw);if(fpsT>=1){fpsShown=fpsN/fpsT;$('fps').hidden=$('perf').hidden;$('fps').textContent=Math.round(fpsShown)+' khung hình/giây';fpsN=0;fpsT=0;saveTick++;if(saveTick%30==0)saveW()}
   hudT-=raw;if(hudT<=0){hudT=.2;Status.tick();Grow.check();clockEl.textContent=fmt(hour);dayLbl.textContent=WEEK[(W.day-1)%7]+' · ngày '+W.day+' · mùa '+SEAW[Math.max(0,Sea.cur)]+' · '+Wx.label()+' · '+moodLabel();if(!scrubbing&&document.activeElement!==scrub)scrub.value=hour.toFixed(2);
-    const a=ACT[AG.cur],_atxt=typeof a.txt==='function'?a.txt():a.txt,_ago=typeof a.go==='function'?a.go():a.go,txt=(Mun.doing()?'Việc Nao nhờ: ':'')+'Tomori '+(AG.walking?(a.spots&&AG.path.length==0?'chuyển sang luống khác':'đang '+_ago)+'.':_atxt);if(txt!=lastAct){lastAct=txt;lineEl.textContent=txt}
+    const a=ACT[AG.cur];let _atxt=typeof a.txt==='function'?a.txt():a.txt;const _ago=typeof a.go==='function'?a.go():a.go,rest=['sunset','read','tea','campRead','campTea'];
+    if(giftCaption&&giftCaption.act!==AG.cur)giftCaption=null;
+    if(!AG.walking&&rest.includes(AG.cur)&&W.gift.use){giftCaption={act:AG.cur,text:W.gift.use};W.gift.use='';saveW()}
+    if(giftCaption&&!AG.walking&&giftCaption.act===AG.cur)_atxt=giftCaption.text;
+    if(giftCaption&&giftCaption.act!==AG.cur)giftCaption=null;
+    const txt=(Mun.doing()?'Việc Nao nhờ: ':'')+'Tomori '+(AG.walking?(a.spots&&AG.path.length==0?'chuyển sang luống khác':'đang '+_ago)+'.':_atxt);if(txt!=lastAct){lastAct=txt;lineEl.textContent=txt}
     Mun.render()}
   // render
   {const su=finalQ.material.uniforms,d=tmpV.copy(U.sunD.value),front=d.dot(camera.getWorldDirection(new V3()));su.asp.value=camera.aspect;if(front>-.25){const q=d.clone().multiplyScalar(100).add(camera.position).project(camera);su.sunUv.value.set(clamp(q.x*.5+.5,-.12,1.08),Math.max(clamp(q.y*.5+.5,-.12,1.08),d.y>.05?.9:0));su.flareC.value.copy(U.sunC.value).multiplyScalar(sstep(-.25,.45,front)*.9*(d.y>-.02?1:0))}else su.flareC.value.set(0,0,0)}
