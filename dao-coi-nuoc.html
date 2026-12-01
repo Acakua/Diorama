@@ -4974,7 +4974,7 @@ function addSnow(m,yard=false){if(!m||m.userData.snow)return;m.userData.snow=1;c
      s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float uSnow,uHouseOn;uniform vec4 uHouse,uHouseE,uTower;varying vec3 vSnW;')
        .replace('#include <lights_physical_fragment>',`if(uSnow>.001){vec3 wn=inverseTransformDirection(normal,viewMatrix);vec2 d=vSnW.xz-uHouse.xy,l=vec2(d.x*uHouse.z-d.y*uHouse.w,d.x*uHouse.w+d.y*uHouse.z);
          float under=clamp(step(abs(l.x),uHouseE.x)*step(abs(l.y),uHouseE.y)+step(length(vSnW.xz-uTower.xy),uTower.z),0.,1.)*step(vSnW.y,uHouseE.z)*uHouseOn;
-         float sn=uSnow*smoothstep(.5,.85,wn.y)*(1.-under);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.9,.93,.97),sn);roughnessFactor=mix(roughnessFactor,.78,sn);}
+         float sn=uSnow*smoothstep(.5,.85,wn.y)*(1.-under)*(.8+.2*smoothstep(.12,.4,dot(diffuseColor.rgb,vec3(.3333))));    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.84,.88,.93),sn);roughnessFactor=mix(roughnessFactor,.78,sn);}
        #include <lights_physical_fragment>`);
      if(yard){const yc=`vec4 _sm=texture2D(map,vMapUv);vec2 _hd=vSnW.xz-uHouse.xy;float _lx=(_hd.x*uHouse.z-_hd.y*uHouse.w)/1.3;float _lz=(_hd.x*uHouse.w+_hd.y*uHouse.z)/1.3;float _yd=max(max(abs(_lx)-(2.6+0.15),_lz-(3.3+0.6)),-(1.9+0.3)-_lz);float _hsh=fract(sin(dot(vSnW.xz,vec2(12.9898,78.233)))*43758.5453);float _w=(1.0-smoothstep(0.0,0.5,_yd+(_hsh-0.5)*0.4))*0.75*uHouseOn;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.4314,0.3294,0.2235)*_sm.rgb,_w);`;
        s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+yc)}};
