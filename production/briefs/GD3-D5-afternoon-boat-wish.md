@@ -66,7 +66,11 @@ The critic's warnings (`GD3-codex-3.md` §C1):
      "Chiều nay thuyền chợ sẽ mong một món." before 13:00, and nothing after 18:00.
    - Include the wish state and the hour bucket in `Market.render`'s `sig`, so the row updates at 13:00 and 18:00.
    - **Tone:** no "nhanh lên", no countdown, no exclamation marks. Missing the wish costs nothing.
-5. **Nothing else changes:** base prices, the market room, crane orders, offers, gifts and the schedule.
+5. **One CTA (an existing fault, fix it here).** In the Buôn bán view, the crystal-bag button "Mua · 40 xu" is styled
+   `.cta` (amber) at the same time as the order's "Gửi hàng" button. You can see it in
+   `production/qa/evidence/GD3-D4/night-gift-toast.jpg`. The crystal bag is a convenience, not the next step, so its
+   button is always plain. The wish row never adds a `.cta` either.
+6. **Nothing else changes:** base prices, the market room, crane orders, offers, gifts and the schedule.
 
 ## Constraints
 - Use your apply_patch tool for every edit. Never use PowerShell string replacement: it mangles Vietnamese.
