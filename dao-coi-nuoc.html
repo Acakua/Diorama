@@ -3075,16 +3075,16 @@ const Grow={
     const d=camera.position.clone().sub(controls.target);const playerAz=Math.atan2(d.x,d.z);
     let diff=playerAz-baseAz;while(diff>Math.PI)diff-=Math.PI*2;while(diff<-Math.PI)diff+=Math.PI*2;
     const maxRot=35*Math.PI/180;diff=Math.max(-maxRot,Math.min(maxRot,diff));const az=baseAz+diff;
-    const hx=Math.sin(az),hz=Math.cos(az);
-    let pitch=40*Math.PI/180,pos=null,inside=false;
-    for(let attempt=0;attempt<4;attempt++){
-      const horiz=dist*Math.cos(pitch),vert=dist*Math.sin(pitch);
-      pos=new V3(target.x+hx*horiz,target.y+vert,target.z+hz*horiz);
-      inside=false;
-      for(const t of TREES)if(Math.hypot(pos.x-t.x,pos.z-t.z)<2.2)inside=true;
-      for(const t of PINES)if(Math.hypot(pos.x-t.x,pos.z-t.z)<2.2)inside=true;
-      const gnd=hAt(pos.x,pos.z);if(pos.y-gnd<3)inside=true;
-      if(!inside)break;pitch+=8*Math.PI/180}
+        // try a few angles and pick the clearest: never inside a crown, no crown across the line of sight or close to the lens (AD4 #8)
+    const crowns=TREES.map(t=>({c:new V3(t.x,hAt(t.x,t.z)+t.h*.7,t.z),r:t.c||1.5})).concat(PINES.map(t=>({c:new V3(t.x,hAt(t.x,t.z)+t.h*.5,t.z),r:1.4})));
+    let pos=null,inside=false,best=1e9;
+    for(const dAz of [0,.35,-.35,.7,-.7])for(let k=0;k<4;k++){
+      const pitch=(40+8*k)*Math.PI/180,a=az+dAz,horiz=dist*Math.cos(pitch),vert=dist*Math.sin(pitch);
+      const q=new V3(target.x+Math.sin(a)*horiz,target.y+vert,target.z+Math.cos(a)*horiz),ab=target.clone().sub(q),inQ=this.isInsideCanopy(q);
+      let bad=inQ?100:0;
+      for(const b of crowns){const u=Math.max(0,Math.min(1,b.c.clone().sub(q).dot(ab)/ab.lengthSq())),seg=b.c.distanceTo(q.clone().addScaledVector(ab,u)),near=q.distanceTo(b.c)-b.r;
+        if(seg<b.r*.85)bad+=10;if(near<5)bad+=5-near}
+      const score=bad+Math.abs(dAz)*.5+k*.3;if(score<best){best=score;pos=q;inside=inQ}}
     camGoal={pos:pos.clone(),target:target.clone(),t:1.4};
     this.lastView={pos:camGoal.pos.clone(),target:camGoal.target.clone(),inside};},
   isInsideCanopy(p){for(const t of TREES)if(Math.hypot(p.x-t.x,p.z-t.z)<2.2)return true;for(const t of PINES)if(Math.hypot(p.x-t.x,p.z-t.z)<2.2)return true;const g=hAt(p.x,p.z);if(p.y-g<3)return true;return false},
