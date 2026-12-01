@@ -2908,7 +2908,7 @@ async function takeFile(file){if(!file)return;if(!/\.vrm$/i.test(file.name)){mod
   try{await loadVRM(await file.arrayBuffer(),true)}catch(e){console.error(e);modelMsg('Không đọc được file này. Hãy xuất lại từ VRoid Studio dưới dạng VRM rồi thử lại.')}}
 
 /* ---------- life: days differ, the world remembers ---------- */
-const W={day:1,wood:6,stock:0,fish:0,eggs:0,potions:0,pump:null,plan:null,rain:null,journal:[],coins:10,tasks:[],orders:[],offers:[],orderN:0,upg:{},grow:{v:1,t:{},lv:1,pal:0,acc:{w:0,p:0},bought:0,legacy:0,seen:[]},def:{tw:[1,0,0],ward:1,charm:'bolt',charms:['bolt'],cry:0,core:0,nights:0,lvl:0,calm:0,ate:0,ateK:''},dish:{soup:0,pie:0,omelet:0,tea:0},dishEver:{},cookQ:[],meal:null,sent:0,mkt:{day:1,n:0},goals:[],gift:{day:-1,given:0,use:''}};
+const W={day:1,wood:6,stock:0,fish:0,eggs:0,potions:0,pump:null,plan:null,rain:null,journal:[],coins:10,tasks:[],orders:[],offers:[],orderN:0,upg:{},grow:{v:1,t:{},lv:1,pal:0,acc:{w:0,p:0},bought:0,legacy:0,seen:[]},def:{tw:[1,0,0],ward:1,charm:'bolt',charms:['bolt'],cry:0,core:0,nights:0,lvl:0,calm:0,ate:0,ateK:''},dish:{soup:0,pie:0,omelet:0,tea:0},dishEver:{},cookQ:[],meal:null,sent:0,mkt:{day:1,n:0},goals:[],gift:{day:-1,given:0,use:''},wish:null};
 const W_FRESH=JSON.parse(JSON.stringify(W));
 function has(k){return k=='rack'?Grow.tier('wood')>=2:k=='coop'?Grow.tier('coop')>=2:k=='patch'?Grow.tier('garden')>=2:k=='rod'?Grow.tier('dock')>=2:k=='kettle'?Grow.tier('house')>=3:false}
 function woodMax(){return 18+Grow.fx('wood.cap')}
@@ -3437,6 +3437,7 @@ function loadW(){if(BOOT_RESET){try{localStorage.removeItem('dao-world')}catch(e
   const num=(v,d,lo,hi)=>v===null||v===''||!Number.isFinite(+v)?d:Math.min(hi,Math.max(lo,+v)),int=(v,d,lo,hi)=>Math.round(num(v,d,lo,hi));
   W.day=int(q.day,1,1,1e6);W.wood=num(q.wood,5,0,1e3);W.stock=num(q.stock,1,0,1e3);W.fish=num(q.fish,0,0,1e4);W.eggs=num(q.eggs,0,0,1e4);W.potions=num(q.potions,0,0,1e4);hour=num(q.hour,8,0,24);
   {const g=q.gift&&typeof q.gift=='object'?q.gift:{};W.gift=Number.isInteger(g.day)&&g.day>=-1&&g.day<=1e6&&Number.isInteger(g.given)&&g.given>=0&&g.given<=1e6?{day:g.day,given:g.given,use:typeof g.use=='string'&&g.use.length<=200?g.use:''}:{day:-1,given:0,use:''}}
+  {const w=q.wish&&typeof q.wish=='object'?q.wish:null;W.wish=w&&Number.isInteger(w.day)&&w.day>=1&&w.day<=1e6&&Orders.K.includes(w.k)&&Number.isInteger(w.n)&&w.n>=1&&w.n<=3&&Number.isInteger(w.left)&&w.left>=0&&w.left<=w.n?{day:w.day,k:w.k,n:w.n,left:w.left}:null}
   W.journal=Array.isArray(q.journal)?q.journal.filter(e=>e&&typeof e.t=='string').slice(0,60).map(e=>({d:int(e.d,1,1,1e6),h:String(e.h??''),t:e.t.replace(new RegExp('(?<![\\p{L}\\p{N}_])'+'Lin'+'h(?![\\p{L}\\p{N}_])','gu'),'Tomori').replace(/(?<![\p{L}\p{N}_])Mun(?![\p{L}\p{N}_])/gu,'Nao')})):[];
   W.seaWant=[0,1,2,3].includes(q.seaWant)?q.seaWant:-1;W.wxWant=typeof q.wxWant=='string'&&Object.hasOwn(WXN,q.wxWant)?q.wxWant:null;
   W.snowman=int(q.snowman,0,0,1e6);W.sown=int(q.sown,0,0,1e6);W.pileDay=int(q.pileDay,0,0,1e6);
@@ -3483,8 +3484,8 @@ function loadW(){if(BOOT_RESET){try{localStorage.removeItem('dao-world')}catch(e
   W.movedIn=q.movedIn?1:0;if(Grow.tier('house')>=1)W.movedIn=1;
   const vv=q.visit;if(vv&&typeof vv==='object'&&GROW.zones[vv.z]&&Number.isInteger(vv.t)&&Number.isInteger(vv.d)){W.visit={z:vv.z,t:vv.t,d:vv.d}}else W.visit=null;
   // preserve unknown save fields
-  W._extra={};const KNOWN=new Set(['day','hour','at','wood','stock','fish','pump','journal','eggs','potions','seaWant','wxWant','snowman','sown','pileDay','def','dish','dishEver','cookQ','meal','coins','tasks','orders','orderN','upg','guide','sent','mkt','goals','gift','grow','movedIn','visit','_extra']);
-  for(const k in q)if(!KNOWN.has(k))W._extra[k]=q[k];
+  W._extra={};const KNOWN=new Set(['day','hour','at','wood','stock','fish','pump','journal','eggs','potions','seaWant','wxWant','snowman','sown','pileDay','def','dish','dishEver','cookQ','meal','coins','tasks','orders','orderN','upg','guide','sent','mkt','goals','gift','grow','movedIn','visit','_extra','wish']);
+  for(const k in q)if(!KNOWN.has(k))W._extra[k]=q[k];if(W.wish)W._extra.wish=W.wish;else delete W._extra.wish;
   }catch(e){}}
 function saveString(){try{return localStorage.getItem('dao-world')||''}catch(e){return ''}}
 function saveAt(){try{const q=JSON.parse(saveString()||'null');return q&&typeof q.at=='number'&&Number.isFinite(q.at)?q.at:NaN}catch(e){return NaN}}
@@ -4257,35 +4258,37 @@ const Market={sig:'',
   /** At most fifteen goods a day; the room resets lazily when the island day changes. */
   room(){if(W.mkt.day!==W.day){W.mkt.day=W.day;W.mkt.n=0}return 15+Grow.fx('market.room')-W.mkt.n},
   /** Base price plus the project and pal bonuses, including the shared dish bonus. */
-  price(k){const v=this.P[k]+Grow.fx('price.'+k);return Object.hasOwn(RECIPE,k)?v+Grow.fx('price.dish'):v},
+  price(k){const v=this.P[k]+Grow.fx('price.'+k),base=Object.hasOwn(RECIPE,k)?v+Grow.fx('price.dish'):v,w=W.wish;return w&&w.day===W.day&&w.k===k&&w.left>0&&hour>=13&&hour<18?Math.round(base*1.5):base},
+  tick(){if(document.hidden||hour<13||W.wish&&W.wish.day===W.day)return;const pool=Orders.K.filter(k=>Orders.cooked(k)&&!needWhy(k));if(!pool.includes('wood'))pool.push('wood');if(!pool.length)return;const ordered=pool.filter(k=>W.orders.some(o=>Object.hasOwn(o.need,k))),choices=ordered.length&&Math.random()<.6?ordered:pool,k=choices[Math.floor(Math.random()*choices.length)];const n=['wood','eggs','fish','stock'].includes(k)?3:k==='potions'?2:1;W.wish={day:W.day,k,n,left:n};W._extra=W._extra||{};W._extra.wish=W.wish;note('Chiều nay thuyền chợ mua '+n+' '+Orders.UNIT[k]+' giá cao, tới 18:00.',6);saveW();this.render(true)},
   /** Goods go through the same getter and setter the paper-crane orders use, so dishes land in W.dish. */
-  sell(k,n){const room=this.room();if(!(n>0)||Orders.have(k)<n||room<n)return;Orders.spend(k,n);const pay=n*this.price(k);W.coins+=pay;W.mkt.n+=n;
+  sell(k,n){const room=this.room();if(!(n>0)||Orders.have(k)<n||room<n)return;const w=W.wish,boost=w&&w.day===W.day&&w.k===k&&hour>=13&&hour<18?Math.min(n,w.left):0,base=this.P[k]+Grow.fx('price.'+k)+(Object.hasOwn(RECIPE,k)?Grow.fx('price.dish'):0),pay=boost*Math.round(base*1.5)+(n-boost)*base;Orders.spend(k,n);if(boost){w.left-=boost;W._extra.wish=w}W.coins+=pay;W.mkt.n+=n;
     logJ('Nao bán '+n+' '+Orders.UNIT[k]+' cho thuyền chợ, được '+pay+' xu.');updStore();saveW();this.render(true)},
   buy(){if(W.coins<40)return;W.coins-=40;W.def.cry+=10;
     logJ('Nao mua một túi mười tinh thể từ thuyền chợ, trả 40 xu.');updStore();saveW();this.render(true)},
   gift(){const g=W.gift;if(g.day===W.day)return;const item=g.given<GIFTS.length?GIFTS[g.given]:MARKET_TREATS[Math.max(0,Sea.cur>=0?Sea.cur:seasonNow())],price=g.given<GIFTS.length?Math.min(60,25+5*g.given):30;if(W.coins<price)return;
     W.coins-=price;g.day=W.day;const seasonal=g.given>=GIFTS.length,line=seasonal?item.lines[(g.given-GIFTS.length)%2]:item.line;g.given++;g.use=seasonal?'đang thưởng thức '+item.name+' Nao mang tới.':item.use;logJ(line);const asleep=['sleep','night','campSleep','nap'].includes(AG.cur),resting=AG.cur==='nap';note(asleep?(resting?'Nao để '+item.name+' cạnh chỗ Tomori ngủ trưa. Lát nữa cô sẽ thấy.':'Nao để '+item.name+' cạnh chỗ Tomori ngủ. Sáng mai cô sẽ thấy.'):'Nao mua '+item.name+' tặng Tomori.',5,false);moodAdd(.12);updStore();saveW();this.render(true)},
   build(){this.sig='';this.render(true)},
-  render(force){const el=$('ledger');if(!el||el.hidden)return;const L=$('lMkt');if(!L)return;const room=this.room(),
-      sig=W.day+':'+room+':'+Math.floor(W.coins)+':'+W.gift.day+':'+W.gift.given+':'+W.gift.use+':'+Math.max(0,Sea.cur>=0?Sea.cur:seasonNow())+':'+Orders.K.map(k=>Orders.have(k)).join();
+  render(force){const el=$('ledger');if(!el||el.hidden)return;const L=$('lMkt');if(!L)return;const room=this.room(),wish=W.wish&&W.wish.day===W.day?W.wish:null,bucket=hour<13?0:hour<18?1:2,
+      sig=W.day+':'+room+':'+Math.floor(W.coins)+':'+W.gift.day+':'+W.gift.given+':'+W.gift.use+':'+Math.max(0,Sea.cur>=0?Sea.cur:seasonNow())+':'+bucket+':'+(wish?wish.k+','+wish.left:'' )+':'+Orders.K.map(k=>Orders.have(k)).join();
     if(!force&&sig===this.sig)return;this.sig=sig;L.textContent='';
-    for(const k of Orders.K){if(needWhy(k))continue;const n=Orders.have(k);if(n<=0)continue;
+    const roomEl=$('lMktRoom');if(roomEl)roomEl.textContent=hour<13?'Chiều nay thuyền chợ sẽ mong một món.':'Hôm nay thuyền còn nhận '+room+' món.';
+    for(const k of Orders.K){if(needWhy(k))continue;const n=Orders.have(k),wanted=wish&&wish.k===k&&bucket===1&&wish.left>0;if(n<=0&&!wanted)continue;
       const li=document.createElement('li'),name=document.createElement('span'),meta=document.createElement('span'),info=document.createElement('span'),whyCell=document.createElement('span'),acts=document.createElement('div'),one=document.createElement('button'),five=document.createElement('button');
-      li.className='row';name.className='name';name.textContent=Orders.UNIT[k];meta.className='meta';meta.textContent=this.price(k)+' xu / món';info.className='info';info.textContent='có '+n;whyCell.className='why';acts.className='acts';
-      const whyOne=room<1?'Thuyền chợ hôm nay đã nhận đủ '+(15+Grow.fx('market.room'))+' món.':'';
+      li.className='row';name.className='name';name.textContent=Orders.UNIT[k]+(wanted?' · thuyền chợ đang mong · còn '+wish.left:'');meta.className='meta';meta.textContent=this.price(k)+' xu / món';info.className='info';info.textContent='có '+n;whyCell.className='why';acts.className='acts';
+      const whyOne=n<1?'Chưa có món nào để bán.':room<1?'Thuyền chợ hôm nay đã nhận đủ '+(15+Grow.fx('market.room'))+' món.':'';
       const whyFive=n<5?'Chưa có đủ 5 món để bán.':room<5?'Thuyền chợ chỉ nhận thêm '+room+' món hôm nay.':'';
       one.textContent='Bán 1';one.disabled=!!whyOne;one.title=whyOne;one.onclick=()=>this.sell(k,1);
       five.textContent='Bán 5';five.disabled=!!whyFive;five.title=whyFive;five.onclick=()=>this.sell(k,5);
       whyCell.textContent=[whyOne,whyFive].filter(Boolean).join(' ');acts.append(one,five);li.append(name,meta,info,whyCell,acts);L.append(li)}
     const li=document.createElement('li'),name=document.createElement('span'),meta=document.createElement('span'),info=document.createElement('span'),whyCell=document.createElement('span'),acts=document.createElement('div'),buy=document.createElement('button'),why=W.coins<40?'Còn thiếu '+(40-Math.floor(W.coins))+' xu.':'';
     li.className='row';name.className='name';name.textContent='Túi tinh thể · 10 tinh thể';meta.className='meta';meta.textContent='40 xu';info.className='info';info.textContent='cho vòm cổ ngữ';whyCell.className='why';whyCell.textContent=why;acts.className='acts';
-    buy.textContent='Mua · 40 xu';buy.disabled=!!why;buy.title=why;if(!why)buy.classList.add('cta');buy.onclick=()=>this.buy();
+    buy.textContent='Mua · 40 xu';buy.disabled=!!why;buy.title=why;buy.onclick=()=>this.buy();
     acts.append(buy);li.append(name,meta,info,whyCell,acts);L.append(li);
     const gift=W.gift,season=MARKET_TREATS[Math.max(0,Sea.cur>=0?Sea.cur:seasonNow())],item=gift.given<GIFTS.length?GIFTS[gift.given]:season,price=gift.given<GIFTS.length?Math.min(60,25+5*gift.given):30,givenToday=gift.day===W.day;
     const giftWhy=givenToday?'Hôm nay Nao đã tặng quà rồi.':W.coins<price?'Còn thiếu '+(price-Math.floor(W.coins))+' xu.':'';
     const giftLi=document.createElement('li'),giftName=document.createElement('span'),giftMeta=document.createElement('span'),giftInfo=document.createElement('span'),giftWhyCell=document.createElement('span'),giftActs=document.createElement('div'),giftBuy=document.createElement('button');
     giftLi.className='row';giftName.className='name';giftName.textContent='Quà cho Tomori';giftMeta.className='meta';giftMeta.textContent=price+' xu';giftInfo.className='info';giftInfo.textContent=item.name;giftWhyCell.className='why';giftWhyCell.textContent=giftWhy;giftActs.className='acts';giftBuy.textContent='Mua tặng';giftBuy.disabled=!!giftWhy;giftBuy.title=giftWhy;giftBuy.onclick=()=>this.gift();giftActs.append(giftBuy);giftLi.append(giftName,giftMeta,giftInfo,giftWhyCell,giftActs);L.append(giftLi);
-    const roomEl=$('lMktRoom');if(roomEl)roomEl.textContent='Hôm nay thuyền còn nhận '+room+' món.'}
+    }
 };
 function sellFor(need,keep={}){const room=Market.room(),items=[];for(const k of Orders.K){if(needWhy(k))continue;const n=Math.max(0,Math.min(Orders.have(k)-(keep[k]||0),room));if(!n)continue;const price=Market.price(k),cover=Math.ceil(need/price),canCover=n*price>=need;items.push({k,n:canCover?cover:n,pay:(canCover?cover:n)*price,allPay:n*price,cover:canCover})}if(!items.length)return null;const covered=items.filter(x=>x.cover);const best=covered.length?covered.reduce((a,b)=>b.n<a.n?b:a):items.reduce((a,b)=>b.allPay>a.allPay?b:a);return {k:best.k,n:best.n,pay:best.pay}}
 
@@ -5110,6 +5113,7 @@ function frame(now,manual){if(!manual){requestAnimationFrame(frame);if(Bench.on|
   const sdt=dt*(speed>0?Math.min(speed,3):0);
   simT+=sdt;U.time.value+=dt;
   if(speed>0&&!scrubbing){const h0=hour;hour=(hour+dt*speed*24/DAY_S)%24;if(hour<h0)newDay()}
+  Market.tick();Market.render(false);
   Wx.step(dt);Sea.step(dt);
   applyTime(hour,dt);
   if(flashK>0){const f=flashK*(.65+.35*Math.sin(U.time.value*70));bounce.intensity+=f*2.4;fill.intensity+=f*1.6;U.zen.value.lerp(col('#dfe8ff'),f*.35);U.hor.value.lerp(col('#dfe8ff'),f*.5)}
