@@ -25,9 +25,10 @@ Talk to the user in Vietnamese.
 
 ### Roles (user decision, 2026-11-26, copied from D:\Game3\godot-open-rts)
 
-- **Claude Code is the orchestrator only**: it writes briefs, runs workers, reviews
-  (parse check, diff, screenshots) and commits. It does not write page code, shaders,
-  CSS or assets itself. Read `HANDOFF.md`, then `tools/orchestra/RUNBOOK.md`.
+- **Claude Code orchestrates and, since 2026-12-01, may also edit the page code itself**
+  (user decision: "bạn được quyền tham gia vào sửa mã nguồn để tăng tốc dự án"). It
+  still reviews every change (parse check, boot check, screenshots) and commits. Read
+  `HANDOFF.md`, then `tools/orchestra/RUNBOOK.md`.
 - **Workers** (opencode models, `tools/orchestra/roles.conf`) follow `AGENTS.md`.
 - **Art director: Gemini 4 Hydrogen via the Antigravity CLI `agy`**, following
   `tools/orchestra/ART-DIRECTOR.md`. It owns `design/art-bible.md`, reviews
