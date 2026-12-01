@@ -140,11 +140,11 @@ Bộ kỹ năng và bài học dùng chung cho mọi dự án game nằm ở `~/
 
 ## 7. Chụp ảnh
 
-- Server: `preview_start` cấu hình `dao` (cổng 8765), mở `/dao-coi-nuoc.html`, chờ Linh tải.
+- Server: `preview_start` cấu hình `dao` (cổng 8765), mở `/dao-coi-nuoc.html`, chờ Tomori tải.
 - Điều khiển cảnh qua `window.__dao`: `setHour(h)`, `setView([x,y,z],[tx,ty,tz])`,
   `toggleRoof(true)`, `W.seaWant` (mùa 0–3, `-1` = tự), `W.wxWant` (thời tiết), `settle(n)`.
 - Bộ chụp chuẩn mỗi vòng (cùng góc để so trước/sau): sáng 7h, trưa 12h, hoàng hôn 18h, đêm 22h,
-  mùa đông, mưa/giông, nhấc mái, cận Linh. Ghi `shots.md` liệt kê giờ/mùa/thời tiết/góc từng ảnh.
+  mùa đông, mưa/giông, nhấc mái, cận Tomori. Ghi `shots.md` liệt kê giờ/mùa/thời tiết/góc từng ảnh.
 - Ảnh toàn một màu nghĩa là camera hay cảnh sai, không phải "hiệu ứng".
 
 ## 9. Bẫy đã biết

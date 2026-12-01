@@ -153,7 +153,7 @@ async function start(name, flags) {
   await navigate(c, PAGE + '?pt=' + Date.now());
   const ok = await waitGame(c);
   const gl = await c.evaluate(`(() => { try { const g = document.createElement('canvas').getContext('webgl2'); const e = g.getExtension('WEBGL_debug_renderer_info'); return g.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : g.RENDERER); } catch (e) { return 'no webgl2: ' + e.message } })()`);
-  console.log(`started run "${name}" (${flags.includes('--fresh') ? 'fresh island' : 'existing save'}); renderer: ${gl}; Linh loaded: ${ok}`);
+  console.log(`started run "${name}" (${flags.includes('--fresh') ? 'fresh island' : 'existing save'}); renderer: ${gl}; Tomori loaded: ${ok}`);
   await look(c, 'start');
   c.close();
 }

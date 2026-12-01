@@ -7,7 +7,7 @@ you have. Nobody answers questions while you run: decide, act, and write the dec
 
 ## The project
 
-A non-commercial, single-page three.js (r170) diorama: the witch Linh lives on a small floating
+A non-commercial, single-page three.js (r170) diorama: the witch Tomori lives on a small floating
 island with a watermill cottage, a stream, a garden, hens, a day cycle, four seasons and weather.
 It is a cozy "living wallpaper" that the owner leaves running. Overview: `design/game-brief.md`.
 `dao-coi-nuoc.html` is the whole app (about 400 KB, very long lines; textures are drawn on
@@ -29,7 +29,7 @@ canvases at load time, most materials and colours are constants in that file).
 
 ## What you must not do
 
-- Do not touch game logic: Linh's schedule and movement, chores, events, Mun's ledger and tasks,
+- Do not touch game logic: Tomori's schedule and movement, chores, events, Nao's ledger and tasks,
   the clock, saving, loading, the adaptive-quality/performance system (`Perf`, `Pace`, `Auto`,
   `Bench`), or the `window.__dao` debug API. Need a change there? Write it under REQUESTS.
 - Never edit `dao-model-1.js`, `dao-model-2.js`, `dao-model-3.js` (licensed VRoid model) or

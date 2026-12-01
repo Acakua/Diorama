@@ -36,17 +36,17 @@ Trước khi báo DONE, tự kiểm năm điều:
    - Câu kết thúc bằng thông tin, không phải bằng một câu đùa.
    - Chỉ dùng con số có thật trong trạng thái game.
    - Một sự việc chỉ một cách nói, ở mọi chỗ nó xuất hiện.
-   - Câu báo trống và câu từ chối viết bằng giọng Mun hoặc Linh.
+   - Câu báo trống và câu từ chối viết bằng giọng Nao hoặc Tomori.
 
 Skill `design-taste-frontend` (trong `.agents/skills/`) là bộ dựng **website**, không phải game.
 - Bạn chỉ được đọc `references/` của nó để hiểu lý do.
 - **Không** chạy script của nó, không chép `assets/` của nó vào trang.
 - **Không** áp luật chỉ dành cho website: một section mỗi màn hình, ảnh thật, nav/footer, "cấm tím". Màu tím là phép
-  của Linh và phải giữ.
+  của Tomori và phải giữ.
 
 ## Dự án
 
-- **Đảo Cối Nước**: diorama three.js một trang, phù thủy Linh sống trên đảo nổi, có ngày đêm,
+- **Đảo Cối Nước**: diorama three.js một trang, phù thủy Tomori sống trên đảo nổi, có ngày đêm,
   mùa, thời tiết, việc nhà và sự kiện nhỏ. Phi thương mại. Tổng quan: `design/game-brief.md`.
 - `dao-coi-nuoc.html` là **toàn bộ ứng dụng** (HTML, CSS, một module ES inline, khoảng 400 KB,
   dòng rất dài). three.js **r170** qua importmap. Kiểm API khi không chắc: https://threejs.org/docs/

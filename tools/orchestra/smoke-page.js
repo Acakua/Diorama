@@ -15,7 +15,7 @@
   const nums = () => { const bad = []; for (const k of Object.keys(d.W)) { const v = d.W[k]; if (typeof v === 'number' && !Number.isFinite(v)) bad.push(k) } return bad };
   if (!d) return JSON.stringify({ pass: false, fail: ['no __dao'] });
 
-  // 1. Tasks Mun can ask for, simulated off-screen for 3 island hours each.
+  // 1. Tasks Nao can ask for, simulated off-screen for 3 island hours each.
   for (const a of ['chop', 'brew', 'fish', 'eggs', 'harvest']) {
     const r = await step('task.' + a, () => d.taskTest(a, 3));
     if (r && !(r.after > r.before) && !r.done) notes['task.' + a + '.why'] = 'no gain (needs a building or full store?)';
@@ -41,7 +41,7 @@
     } finally { for (const z of Z) { d.W.grow.t[z] = t0[z]; d.growArt.apply(z) } }
     return out;
   });
-  // 2. Linh's day: the schedule audit at the bare island and at every tier built.
+  // 2. Tomori's day: the schedule audit at the bare island and at every tier built.
   await step('audit.t0', () => { const r = d.auditAt(0); return typeof r === 'object' ? JSON.parse(JSON.stringify(r)) : r });
   await step('audit.tmax', () => { const r = d.auditAt(9); return typeof r === 'object' ? JSON.parse(JSON.stringify(r)) : r });
   // 3. Layout: nothing out of reach, in water or through a wall.

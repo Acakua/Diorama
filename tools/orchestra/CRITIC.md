@@ -8,7 +8,7 @@ file instead.
 ## What you judge against
 - The Game Director's directive, summarised in `production/plans/GD1-experience-audit.md`:
   - the pillars: Belonging, Growth, Companionship, Serenity, Discovery;
-  - the four priorities in order: core loop, Linh, meaningful progression, visual cohesion;
+  - the four priorities in order: core loop, Tomori, meaningful progression, visual cohesion;
   - "a better game, not a bigger game": scope creep is a defect too.
 - What the player actually experiences: the playtest reports in `production/qa/playtests/`, the screenshots in
   `production/qa/evidence/` and `.orchestra/playtest/`, and the code in `dao-coi-nuoc.html`.
@@ -24,7 +24,7 @@ file instead.
   - the reasons behind those rules are in `~/.agents/skills/design-taste-frontend/references/` (`system.md`, `motion.md`,
     `copy-tells.md`);
   - that skill is a website kit: judge by its reasons, never by its website-only rules. "Never violet" does not apply,
-    because Linh's magic is violet.
+    because Tomori's magic is violet.
 - **For design, feel and world questions**, use the game-craft lessons `design/game-craft.md` and the skills it names
   in §0 (installed for you in `~/.agents/skills`, from `~/.game-kit`):
   - pick the lens by the question and name it in the finding, for example "intuition audit item 5 (Pre-feedback)",

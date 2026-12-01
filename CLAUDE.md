@@ -5,7 +5,7 @@ Each agent owns a specific domain, enforcing separation of concerns and quality.
 
 ## This Project: Đảo Cối Nước
 
-A non-commercial, single-page three.js diorama: the witch Linh lives on a
+A non-commercial, single-page three.js diorama: the witch Tomori lives on a
 floating island, with a day cycle, seasons, weather, chores and small events.
 Talk to the user in Vietnamese.
 

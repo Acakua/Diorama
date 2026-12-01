@@ -10,7 +10,7 @@ kế: người chơi thật không đọc chúng.
 Game muốn người chơi cảm thấy năm điều (trụ cột):
 - **Thuộc về:** hòn đảo là chỗ của mình; mình muốn quay lại.
 - **Lớn lên:** đảo đổi khác thấy rõ nhờ việc mình làm; mỗi bước xây có ý nghĩa.
-- **Bầu bạn:** Linh là một người sống, có tính cách, để ý đến điều mình làm cho cô.
+- **Bầu bạn:** Tomori là một người sống, có tính cách, để ý đến điều mình làm cho cô.
 - **Thư thái:** nhịp chậm, ấm, không bị dồn ép hay phạt.
 - **Khám phá:** có điều nhỏ bất ngờ để phát hiện.
 
@@ -39,7 +39,7 @@ Luật chơi thử:
    người điều phối), không đọc code, không sửa file save.
 3. Mỗi lần game cho bạn một quyết định (nhờ việc gì, gửi đơn nào, xây gì), ghi lại bạn chọn gì **và vì sao**.
 4. Đừng tua quá nhiều một lúc: tối đa 120 phút trên đảo mỗi lần `skip`, rồi `look`. Có những khoảnh khắc (công trình
-   hiện lên, hạc giấy bay, Linh làm gì đó) chỉ thấy được khi xem ở 1×: khi vừa bấm một nút quan trọng, `wait 5` rồi
+   hiện lên, hạc giấy bay, Tomori làm gì đó) chỉ thấy được khi xem ở 1×: khi vừa bấm một nút quan trọng, `wait 5` rồi
    `look`.
 5. Không mở lại trang giữa chừng. Nếu trang treo hoặc trắng, ghi lại, `stop`, rồi `start` lại một lần.
 6. Không khai đã thấy điều bạn không thấy trong ảnh. Không chắc thì ghi "không rõ".
@@ -64,7 +64,7 @@ Nếu chỉ được nói một câu với nhà thiết kế, bạn nói gì?
 ## Cảm giác theo trụ cột (1–5, kèm một câu lý do có dẫn chứng)
 - Thuộc về (Belonging): …
 - Lớn lên (Growth): …
-- Bầu bạn với Linh (Companionship): …
+- Bầu bạn với Tomori (Companionship): …
 - Thư thái (Serenity): …
 - Khám phá (Discovery): …
 

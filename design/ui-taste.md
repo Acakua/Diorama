@@ -1,6 +1,6 @@
 # UI taste: what Đảo Cối Nước takes from taste-skill and awesome-design-md
 
-This is a lens for reviewing and briefing the **HTML layer**: the HUD, the ledger (Sổ của Mun), toasts, buttons, the
+This is a lens for reviewing and briefing the **HTML layer**: the HUD, the ledger (Sổ của Nao), toasts, buttons, the
 status line and the journal. It is not the 3D art.
 
 **Order of authority:**
@@ -64,7 +64,7 @@ When a round adds UI, the review asks: is this a new style, or the existing one?
   with no purpose is cut.
 
 ### 5. Words that do not read as machine-made (`copy-tells.md`, adapted to Vietnamese)
-These apply to Linh's journal, notes, task reasons and `opens` lines.
+These apply to Tomori's journal, notes, task reasons and `opens` lines.
 - **End on information, not a quip.** taste-skill calls the joke at the end of most lines "the dry closer". In our
   journal it looks like "…cô vỗ tay." on line after line. A few are charming, a habit is a tell.
 - **No invented specifics as decoration.** A number or a name appears only when the game state backs it ("+2 chai
@@ -73,7 +73,7 @@ These apply to Linh's journal, notes, task reasons and `opens` lines.
 - **Uneven on purpose.** Not every line has the same length or the same arc.
 - **No process talk.** The UI never says "Dưới đây là…" or "Chúng tôi đã thêm…".
 - **The same fact, worded the same way** wherever it repeats: a reason, a price, a place name.
-- **Write the microcopy.** Empty states, refusals ("Sổ hôm nay kín rồi.") and errors are written in Mun's and Linh's
+- **Write the microcopy.** Empty states, refusals ("Sổ hôm nay kín rồi.") and errors are written in Nao's and Tomori's
   voice, never left generic.
 
 ### 6. Performance (`perf.md`)
@@ -82,7 +82,7 @@ Covered by the art bible §9 and the project budget. UI motion must not add layo
 ## What does not apply, and why
 - **Website structure:** one section per screen, hero, nav, footer, photographs, real logos, the deal, the gate. This
   is a game, not a company page.
-- **"Never violet or lavender."** Linh's magic is violet (`C.violet`, the brew glow). Identity wins. This is the
+- **"Never violet or lavender."** Tomori's magic is violet (`C.violet`, the brew glow). Identity wins. This is the
   clearest case where a website rule is wrong for us.
 - **Shader and scene rules** for web pages. The 3D scene is the art bible's domain.
 
