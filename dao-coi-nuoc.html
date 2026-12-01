@@ -533,13 +533,13 @@ const hAt=(x,z)=>samp(GH,x,z);
 const CAMP={fx:3.2,fz:-.35,sx:2.1,sz:-.1,tx:4.4,tz:-.35,cx:5.0,cz:.6,seatP:[2.1,-.1]};
 
 /* ---------- ground colour ---------- */
-const C={moss:col('#3b5a2a'),g1:col('#566f2c'),g2:col('#6f7a30'),g3:col('#8d8439'),g4:col('#3a5a2c'),dirt:col('#6e5439'),dirt2:col('#85694a'),rock:col('#77706a'),soil:col('#47301f'),bed:col('#33362d'),sand:col('#a7966b'),litter:col('#c0632a'),litter2:col('#d59a35')};
+const C={moss:col('#3b5a2a'),g1:col('#566f2c'),g2:col('#6f7a30'),g3:col('#8d8439'),g4:col('#3a5a2c'),dirt:col('#6e5439'),dirt2:col('#85694a'),rock:col('#77706a'),soil:col('#47301f'),bed:col('#33362d'),sand:col('#a7966b'),litter:col('#c0632a'),litter2:col('#d59a35'),humus:col('#414b32'),humus2:col('#514b35')};
 const tmpC=new THREE.Color();
 function groundCol(x,z,out){const n1=fbm2(x*.3+9,z*.3+2,4),n2=vn2(x*3.1,z*3.1),n3=vn2(x*9,z*9),r=Math.hypot(x,z);
   out.copy(C.g4).lerp(C.g1,sstep(.28,.48,n1)).lerp(C.g2,sstep(.45,.6,n1)).lerp(C.g3,sstep(.58,.76,n1));out.multiplyScalar(.86+.28*n2);
   const e=.12,sl=Math.hypot(hAt(x+e,z)-hAt(x-e,z),hAt(x,z+e)-hAt(x,z-e))/(2*e);
   out.lerp(tmpC.copy(C.rock).multiplyScalar(.75+.5*n2),sstep(.85,1.35,sl+n2*.2));
-  for(const t of TREES){const d=Math.hypot(x-t.x,z-t.z);if(d<t.c*1.5&&n3>.5+d/(t.c*1.5)*.22)out.lerp(n2>.5?C.litter:C.litter2,.75)}
+  for(const t of TREES){const d=Math.hypot(x-t.x,z-t.z);if(d<t.c*1.5&&n3>.5+d/(t.c*1.5)*.22)out.lerp(n2>.5?C.humus:C.humus2,.75)}
   
   const wd=Math.hypot(x-CHOP[0],z-CHOP[1]-.2);out.lerp(C.dirt,sstep(1.25,.5,wd+(n2-.5)*.5)*.85);
   const cd=Math.hypot(x-HENS[0],z-HENS[1]);out.lerp(C.dirt2,sstep(1.25,.55,cd+(n2-.5)*.5)*.8);
@@ -4375,7 +4375,7 @@ function buildLife(){const std=(c,r=.8,o={})=>new THREE.MeshStandardMaterial({co
   Life.logSpots=[];{const x0=WOODPILE[0]+1.25,z=WOODPILE[1],y0=hAt(x0,z);for(let r=0;r<4;r++)for(let i=0;i<5;i++)if(Life.logSpots.length<18)Life.logSpots.push([x0+i*.19+r*.09,y0+.09+r*.165,z+rand(-.02,.02)]);const z2=z-.75,y2=hAt(x0,z2);for(let r=0;r<3;r++)for(let i=0;i<5-r;i++)Life.logSpots.push([x0+i*.19+r*.09,y2+.09+r*.165,z2+rand(-.02,.02)])}
   updGarden();updStore();
   // Nao, the black cat
-  const fur=std('#17141f',.62),eye=std('#ffd76a',.25,{emissive:'#ffb830',emissiveIntensity:1.6}),pink=std('#c98a8f',.5);const g=new THREE.Group();scene.add(g);const add=(p,geo,m,x,y,z,sx=1,sy=sx,sz=sx)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;p.add(o);return o};
+  const fur=std('#231f2e',.62),eye=std('#ffd76a',.25,{emissive:'#ffb830',emissiveIntensity:1.6}),pink=std('#c98a8f',.5);const g=new THREE.Group();scene.add(g);const add=(p,geo,m,x,y,z,sx=1,sy=sx,sz=sx)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;p.add(o);return o};
   const body=new THREE.Group();g.add(body);body.position.y=.17;add(body,SPH,fur,0,0,0,.075,.08,.17);add(body,SPH,fur,0,.012,-.09,.08,.082,.1);
   const head=new THREE.Group();body.add(head);head.position.set(0,.085,.16);add(head,SPH,fur,0,0,0,.072,.066,.07);add(head,SPH,fur,0,-.016,.05,.032,.022,.03);for(const sd of[-1,1]){const e=add(head,new THREE.ConeGeometry(.03,.058,4),fur,sd*.042,.066,-.004);e.rotation.z=-sd*.2;add(head,SPH,eye,sd*.032,.012,.06,.0135,.016,.008);}add(head,SPH,pink,0,-.012,.078,.007,.005,.005);
   const legs=[[-.045,.1],[.045,.1],[-.05,-.11],[.05,-.11]].map(([x,z])=>{const q=new THREE.Group();q.position.set(x,-.05,z);body.add(q);add(q,new THREE.CapsuleGeometry(.017,.08,3,6),fur,0,-.055,0);return q});
