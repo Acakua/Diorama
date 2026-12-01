@@ -18,6 +18,7 @@
 //   node tools/orchestra/playtest.mjs stop              close Chrome (and the server if start began it)
 //
 // Screenshots go to .orchestra/playtest/<run-name>/NN-<label>.jpg (1600x900).
+// PT_WEB sets the web server port (default 8765). From a git worktree, PT_WEB=8766 makes start serve that worktree.
 // Helpers in tools/orchestra emit observations, never verdicts.
 import { spawn, execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
@@ -26,7 +27,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const BASE = join(ROOT, '.orchestra', 'playtest');
-const PORT = +(process.env.PT_PORT || 9334), WEB = 8765, W = +(process.env.PT_W || 1600), H = +(process.env.PT_H || 900); // PT_W/PT_H set the viewport; PT_PORT lets the orchestrator run a second browser beside a tester's
+const PORT = +(process.env.PT_PORT || 9334), WEB = +(process.env.PT_WEB || 8765), W = +(process.env.PT_W || 1600), H = +(process.env.PT_H || 900); // PT_W/PT_H set the viewport; PT_PORT lets the orchestrator run a second browser beside a tester's
 const CUR = join(BASE, PORT === 9334 ? 'current.json' : `current-${PORT}.json`);
 const PAGE = `http://localhost:${WEB}/dao-coi-nuoc.html`;
 const CHROMES = [
