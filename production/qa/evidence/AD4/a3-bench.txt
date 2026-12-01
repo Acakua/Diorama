@@ -1,0 +1,4 @@
+AD4-fix-a3/a3b bench, __dao.bench(60) median of 3, ms per frame
+main c05e43d: high default 7.37, house 7.27
+a3+a3b:      high default 6.81, house 6.85
+Card distances measured: house view 9.1-10.6 units, dock 3.2-5.6 units
