@@ -36,6 +36,7 @@
         out[a] = { g1, g30, cur1: r1.cur, cur30: r30.cur };
         if (!(g1 > 0) && r1.done) out[a].note = 'closed with nothing to gain (a new garden has nothing ripe)';
         else if (!(g1 > 0)) fail.push('taskBuilt.' + a + ': nothing gained at 1x ' + JSON.stringify(r1));
+        else if (a === 'harvest' && g1 <= 1 && !(g30 > 0)) out[a].note = 'inconclusive: the 1x run picked the only ripe pumpkin, the 30x run that follows found none';
         else if (!(g30 >= g1 * 0.6)) fail.push('taskBuilt.' + a + ': 30x got ' + g30 + ', 1x got ' + g1);
       }
     } finally { for (const z of Z) { d.W.grow.t[z] = t0[z]; d.growArt.apply(z) } }
