@@ -64,7 +64,11 @@ tối ưu. Sau lần 28 xu dồn lại vì hết thứ để mua: cuối game c�
 - `box.skip(giờ)`, đặt thẳng `W.box`, `W.wood`, bậc công trình: chỉ dùng trong bộ thử luật.
 - Chưa có người chơi "mắt mới" nào thử. Người kiểm biết mã.
 - Chưa thử lưu đám mây trên artifact thật (trên localhost chỉ lưu tại máy).
-- Chưa đo khung hình. Phần thêm vào mỗi khung là chiếu tối đa 5 điểm và ghi `transform` cho các dấu đang hiện.
+- Chi phí thêm, đo trực tiếp trên máy thử (20.000 lần gọi mỗi hàm, đủ 5 dấu đang hiện):
+  - mỗi khung: `Pins.place` 23.21 µs (khoảng 0,14% của khung 16,7 ms);
+  - mỗi nhịp HUD (5 lần/giây): `Box.step` 0.46 µs, `Kitchen.step` 0.21 µs, `Box.draw` 0.34 µs, `Pins.sync` 5.59 µs, `Away.tick` 0.16 µs.
+- So cả khung với bản trước (`3438a7d`), mức Vừa, `__dao.bench(60)` × 7, lấy trung vị: lúc 10:00 mới 30.44 ms / cũ 29.64 ms; lúc 07:18 mới 29.99 ms / cũ 31.91 ms. Chênh lệch nằm trong độ dao động giữa các lần đo
+  (máy thử đang chạy việc khác và bị giới hạn bởi GPU tích hợp). Chưa đo trên GTX 1660 SUPER của chủ đảo.
 
 ## Ảnh
 
