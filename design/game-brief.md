@@ -74,3 +74,16 @@ hiện ngay trên đảo 3D). Vẫn không có thua, không có hạn chót.
 
 Phần "Out of scope" ở trên thay đổi: **có** chiến đấu (giữ đảo ban đêm, tự động); vẫn không có
 trang trí tự do, không có chợ giá dao động, không điều khiển nhân vật trực tiếp.
+
+---
+## Phạm vi v3: game "ghé thăm" (người dùng chốt 2026-12-02)
+
+Lời người dùng: "tôi không muốn chơi một game phải liên tục điều khiển, kiểu là một game nên là tự động còn tôi thi thoảng
+mới vào xem thôi, nó sẽ giống như những tựa game nông trại". Nhịp đã chốt: 3–4 lần ghé mỗi ngày, mỗi lần 1–3 phút.
+
+- **Vòng chơi một lần ghé:** thấy dấu chờ thu trên đảo → bấm để thu → gửi đơn, bán, nấu, dựng → dặn Tomori ưu tiên chỗ nào và
+  vườn gieo giống gì cho tới lần ghé sau → đi.
+- **Thay cho mục 2 của MVP ("tối đa 3 việc mỗi ngày"):** hai lời dặn dài hạn. Không còn giao việc theo ngày.
+- **Thay cho mục 6 ("tóm tắt tối đa 1 ngày đảo"):** hàng dồn theo giờ thật tới khi giỏ đầy; lịch đảo mỗi lần ghé tiến một ngày.
+- Vẫn giữ: không thua, không hạn chót, không điều khiển nhân vật, không mini-game, đêm tự đánh.
+- Kế hoạch, số liệu và các mốc: `production/plans/I-ghe-tham.md`.

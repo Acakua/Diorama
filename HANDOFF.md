@@ -1,7 +1,7 @@
 # Bàn giao: Đảo Cối Nước
 
-*Phiên Claude Code mới: đọc file này trước, rồi `tools/orchestra/RUNBOOK.md` (cách điều hành;
-**trưởng phòng chỉ điều hành, không tự viết code**), `design/game-brief.md` và
+*Phiên mới: đọc file này trước (mục 9 là trạng thái mới nhất), rồi `tools/orchestra/RUNBOOK.md` (cách điều hành; luật
+"trưởng phòng không tự viết code" đã được người dùng nới từ 2026-12-01, xem `CLAUDE.md`), `design/game-brief.md` và
 `design/art-bible.md`.*
 
 ## 1. Dựng lại
@@ -190,3 +190,32 @@ quá hiện đại), đổi tên Linh→Tomori, Mun→Nao.
     - `run-worker.sh` và lệnh chạy thiếu `--print-logs` bị treo.
   - Worker miễn phí không lái được trình duyệt: orchestrator tự chụp ảnh và chấm.
   - Đo trước khi viết brief: khoảng cách camera, độ sáng pixel trên ảnh cùng khung.
+
+## 9. Game "ghé thăm": đảo tự chạy theo giờ thật (02/12/2026): xong I1
+
+Chỉ thị người dùng: gameplay chỉ bấm nút trong sổ là chưa đạt; game phải **tự động, thỉnh thoảng mới vào xem, giống game nông
+trại**. Nhịp đã chốt: 3–4 lần ghé mỗi ngày, mỗi lần 1–3 phút, chỗ chậm nhất đầy sau khoảng 8 giờ. Phiên này do **Vector** làm:
+sửa thẳng `dao-coi-nuoc.html`, tự kiểm, tự commit (người dùng cho phép), không qua worker.
+
+- Kế hoạch và số liệu: `production/plans/I-ghe-tham.md`. Bằng chứng: `production/qa/evidence/I1/` (`notes.md` trước).
+- **Luật mới:**
+  - Hàng sinh ra theo đồng hồ thật, trang mở hay tắt như nhau; nút tốc độ chỉ làm trời và Tomori chạy nhanh.
+  - Mỗi chỗ làm có một giỏ, đầy thì dừng. Bấm **dấu trên đảo** để thu về kho.
+  - Hai lời dặn dài hạn thay cho "3 việc mỗi ngày": chỗ Tomori ưu tiên (×1,5) và giống gieo trong vườn (1, 3 hoặc 8 giờ).
+  - Vắng từ 16 phút thật: đảo sang 08:00 sáng hôm sau, một đêm đã xong, có lời đặt hàng mới.
+  - Bếp nấu theo phút thật. Bữa tối của Tomori không còn trừ củi và bí. Đơn đã nhận không hết hạn.
+- **Trong mã:**
+  - `BASKETS`, `CROP`, `Box` (`step`, `cap`, `avail`, `ready`, `take`, `collect`, `focus`, `sow`, `built`, `horizon`).
+  - `Pins` (dấu HTML bám điểm 3D), `Card` (thẻ chỗ làm), `Mun` (chỉ còn vẽ sổ), `Away.apply`.
+  - `W.box`, `W.focus`, `W.crop`, `W.cookAt`. Hệ `W.tasks`, `TASK`, `Mun.bind/step` đã bỏ.
+- **Thử nhanh:**
+  - `__dao.box.state()`, `__dao.box.skip(giờ)`, `__dao.screenOf('wood')`, `__dao.simStart(40)`.
+  - `node tools/orchestra/playtest.mjs away <giờ>`: đóng trang, lùi dấu thời gian trong save, mở lại.
+  - `node tools/orchestra/playtest.mjs eval-file tools/orchestra/smoke-page.js`: bộ thử cả trang, mục `box` là luật giỏ.
+  - PowerShell: đặt cổng bằng `$env:PT_PORT=9360` trước lệnh.
+- **Còn mở:**
+  - Chưa có người chơi mắt mới thử; chưa thử lưu đám mây trên artifact thật; artifact chưa đăng lại.
+  - Đêm vẫn theo ngày đảo (mở trang liên tục thì 16 phút một đêm). Mốc I2 sẽ xem lại.
+  - Cuối game xu dồn lại; cấp đảo lên nhanh hơn túi tiền (xem kế hoạch, mục 7).
+  - Sau 45 giây không chạm, HUD mờ đi và các dấu mờ theo (chế độ tranh sống có từ trước).
+- **Việc kế tiếp:** I2 (bản tin sáng sau đêm, nhặt tinh thể ở mép đảo), I3 (khách và đồ lạ), I4 (xây có thời gian chờ, chờ người dùng quyết).
