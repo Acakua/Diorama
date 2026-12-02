@@ -36,11 +36,14 @@ Luật chơi thử:
 1. **Nhìn ảnh.** Sau mỗi `look`, mở file ảnh nó in ra (đọc ảnh) và nhìn như người chơi: cái gì nổi bật, cái gì đẹp,
    cái gì khó hiểu, cái gì bị che. Chữ trong `look` giúp bạn biết nút nào bấm được, nhưng **cảm giác đến từ ảnh**.
 2. Chơi như người mới: đọc hướng dẫn trên màn hình, tự đoán nên làm gì. Không dùng lệnh `eval` (lệnh đó chỉ dành cho
-   người điều phối), không đọc code, không sửa file save.
-3. Mỗi lần game cho bạn một quyết định (nhờ việc gì, gửi đơn nào, xây gì), ghi lại bạn chọn gì **và vì sao**.
+   người điều phối; `eval-file`, `reload`, `away` và `with-save` cũng vậy), không đọc code, không sửa file save.
+3. Mỗi lần game cho bạn một quyết định (thu chỗ nào, Tomori ưu tiên chỗ nào, vườn gieo giống gì, gửi đơn nào, xây gì), ghi lại
+   bạn chọn gì **và vì sao**.
 4. Đừng tua quá nhiều một lúc: tối đa 120 phút trên đảo mỗi lần `skip`, rồi `look`. Có những khoảnh khắc (công trình
    hiện lên, hạc giấy bay, Tomori làm gì đó) chỉ thấy được khi xem ở 1×: khi vừa bấm một nút quan trọng, `wait 5` rồi
    `look`.
+   Từ 02/12/2026 hàng trên đảo đến theo **giờ thật**: `skip` chỉ làm trời và Tomori chạy nhanh, không làm ra thêm hàng.
+   Muốn chơi "lần ghé sau vài giờ", brief sẽ ghi lúc người điều phối cho đảo trôi qua từng ấy giờ giữa hai lượt của bạn.
 5. Không mở lại trang giữa chừng. Nếu trang treo hoặc trắng, ghi lại, `stop`, rồi `start` lại một lần.
 6. Không khai đã thấy điều bạn không thấy trong ảnh. Không chắc thì ghi "không rõ".
 7. Chỉ ghi file vào `production/qa/playtests/` (báo cáo) và `.orchestra/playtest/` (ảnh, do công cụ tự ghi).
