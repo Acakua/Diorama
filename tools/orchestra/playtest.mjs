@@ -15,6 +15,10 @@
 //   node tools/orchestra/playtest.mjs skip <island-minutes>  fast-forward at 30x, then restore the speed
 //   node tools/orchestra/playtest.mjs state               numbers behind the HUD (for bug reports only)
 //   node tools/orchestra/playtest.mjs eval <js>           ORCHESTRATOR ONLY (testers never use it)
+//   node tools/orchestra/playtest.mjs eval-file <path>    ORCHESTRATOR ONLY: the same, with the script read from a file (no shell quoting)
+//   node tools/orchestra/playtest.mjs reload              ORCHESTRATOR ONLY: load the page again with the same save
+//   node tools/orchestra/playtest.mjs away <hours>        ORCHESTRATOR ONLY: close the page, let that many real hours pass for the save, open it again
+//   node tools/orchestra/playtest.mjs with-save <path>    ORCHESTRATOR ONLY: close the page, run a script file that edits localStorage, open it again
 //   node tools/orchestra/playtest.mjs stop              close Chrome (and the server if start began it)
 //
 // Screenshots go to .orchestra/playtest/<run-name>/NN-<label>.jpg (1600x900).
@@ -217,10 +221,29 @@ try {
       console.log(`skipped ${t - t0} island minutes at 30x; back to ${was}x; now day ${await c.evaluate('window.__dao?.W?.day')} ${await c.evaluate("document.getElementById('clock')?.textContent")}`);
     } else if (cmd === 'state') {
       console.log(JSON.stringify(await c.evaluate(`(() => { const W = window.__dao.W, g = window.__dao.grow; return { day: W.day, clock: document.getElementById('clock')?.textContent,
-        coins: W.coins, wood: W.wood, potions: W.potions, eggs: W.eggs, fish: W.fish, pumpkins: W.pumpkins, sent: W.sent,
+        coins: W.coins, wood: W.wood, potions: W.potions, eggs: W.eggs, fish: W.fish, pumpkins: W.stock, sent: W.sent,
+        waiting: window.__dao.box?.state(),
         level: W.grow?.lv, tiers: W.grow?.t, linh: window.__dao.agent?.cur, journal: (W.journal || []).slice(0, 5) } })()`), null, 1));
     } else if (cmd === 'eval') { // orchestrator only: testers play through the UI
       console.log(JSON.stringify(await c.evaluate(a.join(' ')), null, 1));
+    } else if (cmd === 'eval-file') { // orchestrator only
+      console.log(JSON.stringify(await c.evaluate(readFileSync(resolve(a[0]), 'utf8')), null, 1));
+    } else if (cmd === 'away') { // orchestrator only: the page closes (it saves as it goes); on a blank page of the same origin the save and its
+      // basket and kitchen clocks are moved back h hours; then the game loads again and finds that much time gone
+      const h = Math.max(0, +a[0] || 1);
+      await navigate(c, `http://localhost:${WEB}/`);
+      const moved = await c.evaluate(`(() => { try { const q = JSON.parse(localStorage.getItem('dao-world')), d = ${h} * 36e5; q.at -= d; for (const k in q.box || {}) q.box[k].at -= d; if (q.cookAt) q.cookAt -= d;
+        localStorage.setItem('dao-world', JSON.stringify(q)); return true } catch (e) { return String(e) } })()`);
+      await navigate(c, PAGE + '?pt=' + Date.now());
+      console.log(`came back after ${h} h away (save moved: ${moved}); Tomori loaded: ${await waitGame(c)}`);
+    } else if (cmd === 'with-save') { // orchestrator only: the script runs on a blank page of the same origin, where only localStorage is at hand
+      await navigate(c, `http://localhost:${WEB}/`);
+      const r = await c.evaluate(readFileSync(resolve(a[0]), 'utf8'));
+      await navigate(c, PAGE + '?pt=' + Date.now());
+      console.log(`save script returned ${JSON.stringify(r)}; Tomori loaded: ${await waitGame(c)}`);
+    } else if (cmd === 'reload') { // orchestrator only: the page closes and opens again on the same save
+      await navigate(c, PAGE + '?pt=' + Date.now());
+      console.log(`reloaded; Tomori loaded: ${await waitGame(c)}`);
     } else die('unknown command "' + cmd + '"; see the top of tools/orchestra/playtest.mjs');
     c.close();
   }
