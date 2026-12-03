@@ -96,3 +96,10 @@ Chi tiết: `production/qa/evidence/L4d/B2/perf.md`. Đảo dựng hết, Thấp
 
 Vòng 2 (sau Gemini FAIL 6,5): hết vệt đen ở mép atlas, mép lối mềm, tuyết phủ đều; lối nhiều nhất 9 225 tam giác,
 vẫn 3 lượt vẽ; `dao-paths.js` 113 402 byte. Atlas nhà của B1 được nướng lại để sửa cùng lỗi mép.
+
+## Vòng B3: thông + cây non
+
+Chi tiết: `production/qa/evidence/L4d/B3/perf.md`, tự chấm: `production/qa/evidence/L4d/B3/self-review.md`.
+Thông: 2 126 → 1 734 tam giác ở Thấp, 2 366 → 15 402 ở Cao (cành thật, 3 biến thể, 3 LOD), 1 → 3 lượt vẽ, bóng 628.
+Đảo dựng hết, Thấp, góc rộng: 359 → 364 lượt vẽ, 576 773 → 576 762 tam giác. `dao-pines.js` 125 567 byte.
+Sửa kèm: tán cây trẻ bậc 4 không còn lơ lửng khi chưa tới bậc.

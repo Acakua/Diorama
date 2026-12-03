@@ -1,0 +1,1 @@
+(()=>{const D=window.__dao;D.W.wxWant='clear';return JSON.stringify(window.__log||[])})()

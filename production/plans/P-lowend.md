@@ -123,3 +123,5 @@ LOD), không theo asset gốc. Skill Blender §3/§4 sửa theo (LOD chain, impo
   mềm, tuyết mỏng đều; cỏ không mọc trên mặt cầu; mũ nấm gộp vào lưới hoa. Smoke PASS, check-page 0 failed.
   Gemini **hết hạn mức** (mở lại sau ~157 giờ) nên vòng 2 không được Gemini chấm; Claude soát ảnh: 3 lỗi vòng 1 đã hết.
   P2 còn: ở góc rộng lối chìm hơn sỏi trắng cũ, khó nhận ra hơn. **Tạm dừng theo yêu cầu chủ dự án.**
+
+- 2026-12-03 B3 thông + cây non: Vector tự chấm 7.0/7.0 (cũ 4.5/3), Claude soát ảnh đồng ý, smoke PASS. Evidence `production/qa/evidence/L4d/B3/`.

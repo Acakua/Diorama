@@ -1,0 +1,1 @@
+(()=>{const D=window.__dao;D.W.wxWant='storm';return 1})()

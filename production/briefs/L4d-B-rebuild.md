@@ -107,3 +107,26 @@ Giữ: lối đi theo đúng chỗ, bậc nâng cấp hiện/ẩn đúng, Tomori
 nếu được), đèn đường.
 Ảnh trước/sau: cận lối trước nhà và sân (mức Cao), cận ở mức Thấp, góc mặc định Thấp/Cao, 18h có đèn, mùa đông, mỗi bậc
 `paths`. Số: `drawReport` và `perfReport(['low','high'])` đảo dựng hết và save mới. Ghi vào `production/qa/evidence/L4d/B2/`.
+
+## B2 kết quả (2026-12-03)
+Vòng 1 Gemini 6.5 FAIL; vòng 2 sửa hết P0/P1, smoke PASS, commit `10586c0`. Gemini hết hạn mức trước khi chấm vòng 2.
+
+## Người chấm từ B3 trở đi
+Gemini hết hạn mức (~6 ngày). Mỗi vòng: **Vector tự chấm** theo art bible mục 8 trong một file `self-review.md` (điểm cũ/mới
+trên 10, P0/P1/P2, những gì giữ), nhìn ảnh như người lạ, khắt khe như Gemini (Gemini đã chấm thấp hơn Vector ở hầu hết asset
+trong `L4d/gemini-audit-review.md`; lấy độ khắt khe đó làm chuẩn). Người điều phối soát ảnh và có thể trả lại.
+Chỉ báo DONE khi tự chấm không còn P0/P1 và mới ≥ cũ + 1,5 điểm.
+
+## Vòng B3: Thông + cây non
+Hiện tại: thông là các tầng nón xếp chồng, mép răng cưa phẳng (Gemini 4.5); cây non là hai đĩa xanh dẹt trên que (3).
+Hướng mỹ thuật (Gemini): thông có 3–5 tầng cành rủ bất đối xứng, có khe hở thấy thân, ngọn hơi cong; lá kim `#2c4f33` sẫm
+trong, sáng ở mép trên; vỏ `#54392a`; AO tầng trong tối; mép tầng lượn sóng mềm; chân gọn không chìa ra ngoài mép đảo.
+Mùa đông: tuyết `#eef2f7` trên mặt trên từng tầng. Cây non: tán L4a thu nhỏ trên cành mảnh uốn cong.
+Kỹ thuật: thông nằm chung bốn `InstancedMesh` với tán L4a: giữ instancing, 2–3 biến thể, LOD0/LOD1 (+ mức Thấp lùi một bậc),
+tổng tam giác thông không tăng so với hiện tại ở mức Thấp (đo bằng `drawReport`); bóng dùng bản nhẹ. Cây non: instancing,
+dùng chung tán L4a.
+Ảnh trước/sau: cận rừng thông (Cao), cận ở Thấp, góc mặc định Thấp/Cao, mùa đông, 18h, cây non cận. Số: `drawReport` và
+`perfReport(['low','high'])` đảo dựng hết và save mới. Ghi vào `production/qa/evidence/L4d/B3/` (perf.md + self-review.md).
+
+## B3 kết quả (2026-12-03)
+Vector tự chấm: thông 4.5 → 7.0, cây non 3 → 7.0; không P0/P1. Claude soát ảnh: đồng ý. Smoke PASS. Thông 3 `InstancedMesh` (lượt vẽ +2…3), tam giác thông ở Thấp 2 126 → 1 734. P2 để lại: cành gần nhìn như lưỡi rộng, chồi ngọn trơ, LOD1 ở Thấp còn thô, cây non chưa xem xuân/hạ.

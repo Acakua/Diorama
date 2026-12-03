@@ -1197,7 +1197,7 @@ function crownGeometry(seed=771){let g=new THREE.IcosahedronGeometry(1,1).toNonI
 function buildTrees(){
   const barkMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.95,map:woodMat.map,bumpMap:woodMat.map,bumpScale:3});
   // barkL: the same trunks and branches with fewer sides (and twigs with fewer rings) for the low level and its shadows
-  const bark=new Batch(barkMat),barkL=new Batch(barkMat),thin=a=>[a[0],a[2],a[4],a[5]];
+  const bark=new Batch(barkMat),barkL=new Batch(barkMat),pBark=new Batch(barkMat),pBarkL=new Batch(barkMat),thin=a=>[a[0],a[2],a[4],a[5]]; // pBark: the stand-in pines' trunks, a mesh of their own so loadPines can take them away
   const PAL=[['#e0812c','#d56a22','#ee9f30','#c4551c','#f4b63f'],['#d9642a','#c94f1f','#e6802d','#b8421c','#eaa235'],['#ecb535','#df9a2c','#f2cb48','#d2842a','#b3a83c']];
   const leaves=[];
   function branch(p0,dir,len,r0,depth,blobs,cr){const n=5,pts=[p0.clone()],rad=[r0];let d=dir.clone(),q=p0.clone();const r1=r0*.62;
@@ -1212,12 +1212,13 @@ function buildTrees(){
     const cen=new V3(t.x,y+t.h*.72,t.z),pal=PAL[t.p];
     for(const b of blobs){const br=t.c*rand(.3,.46),u=unit(),q=b.clone();const out=q.clone().sub(cen),rn=clamp(out.length()/(t.c*1.15)),nrm=out.normalize().add(new V3(0,.35,0)).normalize();
       const shade=(.5+.62*rn)*(.76+.32*clamp(nrm.y*.5+.5)),leafColor=col(pick(pal)).offsetHSL(rand(-.025,.025),rand(-.04,.04),rand(-.07,.07));leaves.push({q,n:nrm,s:br*1.15,c:leafColor.multiplyScalar(shade),f:shade,k:0,variant:Math.floor(rand(3))})}}
-  for(const t of PINES){const y=hAt(t.x,t.z)-.08;const pts=[],rad=[];for(let i=0;i<=5;i++){pts.push(new V3(t.x+rand(-.02,.02),y+t.h*.9*i/5,t.z+rand(-.02,.02)));rad.push(lerp(t.h*.035,.015,i/5))}const pc=jitter('#3f2c20',.12);bark.add(taperTube(pts,rad,7),pc);barkL.add(taperTube(thin(pts),thin(rad),5),pc);
+  for(const t of PINES){const y=hAt(t.x,t.z)-.08;const pts=[],rad=[];for(let i=0;i<=5;i++){pts.push(new V3(t.x+rand(-.02,.02),y+t.h*.9*i/5,t.z+rand(-.02,.02)));rad.push(lerp(t.h*.035,.015,i/5))}const pc=jitter('#3f2c20',.12);pBark.add(taperTube(pts,rad,7),pc);pBarkL.add(taperTube(thin(pts),thin(rad),5),pc);
     const layers=Math.round(t.h*4);for(let l=0;l<layers;l++){const f=l/layers,yy=y+t.h*(.16+.84*f),rr=t.h*.27*(1-f)+.05,shade=.72+.4*f,q=new V3(t.x,yy-rr*.22,t.z);leaves.push({q,n:new V3(0,1,0),s:rr*1.1,c:col('#3b674b').multiplyScalar(shade),f:shade,k:1,cone:true,height:rr*.9+.12})}}
-  buildLite(island,bark,barkL);
+  buildLite(island,bark,barkL);const pineTrunks=buildLite(island,pBark,pBarkL);
   const sr=mulberry(1777);for(let i=leaves.length-1;i>0;i--){const j=Math.floor(sr()*(i+1));const tmp=leaves[i];leaves[i]=leaves[j];leaves[j]=tmp}
   const m=foliageMaterial(),m0g=[crownGeometry(771),crownGeometry(1771),crownGeometry(2771)],pineGeo=new THREE.ConeGeometry(1,1,7,1,false).toNonIndexed(),makeMesh=(items,geometry)=>{const g=geometry,inst=new THREE.InstancedMesh(g,m,items.length),o=new THREE.Object3D();
-    items.forEach((l,i)=>{o.position.copy(l.q);o.rotation.set(0,rand(6.28),0);o.scale.set(l.cone?l.s:l.s*.8*rand(.9,1.1),l.cone?l.height:l.s*.8*rand(.9,1.1),l.cone?l.s:l.s*.8*rand(.9,1.1));o.updateMatrix();inst.setMatrixAt(i,o.matrix);inst.setColorAt(i,l.c.clone().multiplyScalar(l.cone?1:.55))});
+    items.forEach((l,i)=>{o.position.copy(l.q);o.rotation.set(0,rand(6.28),0);o.scale.set(l.cone?l.s:l.s*.8*rand(.9,1.1),l.cone?l.height:l.s*.8*rand(.9,1.1),l.cone?l.s:l.s*.8*rand(.9,1.1));o.updateMatrix();if(l.band){l.mx=o.matrix.clone();o.matrix.makeScale(0,0,0)}inst.setMatrixAt(i,o.matrix);inst.setColorAt(i,l.c.clone().multiplyScalar(l.cone?1:.55))}); // a crown that belongs to a Sửa đảo band keeps its place here (the random numbers stay in step) but is drawn by bandCrown below
+    inst.count=items.length-items.filter(l=>l.band).length; // the band's crowns were added last, so they are simply left off the end
     inst.castShadow=true;inst.receiveShadow=true;inst.frustumCulled=false;island.add(inst);return{inst,k:Uint8Array.from(items,l=>l.k),f:Float32Array.from(items,l=>l.f),ny:Float32Array.from(items,l=>l.n.y),m0:inst.instanceMatrix.array.slice(),c0:inst.instanceColor.array.slice()}};
   const pp=pineGeo.attributes.position,pc=new Float32Array(pp.count*3),ph=new Float32Array(pp.count);pineGeo.computeVertexNormals();const pn=pineGeo.attributes.normal;for(let i=0;i<pp.count;i++){const yy=pp.getY(i),v=.64+.32*(yy+.5),n=.96+mulberry(901+Math.floor(i/3))()*.08,radial=new V3(pp.getX(i),0,pp.getZ(i)),surface=new V3(pn.getX(i),pn.getY(i),pn.getZ(i)).normalize(),smooth=(radial.lengthSq()>1e-6?radial.normalize():new V3(0,1,0)).multiplyScalar(.7).addScaledVector(surface,.3).normalize();pc[i*3]=pc[i*3+1]=pc[i*3+2]=v*n;ph[i]=yy+.5;pn.setXYZ(i,smooth.x,smooth.y,smooth.z)}pineGeo.setAttribute('color',new THREE.Float32BufferAttribute(pc,3));pineGeo.setAttribute('crownHeight',new THREE.Float32BufferAttribute(ph,1));pn.needsUpdate=true;
   const grouped=[[],[],[],[]];for(const l of leaves)grouped[l.cone?3:l.variant].push(l);const all=[];
@@ -1241,29 +1242,43 @@ function buildTrees(){
   for(let i=0;i<70;i++){const x=rand(-7,2.5),z=rand(2.8,8.4);if(!clear(x,z,.06))continue;const y=hAt(x,z),h=rand(.7,1.5);
     for(let k=0;k<3;k++)tufts.P.add(tufGeo,pick(['#5f7a34','#6f8238','#4f7433']),M(x+rand(-.09,.09),y+.24*h,z+rand(-.09,.09),rand(-.2,.2),rand(6),rand(-.2,.2),1,h,1))}
   tufts.build();
-  const sapGeo=new THREE.CylinderGeometry(.04,.065,.9,7);
-  const sapling=(band,x,z,ribbon)=>{const y=hAt(x,z);band.W.add(sapGeo,'#6b4a30',M(x,y+.45,z,rand(-.06),0,rand(-.06)));
-    for(const sd of[-1,1]){const pts=[new V3(x,y+.55,z),new V3(x+sd*.16,y+.82,z+sd*.05),new V3(x+sd*.28,y+1.05,z+sd*.09)];band.W.add(taperTube(pts,[.022,.014,.005],5),'#6b4a30')}
-    for(const sd of[-1,1])band.P.add(SPH,pick(['#6f8238','#7a943c']),M(x+sd*.25,y+1.04,z+sd*.09,0,0,0,.15,.09,.13));
-    if(ribbon){band.P.add(BX(.13,.05,.008),'#b8282c',M(x,y+.66,z,0,.5,.1));band.P.add(BX(.04,.15,.008),'#b8282c',M(x+.06,y+.58,z,0,.5,-.25))}
-    anim.meadowPieces.push(['sapling',x,z,.14])};
+  // a sapling: a slender stem that bends as it climbs, two thin twigs, and a small leafy crown (the Blender crowns, scaled down) at the end of each; the twigs stand bare in winter.
+  // It takes the same four numbers from the island's random stream as the stick with two green discs it replaces; everything else comes from a stream of its own
+  const sapling=(band,x,z,ribbon,v)=>{const y=hAt(x,z),lx=rand(-.06),lz=rand(-.06),h1=rand(),h2=rand(),sr=mulberry(4127+v*97),u=(a,b)=>a+sr()*(b-a),a0=u(0,6.283),bx=Math.cos(a0),bz=Math.sin(a0),tall=1.14+.12*h2,
+      at=t=>new V3(x+lx*t*3+bx*.17*Math.sin(t*2.6)*t,y+tall*t,z+lz*t*3+bz*.17*Math.sin(t*2.6)*t),wood=h1<.5?'#6b4a30':'#63432b',items=[];
+    band.W.add(taperTube([0,.22,.45,.7,1].map(at),[.036,.03,.024,.017,.009],6),wood);
+    // the three crowns overlap into one small leafy head (a crown is a dome, so each is drawn a little taller than wide here)
+    const tip=(p,s)=>items.push({q:p,n:new V3(0,1,0),s,c:col(PAL[v][Math.floor(sr()*5)]).multiplyScalar(.8),f:.8,k:0,share:.6,low:.6,mx:M(p.x,p.y,p.z,0,u(0,6.283),0,s*.8,s*1.16*u(.95,1.08),s*.8)});
+    tip(at(1).add(new V3(0,.05,0)),.3);
+    for(const[t,da,len,s]of[[.4,1.9,.42,.27],[.6,-1.4,.3,.23]]){const p=at(t),an=a0+da+u(-.3,.3),dx=Math.cos(an),dz=Math.sin(an),pts=[p,new V3(p.x+dx*len*.4,p.y+len*.3,p.z+dz*len*.4),new V3(p.x+dx*len*.7,p.y+len*.75,p.z+dz*len*.7),new V3(p.x+dx*len*.78,p.y+len*1.15,p.z+dz*len*.78)];
+      band.W.add(taperTube(pts,[.017,.013,.009,.005],5),wood);tip(pts[3].clone().add(new V3(0,.04,0)),s)}
+    if(ribbon){const p=at(.4);band.P.add(BX(.13,.05,.008),'#b8282c',M(p.x,p.y,p.z,0,.5,.1));band.P.add(BX(.04,.15,.008),'#b8282c',M(p.x+.06,p.y-.08,p.z,0,.5,-.25))}
+    band.crowns=[v,items];anim.meadowPieces.push(['sapling',x,z,.14])};
   const[px,pz]=[-6.25,4.5];
-  const sap=growBand('meadow',1,Infinity,island);sapling(sap,px,pz,true);sap.build();anim.meadowSap=sap.grp;
-  const sap2=growBand('meadow',2,Infinity,island);sapling(sap2,-4.0,6.7,false);sap2.build();
-  const tree=growBand('meadow',4,Infinity,island),ty=hAt(px,pz);
+  const sap=growBand('meadow',1,Infinity,island);sapling(sap,px,pz,true,1);sap.build();anim.meadowSap=sap.grp;
+  const sap2=growBand('meadow',2,Infinity,island);sapling(sap2,-4.0,6.7,false,2);sap2.build();
+  const tree=growBand('meadow',4,Infinity,island),ty=hAt(px,pz);let treeLv;
   {const pts=[new V3(px,ty,pz),new V3(px+.04,ty+1.4,pz),new V3(px-.03,ty+2.7,pz+.03),new V3(px,ty+3.6,pz)];
     tree.W.add(taperTube(pts,[.15,.12,.085,.035],8),'#5a3d28');
     const lv=[],cen=new V3(px,ty+3.2,pz);
     for(const[a,h]of[[.4,3.2],[2.5,3.35],[4.1,3.05],[5.5,3.5]]){const bx=px+Math.cos(a)*.72,bz=pz+Math.sin(a)*.72;
       tree.W.add(taperTube([new V3(px,ty+h-.5,pz),new V3(bx,ty+h,pz+(bz-pz)*.2)], [.055,.018],5),'#5a3d28');
       const c=new V3(bx,ty+h,bz);
-      {const q=c.clone(),nrm=new V3(0,1,0),shade=.8;lv.push({q,n:nrm,s:.58,c:col(pick(PAL[0])).multiplyScalar(shade),f:shade,k:0,variant:lv.length%3})}}
+      {const q=c.clone(),nrm=new V3(0,1,0),shade=.8;lv.push({q,n:nrm,s:.58,c:col(pick(PAL[0])).multiplyScalar(shade),f:shade,k:0,variant:lv.length%3,band:1})}}
     anim.meadowPieces.push(['young tree',px,pz,.4]);
-    for(const l of lv){grouped[l.variant].push(l);for(let j=0;j<80;j++){const v=1-2*(j+.5)/80,z=v+rand(-.012,.012),a=j*2.399963+rand(-.12,.12),r=Math.sqrt(Math.max(0,1-z*z)),n=new V3(r*Math.cos(a),z,r*Math.sin(a)).normalize(),qrot=new THREE.Quaternion().setFromUnitVectors(new V3(0,0,1),n);qrot.multiply(new THREE.Quaternion().setFromAxisAngle(new V3(0,0,1),rand(6.283)));const o=new THREE.Object3D();o.position.copy(l.q).addScaledVector(n,l.s*rand(.92,1.05));o.quaternion.copy(qrot);o.scale.set(l.s*rand(.45,.6),l.s*rand(.45,.6),1);o.updateMatrix();cardItems.push({m:o.matrix,c:l.c.clone(),k:0,f:l.f,ny:n.y})}}}
+    for(const l of lv){grouped[l.variant].push(l);for(let j=0;j<80;j++){const v=1-2*(j+.5)/80,z=v+rand(-.012,.012),a=j*2.399963+rand(-.12,.12),r=Math.sqrt(Math.max(0,1-z*z)),n=new V3(r*Math.cos(a),z,r*Math.sin(a)).normalize(),qrot=new THREE.Quaternion().setFromUnitVectors(new V3(0,0,1),n);qrot.multiply(new THREE.Quaternion().setFromAxisAngle(new V3(0,0,1),rand(6.283)));const o=new THREE.Object3D();o.position.copy(l.q).addScaledVector(n,l.s*rand(.92,1.05));o.quaternion.copy(qrot);o.scale.set(l.s*rand(.45,.6),l.s*rand(.45,.6),1);o.updateMatrix();cardItems.push({m:o.matrix,c:l.c.clone(),k:0,f:l.f,ny:n.y})}}
+    treeLv=lv;anim.treeCards=lv.length*80} // the young tree's leaf cards are the last ones in the list: the meadow hook leaves them out until the tree is there
   tree.build();
   for(let v=0;v<4;v++)if(grouped[v].length)all.push(makeMesh(grouped[v],v===3?pineGeo:m0g[v]));
-  const shell=new THREE.InstancedMesh(sg,m,cardItems.length);for(let i=0;i<cardItems.length;i++){shell.setMatrixAt(i,cardItems[i].m);shell.setColorAt(i,cardItems[i].c)}shell.castShadow=false;shell.receiveShadow=true;shell.frustumCulled=false;island.add(shell);anim.leafShell=shell;const shellA={inst:shell,k:Uint8Array.from(cardItems,x=>x.k),f:Float32Array.from(cardItems,x=>x.f),ny:Float32Array.from(cardItems,x=>x.ny),m0:shell.instanceMatrix.array.slice(),c0:shell.instanceColor.array.slice(),card:true};all.push(shellA);
+  // crowns that belong to a Sửa đảo band (the young tree, the saplings): a small instanced mesh inside the band's own group, with the shared crown shapes and foliage material, so they show and hide with the band
+  // (in the island-wide meshes the young tree's crowns hung in the air before the tree was planted). loadCrowns gives them the Blender shape; share and low are the part of the leaves a small crown draws (at the low level)
+  const bandCrown=(band,v,items)=>{const inst=new THREE.InstancedMesh(m0g[v],m,items.length),small=items[0].share<1;items.forEach((l,i)=>{inst.setMatrixAt(i,l.mx);inst.setColorAt(i,l.c.clone().multiplyScalar(.55))});
+    inst.castShadow=!small;inst.receiveShadow=true;inst.frustumCulled=false;band.grp.add(inst); // a sapling casts no shadow, as before
+    all.push({inst,v,share:items[0].share||1,low:items[0].low||1,k:Uint8Array.from(items,l=>l.k),f:Float32Array.from(items,l=>l.f),ny:Float32Array.from(items,l=>l.n.y),m0:inst.instanceMatrix.array.slice(),c0:inst.instanceColor.array.slice()})};
+  const pineCones=all.find(A=>A.inst.geometry===pineGeo);bandCrown(tree,0,treeLv);bandCrown(sap,...sap.crowns);bandCrown(sap2,...sap2.crowns);
+  const shell=new THREE.InstancedMesh(sg,m,cardItems.length);for(let i=0;i<cardItems.length;i++){shell.setMatrixAt(i,cardItems[i].m);shell.setColorAt(i,cardItems[i].c)}shell.castShadow=false;shell.receiveShadow=true;shell.frustumCulled=false;island.add(shell);anim.leafShell=shell;anim.cardAll=cardItems.length;const shellA={inst:shell,k:Uint8Array.from(cardItems,x=>x.k),f:Float32Array.from(cardItems,x=>x.f),ny:Float32Array.from(cardItems,x=>x.ny),m0:shell.instanceMatrix.array.slice(),c0:shell.instanceColor.array.slice(),card:true};all.push(shellA);
   anim.leaves={inst:all[0].inst,all,k:Uint8Array.from(leaves,l=>l.k),f:Float32Array.from(leaves,l=>l.f),ny:Float32Array.from(leaves,l=>l.n.y),m0:all[0].m0,c0:all[0].c0};
+  anim.pineSrc={cones:pineCones,trunks:pineTrunks}; // the stand-in pines, until loadPines brings the Blender ones
   for(const[from,n]of[[1,34],[3,68]]){const f=growBand('meadow',from,Infinity,island);
     for(let i=0;i<n;i++){const x=rand(-7.5,7.5),z=rand(-5,9);if(!clear(x,z,.05))continue;const y=hAt(x,z)+rand(.2,.4);
       f.P.add(new THREE.CylinderGeometry(.004,.005,.16,4),'#4f7433',M(x,y-.08,z));
@@ -2134,6 +2149,36 @@ async function loadHouse(){try{window.__daoHouse=null;await loadScript('dao-hous
 // nearest level within 34, the middle one to 75, the far one beyond (with a little slack so it does not flicker); the low level starts one step down. The glass follows the page's own window glow.
 function houseLod(){const A=anim.houseArt;if(!A)return;const d=camera.position.distanceTo(A.c),k=A.l<0?0:1.5;let l=d<34+(A.w===0?k:-k)?0:d<75+(A.w<=1?k:-k)?1:2;A.w=l;l=Math.min(2,l+(Q.lite?1:0));
   if(l!==A.l){A.l=l;A.lods.forEach((q,i)=>{q.body.visible=q.roof.visible=i===l})}A.mat.emissiveIntensity=anim.glass.emissiveIntensity}
+// the pines built in Blender (blender/pines.py, dao-pines.js): three shapes, two trees of each; every shape is one instanced mesh that holds its three levels of detail one after the other, trunk included.
+// Vertex colour is needle or bark colour with the occlusion baked in; uv.x is how far a point sways in the wind, uv.y how much snow it holds (the upper faces of the boughs).
+// Each tree is turned so that its short side faces the island's rim. The stacked cones and their trunks stay only if the file cannot be read.
+async function loadPines(){try{window.__daoPines=null;await loadScript('dao-pines.js');const F=window.__daoPines,S=anim.pineSrc;window.__daoPines=null;if(!F||!S)throw new Error('no pines in the file');
+  const raw=Uint8Array.from(atob(F.bin),c=>c.charCodeAt(0)),buf=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  const mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.9});
+  mat.onBeforeCompile=s=>{s.uniforms.uTime=U.time;s.uniforms.uWind=U.wind;s.uniforms.uSnow=U.snow;
+    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform float uTime,uWind;varying vec2 vPine;varying vec3 vPineAt,vPineOwn;')
+      .replace('#include <begin_vertex>',`#include <begin_vertex>\nvPine=uv;vPineOwn=position;vec3 pineAt=transformed;\n#ifdef USE_INSTANCING\npineAt=(instanceMatrix*vec4(transformed,1.)).xyz;\n#endif\nfloat pineWave=sin(uTime*1.3+pineAt.x*.8+pineAt.z*.6)+.6*sin(uTime*2.9+pineAt.y*2.1+pineAt.x*1.4);transformed.xz+=pineWave*uWind*.03*uv.x;transformed.y-=abs(pineWave)*uWind*.01*uv.x;vPineAt=pineAt;`);
+    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nuniform float uSnow;varying vec2 vPine;varying vec3 vPineAt,vPineOwn;
+        float pineH(vec3 p){p=fract(p*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}float pineN(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(pineH(i),pineH(i+vec3(1,0,0)),f.x),mix(pineH(i+vec3(0,1,0)),pineH(i+vec3(1,1,0)),f.x),f.y),mix(mix(pineH(i+vec3(0,0,1)),pineH(i+vec3(1,0,1)),f.x),mix(pineH(i+vec3(0,1,1)),pineH(i+vec3(1,1,1)),f.x),f.y),f.z);}`)
+      // a soft mottling, and fine streaks that run out from the trunk along the boughs like needles, so the boughs are not flat paint; winter: snow (#eef2f7) on the upper faces, its edge broken by the same mottling
+      .replace('#include <color_fragment>',`#include <color_fragment>\nfloat pineTone=pineN(vPineAt*5.)*.6+pineN(vPineAt*17.)*.4;vec2 pineOut=normalize(vPineOwn.xz+1e-4);float pineLong=vPineOwn.y*.9+length(vPineOwn.xz)*.7,pineComb=pineN(vec3(pineOut*11.,pineLong)),pineFine=smoothstep(.3,.7,pineN(vec3(pineOut*34.,pineLong*.6+3.))),pineRim=1.-smoothstep(.05,.55,vPine.y);diffuseColor.rgb*=(.86+.28*pineTone)*(.76+.48*pineComb)*mix(1.,.66+.64*pineFine,.32+.5*pineRim);if(uSnow>.001){float pineSnow=uSnow*smoothstep(.3,.62,vPine.y+(pineTone-.5)*.3);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.855,.887,.93),pineSnow);}`)};
+  mat.customProgramCacheKey=()=>'pines';
+  // the file holds whole numbers; the colour is stored sRGB-encoded so the dark greens keep their steps
+  const geo=k=>{const m=F.variants[k],q=new THREE.BufferGeometry(),P=new Int16Array(buf,m.p,m.verts*3),C=new Uint8Array(buf,m.c,m.verts*3),T=new Uint8Array(buf,m.uv,m.verts*2),pos=new Float32Array(m.verts*3),cc=new Float32Array(m.verts*3),uv=new Float32Array(m.verts*2);
+      for(let i=0;i<pos.length;i++){pos[i]=P[i]/F.posScale;const c=C[i]/255;cc[i]=c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4)}for(let i=0;i<uv.length;i++)uv[i]=T[i]/255;
+      q.setAttribute('position',new THREE.BufferAttribute(pos,3));q.setAttribute('normal',new THREE.BufferAttribute(new Int8Array(buf,m.n,m.verts*3),3,true));q.setAttribute('color',new THREE.BufferAttribute(cc,3));q.setAttribute('uv',new THREE.BufferAttribute(uv,2));
+      q.setIndex(new THREE.BufferAttribute(new Uint16Array(buf,m.i,m.ranges.reduce((s,r)=>s+r[1],0)),1));q.userData.ranges=m.ranges;return q};
+  const keys=Object.keys(F.variants),sets=keys.map(()=>[]),o=new THREE.Object3D(),c=new THREE.Color();PINES.forEach((t,i)=>sets[i%keys.length].push([t,i]));
+  const A={l:-1,w:0,mat,meshes:keys.map((k,v)=>{const g=geo(k),inst=new THREE.InstancedMesh(g,mat,sets[v].length),far=g.userData.ranges[2];
+    sets[v].forEach(([t,i],j)=>{o.position.set(t.x,hAt(t.x,t.z)-.08,t.z);o.rotation.set(0,-Math.atan2(t.z,t.x)+(hash(i*7+3)-.5)*.7,0);o.scale.setScalar(t.h/F.height);o.updateMatrix();inst.setMatrixAt(j,o.matrix);inst.setColorAt(j,c.setScalar(.94+.12*hash(i*13+5)))});
+    inst.name='pines '+k;inst.userData.owner='loadPines';inst.castShadow=true;inst.receiveShadow=true;inst.frustumCulled=false;inst.userData.run=g.userData.ranges[0];
+    // the shadow is always cast by the far level
+    inst.onBeforeShadow=()=>g.setDrawRange(far[0],far[1]);inst.onAfterShadow=inst.onBeforeRender=()=>g.setDrawRange(inst.userData.run[0],inst.userData.run[1]);island.add(inst);return inst})};
+  const L=anim.leaves,at=L?L.all.indexOf(S.cones):-1;if(at>=0)L.all.splice(at,1);for(const q of[S.cones&&S.cones.inst,S.trunks]){if(!q)continue;if(q.parent)q.parent.remove(q);q.geometry.dispose()}if(S.cones)S.cones.inst.dispose();anim.pineSrc=null;
+  anim.pineArt=A;pineLod();shadowN=99}catch(e){console.warn('the Blender pines are unavailable',e)}}
+// the full pines while the nearest one is within 70 of the camera, the skirted ones to 110, the far ones beyond (with a little slack so they do not flicker); the low level starts one step down
+function pineLod(){const A=anim.pineArt;if(!A)return;let d=1e9;for(const t of PINES)d=Math.min(d,Math.hypot(camera.position.x-t.x,camera.position.y-3,camera.position.z-t.z));const k=A.l<0?0:2;
+  let l=d<70+(A.w===0?k:-k)?0:d<110+(A.w<=1?k:-k)?1:2;A.w=l;l=Math.min(2,l+(Q.lite?1:0));if(l!==A.l){A.l=l;for(const m of A.meshes)m.userData.run=m.geometry.userData.ranges[l]}}
 // the three leafy crowns built in Blender (blender/crowns.py, dao-crowns.js) take the place of the procedural crownGeometry ones; if the file cannot be read the procedural ones stay
 async function loadCrowns(){try{window.__daoCrowns=null;await loadScript('dao-crowns.js');const b=atob(window.__daoCrowns),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);window.__daoCrowns=null;
   const{GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');const gltf=await new Promise((res,rej)=>new GLTFLoader().parse(u.buffer,'',res,rej)),geos=[],own=[],LEAVES=.75,GROW=1.09,rnd=x=>{const s=Math.sin(x*917.3+1.7)*43758.5453;return s-Math.floor(s)};
@@ -2160,7 +2205,10 @@ async function loadCrowns(){try{window.__daoCrowns=null;await loadScript('dao-cr
     let reach=0;for(const[i,[j,c,grow]]of moved)reach=Math.max(reach,Math.hypot(c.x+(P.getX(i)-c.x)*grow,(c.y+(P.getY(i)-c.y)*grow)/.8,c.z+(P.getZ(i)-c.z)*grow));const fit=Math.min(1,1.25/reach);
     for(const k of cols){const a=g.attributes[k],s=a.itemSize,arr=new Float32Array(nv*s);arr.set(a.array);for(const[i,[j,c,grow]]of moved){for(let q=0;q<s;q++)arr[j*s+q]=a.array[i*s+q];if(k=='position'){arr[j*3]=(c.x+(a.array[i*3]-c.x)*grow)*fit;arr[j*3+1]=(c.y+(a.array[i*3+1]-c.y)*grow)*fit;arr[j*3+2]=(c.z+(a.array[i*3+2]-c.z)*grow)*fit}}g.setAttribute(k,new THREE.Float32BufferAttribute(arr,s))}
     const lod=ix.length;g.setIndex(ix.concat(extra));g.userData.src=[...moved].map(([i,[j]])=>[i,j]);const range=()=>Q.lite&&LEAVES<1?g.setDrawRange(lod,extra.length):g.setDrawRange(m,lod-m);range();
-    A.inst.geometry=g;A.inst.onBeforeShadow=()=>{if(Q.lite)g.setDrawRange(0,m)};A.inst.onAfterShadow=A.inst.onBeforeRender=range;old.dispose();own.push(A)}
+    A.inst.geometry=g;A.inst.onBeforeShadow=()=>{if(Q.lite)g.setDrawRange(0,m)};A.inst.onAfterShadow=A.inst.onBeforeRender=range;A.inst.userData.drawRange=()=>(range(),g.drawRange);old.dispose();own.push(A);
+    // the crowns of the Sửa đảo bands (young tree, saplings) use the same shape; a small one draws the core and only the first share of the leaves (any first share is spread evenly)
+    for(const B of L.all)if(B.v===v){const part=(a,n,s)=>g.setDrawRange(a,Math.floor(n*s/3)*3),small=()=>Q.lite&&LEAVES<1?part(lod,extra.length,B.low):part(m,lod-m,B.share);
+      B.inst.geometry=g;B.inst.onBeforeShadow=()=>{if(Q.lite)g.setDrawRange(0,m)};B.inst.onAfterShadow=B.inst.onBeforeRender=small;B.inst.userData.drawRange=()=>(small(),g.drawRange);own.push(B)}}
   // A crown is its tree's colour times this per-point colour, so hue inside one crown comes from here; only attributes are rewritten, no shader changes. Every leaf: a little lighter or darker (12% either way).
   // Autumn: the crown's own colour is pulled most of the way to amber and each leaf leans dark red, stays amber or leans warm yellow by its own number, so the three are scattered leaf by leaf instead of crown by crown.
   // Spring: crowns stay green (a whole crown in blossom white read as snow) and about one leaf in seven is peach pink. Summer keeps its greens; in winter the crowns are not drawn.
@@ -3633,7 +3681,7 @@ GrowArt.hooks.paths=t=>{anim.pathTier=t;if(anim.pathArt)anim.pathArt.apply();con
 GrowArt.hooks.yard=t=>{for(const c of anim.cloth)c.m.visible=t>=1||AG.cur=='laundry';
   if(Crit.lbasketG)Crit.lbasketG.visible=t>=1;yardRoofLook()};
 /** meadow look: the porch sapling grows into the young tree, the picnic and tea cups hang off wrappers so the activities still play at every tier */
-GrowArt.hooks.meadow=t=>{if(anim.meadowSap)anim.meadowSap.visible=t<4;
+GrowArt.hooks.meadow=t=>{if(anim.meadowSap)anim.meadowSap.visible=t<4;if(anim.leafShell&&anim.treeCards)anim.leafShell.count=anim.cardAll-(t>=4?0:anim.treeCards);
   if(Ev&&Ev.picnic&&!anim.picnicWrap){const g=new THREE.Group();island.add(g);g.add(Ev.picnic);anim.picnicWrap=g;GrowArt.add('meadow',4,Infinity,g)}
   if(Ev&&Ev.party&&!anim.partyWrap){const g=new THREE.Group();island.add(g);g.add(Ev.party);anim.partyWrap=g;GrowArt.add('meadow',3,Infinity,g)}};
 /** stones look: the mushroom ring grows from three to a full eighteen, the rest is bands */
@@ -5535,7 +5583,7 @@ function frame(now,manual){if(!manual){requestAnimationFrame(frame);if(Bench.on|
   // the shadow map is redrawn only every few frames on the lighter levels
   Q.shadowEvery=Q.shadowHz>0?Math.max(1,Math.round(Pace.fps()/Q.shadowHz)):1e9;
   const shd=++shadowN>=Q.shadowEvery||(manual&&!Bench.on);if(shd){shadowN=0;renderer.shadowMap.needsUpdate=true;if(Q.lite&&++casterT>=24){casterT=0;casterSweep()}}
-  underCull();houseLod();pathLod();Perf.begin(shd?'sceneS':'scene');renderer.setRenderTarget(rtScene);renderer.render(scene,camera);Perf.end();
+  underCull();houseLod();pathLod();pineLod();Perf.begin(shd?'sceneS':'scene');renderer.setRenderTarget(rtScene);renderer.render(scene,camera);Perf.end();
   if(useAO){Perf.begin('ao');renderer.setRenderTarget(rtAO);aoQ.render(renderer);Perf.end()}
   // with AO, depth of field and bloom all off there is nothing to composite: the shafts and the final pass read the scene target directly (set every frame, so it never depends on an earlier applyQ)
   const direct=!useAO&&!useDof&&!useBloom,postSrc=direct?rtScene.texture:rtDof.texture;finalQ.material.uniforms.t.value=postSrc;shQ.material.uniforms.t.value=postSrc;
@@ -5573,7 +5621,7 @@ window.__dao.perfReport=async(levels=['low','mid','high','max'])=>{const D=windo
 window.__dao.drawReport=()=>{scene.updateMatrixWorld();const fr=new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)),O=new Map(),
   T={draws:0,tris:0,alpha:0,cast:0,castTris:0},mk=k=>({name:k,draws:0,tris:0,alpha:0,cast:0,castTris:0,mats:{}});let culled=0;
   scene.traverseVisible(o=>{if(!(o.isMesh||o.isPoints||o.isLine||o.isSprite)||!o.layers.test(camera.layers))return;
-    const g=o.geometry,a=g&&(g.index||g.attributes.position),n=a?Math.max(0,Math.min(a.count-g.drawRange.start,g.drawRange.count)):0,inst=o.isInstancedMesh?o.count:1;if(!inst||!n&&!o.isSprite)return;
+    const g=o.geometry,a=g&&(g.index||g.attributes.position),dr=g&&(o.userData.drawRange?o.userData.drawRange():g.drawRange),n=a?Math.max(0,Math.min(a.count-dr.start,dr.count)):0,inst=o.isInstancedMesh?o.count:1;if(!inst||!n&&!o.isSprite)return; // meshes that share one geometry and each draw their own part of it say which part
     const ms=(Array.isArray(o.material)?(g.groups.length?g.groups.map(q=>o.material[q.materialIndex]):o.material.slice(0,1)):[o.material]).filter(m=>m&&m.visible);if(!ms.length)return;
     if(o.frustumCulled&&!(o.isSprite?fr.intersectsSprite(o):fr.intersectsObject(o))){culled++;return}
     let owner='',part='';for(let p=o;p&&p!==scene;p=p.parent){if(!part&&p.name)part=p.name;if(!owner&&p.userData.owner)owner=p.userData.owner}
@@ -5611,6 +5659,7 @@ loadCrowns();
 loadFar();
 loadHouse();
 loadPaths();
+loadPines();
 </script>
 
 

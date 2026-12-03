@@ -4,3 +4,4 @@
     if (mode === 'max') { GA.apply(z, mx); out[z] = mx; } else { GA.apply(z); out[z] = 'saved'; } }
   if (mode !== 'max') GA.applyAll();
   return JSON.stringify(out); })()
+;(()=>{window.__dao.growArt.apply('meadow',3);return 1})()

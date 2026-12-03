@@ -1,1 +1,1 @@
-JSON.stringify(window.__log)
+JSON.stringify(window.__log||[])

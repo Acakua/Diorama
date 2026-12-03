@@ -1,1 +1,1 @@
-(()=>{const D=window.__dao;D.anchor=false;D.setView([1.7301504681178472, 6.783959896778495, 8.256415184393202],[2.4, 1.2, 0.6]);return 1})()
+(()=>{const D=window.__dao;D.anchor=false;D.setView([-41.5, 37.5, 46.2],[0, 1.5, 0]);return 1})()
