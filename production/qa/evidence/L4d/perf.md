@@ -112,3 +112,12 @@ Cầu, bến + nhà thuyền, chuồng gà, cối xay gió, trại, trụ phòng
 Đảo dựng hết (kể cả chuồng bậc 3 và trụ cấp 10; cách đo khác B3), Thấp, góc rộng: 384 → 372 lượt vẽ,
 585 924 → 516 304 tam giác; Cao: 387 → 372, 1 185 641 → 1 123 370. Save mới, Thấp: 198 → 198, 330 509 → 325 976.
 Thêm mặt nạ cỏ; sửa Tomori lẹm khúc gỗ.
+
+## Vòng B5: đáy đảo + lòng đảo (Gầm đảo)
+
+Chi tiết: `production/qa/evidence/L4d/B5/perf.md`, tự chấm: `production/qa/evidence/L4d/B5/self-review.md`.
+Bát đất nâu, ống mạch xanh lơ, rễ que, đá nón (11 lượt vẽ) thay bằng một mesh vách đá phân tầng dựng trong Blender
+(atlas riêng 1024², L0 27 872 / L1 9 732 / L2 2 906 tam giác, bóng bằng L2) + 2 lượt tinh thể instanced + tim đá;
+`dao-under.js` 1 152 449 byte. Đảo dựng hết, góc rộng, Thấp: 372 → 363 lượt vẽ, 516 458 → 492 366 tam giác;
+Cao: 374 → 367, 1 123 528 → 1 113 740. Save mới, Thấp: 198 → 194, 326 130 → 317 482; Cao: 198 → 196, 915 088 → 919 876.
+Sửa kèm 3 P2 của B4: mái cầu tan dần khi cận trại, mặt nạ cỏ sân gà theo bậc, cỏ quanh trại không còn túm dẹt.

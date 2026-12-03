@@ -1,1 +1,1 @@
-(()=>{const A=window.__dao.anim.smallArt.S.sails,c=A.o.geometry.attributes.color.array;let s=0;for(let i=0;i<c.length;i++)s+=c[i];return JSON.stringify({sum:s,n:c.length})})()
+(() => { const D = window.__dao, Dp = D.deep; return JSON.stringify({ rock: !!Dp.rock, lod: Dp.rock && Dp.rock.l, run: Dp.rock && Dp.rock.run, crystals: Dp.crystals.map(c => c.count), old: Dp.old === null, log: (window.__log || []).slice(-5) }); })()

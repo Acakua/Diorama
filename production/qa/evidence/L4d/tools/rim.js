@@ -1,0 +1,3 @@
+(() => { const D = window.__dao, p = D.anim.terrainGeo.high.attributes.position; let lo = 1e9, hi = -1e9, n = 0; const low = [];
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), r = Math.hypot(x, z); if (r > 12.99 && r < 13.002) { n++; lo = Math.min(lo, y); hi = Math.max(hi, y); if (y < 0.02 || y > 0.9) low.push([+(Math.atan2(z, x) * 57.3).toFixed(0), +y.toFixed(2)]); } }
+  return JSON.stringify({ n, lo, hi, low: low.filter((v, i) => i % 6 == 0).slice(0, 50) }); })()

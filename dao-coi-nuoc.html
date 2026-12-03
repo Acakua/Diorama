@@ -660,11 +660,12 @@ function buildBowl(){
   // One instanced mesh per rock shape, coloured per rock (they were 14 meshes with a material each). The lighter rock for the low level sits behind the full one in the same geometry.
   const fl=[],flM=new THREE.MeshStandardMaterial({roughness:.85,map:stoneMat.map}),flI=ROCKS.map((g0,k)=>{const g=mergeGeometries([g0,ROCKS_S[k]]),nF=g0.attributes.position.count,nL=ROCKS_S[k].attributes.position.count,im=new THREE.InstancedMesh(g,flM,14);
     im.count=0;im.castShadow=true;im.frustumCulled=false;g.setDrawRange(0,nF);im.onBeforeRender=im.onBeforeShadow=()=>Q.lite?g.setDrawRange(nF,nL):g.setDrawRange(0,nF);scene.add(im);return im});
-  for(let i=0;i<14;i++){const im=flI[ROCKS.indexOf(pick(ROCKS))],c=jitter('#7a4e33',.2),s=rand(.07,.24),a=rand(6.283),r=rand(4.5,13.6),y=rand(-15,-9.8);im.setColorAt(im.count,c);fl.push({im,i:im.count++,m:new THREE.Matrix4(),sv:new V3(s,s*.75,s),rot:0,a,r,y,ph:rand(6),sp:rand(.01,.03)})}
+  for(let i=0;i<14;i++){const im=flI[ROCKS.indexOf(pick(ROCKS))],c=jitter('#77706a',.2),s=rand(.07,.24),a=rand(6.283),r=rand(4.5,13.6),y=rand(-15,-9.8);im.setColorAt(im.count,c);fl.push({im,i:im.count++,m:new THREE.Matrix4(),sv:new V3(s,s*.75,s),rot:0,a,r,y,ph:rand(6),sp:rand(.01,.03)})}
   anim.floaters=fl;anim.floatCull={all:flI,f:new THREE.Frustum(),m:new THREE.Matrix4(),s:new THREE.Sphere(new V3(),.6)}; // the rocks circle the whole island, so one sphere around a shape's copies is always in view: frame() shows a shape only while one of its rocks is in the camera's view
   const shadowT=canvasTex(256,(g,S)=>{const r=g.createRadialGradient(S/2,S/2,0,S/2,S/2,S/2);r.addColorStop(0,'rgba(0,0,0,.95)');r.addColorStop(.45,'rgba(0,0,0,.45)');r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,S,S)},false,false);
   const gs=new THREE.Mesh(new THREE.PlaneGeometry(66,66),new THREE.MeshBasicMaterial({map:shadowT,transparent:true,depthWrite:false,color:'#0c1a22',opacity:.55}));gs.rotation.x=-Math.PI/2;gs.position.y=-22;gs.renderOrder=-1;scene.add(gs);anim.groundShadow=gs;
   for(let i=n0;i<island.children.length;i++)island.children[i].userData.under=1; // what this function hung on the island is the underside: see underCull
+  Deep.old=island.children.slice(n0); // the stand-ins that loadUnder takes away: the bowl and its shadow proxy, the rocks, the short roots
 }
 
 /* ---------- below and beyond: hanging roots, glowing crystals, the island's heart stone and its veins; small isles drifting far off ---------- */
@@ -718,6 +719,7 @@ function buildDepths(){const up=new V3(0,1,0),q=new THREE.Quaternion(),o=new THR
     fragmentShader:'varying vec2 vUv;uniform float uT,uL;float h(float x){return fract(sin(x*127.1)*43758.5);}void main(){float s=0.;for(int i=0;i<3;i++){float fi=float(i);float c=floor(vUv.x*7.+fi*.37);float y=fract(vUv.y*2.2+uT*(.7+h(c+fi)*.6)+h(c*3.1+fi));s+=smoothstep(0.,.25,y)*smoothstep(1.,.45,y)*.42;}float e=smoothstep(0.,.35,vUv.x)*smoothstep(1.,.65,vUv.x);gl_FragColor=vec4(vec3(.75,.9,1.)*s*e*smoothstep(0.,.45,vUv.y)*smoothstep(1.,.93,vUv.y)*uL,1.);}'});
   const fallG=new THREE.Group();island.add(fallG);GrowArt.add('deep',3,Infinity,fallG);
   for(const[a,dep,w,h]of[[1.38,.13,.5,9],[.72,.2,.38,7]]){const{p,n}=bowlAt(a,dep),f=new THREE.Mesh(new THREE.PlaneGeometry(w,h),Deep.fallM);f.position.copy(p).addScaledVector(n,.32);f.position.y-=h/2;f.lookAt(f.position.clone().add(new V3(n.x,0,n.z)));fallG.add(f)}
+  Deep.old.push(...island.children.slice(n0).filter(o=>o!==Deep.halo&&o!==fallG)); // loadUnder also takes away the crystals, the heart stone, the roots, the pegs, the veins and the glowing moss
   // ---- far isles: rock cones with a lid of grass, a few trees, a ruin, fading into the sky colour
   Deep.isles=[];const fol=['#8a7a6a','#9a8a72','#a89878','#7a6a5a','#6a7a5a'];
   for(const[a,dist,y,r,kind]of[[-.15,46,-3,3,0],[-.8,60,-7.5,4.4,1],[-1.45,44,-1,2,2],[-2.1,66,-5,3.6,3],[1.15,55,-5,3.2,1]]){const B=new Batch(hazeMat(clamp(.28+dist/170,0,.72))),g=new THREE.Group();
@@ -739,8 +741,10 @@ function buildDepths(){const up=new V3(0,1,0),q=new THREE.Quaternion(),o=new THR
 function stepDepths(dt,h){const t=U.time.value,night=clamp(1-sstep(5.2,6.6,h)+sstep(17.8,19,h)),beat=.5+.5*Math.sin(t*1.25);
   const glow=Deep.glow===undefined?1:Deep.glow;
   Deep.cm[0].emissiveIntensity=(.55+.9*night+.25*Math.sin(t*.9))*glow;Deep.cm[1].emissiveIntensity=(.55+.9*night+.25*Math.sin(t*.9+2))*glow;
-  Deep.heart.material.emissiveIntensity=(1.1+1.2*night+.6*beat)*glow;Deep.halo.material.opacity=(.25+.35*night+.2*beat)*glow;Deep.halo.scale.setScalar(6.5+beat*.8);Deep.veinM.uniforms.uI.value=(.3+1.15*night)*glow;
-  if(Math.random()<dt*3){const p=tmpV.copy(Deep.heartP).add(new V3(rand(-1.5,1.5),rand(-3.5,-.5),rand(-1.5,1.5)));p.y+=island.position.y;Magic.emit(p,new V3(rand(-.1,.1),rand(-.05,.12),rand(-.1,.1)),Magic.C.aqua,rand(2,3.5),.06,0,.995)}
+  const hs=Deep.haloS||6.5;
+  Deep.heart.material.emissiveIntensity=(1.1+1.2*night+.6*beat)*glow;Deep.halo.material.opacity=(.25+.35*night+.2*beat)*glow*(Deep.rock?.6:1);Deep.halo.scale.setScalar(hs*(1+beat*.12));Deep.veinM.uniforms.uI.value=(.3+1.15*night)*glow;
+  if(Deep.rock)Deep.bowlMat.emissiveIntensity=(.12+1.25*night)*glow*(.9+.1*Math.sin(t*.7)); // the seams of crystal in the fissures
+  if(Math.random()<dt*3){const p=tmpV.copy(Deep.heartP).add(new V3(rand(-1.5,1.5),rand(-3.5,-.5),rand(-1.5,1.5)));p.y+=island.position.y;Magic.emit(p,new V3(rand(-.1,.1),rand(-.05,.12),rand(-.1,.1)),Deep.spark||Magic.C.aqua,rand(2,3.5),.06,0,.995)}
   for(const s of Deep.isles){s.a+=dt*s.sp;s.g.position.set(Math.cos(s.a)*s.dist,s.y+Math.sin(t*.18+s.ph)*.45,Math.sin(s.a)*s.dist);s.g.rotation.y+=dt*s.sp*2}
   // the cards follow their isles; the crowns on them ease towards the season's colour
   if(Deep.cards){Deep.paneMat.emissiveIntensity=damp(Deep.paneMat.emissiveIntensity,1.5*clamp(sstep(17.3,18.1,h)+1-sstep(5.4,6.2,h)),3,dt); // window light from dusk to dawn
@@ -836,6 +840,58 @@ function underCull(){if(!Deep.bowl)return;if(!Under.list)Under.list=underCollect
   const keep=fl&&!Q.lite;
   for(const u of Under.list){let on=!!keep;for(let i=0;i<u.s.length&&!on;i++){const s=u.s[i],k=s[0]*1e4+s[1]+(s[2]?.05:0);let v=Under.seen.get(k);if(v===undefined){v=underSeen(s[0],s[1],s[2]);Under.seen.set(k,v)}on=v}
     if(on!==u.on){u.on=on;u.o.layers.mask=on?u.mask:0}}}
+
+// The island's underside built in Blender (blender/under.py, dao-under.js): soil, beds of warm stone and slate, fissures with a seam of crystal behind them, hanging shards, roots and vines,
+// as one mesh on a trim sheet of its own. Its three levels of detail lie one after the other in the index; inside a level the blossoms of the zone's last tier come last. The shadow pass draws the far level.
+// The page grows its own crystals at the anchors in the file: clusters in the fissures (violet, there from the start, growing with the zone's tier), teal ones under ledges (second tier), and the heart stone in the claw at the bottom.
+// The bowl, the cone pegs, the tube veins and the old roots and crystals stay only if the file cannot be read.
+async function loadUnder(){try{window.__daoUnder=null;await loadScript('dao-under.js');const F=window.__daoUnder;window.__daoUnder=null;if(!F||!Deep.bowl||!Deep.old)throw new Error('no underside in the file');
+  const raw=Uint8Array.from(atob(F.bin),c=>c.charCodeAt(0)),buf=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  const load=u=>new Promise((res,rej)=>new THREE.TextureLoader().load(u,res,undefined,rej)),[map,nrm]=await Promise.all([load(F.albedo),load(F.normal)]);
+  for(const t of[map,nrm]){t.wrapS=THREE.RepeatWrapping;t.anisotropy=8;t.repeat.setScalar(1/F.uvScale)}map.colorSpace=THREE.SRGBColorSpace;
+  const n=F.verts,p=new Int16Array(buf,F.p,n*3),P=new Float32Array(n*3),g=new THREE.BufferGeometry();
+  // the top ring of the soil (y = 0 in the file) follows the edge of the turf
+  for(let i=0;i<n;i++){const x=p[i*3]/F.posScale,z=p[i*3+2]/F.posScale,r=Math.hypot(x,z);P[i*3]=x;P[i*3+2]=z;P[i*3+1]=p[i*3+1]===0&&r>R?hAt(x*R/r,z*R/r)-.015:p[i*3+1]/F.posScale}
+  g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(new Int8Array(buf,F.n,n*3),3,true));
+  g.setAttribute('uv',new THREE.BufferAttribute(new Uint16Array(buf,F.uv,n*2),2));g.setAttribute('color',new THREE.BufferAttribute(new Uint8Array(buf,F.c,n*3),3,true));
+  g.setIndex(new THREE.BufferAttribute(F.i16?new Uint16Array(buf,F.i,F.tris*3):new Uint32Array(buf,F.i,F.tris*3),1));g.computeBoundingSphere();
+  // vertex colour is tint x baked occlusion at 1/colScale; the sheet's alpha is 1 - glow, and only what glows takes the emissive (part its own colour, part violet light scaled by the vertex colour, so the rock beside a seam glows too, fading towards the mouth of the fissure);
+  // snow settles on what faces up near the rim only (by the mesh's own normal, so the sheet's relief does not fleck the soil), never on the underside below
+  const mat=new THREE.MeshStandardMaterial({map,normalMap:nrm,vertexColors:true,roughness:.93,color:new THREE.Color().setScalar(255/F.colScale),emissive:'#ffffff',emissiveIntensity:0});
+  mat.onBeforeCompile=s=>{s.uniforms.uSnow=U.snow;
+    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying float vUy;').replace('#include <begin_vertex>','#include <begin_vertex>\nvUy=position.y;');
+    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float uSnow;varying float vUy;')
+      .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance*=(diffuseColor.rgb*.45+vec3(.45,.28,.9)*vColor.g)*(1.-sampledDiffuseColor.a);')
+      .replace('#include <lights_physical_fragment>','if(uSnow>.001){vec3 wn=inverseTransformDirection(normalize(vNormal),viewMatrix);float sn=uSnow*smoothstep(.5,.85,wn.y)*smoothstep(-1.7,-.9,vUy);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.84,.88,.93),sn);}\n#include <lights_physical_fragment>')};
+  mat.customProgramCacheKey=()=>'under';
+  const span=F.bands.map(b=>+b[0]),run=(t,l)=>{let a=-1,c=0;F.ranges[l].forEach((r,i)=>{if(t>=span[i]&&r[1]){if(a<0)a=r[0];c=r[0]+r[1]-a}});return[Math.max(a,0),c]};
+  const o=new THREE.Mesh(g,mat);o.name='underside';o.castShadow=true;o.receiveShadow=true;o.userData.under=1;o.userData.owner='loadUnder';island.add(o);o.updateMatrix();o.matrixAutoUpdate=false;
+  const A={o,t:0,l:-1,w:-1,run:[0,0],dark:[0,0],show(t,l){this.t=t;this.l=l;this.run=run(t,l);this.dark=run(t,2);g.setDrawRange(...this.run)}};
+  o.onBeforeShadow=()=>g.setDrawRange(...A.dark);o.onAfterShadow=()=>g.setDrawRange(...A.run);
+  // crystals: a six-sided point; every cluster has one long crystal and a few short ones leaning away from it
+  const gem=lathe([[0,0],[.36,.05],[.5,.2],[.43,.7],[0,1]],6),mk=(c,e)=>new THREE.MeshStandardMaterial({color:c,emissive:e,emissiveIntensity:.9,roughness:.18,metalness:.05,flatShading:true});
+  const cm=[mk('#c9a8ff','#7a3dff'),mk('#a8fff0','#1fc8b0')],lists=[[],[]],up=new V3(0,1,0),q=new THREE.Quaternion(),ax=new V3(),pp=new V3(),nn=new V3(),jit=r=>new V3(r()-.5,r()-.5,r()-.5).multiplyScalar(2);
+  for(const c of F.anchors.clusters){const r=mulberry(c.seed);pp.fromArray(c.p);nn.fromArray(c.n);
+    for(let k=0;k<c.count;k++){const L=(k?.35+.55*r():.95+.55*r())*c.s,w=(k?.08+.07*r():.16+.08*r())*c.s;ax.copy(nn).addScaledVector(jit(r),k?.62:.25).normalize();
+      lists[c.kind].push(new THREE.Matrix4().compose(pp.clone().addScaledVector(jit(r),k?.2*c.s:0).addScaledVector(ax,-.12*c.s),q.setFromUnitVectors(up,ax).clone(),new V3(w,L,w)))}}
+  const crystals=cm.map((m,i)=>{const im=new THREE.InstancedMesh(gem,m,Math.max(1,lists[i].length));im.count=lists[i].length;lists[i].forEach((x,j)=>im.setMatrixAt(j,x));im.computeBoundingSphere();
+    im.castShadow=false;im.userData.under=1;im.userData.owner='loadUnder';im.name='underside crystals '+i;island.add(im);return im});
+  // the heart stone: one long pale crystal pointing down out of the claw, seven lesser ones round it
+  const hp=new V3().fromArray(F.anchors.heart),hr=mulberry(7),hb=new Batch(new THREE.MeshStandardMaterial({vertexColors:true,emissive:'#a57bff',emissiveIntensity:1.2,roughness:.14,flatShading:true}));
+  hb.add(gem,'#e4d6ff',new THREE.Matrix4().compose(hp,q.setFromUnitVectors(up,new V3(0,-1,0)).clone(),new V3(1.3,2.9,1.3)));
+  for(let k=0;k<7;k++){const a=k/7*6.283+hr(),axk=new V3(Math.cos(a)*.45,-1,Math.sin(a)*.45).normalize();
+    hb.add(gem,'#d2c0fa',new THREE.Matrix4().compose(hp.clone().add(new V3(Math.cos(a)*.5,-.05,Math.sin(a)*.5)),q.setFromUnitVectors(up,axk).clone(),new V3(.48+.22*hr(),1.2+.9*hr(),.48+.22*hr())))}
+  const heart=hb.build(island,false,false);heart.userData.under=1;heart.userData.owner='loadUnder';heart.name='heart stone';
+  // out with the stand-ins; underCull measures the new pieces afresh
+  if(Under.list)for(const u of Under.list)u.o.layers.mask=u.mask;Under.list=null;Under.lite=-1;
+  for(const x of Deep.old){if(x.parent)x.parent.remove(x);x.traverse(c=>{if(c.geometry)c.geometry.dispose()})}
+  GrowArt.bands.deep=GrowArt.bands.deep.filter(b=>!Deep.old.includes(b.obj));Deep.old=null;GrowArt.add('deep',2,Infinity,crystals[1]);
+  Deep.bowl=o;Deep.bowlMat=mat;Deep.rock=A;Deep.crystals=crystals;Deep.cm=cm;Deep.crystalMats=lists;Deep.heart=heart;Deep.heartP.copy(hp);Deep.halo.position.copy(hp).add(new V3(0,-1.3,0));Deep.halo.material.color.setRGB(1.25,.95,2);Deep.haloS=4.2;Deep.spark=Magic.C.violet;
+  // the zone's hook now also sets the mesh's tier; a tier that is on show already (a preview too) is taken from GrowArt
+  const old=GrowArt.hooks.deep;GrowArt.hooks.deep=t=>{old(t);A.show(Math.min(Math.max(t|0,0),3),Math.max(A.l,0))};GrowArt.apply('deep',GrowArt.shown.deep);
+  underLod();island.updateMatrixWorld(true);shadowN=99}catch(e){console.warn('the Blender underside is unavailable',e)}}
+// the full underside while the camera is within 80 of the island, the middle level to 130, the far one beyond (with a little slack so it does not flicker); the low level starts one step down
+function underLod(){const A=Deep.rock;if(!A)return;const d=camera.position.distanceTo(island.position),k=A.w<0?0:3;let l=d<80+(A.w===0?k:-k)?0:d<130+(A.w<=1?k:-k)?1:2;A.w=l;l=Math.min(2,l+(Q.lite?1:0));if(l!==A.l)A.show(A.t,l)}
 
 /* ---------- places of Vân Miên Đảo: a windmill, crystal lamps, a moon garden, a swing, a tea table, wind chimes, the porch clutter, the little sun, the night wards ---------- */
 const Place={};
@@ -1299,17 +1355,19 @@ const GRASS_WIDE=1.2;
 // where a small structure's floor, roof or yard is, or the porch steps and the foot of the waterwheel, no blade stands. The blade is still made (at no size), so the island's random numbers keep their order.
 const artBare=(()=>{let B=null;const box=(ox,oz,ry,lx,lz,hx,hz)=>{const c=Math.cos(ry),s=Math.sin(ry),cx=ox+lx*c+lz*s,cz=oz-lx*s+lz*c;return(x,z)=>{const dx=x-cx,dz=z-cz;return Math.abs(dx*c-dz*s)<hx&&Math.abs(dx*s+dz*c)<hz}};
   return(x,z)=>{if(!B){const da=N.dbank,db=N.dockEnd,dx=db[0]-da[0],dz=db[1]-da[1];
-      B=[box(BRX,BRZ,0,0,0,1.45,.8),box(da[0],da[1],Math.atan2(dx,dz),0,.15,.46,.55),box(2,7.4,2.3,0,-.1,.98,1.05),box(COOP[0],COOP[1],-2.8,1.3,-.15,1.45,.82),box(7.1,7.6,-.9,.3,1.25,.8,.55),box(6.25,5.55,0,0,0,.4,.4),box(5.65,6.22,0,0,0,.3,.3)]}
+      B=[box(BRX,BRZ,0,0,0,1.45,.8),box(da[0],da[1],Math.atan2(dx,dz),0,.15,.46,.55),box(2,7.4,2.3,0,-.1,.98,1.05),box(7.1,7.6,-.9,.3,1.25,.8,.55),box(6.25,5.55,0,0,0,.4,.4),box(5.65,6.22,0,0,0,.3,.3)]}
     for(const f of B)if(f(x,z))return true;const[lx,lz]=hinv(x,z);return Math.abs(lx)<1.9&&lz>1.85&&lz<3.3||Math.abs(lx-HOUSE.wheel[0])<.5&&Math.abs(lz-HOUSE.wheel[1])<1.2}})();
 function buildGrass(){
   const blade=(ox,oz,w,h,lean,rot)=>{const c=Math.cos(rot),s=Math.sin(rot),P=[[-w*1.25,0],[w*1.25,0],[0,1]];return P.map(p=>[ox+p[0]*c+p[1]*lean*s,p[1]*h,oz+p[0]*s-p[1]*lean*c,p[1]])};
   const pos=[],uv=[],nor=[],idx=[];let b=0;for(const[o,z,w,h,l,r]of[[0,0,.032,1,.2,0],[.05,.03,.028,.78,.17,2.1],[-.05,.02,.026,.86,.22,4.2],[0,0,.032*GRASS_WIDE,1,.2,0],[.05,.03,.028*GRASS_WIDE,.78,.17,2.1]]){for(const v of blade(o,z,w,h,l,r)){pos.push(v[0],v[1],v[2]);uv.push(0,v[3]);nor.push(0,1,0)}idx.push(b,b+1,b+2);b+=3}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setIndex(idx);
   const m=new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:.85});
-  m.onBeforeCompile=s=>{s.uniforms.uGH=U.grassH;s.uniforms.uClr=U.clear;s.uniforms.uCamp=U.camp;s.uniforms.uCampK=U.campK;s.uniforms.uGT=U.grassT;s.uniforms.uSnow=U.snow;s.uniforms.uTime=U.time;s.uniforms.uWind=U.wind;s.uniforms.uTrans=U.trans;
-    s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>\nuniform float uTime,uWind,uGH,uCampK;uniform vec4 uClr,uCamp;varying float vH;`)
+  m.onBeforeCompile=s=>{s.uniforms.uGH=U.grassH;s.uniforms.uClr=U.clear;s.uniforms.uCamp=U.camp;s.uniforms.uCampK=U.campK;s.uniforms.uYard=U.yard;s.uniforms.uYardE=U.yardE;s.uniforms.uGT=U.grassT;s.uniforms.uSnow=U.snow;s.uniforms.uTime=U.time;s.uniforms.uWind=U.wind;s.uniforms.uTrans=U.trans;
+    s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>\nuniform float uTime,uWind,uGH,uCampK;uniform vec4 uClr,uCamp,uYard;uniform vec3 uYardE;varying float vH;`)
      .replace('#include <defaultnormal_vertex>','vec3 transformedNormal=normalMatrix*vec3(0.,1.,0.);vH=uv.y;')
-     .replace('#include <project_vertex>',`float gcl=uClr.w*(1.-smoothstep(uClr.z*.55,uClr.z,length(instanceMatrix[3].xz-uClr.xy)));vec2 cq=instanceMatrix[3].xz-uCamp.xy,cd=uCamp.zw-uCamp.xy;gcl=max(gcl,uCampK*(1.-smoothstep(.95,1.5,length(cq-cd*clamp(dot(cq,cd)/dot(cd,cd),0.,1.)))));vec4 wp=instanceMatrix*vec4(transformed*vec3(1.,uGH*(1.-.92*gcl),1.),1.);float k=uv.y*uv.y;
+     .replace('#include <project_vertex>',`float gcl=uClr.w*(1.-smoothstep(uClr.z*.55,uClr.z,length(instanceMatrix[3].xz-uClr.xy)));vec2 cq=instanceMatrix[3].xz-uCamp.xy,cd=uCamp.zw-uCamp.xy,yq=instanceMatrix[3].xz-uYard.xy,yl=vec2(yq.x*uYard.z-yq.y*uYard.w,yq.x*uYard.w+yq.y*uYard.z);
+       float gone=max(uCampK*(1.-smoothstep(.95,1.5,length(cq-cd*clamp(dot(cq,cd)/dot(cd,cd),0.,1.)))),uYardE.z*(1.-smoothstep(-.12,.1,max(abs(yl.x)-uYardE.x,abs(yl.y)-uYardE.y))));
+       vec4 wp=instanceMatrix*vec4(transformed*vec3(1.,uGH*(1.-.92*gcl),1.)*(1.-gone),1.);float k=uv.y*uv.y;
        float wv=sin(uTime*1.7+wp.x*1.4+wp.z*1.1)+.5*sin(uTime*3.7+wp.x*3.+wp.z*2.6);wp.x+=wv*uWind*.055*k;wp.z+=wv*uWind*.035*k;
        vec4 mvPosition=modelViewMatrix*wp;gl_Position=projectionMatrix*mvPosition;`);
     s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying float vH;uniform vec3 uTrans,uGT;uniform float uSnow;`)
@@ -2176,7 +2234,7 @@ async function loadSmall(){try{const K=anim.arch;if(!K)throw new Error('the trim
   // art(k,o): o draws structure k; show(tier,level) picks the run of indices, and the shadow pass borrows the far level's
   const all=[],art=(k,o,zone,far)=>{const m=F.meshes[k],g=o.geometry,span=m.bands.map(b=>{const q=/^(\d)(?:-(\d)|\+)$/.exec(b);return[+q[1],q[2]?+q[2]:99]}),
       run=(t,l)=>{let a=-1,n=0;m.ranges[l].forEach((r,i)=>{if(t>=span[i][0]&&t<span[i][1]&&r[1]){if(a<0)a=r[0];n=r[0]+r[1]-a}});return[Math.max(a,0),n]};
-    const A={k,o,zone,far,t:1,l:-1,w:-1,c:g.boundingSphere.center.clone(),run:[0,0],dark:[0,0],show(t,l){this.t=t;this.l=l;this.run=run(t,l);this.dark=run(t,2);g.setDrawRange(...this.run);if(!o.isInstancedMesh)o.visible=this.run[1]>0}};
+    const A={k,o,zone,far,t:1,l:-1,w:-1,c:g.boundingSphere.center.clone(),run:[0,0],dark:[0,0],runOf:run,show(t,l){this.t=t;this.l=l;this.run=run(t,l);this.dark=run(t,2);g.setDrawRange(...this.run);if(!o.isInstancedMesh)o.visible=this.run[1]>0}};
     o.userData.owner='loadSmall';o.onBeforeShadow=()=>g.setDrawRange(...A.dark);o.onAfterShadow=()=>g.setDrawRange(...A.run);all.push(A);return A},
     mesh=(k,parent,mat,zone)=>{const o=new THREE.Mesh(geo(k),mat);o.name='small '+k;o.castShadow=true;o.receiveShadow=true;parent.add(o);o.updateMatrix();o.matrixAutoUpdate=false;return art(k,o,zone)},
     swap=(k,im,mat,plain,shift)=>{const g=geo(k,plain);if(shift){g.translate(0,shift,0);g.computeBoundingSphere()}im.geometry.dispose();im.geometry=g;if(mat)im.material=mat;im.name='small '+k;return art(k,im,null,true)};
@@ -2185,14 +2243,22 @@ async function loadSmall(){try{const K=anim.arch;if(!K)throw new Error('the trim
   // the pillar's stand-in was drawn about its middle, 0.8 up; the crystal, the ring and the cap about the points they float at
   if(D)Object.assign(S,{pillar:swap('pillar',D.pillar,rune,false,-.8),crystal:swap('crystal',D.crystal,null,true),rune:swap('rune',D.rune,null,true),cap:swap('cap',D.cap,null,true)});
   for(const k in oldArt)for(const o of oldArt[k])drop(o);dockWoodArt.mesh=null;anim.coopDraw=null;
+  // the bridge's roof (its last tier) is drawn with a twin of the sheet's material that thins out to nothing as the camera comes close, so the roof never stands in front of what the camera looks at;
+  // the mesh stays one object: two groups per level of detail, the roof's being the last run of indices
+  const roof={u:{value:1},c:new V3(BRX,BRY+1.4,BRZ),m:K.trim('#ffb15a')};{const A=S.bridge,m=F.meshes.bridge,g=A.o.geometry,last=m.bands.length-1,base=roof.m.onBeforeCompile;
+    roof.m.onBeforeCompile=(s,r)=>{base.call(roof.m,s,r);s.uniforms.uFade=roof.u;s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float uFade;')
+      .replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nif(uFade<.999){if(fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))))>=uFade)discard;}')};roof.m.customProgramCacheKey=()=>'house-fade';
+    for(let l=0;l<3;l++){const r=m.ranges[l],a=r[0][0],b=r[last][0];g.addGroup(a,b-a,0);g.addGroup(b,r[last][1],1)}A.o.material=[lamp,roof.m];
+    A.o.onBeforeShadow=()=>g.setDrawRange(...(roof.u.value<.5?A.runOf(Math.min(A.t,2),2):A.dark))}
   // each zone's hook now also sets its structures; a tier that is on show already (a preview too) is taken from GrowArt
   for(const z of['bridge','dock','coop','mill','house']){const old=GrowArt.hooks[z],mine=all.filter(A=>A.zone===z),set=t=>{for(const A of mine)A.show(t,Math.max(A.l,0))};
     GrowArt.hooks[z]=t=>{if(old)old(t);set(t)};set(GrowArt.shown[z]===undefined?Grow.tier(z):GrowArt.shown[z])}
-  anim.smallArt={all,S,lamp,rune,v:new V3()};smallLod();island.updateMatrixWorld(true);shadowN=99}catch(e){console.warn('the Blender structures are unavailable',e)}}
-// nearest level within 30 of the camera, the middle one to 72, the far one beyond (with a little slack so it does not flicker); the low level starts one step down
+  anim.smallArt={all,S,lamp,rune,roof,v:new V3()};smallLod();island.updateMatrixWorld(true);shadowN=99}catch(e){console.warn('the Blender structures are unavailable',e)}}
+// nearest level within 30 of the camera, the middle one to 72, the far one beyond (with a little slack so it does not flicker); the low level starts one step down.
+// The bridge's roof is whole from 6.5 away and gone within 4.
 function smallLod(){const Z=anim.smallArt;if(!Z)return;const lite=Q.lite?1:0,home=camera.position.distanceTo(island.position);
   for(const A of Z.all){const d=A.far?home:camera.position.distanceTo(Z.v.copy(A.c).applyMatrix4(A.o.matrixWorld)),k=A.w<0?0:1.5;let l=d<30+(A.w===0?k:-k)?0:d<72+(A.w<=1?k:-k)?1:2;A.w=l;l=Math.min(2,l+lite);if(l!==A.l)A.show(A.t,l)}
-  Z.lamp.emissiveIntensity=Math.max(lanternMat.emissiveIntensity,anim.campEmberMat?anim.campEmberMat.emissiveIntensity*.85:0);const D=Place.def;if(D)Z.rune.emissiveIntensity=D.crystal.material.emissiveIntensity*2.2}
+  Z.lamp.emissiveIntensity=Math.max(lanternMat.emissiveIntensity,anim.campEmberMat?anim.campEmberMat.emissiveIntensity*.85:0);Z.roof.m.emissiveIntensity=Z.lamp.emissiveIntensity;Z.roof.u.value=sstep(4,6.5,camera.position.distanceTo(Z.roof.c));const D=Place.def;if(D)Z.rune.emissiveIntensity=D.crystal.material.emissiveIntensity*2.2}
 // the pines built in Blender (blender/pines.py, dao-pines.js): three shapes, two trees of each; every shape is one instanced mesh that holds its three levels of detail one after the other, trunk included.
 // Vertex colour is needle or bark colour with the occlusion baked in; uv.x is how far a point sways in the wind, uv.y how much snow it holds (the upper faces of the boughs).
 // Each tree is turned so that its short side faces the island's rim. The stacked cones and their trunks stay only if the file cannot be read.
@@ -3430,7 +3496,7 @@ const Grow={
   /** Flies the camera to a project corner at distance 9, or under the island for the deep zone. */
   view(z){const zz=GROW.zones[z];if(!zz)return;follow=false;setPressed($('bFollow'),false);
     this.savedView={pos:camera.position.clone(),target:controls.target.clone()};this.viewLastInput=this.lastInput;
-    const at=zz.at;if(zz.deep){camGoal={pos:new V3(0,-14,22),target:new V3(0,-6,0),t:1.4};this.lastView={pos:new V3(0,-14,22),target:new V3(0,-6,0),inside:false};return}
+    const at=zz.at;if(zz.deep){camGoal={pos:new V3(0,-15,34),target:new V3(.4,-7,-.3),t:1.4};this.lastView={pos:new V3(0,-15,34),target:new V3(.4,-7,-.3),inside:false};return}
     const ground=hAt(at[0],at[1]);const targetY=ground+(z==='house'?1.6:.8);const target=new V3(at[0],targetY,at[1]);
     let dist=11;if(z==='garden'||z==='mill'||z==='meadow')dist=13;if(z==='house')dist=16;
     const baseAz=Math.atan2(HERO_DIR.x,HERO_DIR.z);
@@ -3706,7 +3772,9 @@ GrowArt.hooks.garden=t=>{const i=Math.min(Math.max(t,0),4),D=anim.gardenDraw;
 GrowArt.hooks.wood=t=>{const i=Math.min(Math.max(t,0),3),D=anim.woodDraw;
   if(D)for(const k of['y','w']){const B=D[k],r=B.r[i];if(B.mesh)B.mesh.geometry.setDrawRange(r[0],r[1]-r[0])}};
 /** coop look: tier 0 swaps the crate for the raised coop; hidden hens do not tick */
-GrowArt.hooks.coop=t=>{if(anim.coopBody)anim.coopBody.visible=t>=1;if(Crit.nest)Crit.nest.visible=t>=1;if(t<1)for(const e of Crit.eggs||[])e.visible=false;
+GrowArt.hooks.coop=t=>{{const k=Math.min(Math.max(t|0,0),3),E=[[0,0,0],[.025,.52,.6],[.375,.875,.6],[1.125,1.625,.82]][k],c=Math.cos(-2.8),s=Math.sin(-2.8); // no grass under the coop, then under its wing, then in the yard
+    U.yard.value.set(COOP[0]+E[0]*c-.15*s,COOP[1]-E[0]*s-.15*c,c,s);U.yardE.value.set(E[1],E[2],k?1:0)}
+  if(anim.coopBody)anim.coopBody.visible=t>=1;if(Crit.nest)Crit.nest.visible=t>=1;if(t<1)for(const e of Crit.eggs||[])e.visible=false;
   const n=[0,5,6,6][Math.min(Math.max(t,0),3)];for(let i=0;i<hens.length;i++)hens[i].g.visible=i<n;
   if(Crit.henTails)Crit.henTails.count=n*7;if(Crit.henCombs)Crit.henCombs.count=n*3;
   const D=anim.coopDraw,j=t>=3?1:0;if(D)for(const k of['w','p']){const B=D[k],r=B.r[j];if(B.mesh)B.mesh.geometry.setDrawRange(r[0],r[1]-r[0])}};
@@ -5457,7 +5525,7 @@ $('wClose').onclick=()=>$('bWx').click();
 /* ---------- seasonal life ---------- */
 // What the season changes besides the colours: what Tomori wears, a chore now and then (sowing, firefly watching, raking, a snowman),
 // a frozen pond, leaves lying under the trees, taller summer grass, and the sounds of the season.
-U.ice={value:0};U.grassH={value:1};U.clear={value:new THREE.Vector4(0,0,1,0)};U.camp={value:new THREE.Vector4(CAMP.sx+.2,CAMP.sz,CAMP.tx+.55,CAMP.tz+.3)};U.campK={value:0}; // camp: the trodden ground from the log seat to the far end of the tent, short while the camp stands
+U.ice={value:0};U.grassH={value:1};U.clear={value:new THREE.Vector4(0,0,1,0)};U.camp={value:new THREE.Vector4(CAMP.sx+.2,CAMP.sz,CAMP.tx+.55,CAMP.tz+.3)};U.campK={value:0};U.yard={value:new THREE.Vector4(0,0,1,0)};U.yardE={value:new THREE.Vector3(0,0,0)}; // camp: the trodden ground from the log seat to the far end of the tent, bare while the camp stands; yard: the coop's footprint at its tier (centre, cos, sin; half extents, on)
 const SPOT={pile:[2.25,2.9],stand:[1.98,2.3]};   // the snowman and the leaf pile share one clearing between the yard and the stream
 const Seas={chore:['sow','fireflies','rake','snowman'],last:'',done:{},ff:false,ffK:0,ffP:new V3(),sproutK:-1,melt:1,
   build(){this.leafG=new THREE.CircleGeometry(.055,7).scale(1,1.45,1);const x=SPOT.pile[0],z=SPOT.pile[1],y=hAt(x,z),face=Math.atan2(HERO_DIR.x,HERO_DIR.z),std=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.85,...o});
@@ -5628,7 +5696,7 @@ function frame(now,manual){if(!manual){requestAnimationFrame(frame);if(Bench.on|
   // the shadow map is redrawn only every few frames on the lighter levels
   Q.shadowEvery=Q.shadowHz>0?Math.max(1,Math.round(Pace.fps()/Q.shadowHz)):1e9;
   const shd=++shadowN>=Q.shadowEvery||(manual&&!Bench.on);if(shd){shadowN=0;renderer.shadowMap.needsUpdate=true;if(Q.lite&&++casterT>=24){casterT=0;casterSweep()}}
-  underCull();houseLod();pathLod();pineLod();smallLod();Perf.begin(shd?'sceneS':'scene');renderer.setRenderTarget(rtScene);renderer.render(scene,camera);Perf.end();
+  underLod();underCull();houseLod();pathLod();pineLod();smallLod();Perf.begin(shd?'sceneS':'scene');renderer.setRenderTarget(rtScene);renderer.render(scene,camera);Perf.end();
   if(useAO){Perf.begin('ao');renderer.setRenderTarget(rtAO);aoQ.render(renderer);Perf.end()}
   // with AO, depth of field and bloom all off there is nothing to composite: the shafts and the final pass read the scene target directly (set every frame, so it never depends on an earlier applyQ)
   const direct=!useAO&&!useDof&&!useBloom,postSrc=direct?rtScene.texture:rtDof.texture;finalQ.material.uniforms.t.value=postSrc;shQ.material.uniforms.t.value=postSrc;
@@ -5667,7 +5735,7 @@ window.__dao.drawReport=()=>{scene.updateMatrixWorld();const fr=new THREE.Frustu
   T={draws:0,tris:0,alpha:0,cast:0,castTris:0},mk=k=>({name:k,draws:0,tris:0,alpha:0,cast:0,castTris:0,mats:{}});let culled=0;
   scene.traverseVisible(o=>{if(!(o.isMesh||o.isPoints||o.isLine||o.isSprite)||!o.layers.test(camera.layers))return;
     const g=o.geometry,a=g&&(g.index||g.attributes.position),dr=g&&(o.userData.drawRange?o.userData.drawRange():g.drawRange),n=a?Math.max(0,Math.min(a.count-dr.start,dr.count)):0,inst=o.isInstancedMesh?o.count:1;if(!inst||!n&&!o.isSprite)return; // meshes that share one geometry and each draw their own part of it say which part
-    const ms=(Array.isArray(o.material)?(g.groups.length?g.groups.map(q=>o.material[q.materialIndex]):o.material.slice(0,1)):[o.material]).filter(m=>m&&m.visible);if(!ms.length)return;
+    const gr=g.drawRange,ms=(Array.isArray(o.material)?(g.groups.length?g.groups.filter(q=>Math.min(q.start+q.count,gr.start+gr.count)>Math.max(q.start,gr.start)).map(q=>o.material[q.materialIndex]):o.material.slice(0,1)):[o.material]).filter(m=>m&&m.visible);if(!ms.length)return; // a group outside the draw range is not drawn
     if(o.frustumCulled&&!(o.isSprite?fr.intersectsSprite(o):fr.intersectsObject(o))){culled++;return}
     let owner='',part='';for(let p=o;p&&p!==scene;p=p.parent){if(!part&&p.name)part=p.name;if(!owner&&p.userData.owner)owner=p.userData.owner}
     const t=o.isSprite?2:o.isMesh?Math.floor(n/3)*inst:0,alpha=ms.filter(m=>m.transparent||m.alphaTest>0).length,cast=o.castShadow&&o.isMesh?ms.length:0;
@@ -5705,6 +5773,7 @@ loadFar();
 loadHouse().then(loadSmall);
 loadPaths();
 loadPines();
+loadUnder();
 </script>
 
 

@@ -146,3 +146,21 @@ từng công trình, DONE khi không còn P0/P1 và mỗi cái mới ≥ cũ + 1
 
 ## B4 kết quả (2026-12-04)
 Vector tự chấm: cầu 4.5→7.5, nhà thuyền 4→7, bến 6.5→8, chuồng gà 5→7.5, cối xay 5.5→7.5, trụ 3→7.5, lều 4→7, trại 5→7; không P0/P1. Claude soát ảnh: đồng ý. Smoke PASS. Đảo dựng hết, Thấp: −10 lượt vẽ, −67k tam giác. P2 để lại: mái cầu cao che tiền cảnh khi cận trại; mặt nạ cỏ sân gà hiện cả khi chưa dựng sân; cỏ quanh trại cắt thành túm dẹt; ba trụ rune giống nhau.
+
+## Vòng B5: Đáy đảo + lòng đảo (+ sửa P2 từ B4)
+Hiện tại: đáy đảo Gemini 3.5 (khối đất nâu trơn, "ống xanh lơ kiểu sci-fi" quấn quanh, rễ que), lòng đảo 4.
+Hướng mỹ thuật (Gemini): đáy là khối đất đá phân tầng như vách núi lộn ngược — lớp đất mặt `#4d3221` có rễ, rồi đá phiến
+`#3d4250`/`#454a59` và đá ấm `#8f8880` xen nhau, khe đá có cụm tinh thể tím nhạt phát sáng nhẹ (thay ống xanh lơ), rễ cây
+thật thõng ra (cong, thon, nhánh nhỏ), vài mỏm đá treo và dây leo rủ; chóp dưới nhọn không đều. Lòng đảo (phần cắt ngang
+thấy được) có vân đất phân tầng, đá lẫn, rễ. Thác nước và các vật treo dưới đảo giữ nguyên chỗ.
+Kỹ thuật: một mesh đáy (LOD0/1/2) dùng atlas nướng riêng (màu + pháp tuyến + AO, 1024², có thể dùng lại ô đá trong atlas B1),
+tinh thể là `InstancedMesh` phát sáng (> 1 cho bloom, nhẹ); giữ `underCull`/`underCollect` (L4c) hoạt động; đổ bóng bằng bản
+LOD2; mức Thấp lùi một bậc. Mùa đông: tuyết chỉ ở mép trên, không trên đáy.
+Sửa luôn (P2 từ B4): mái cầu không che tiền cảnh khi cận trại (hạ/thu mái hoặc làm mờ khi máy quay gần, nhưng Tomori vẫn đi
+lọt); mặt nạ cỏ sân gà chỉ có hiệu lực khi sân đã dựng; cỏ quanh trại không thành túm dẹt sẫm.
+Ảnh trước/sau: góc mặc định Thấp/Cao (dựng hết và save mới), góc thấp nhìn từ dưới lên đáy đảo (Cao, Thấp), 22h (tinh thể),
+mùa đông, cận lòng đảo; ảnh cho từng mục sửa P2. Số: `drawReport` và `perfReport(['low','high'])` save mới + dựng hết.
+Ghi vào `production/qa/evidence/L4d/B5/` (perf.md + self-review.md; DONE khi không còn P0/P1 và mới ≥ cũ + 1,5).
+
+## B5 kết quả (2026-12-04)
+Vector tự chấm: đáy đảo 3.5→7.0, gầm đảo 4→6.5; không P0/P1; 3 P2 của B4 đã sửa. Claude soát ảnh: đồng ý (đáy đảo có lẽ ~6.5). Smoke PASS. P2 để lại cho vòng đánh bóng: phiến đá phẳng như tấm lát khi nhìn gần, các lớp thành vòng đều ("bánh tầng"), mảnh đá treo cùng cỡ, đêm đá gần đen, tim đá kém nổi, lá dây leo là thẻ.

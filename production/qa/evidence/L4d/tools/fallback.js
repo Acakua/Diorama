@@ -1,3 +1,12 @@
-
-(() => { const D = window.__dao, L = D.anim.leaves; return JSON.stringify({ pineArt: !!D.anim.pineArt, pineSrc: !!D.anim.pineSrc, trunks: D.anim.pineSrc && !!D.anim.pineSrc.trunks.parent,
-  cones: D.anim.pineSrc && D.anim.pineSrc.cones.inst.count, all: L.all.length, log: window.__log }); })()
+(() => {
+      const D = window.__dao;
+      const Dp = D.deep;
+      return JSON.stringify({
+        rock: !!Dp.rock,
+        oldKept: Array.isArray(Dp.old) ? Dp.old.length : Dp.old,
+        bowlName: Dp.bowl && Dp.bowl.name,
+        bowlInScene: !!(Dp.bowl && Dp.bowl.parent),
+        errors: (window.__errors || []).slice(-5),
+        log: (window.__log || []).slice(-5)
+      });
+    })()
