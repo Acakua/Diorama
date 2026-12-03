@@ -1,0 +1,1 @@
+(()=>{const K=window.__dao.life.cat;K.charms.forEach(c=>{c.visible=true});return 1})()

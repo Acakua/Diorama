@@ -1052,7 +1052,7 @@ function buildCreatures2(){const std=(c,o={})=>new THREE.MeshStandardMaterial({c
    const pf=balls.map(([x,y,z,r])=>part(puffs,new THREE.SphereGeometry(1,14,10),wm,x,y,z,r,r*.9,r));
    const head=new THREE.Group();head.position.set(0,.02,.22);g.add(head);part(head,new THREE.SphereGeometry(1,12,10),fm,0,0,.03,.075,.085,.09);for(const sd of[-1,1]){part(head,SPH,em,sd*.04,.025,.1,.012);part(head,SPH,fm,sd*.085,.03,0,.045,.018,.025,0,0,sd*.5)}part(head,SPH,wm,0,.08,0,.07,.04,.06);
    const legs=[[-.08,.09],[.08,.09],[-.08,-.08],[.08,-.08]].map(([x,z])=>part(g,new THREE.CylinderGeometry(.018,.014,.12,6),fm,x,-.2,z));
-   g.scale.setScalar(1.35);island.add(g);const home=[-3.6,5.4];Crit2.sheep={g,puffs,pf,head,legs,x:home[0],z:home[1],y:hAt(home[0],home[1])+.5,tx:home[0],tz:home[1],h:0,state:'graze',st:rand(4,9),home,rain:0}}
+   g.scale.setScalar(1.35);island.add(g);const home=[-3.6,5.4];Crit2.sheep={g,puffs,pf,head,legs,x:home[0],z:home[1],y:hAt(home[0],home[1])+.5,tx:home[0],tz:home[1],h:0,state:'graze',st:rand(4,9),home,rain:0};critRest('sheep',g,[g,...pf,head,...legs])}
   // ---- mandrakes: three grumpy roots that live in the moon garden and now and then walk to another spot
   {const G=Place.garden.g,body=lathe([[0,-.07],[.012,-.05],[.03,-.015],[.046,.03],[.05,.07],[.044,.1],[.028,.12],[0,.126]],12);Crit2.mand=[];
    [['#d8b48a',-.45,.1],['#c99a8a',.15,-.2],['#d2a878',.55,.25]].forEach(([c,x,z])=>{const m=new THREE.Group();G.add(m);const b=new THREE.Group();m.add(b);part(b,body,std(c,{roughness:.9}),0,0,0);
@@ -1088,7 +1088,7 @@ function buildCreatures2(){const std=(c,o={})=>new THREE.MeshStandardMaterial({c
    const tp=[],tr=[];for(let i=0;i<=8;i++){const t=i/8;tp.push(new V3(-.25-t*.22,-.02-t*t*.32,t*.18+t*t*.12));tr.push(lerp(.06,.012,t))}part(body,taperTube(tp,tr,6),sk,0,0,0);part(body,new THREE.ConeGeometry(.04,.06,4),sk,-.47,-.35,.31,1,1,.4,0,0,2.4);
    const head=new THREE.Group();head.position.set(.27,.02,.02);g.add(head);part(head,SPH,sk,0,0,0,.07,.06,.065);part(head,SPH,sk,.07,-.01,0,.055,.035,.045);for(const sd of[-1,1]){part(head,new THREE.ConeGeometry(.012,.06,5),hn,-.02,.06,sd*.03,1,1,1,0,0,.6);part(head,BX(.02,.003,.006),std('#10201c'),.03,.02,sd*.04)}
    const jaw=new THREE.Group();jaw.position.set(.03,-.025,0);head.add(jaw);part(jaw,SPH,bl,.04,-.006,0,.05,.018,.038);for(const sd of[-1,1])part(head,SPH,std('#10201c'),.12,.0,sd*.015,.006);
-   Crit2.dragon={g,body,head,jaw,next:rand(12,22),yawn:-1}}
+   Crit2.dragon={g,body,head,jaw,next:rand(12,22),yawn:-1};critRest('dragon',g,[g,body,head,jaw])}
   // ---- favourite places Nao turns up in when he melts into the shadows
   Crit2.napSpots=[{p:hw3(2.31,2.06,1.5),h:H.rot-Math.PI/2},{p:hw3(-1.68,.38,0),h:H.rot+1},{p:hw3(-2.42,1.06,1.1),h:H.rot+Math.PI/2},{p:hw3(-1.78,.71,1.6),h:H.rot}];
   // ---- island festival: twelve paper lanterns drift up around the island at night and start over at the top
@@ -1127,7 +1127,7 @@ function stepCreatures2(dt,sdt,h){const t=U.time.value,night=clamp(1-sstep(5.2,6
   // moon moths
   if(Crit2.mothOn){const M2=Crit2.moths,show=night>.65&&Crit2.mothOn,o=tmpO;M2.R.visible=M2.L.visible=show;M2.mm.emissiveIntensity=1.1+.4*Math.sin(t*1.3);
    if(show)M2.items.forEach((f,i)=>{if(f.rest>0)f.rest-=sdt;else{const dx=f.tgt[0]-f.x,dz=f.tgt[1]-f.z,dy=f.tgt[2]-f.y,d=Math.hypot(dx,dz,dy);if(d<.2){f.rest=rand(2,5);f.tgt=pick(M2.spots)}else{const sp=.45*sdt/d;f.x+=dx*sp+Math.sin(t*2.1+f.ph)*.25*sdt;f.z+=dz*sp+Math.cos(t*1.7+f.ph)*.25*sdt;f.y+=dy*sp+Math.sin(t*3+f.ph)*.2*sdt;f.h=angleTo(f.h,Math.atan2(dx,dz),4,sdt)}}
-     const flap=f.rest>0?.3+.2*Math.sin(t*2+f.ph):.2+.8*Math.abs(Math.sin(t*9+f.ph));o.position.set(f.x+Math.sin(t*1.3+f.ph)*.05,f.y,f.z);o.scale.setScalar(1.5);o.rotation.set(0,f.h,flap,'YXZ');o.updateMatrix();M2.R.setMatrixAt(i,o.matrix);o.rotation.set(0,f.h,-flap,'YXZ');o.updateMatrix();M2.L.setMatrixAt(i,o.matrix);o.rotation.order='XYZ'});
+     const flap=f.rest>0?.3+.2*Math.sin(t*2+f.ph):.2+.8*Math.abs(Math.sin(t*9+f.ph));o.position.set(f.x+Math.sin(t*1.3+f.ph)*.05,f.y,f.z);o.scale.setScalar(1.5);if(M2.F){o.rotation.set(0,f.h,0);o.updateMatrix();M2.F.im.setMatrixAt(i,o.matrix);M2.F.poseA.array[i*4]=flap}o.rotation.set(0,f.h,flap,'YXZ');o.updateMatrix();M2.R.setMatrixAt(i,o.matrix);o.rotation.set(0,f.h,-flap,'YXZ');o.updateMatrix();M2.L.setMatrixAt(i,o.matrix);o.rotation.order='XYZ'});
    M2.R.instanceMatrix.needsUpdate=M2.L.instanceMatrix.needsUpdate=true}
   // sparrows
   if(Crit2.birdOn){const roost=h<6.3||h>18.8;for(const b of Crit2.birds){b.st-=sdt;
@@ -4844,7 +4844,7 @@ function buildLife(){const std=(c,r=.8,o={})=>new THREE.MeshStandardMaterial({co
   const head=new THREE.Group();body.add(head);head.position.set(0,.085,.16);add(head,SPH,fur,0,0,0,.072,.066,.07);add(head,SPH,fur,0,-.016,.05,.032,.022,.03);for(const sd of[-1,1]){const e=add(head,new THREE.ConeGeometry(.03,.058,4),fur,sd*.042,.066,-.004);e.rotation.z=-sd*.2;add(head,SPH,eye,sd*.032,.012,.06,.0135,.016,.008);}add(head,SPH,pink,0,-.012,.078,.007,.005,.005);
   const legs=[[-.045,.1],[.045,.1],[-.05,-.11],[.05,-.11]].map(([x,z])=>{const q=new THREE.Group();q.position.set(x,-.05,z);body.add(q);add(q,new THREE.CapsuleGeometry(.017,.08,3,6),fur,0,-.055,0);return q});
   const tail=[];let tp=body;for(let i=0;i<6;i++){const q=new THREE.Group();q.position.set(0,i?.055:.03,i?0:-.17);tp.add(q);add(q,new THREE.CapsuleGeometry(.0125,.04,3,6),fur,0,.026,0);tail.push(q);tp=q}
-  Life.cat={g,body,head,legs,tail,x:N.yard[0],z:N.yard[1],y:hAt(N.yard[0],N.yard[1]),h:0,ph:0,trail:[],tt:0,sit:0}
+  Life.cat={g,body,head,legs,tail,x:N.yard[0],z:N.yard[1],y:hAt(N.yard[0],N.yard[1]),h:0,ph:0,trail:[],tt:0,sit:0};critRest('cat',g,[g,body,head,...legs,...tail])
 }
 function updGarden(){const c=new THREE.Color(),a=new THREE.Color(anim.pumpPale?'#d9b070':'#6f8a3a'),b=new THREE.Color(anim.pumpPale?'#d9b070':'#e4832a'),o=new THREE.Object3D(),ps=anim.pumpScale||1;furn.pumpkins.forEach((q,i)=>{const s=q.max*(.32+.68*q.g)*ps;o.position.set(q.x,q.y+s*.66,q.z);o.scale.setScalar(s);o.rotation.y=i;o.updateMatrix();Life.pump.setMatrixAt(i,o.matrix);Life.pump.setColorAt(i,c.copy(a).lerp(b,sstep(.45,.95,q.g)))});Life.pump.instanceMatrix.needsUpdate=true;if(Life.pump.instanceColor)Life.pump.instanceColor.needsUpdate=true}
 function updStore(){const o=new THREE.Object3D(),c=new THREE.Color('#e4832a');Life.pile.count=Math.min(6,W.stock);Life.pileSpots.forEach((q,i)=>{const s=.14+(i%3)*.012;o.position.set(q[0],q[1]+s*.66,q[2]);o.scale.setScalar(s);o.rotation.y=i*2;o.updateMatrix();Life.pile.setMatrixAt(i,o.matrix);Life.pile.setColorAt(i,c)});Life.pile.instanceMatrix.needsUpdate=true;if(Life.pile.instanceColor)Life.pile.instanceColor.needsUpdate=true;
@@ -4886,7 +4886,9 @@ function stepCine(dt){if(!Cine.on)return;if(Cine.pause>0){Cine.pause-=dt;return}
 /* chickens */
 const hens=[];
 /* ---------- magical creatures: paper cranes, spirit koi, mosslings, a hearth salamander, moon-morpho butterflies, an owl; the ember hens live in buildHens ---------- */
-const Crit={},tmpO=new THREE.Object3D();
+const Crit={rest:{}},tmpO=new THREE.Object3D();
+// the rest pose of a creature's transform nodes relative to its root: what its Blender skin is bound to (see loadCritters)
+function critRest(name,root,bones){root.updateMatrixWorld(true);const inv=new THREE.Matrix4().copy(root.matrixWorld).invert();Crit.rest[name]={root,bones,inv:bones.map(b=>new THREE.Matrix4().multiplyMatrices(inv,b.matrixWorld).invert())}}
 function critTextures(){const T={};
   T.koi=canvasTex(256,(g,S)=>{const r=mulberry(14);g.fillStyle='#f6f2ea';g.fillRect(0,0,S,S);for(let i=0;i<9;i++){g.fillStyle=r()<.7?'#ff7a2a':'#d8261c';g.beginPath();g.ellipse(r()*S,r()*S,20+r()*40,14+r()*30,r()*3,0,6.3);g.fill()}
     g.fillStyle='rgba(255,255,255,.25)';for(let y=0;y<S;y+=8)for(let x=(y/8%2)*6;x<S;x+=12){g.beginPath();g.arc(x,y,3,0,Math.PI);g.fill()}},true,true);
@@ -4953,7 +4955,7 @@ function buildCreatures(){const T=critTextures();Crit.T=T;
    const segs=rs.map((r,i)=>{const s=new THREE.Mesh(new THREE.SphereGeometry(1,12,8).scale(r,r*.66,r*(i==0?1.75:1.45)),sm);s.castShadow=true;sg.add(s);return s});
    for(const sd of[-1,1]){const e=new THREE.Mesh(SPH,eyeM);e.scale.setScalar(.0055);e.position.set(sd*.014,.008,.01);segs[0].add(e)}
    const legs=[];for(const i of[3,8])for(const sd of[-1,1]){const l=new THREE.Mesh(legG,sm);l.position.set(sd*.03,-.008,0);l.rotation.z=sd*1.3;segs[i].add(l);legs.push({l,sd,i})}
-   Crit.sal={g:sg,segs,legs,th:0,R:.06,y:.42,ph:0}}
+   Crit.sal={g:sg,segs,legs,th:0,R:.06,y:.42,ph:0};critRest('salamander',sg,[...segs,...legs.map(q=>q.l)])}
 
   // ---- moon-morpho butterflies: luminous blue wings over the garden and the flowers by day, brighter at dusk
   {const wg=new THREE.PlaneGeometry(.07,.07);wg.rotateX(-Math.PI/2);wg.translate(.035,0,0);const wgl=wg.clone();wgl.scale(-1,1,1);
@@ -4973,7 +4975,7 @@ function buildCreatures(){const T=critTextures();Crit.T=T;
    part(head,new THREE.ConeGeometry(.008,.024,6),std('#3a2a1a'),0,-.016,.07,1,1,1,Math.PI/2+.35,0,0);
    const wings=[];for(const sd of[-1,1]){const w=new THREE.Group();w.position.set(sd*.062,.15,0);o.add(w);part(w,SPH,om,sd*.006,-.055,-.01,.03,.08,.062);wings.push(w)}
    for(const sd of[-1,1])part(o,SPH,std('#d8a040'),sd*.025,.0,.03,.012,.008,.016);
-    Crit.owl={o,head,eyes,wings,perch:perch.grp,home:o.position.clone(),homeR:o.rotation.y,lift,yaw:0,ty:0,turnT:2,blink:0,blinkT:3,fly:0,flyT:rand(40,80),fp:new V3()}}
+    Crit.owl={o,head,eyes,wings,perch:perch.grp,home:o.position.clone(),homeR:o.rotation.y,lift,yaw:0,ty:0,turnT:2,blink:0,blinkT:3,fly:0,flyT:rand(40,80),fp:new V3()};critRest('owl',o,[o,head,eyes[0],eyes[1],wings[0],wings[1]])}
 
   // ---- a paper crane kept for letters; the laundry basket by the line
   {const g=anim.birds[0].g.clone();g.visible=false;scene.add(g);Crit.mail={g,l:g.children[1],r:g.children[2]};
@@ -5012,7 +5014,7 @@ function stepCreatures(dt,sdt,h){const t=U.time.value,night=clamp(1-sstep(5.2,6.
        if(d<.25&&rng()<sdt*.6){f.rest=rand(2,6);f.tgt=pick(B.spots)}else{f.vx+=(dx/(d+.01)*.5+Math.sin(t*2.3+f.ph)*.9)*sdt;f.vz+=(dz/(d+.01)*.5+Math.cos(t*1.9+f.ph*2)*.9)*sdt;f.gy=d<.6?.18:.55}
        f.vx*=1-1.6*sdt;f.vz*=1-1.6*sdt;const gy=hAt(f.x,f.z)+f.gy+.12*Math.sin(t*3+f.ph);f.vy=(gy-f.y)*2}
      f.x+=f.vx*sdt;f.z+=f.vz*sdt;f.y+=f.vy*sdt;if(Math.hypot(f.vx,f.vz)>.02)f.h=angleTo(f.h,Math.atan2(f.vx,f.vz),5,sdt);
-     const flap=f.rest>0?.25+.25*Math.sin(t*2+f.ph):.15+.95*Math.abs(Math.sin(t*15+f.ph));o.position.set(f.x,f.y,f.z);o.rotation.set(0,f.h,0);o.scale.setScalar(1.5);o.updateMatrix();B.B.setMatrixAt(i,o.matrix);
+     const flap=f.rest>0?.25+.25*Math.sin(t*2+f.ph):.15+.95*Math.abs(Math.sin(t*15+f.ph));o.position.set(f.x,f.y,f.z);o.rotation.set(0,f.h,0);o.scale.setScalar(1.5);o.updateMatrix();B.B.setMatrixAt(i,o.matrix);if(B.F){B.F.im.setMatrixAt(i,o.matrix);B.F.poseA.array[i*4]=flap}
      o.rotation.set(0,f.h,flap,'YXZ');o.updateMatrix();B.R.setMatrixAt(i,o.matrix);o.rotation.set(0,f.h,-flap,'YXZ');o.updateMatrix();B.L.setMatrixAt(i,o.matrix);o.rotation.order='XYZ'});
    for(const m of[B.R,B.L,B.B])m.instanceMatrix.needsUpdate=true}
   // owl
@@ -5047,13 +5049,182 @@ function buildHens(){const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c
   for(let i=0;i<hens.length;i++){const e=hens[i];if(!e.g.visible)continue;e.g.updateMatrixWorld(true);for(let k=0;k<e.tail.length;k++)Crit.henTails.setMatrixAt(i*7+k,e.tail[k].matrixWorld);for(let k=0;k<e.comb.length;k++)Crit.henCombs.setMatrixAt(i*3+k,e.comb[k].matrixWorld)}
   Crit.henTails.instanceMatrix.needsUpdate=Crit.henCombs.instanceMatrix.needsUpdate=true;}
 function stepHens(dt,t,h){const feeding=AG.cur=='feed'&&!AG.walking,asleep=h<6||h>19.3,tt=U.time.value,nt=clamp(1-sstep(5.2,6.6,h)+sstep(17.8,19,h));Crit.henGlow.color.setScalar(1.1+1.4*nt);
-  for(const e of hens){if(!e.g.visible)continue;e.wait-=dt;if(e.wait<=0){e.wait=rand(1.2,4.5);if(asleep){const a=rand(6.28);e.tx=COOP[0]-.25+Math.cos(a)*.35;e.tz=COOP[1]-.65+Math.sin(a)*.25}else if(feeding){const a=rand(6.28),r=rand(.45,1.1),f=[Math.sin(AG.heading),Math.cos(AG.heading)];e.tx=AG.x+f[0]*.8+Math.cos(a)*r*.6;e.tz=AG.z+f[1]*.8+Math.sin(a)*r*.6;e.wait=rand(.6,2)}else{const a=rand(6.28),r=rand(.2,1.3);e.tx=HENS[0]+Math.cos(a)*r;e.tz=HENS[1]+Math.sin(a)*r*.8}}
-    const dx=e.tx-e.x,dz=e.tz-e.z,d=Math.hypot(dx,dz);if(d>.04){const s=Math.min(d,(feeding?.9:.42)*dt);e.x+=dx/d*s;e.z+=dz/d*s;e.h=angleTo(e.h,Math.atan2(dx,dz),8,dt);e.g.position.y=hAt(e.x,e.z)+Math.abs(Math.sin(t*12+e.h))*.012;e.nk.rotation.x=damp(e.nk.rotation.x,.1*Math.sin(t*12),10,dt)}else{e.g.position.y=hAt(e.x,e.z)-(asleep?.08:0);const pk=!asleep&&Math.sin(t*2.3+e.h*7)>.45;e.nk.rotation.x=damp(e.nk.rotation.x,pk?1.45:0,14,dt)}
+  for(let i=0;i<hens.length;i++){const e=hens[i];if(!e.g.visible)continue;e.wait-=dt;if(e.wait<=0){e.wait=rand(1.2,4.5);
+      if(asleep){const s=HEN_ROOST[i%6];e.tx=COOP[0]-.25+s[0];e.tz=COOP[1]-.74+s[1]} // each hen has her own place to sleep
+      else if(feeding){const f=[Math.sin(AG.heading),Math.cos(AG.heading)];henSpot(e,.5,()=>{const a=rand(6.28),r=rand(.45,1.1);return[AG.x+f[0]*.9+Math.cos(a)*r*.7,AG.z+f[1]*.9+Math.sin(a)*r*.7]});e.wait=rand(.6,2)}
+      else henSpot(e,.6,()=>{const a=rand(6.28),r=rand(.2,1.3);return[HENS[0]+Math.cos(a)*r,HENS[1]+Math.sin(a)*r*.8]})}
+    const dx=e.tx-e.x,dz=e.tz-e.z,d=Math.hypot(dx,dz);if(d>.04){const s=Math.min(d,(feeding?.9:.42)*dt);e.x+=dx/d*s;e.z+=dz/d*s;e.h=angleTo(e.h,Math.atan2(dx,dz),8,dt);e.g.position.y=hAt(e.x,e.z)+Math.abs(Math.sin(t*12+e.h))*.012;e.nk.rotation.x=damp(e.nk.rotation.x,.1*Math.sin(t*12),10,dt)}else{e.g.position.y=hAt(e.x,e.z)-(asleep?.08:0);if(asleep)e.h=angleTo(e.h,Math.PI+Math.sin(i*2.4)*.3,3,dt);const pk=!asleep&&Math.sin(t*2.3+e.h*7)>.45;e.nk.rotation.x=damp(e.nk.rotation.x,pk?1.45:0,14,dt)}
     e.g.position.x=e.x;e.g.position.z=e.z;e.g.rotation.y=e.h;
     for(let k=0;k<e.tail.length;k++)e.tail[k].scale.y=(k<5?1:.7)*(.85+.22*Math.sin(tt*9+k*1.7+e.h*3));for(let k=0;k<3;k++)e.comb[k].scale.y=.6+.12*Math.sin(tt*11+k*2+e.h);
     e.spark-=dt;if(e.spark<0){e.spark=rand(1.2,3.5);Magic.emit(tmpV.set(e.x-Math.sin(e.h)*.12,e.g.position.y+.25,e.z-Math.cos(e.h)*.12),new V3(rand(-.04,.04),rand(.22,.4),rand(-.04,.04)),Magic.C.ember,rand(.8,1.4),.022,-.06,.98)}}
+  // hens keep a body's length apart (a body's width on the roost, where they all face the same way): two that crowd each other step aside, and so do the spots they were heading for
+  const gap=asleep?.34:.48;
+  for(const e of hens){if(!e.g.visible)continue;let dx=e.x-AG.x,dz=e.z-AG.z,d=Math.hypot(dx,dz);if(d>=.3||d<1e-4)continue;const s=Math.min(.3-d,dt*1.5)/d;dx*=s;dz*=s;e.x+=dx;e.z+=dz;e.tx+=dx;e.tz+=dz} // and step out from under Tomori's feet
+  for(let i=0;i<hens.length;i++){const a=hens[i];if(!a.g.visible)continue;for(let j=i+1;j<hens.length;j++){const b=hens[j];if(!b.g.visible)continue;let dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz);if(d>=gap)continue;
+      if(d<1e-4){dx=Math.cos(i*2.4+j);dz=Math.sin(i*2.4+j);d=1}const s=Math.min(gap-d,dt*1.5)/2/d;dx*=s;dz*=s;a.x-=dx;a.z-=dz;a.tx-=dx;a.tz-=dz;b.x+=dx;b.z+=dz;b.tx+=dx;b.tz+=dz}}
+  if(!Crit.henTails.visible)return; // the flock draws its own flames
   for(let i=0;i<hens.length;i++){const e=hens[i];if(!e.g.visible)continue;e.g.updateMatrixWorld(true);for(let k=0;k<e.tail.length;k++)Crit.henTails.setMatrixAt(i*7+k,e.tail[k].matrixWorld);for(let k=0;k<e.comb.length;k++)Crit.henCombs.setMatrixAt(i*3+k,e.comb[k].matrixWorld)}
   Crit.henTails.instanceMatrix.needsUpdate=Crit.henCombs.instanceMatrix.needsUpdate=true;}
+// a hen picks a spot no other hen is standing on or heading for (the best of six tries when the yard is crowded)
+const HEN_ROOST=[[-.35,-.46],[.01,-.47],[.37,-.45],[-.45,0],[.12,-.01],[.4,.24]]; // a hen's length apart, clear of the coop ramp
+function henSpot(e,gap,pick){let best=null,far=-1;for(let k=0;k<6;k++){const p=pick();let d=9;for(const o of hens){if(o===e||!o.g.visible)continue;d=Math.min(d,Math.hypot(p[0]-o.tx,p[1]-o.tz),Math.hypot(p[0]-o.x,p[1]-o.z))}if(d>far){far=d;best=p}if(d>=gap)break}e.tx=best[0];e.tz=best[1]}
+
+/* ---------- the creatures drawn as one mesh per kind (dao-critters.js, built by blender/critters.py) ----------
+   A flock is one InstancedMesh for a species: every instance follows the transform node the game already moves and a few pose
+   numbers read from the nodes it already turns, and the vertex shader turns the numbered parts of the mesh about their pivots.
+   A single creature is one SkinnedMesh whose bones are those same nodes. Until the file has loaded, and if it does not load,
+   the old many-part creatures stay as they are. */
+const Flock={list:[],skins:[],geo:{},lod:-1,on:false,zero:new THREE.Matrix4().makeScale(0,0,0)};
+const CRIT_RIG=`attribute vec4 aRig;attribute vec4 iPose;attribute vec4 iInfo;uniform float uKind,uTime;
+mat3 cX(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);}
+mat3 cY(float a){float c=cos(a),s=sin(a);return mat3(c,0.,-s,0.,1.,0.,s,0.,c);}
+mat3 cZ(float a){float c=cos(a),s=sin(a);return mat3(c,s,0.,-s,c,0.,0.,0.,1.);}
+void critRig(inout vec3 p,inout vec3 n){float k=aRig.w;vec3 q=aRig.xyz;mat3 m;
+  if(uKind<.5){ // ember hen: 1 head and neck, 2 tail flames, 3 comb flames, 4 and 5 legs
+    if(k>1.5&&k<3.5){vec3 d=p-q;float l=length(d);p=q+d*(1.+.2*sin(uTime*9.+iInfo.x+q.x*60.+q.z*40.));p.x+=l*.22*sin(uTime*6.3+iInfo.x*1.7+q.z*50.);p.z+=l*.1*sin(uTime*7.7+iInfo.x+q.x*70.);}
+    if((k>.5&&k<1.5)||(k>2.5&&k<3.5)){vec3 c=vec3(0.,.17,.1);m=cX(iPose.x);p=m*(p-c)+c;n=m*n;}
+    if(k>3.5){m=cX(k<4.5?iPose.y:-iPose.y);p=m*(p-q)+q;n=m*n;}
+  }else if(uKind<1.5){ // koi: body and fins wave from the shoulders back, the pectoral fins scull
+    if(k>.5&&k<1.5&&abs(q.x)>.001){m=cZ(sign(q.x)*.4*sin(uTime*2.3+iInfo.x));p=m*(p-q)+q;n=m*n;}
+    float w=clamp((.07-p.z)/.28,0.,1.);p.x+=.06*w*w*sin(uTime*5.+iInfo.x+p.z*13.);
+  }else if(uKind<2.5){ // paper crane: the wings beat about the spine, the outer panel a little further
+    if(k>.5){m=cZ((k<1.5?1.:-1.)*iPose.x*(1.+.35*smoothstep(.12,.33,abs(p.x))));p=m*(p-q)+q;n=m*n;}
+  }else if(uKind<3.5){ // sparrow: 1 head, 2 and 3 wings; perched (iPose.w = 0) the wings fold down against the sides
+    if(k>.5&&k<1.5){m=cY(iPose.x);p=m*(p-q)+q;n=m*n;}
+    else if(k>1.5){m=cZ(mix(k<2.5?1.2:-1.2,k<2.5?iPose.y:iPose.z,iPose.w));p=m*(p-q)+q;n=m*n;}
+  }else if(uKind<4.5){ // mossling: the eyes blink, each wears the sprout (2) or the mushroom (3), the body squashes and stretches
+    if(k>.5&&k<1.5)p.y=q.y+(p.y-q.y)*iPose.w;
+    if(k>1.5&&k<3.5&&abs(k-2.-iInfo.y)>.5)p=vec3(0.);
+    if(k<3.5){p*=iPose.xyz;n=normalize(n/iPose.xyz);}
+  }else if(uKind<5.5){ // mandrake: the legs swing from the hips, the whole root waddles
+    if(k>.5){m=cX(k<1.5?iPose.z:iPose.w);p=m*(p-q)+q;n=m*n;}
+    m=cX(iPose.y)*cZ(iPose.x);p=m*p;n=m*n;
+  }else if(k>.5){m=cZ(k<1.5?iPose.x:-iPose.x);p=m*p;n=m*n;} // butterflies and moths: 1 right wing, 2 left
+}`;
+// colour and glow come from the vertices (sRGB bytes); a koi's coat is painted per pixel (CRIT_KOI) from where on the fish the pixel is
+const CRIT_PAINT=`vColor=pow(color.rgb,vec3(2.2));vGlow=pow(aGlow,vec3(2.2));
+#ifdef USE_INSTANCING_COLOR
+  vColor*=instanceColor.rgb;
+#endif
+#ifdef CRIT_FLOCK
+  #ifdef CRIT_MOSS
+  vMoss=vec4(position,step(aRig.w,.5)*smoothstep(.03,.12,color.g-max(color.r,color.b)));
+  #endif
+  #ifdef USE_INSTANCING_COLOR
+  #ifdef CRIT_KOI
+  vColor=vec3(aGlow.g);vGlow=vec3(aGlow.g*aGlow.r);vKoiP=vec4(position,iInfo.x*7.31);vKoiC=vec4(iInfo.yzw,iPose.x);vKoiT=instanceColor.rgb;vKoiF=vec2(aGlow.b,step(1.5,aRig.w));
+  #endif
+  #endif
+  if(abs(uKind-2.)<.5)vGlow=vColor;
+#endif`;
+// a koi's coat: patches of its colour over white (cover), ink marks (sumi), or one spot on the head (tancho); solid = one colour all over
+const CRIT_KOI=`vec3 koiC;{vec3 P=vKoiP.xyz;float sd=vKoiP.w;vec3 base=mix(vec3(.96,.94,.9),vKoiT,vKoiC.w);
+  float n=.7*koiN(vec2(P.z*17.+sd,P.x*30.+sd*.37))+.3*koiN(vec2(P.z*41.-sd,P.x*64.+sd));
+  float coat=step(.01,vKoiC.x)*smoothstep(-.03,.03,n-1.+vKoiC.x)*smoothstep(-.02,.002,P.y);
+  float ink=step(.01,vKoiC.y)*smoothstep(-.03,.03,koiN(vec2(P.z*27.+sd*2.3+9.,P.x*46.-sd))-1.+vKoiC.y)*smoothstep(-.008,.01,P.y);
+  float spot=vKoiC.z*smoothstep(.026,.02,length(vec2(P.x,P.z-.074)))*step(0.,P.y);
+  koiC=mix(base,vKoiT,max(coat*(1.-vKoiC.z),spot));koiC=mix(koiC,vec3(.03,.03,.04),ink);
+  koiC=mix(koiC,mix(base,vKoiT,.35)*1.08,vKoiF.x);koiC=mix(koiC,vec3(.01),vKoiF.y);diffuseColor.rgb*=koiC;}`;
+// moss is flecked dark and bright per pixel (CRIT_MOSS), on the green of a mossling's body only
+const CRIT_MOSS=`{vec3 P=vMoss.xyz;float n=.6*koiN(vec2(P.x*150.+P.y*90.,P.y*150.-P.x*90.)+P.z*67.)+.4*koiN(vec2(P.z*80.+P.y*60.-P.x*30.,P.y*85.-P.z*55.+P.x*45.));diffuseColor.rgb*=mix(1.,.64+.95*smoothstep(.42,.78,n),vMoss.w);}`;
+const CRIT_VARY={1:'varying vec4 vKoiP;varying vec4 vKoiC;varying vec3 vKoiT;varying vec2 vKoiF;',4:'varying vec4 vMoss;'};
+const CRIT_NOISE=`
+float koiH(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float koiN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(koiH(i),koiH(i+vec2(1.,0.)),f.x),mix(koiH(i+vec2(0.,1.)),koiH(i+vec2(1.,1.)),f.x),f.y);}`;
+/** One material for every creature: lit vertex colours, and a glow colour per vertex scaled by a number the game sets (userData.u.uGlow). */
+function critMat(o={}){const flock=o.kind!==undefined,m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:o.rough??.8,side:o.side??THREE.FrontSide,flatShading:!!o.flat,map:o.map||null,alphaTest:o.alphaTest||0});
+  const koi=o.kind===1,moss=o.kind===4,vary=CRIT_VARY[o.kind]||'',u=m.userData.u={uGlow:{value:1},uKind:{value:flock?o.kind:-1},uTime:U.time};if(flock)m.defines={CRIT_FLOCK:1};if(koi)m.defines.CRIT_KOI=1;if(moss)m.defines.CRIT_MOSS=1;
+  m.onBeforeCompile=s=>{Object.assign(s.uniforms,u);
+    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 aGlow;varying vec3 vGlow;\n'+vary+'\n'+(flock?CRIT_RIG:''))
+      .replace('#include <color_vertex>',CRIT_PAINT);
+    if(flock)s.vertexShader=s.vertexShader.replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\nvec3 critP=position;critRig(critP,objectNormal);').replace('#include <begin_vertex>','vec3 transformed=critP;');
+    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vGlow;uniform float uGlow;'+(vary?vary+CRIT_NOISE:''))
+      .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n#ifdef USE_MAP\ntotalEmissiveRadiance=vGlow*uGlow*diffuseColor.rgb;\n#else\ntotalEmissiveRadiance=vGlow*uGlow;\n#endif'+(koi?'\ntotalEmissiveRadiance=totalEmissiveRadiance*koiC+koiC*vKoiF.x*.16;':'')); // fins are thin: a little light comes through them
+    if(vary)s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+(koi?CRIT_KOI:CRIT_MOSS))};
+  m.customProgramCacheKey=()=>'crit'+(koi?2:moss?3:flock?1:0);return m}
+/** The shadow of a flock has to make the same moves. */
+function critDepth(kind){const m=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking}),u={uKind:{value:kind},uTime:U.time};
+  m.onBeforeCompile=s=>{Object.assign(s.uniforms,u);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\n'+CRIT_RIG)
+    .replace('#include <begin_vertex>','vec3 transformed=position;{vec3 critN=vec3(0.,1.,0.);critRig(transformed,critN);}')};
+  m.customProgramCacheKey=()=>'critDepth';return m}
+/** A species as one instanced draw. items: the game's own records; o.root(item): the node to follow; o.pose(item,array,offset,i): its pose numbers;
+    o.info(item,i): [phase, ...] set once; o.tint(item,i): its colour; o.glow(): the glow for this frame. */
+function flock(name,parent,items,o){const S=Flock.geo[name];if(!S||!items.length)return null;const n=items.length,g=S.geo,mat=critMat(o.mat),im=new THREE.InstancedMesh(g,mat,n);
+  const pose=new THREE.InstancedBufferAttribute(new Float32Array(n*4),4),info=new THREE.InstancedBufferAttribute(new Float32Array(n*4),4);pose.setUsage(THREE.DynamicDrawUsage);im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  for(let i=0;i<n;i++){const q=o.info?o.info(items[i],i):[i*2.1,0,0,0];info.setXYZW(i,q[0],q[1]||0,q[2]||0,q[3]||0);pose.setXYZW(i,1,1,1,1);im.setMatrixAt(i,Flock.zero);if(o.tint)im.setColorAt(i,o.tint(items[i],i))}
+  g.setAttribute('iPose',pose);g.setAttribute('iInfo',info);im.frustumCulled=false;im.castShadow=!!o.cast;im.receiveShadow=false;if(o.cast)im.customDepthMaterial=critDepth(o.mat.kind);
+  im.name=name+' flock';im.userData.owner='loadCritters';im.visible=false;parent.add(im);
+  const F={name,im,mat,items,root:o.root,pose:o.pose,glow:o.glow,poseA:pose,lods:S.lods,geo:g,self:!o.root,bias:o.bias||0};Flock.list.push(F);return F}
+/** A single creature as one skinned draw, bound to the nodes the game turns (their rest pose was noted by critRest when they were built). */
+function critSkin(name,o={}){const R=Crit.rest[name],S=Flock.geo[name];if(!R||!S)return null;const mat=critMat({rough:o.rough}),sk=new THREE.SkinnedMesh(S.geo,mat);
+  sk.bind(new THREE.Skeleton(R.bones,R.inv),new THREE.Matrix4());sk.frustumCulled=false;sk.castShadow=!!o.cast;sk.receiveShadow=false;sk.name=name;sk.userData.owner='loadCritters';R.root.add(sk);
+  const K={name,sk,mat,glow:o.glow,lods:S.lods,geo:S.geo,extra:o.extra};Flock.skins.push(K);return K}
+async function loadCritters(){try{window.__daoCritters=null;await loadScript('dao-critters.js');const F=window.__daoCritters;window.__daoCritters=null;if(!F||!Crit.koi||!Crit2.birds)throw new Error('no creatures in the file');
+  const raw=Uint8Array.from(atob(F.bin),c=>c.charCodeAt(0)),buf=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  for(const name in F.species){const S=F.species[name],n=S.verts,g=new THREE.BufferGeometry(),p=new Int16Array(buf,S.p,n*3),P=new Float32Array(n*3);for(let i=0;i<n*3;i++)P[i]=p[i]/S.posScale;
+    g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(new Int8Array(buf,S.n,n*3),3,true));
+    g.setAttribute('color',new THREE.BufferAttribute(new Uint8Array(buf,S.c,n*3),3,true));g.setAttribute('aGlow',new THREE.BufferAttribute(new Uint8Array(buf,S.g,n*3),3,true));
+    if(S.kind==='flock'){const r=new Int16Array(buf,S.r,n*3),k=new Uint8Array(buf,S.k,n),A=new Float32Array(n*4);for(let i=0;i<n;i++){A[i*4]=r[i*3]/S.posScale;A[i*4+1]=r[i*3+1]/S.posScale;A[i*4+2]=r[i*3+2]/S.posScale;A[i*4+3]=k[i]}g.setAttribute('aRig',new THREE.BufferAttribute(A,4))}
+    else{const b=new Uint8Array(buf,S.b,n*2),w=new Uint8Array(buf,S.w,n*2),I=new Uint16Array(n*4),W4=new Float32Array(n*4);for(let i=0;i<n;i++){I[i*4]=b[i*2];I[i*4+1]=b[i*2+1];W4[i*4]=w[i*2]/255;W4[i*4+1]=w[i*2+1]/255}
+      g.setAttribute('skinIndex',new THREE.BufferAttribute(I,4));g.setAttribute('skinWeight',new THREE.BufferAttribute(W4,4))}
+    g.setIndex(new THREE.BufferAttribute(new Uint16Array(buf,S.i,S.indices),1));Flock.geo[name]={geo:g,lods:S.lods}}
+  const rel=(a,b)=>{const c=col(a),d=col(b);return new THREE.Color(c.r/d.r,c.g/d.g,c.b/d.b)},T=U.time;
+
+  // ember hens: the neck pecks and nods as before; the legs step while she is moving; tail and comb flicker in the shader
+  flock('hen',scene,hens,{mat:{kind:0,rough:.85},cast:true,root:e=>e.g,glow:()=>Crit.henGlow.color.r,
+    tint:(e,i)=>rel(['#3a2620','#4a2e22','#2e2421'][i%3],'#3a2620'),info:(e,i)=>[i*2.1],
+    pose:(e,P,o,i)=>{const moved=Math.hypot(e.x-(e.px??e.x),e.z-(e.pz??e.z))>1e-5;e.px=e.x;e.pz=e.z;e.walk=lerp(e.walk||0,moved?1:0,.2);P[o]=e.nk.rotation.x;P[o+1]=e.walk*.6*Math.sin(T.value*13+i*1.9)}});
+  Crit.henTails.visible=Crit.henCombs.visible=false;
+  // spirit koi: eight coats from the same fish: [colour, solid, cover, sumi, tancho]. Eight fish are few, so they keep the fine mesh (bias).
+  {const coat=[['#e8431a',0,.5,0,0],['#f58a1c',0,.62,0,0],['#e23a16',0,.45,.36,0],['#1d1d24',0,.5,0,0],['#f2b62e',1,0,0,0],['#f47a1a',.9,0,.34,0],['#e02a14',0,0,0,1],['#ee5a1c',0,.72,.24,0]];
+   flock('koi',island,Crit.koi,{mat:{kind:1,rough:.35},bias:-1,root:k=>k.g,glow:()=>1.5*Crit.koiM[0].emissiveIntensity,tint:(k,i)=>col(coat[i][0]),info:(k,i)=>[k.ph,coat[i][2],coat[i][3],coat[i][4]],
+     pose:(k,P,o,i)=>{P[o]=coat[i][1]}})}
+  // paper cranes; the letter crane (and the copies made of it) keeps its three parts, with the new folds
+  {const cols=['#f4efe4','#f6d6d9','#d6e6f4','#f4ecc6','#e4f0dc'];
+   flock('crane',scene,anim.birds,{mat:{kind:2,rough:.85,side:THREE.DoubleSide,flat:true},root:b=>b.g,glow:()=>Crit.craneM[0].emissiveIntensity,tint:(b,i)=>col(cols[i%5]),pose:(b,P,o)=>{P[o]=b.l.rotation.z}});
+   const S=Flock.geo.crane.geo,sp=S.attributes.position,sc=S.attributes.color,sr=S.attributes.aRig,ix=S.index,cut=k=>{const P=[],C=[];for(let i=0;i<ix.count;i++){const v=ix.getX(i);if(sr.getW(v)!==k)continue;P.push(sp.getX(v),sp.getY(v)-(k?.03:0),sp.getZ(v));C.push(sc.getX(v),sc.getY(v),sc.getZ(v))}
+     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.computeVertexNormals();return g};
+   const M=Crit.mail,parts=[[M.g.children[0],0],[M.l.children[0],1],[M.r.children[0],2]];if(parts.every(q=>q[0]&&q[0].isMesh))for(const[o,k]of parts){o.geometry=cut(k);o.material.vertexColors=true;o.material.needsUpdate=true}}
+  // wind sparrows: the head looks about, the wings flap in flight and fold when perched
+  flock('sparrow',island,Crit2.birds,{mat:{kind:3},root:b=>b.g,glow:()=>0,pose:(b,P,o)=>{b.air=lerp(b.air||0,b.state=='perch'?0:1,.3);P[o]=b.head.rotation.y;P[o+1]=b.wings[0].rotation.z;P[o+2]=b.wings[1].rotation.z;P[o+3]=b.air}});
+  // mosslings
+  flock('mossling',island,Crit.moss,{mat:{kind:4,rough:1},cast:true,root:m=>m.g,glow:()=>Crit.mossGlow[0].emissiveIntensity,info:(m,i)=>[m.ph,i%3==1?1:0],
+    pose:(m,P,o)=>{const s=m.b.scale;P[o]=s.x;P[o+1]=s.y;P[o+2]=s.z;P[o+3]=m.eyes[0].scale.y/.016}});
+  // mandrakes (in the garden's own group, as they were)
+  flock('mandrake',Place.garden.g,Crit2.mand,{mat:{kind:5,rough:.9},root:m=>m.m,glow:()=>0,tint:(m,i)=>rel(['#d8b48a','#c99a8a','#d2a878'][i%3],'#d8b48a'),
+    pose:(m,P,o)=>{P[o]=m.b.rotation.z;P[o+1]=m.b.rotation.x;P[o+2]=m.legs[0].rotation.x;P[o+3]=m.legs[1].rotation.x}});
+  // butterflies and moths: both wings (and the butterfly's body) in one mesh; the game writes each one's place and flap itself
+  {const wings=(body,spot)=>{const P=[],N=[],UV=[],C=[],A=[],G=[],I=[],quad=(sd,k)=>{const b=P.length/3;for(const[x,z,u,v]of[[0,-.035,0,1],[.07,-.035,1,1],[.07,.035,1,0],[0,.035,0,0]]){P.push(sd*x,0,z);N.push(0,1,0);UV.push(u,v);C.push(1,1,1);A.push(0,0,0,k);G.push(1,1,1)}I.push(b,b+2,b+1,b,b+3,b+2)};
+      quad(1,1);quad(-1,2);if(body){const c=new THREE.CapsuleGeometry(.005,.04,3,6).rotateX(Math.PI/2),p=c.attributes.position,q=c.attributes.normal,b=P.length/3;
+        for(let i=0;i<p.count;i++){P.push(p.getX(i),p.getY(i),p.getZ(i));N.push(q.getX(i),q.getY(i),q.getZ(i));UV.push(spot[0],spot[1]);C.push(.3,.3,.3);A.push(0,0,0,0);G.push(0,0,0)}for(let i=0;i<c.index.count;i++)I.push(b+c.index.getX(i))}
+      const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(UV,2));
+      g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.setAttribute('aRig',new THREE.Float32BufferAttribute(A,4));g.setAttribute('aGlow',new THREE.Float32BufferAttribute(G,3));g.setIndex(I);return g};
+    const tints=['#bfe6ff','#e0f4ff','#d6c8ff','#fff0b0'],B=Crit.bf,M2=Crit2.moths;
+    Flock.geo.butterfly={geo:wings(true,[.06,.44]),lods:[]};B.F=flock('butterfly',island,B.items,{mat:{kind:6,rough:.6,side:THREE.DoubleSide,map:Crit.T.wing,alphaTest:.45},glow:()=>Crit.wingM.emissiveIntensity,tint:(f,i)=>col(tints[i%4])});B.F.show=()=>Crit.morphoOn&&B.R.visible;B.F.old=[B.R,B.L,B.B];
+    Flock.geo.moth={geo:wings(false),lods:[]};M2.F=flock('moth',island,M2.items,{mat:{kind:6,rough:.6,side:THREE.DoubleSide,map:M2.mm.map,alphaTest:.45},glow:()=>M2.mm.emissiveIntensity});M2.F.show=()=>Crit2.mothOn&&M2.R.visible;M2.F.old=[M2.R,M2.L]}
+  // the single creatures
+  {const K=Life.cat;critSkin('cat',{rough:.62,cast:true,glow:()=>1.5,extra:()=>K.charms?K.charms.filter(q=>q.visible).length:0});if(K.charms)for(const q of K.charms)q.material.visible=false}
+  critSkin('owl',{rough:.9,cast:true,glow:()=>.9*Crit.owlEye.emissiveIntensity});
+  critSkin('sheep',{rough:1,glow:()=>.5});
+  critSkin('dragon',{rough:.6,cast:true,glow:()=>0});
+  critSkin('salamander',{rough:.5,cast:true,glow:()=>Crit.salM.emissiveIntensity});
+  // out with the stand-ins: a creature's old parts go, except the nodes that now serve as bones (those stay in the tree, undrawn)
+  {const keep=new Set(),roots=[],gone=new Set();for(const K of Flock.skins){const R=Crit.rest[K.name];roots.push(R.root);for(const b of R.bones)keep.add(b);keep.add(K.sk)}
+    for(const F of Flock.list)if(F.root)for(const it of F.items)roots.push(F.root(it));
+    for(const r of roots){const out=[];r.traverse(o=>{if(!o.isMesh||o.isSkinnedMesh||o.isInstancedMesh)return;if(keep.has(o))o.visible=false;else if(!(Life.cat.charms||[]).includes(o))out.push(o)});
+      for(const o of out){gone.add(o.geometry);o.parent.remove(o)}}
+    scene.traverse(o=>{if(o.geometry)gone.delete(o.geometry)});for(const g of gone)g.dispose()}
+  Flock.on=true;Flock.lod=-1;critSync();scene.updateMatrixWorld(true);shadowN=99}catch(e){console.warn('the Blender creatures are unavailable',e)}}
+/** Once a frame, before drawing: every flock takes its places and poses from the game's nodes, and all of them pick a level of detail
+    (the close one when the camera is near what it looks at; one step coarser on the Low level). */
+function critSync(){if(!Flock.on)return;const near=Flock.near=Flock.near?focus<17:focus<15,l=(near?0:1)+(Q.lite?1:0);Flock.lod=l;
+  for(const F of Flock.list){const P=F.poseA.array,im=F.im;let any=false;
+    if(F.self){any=!!F.show();for(const m of F.old)m.visible=false}
+    else for(let i=0;i<F.items.length;i++){const it=F.items[i],g=F.root(it);if(!g.visible){if(!it.hid){it.hid=1;im.setMatrixAt(i,Flock.zero);im.instanceMatrix.needsUpdate=true}continue}it.hid=0;any=true;g.updateMatrix();im.setMatrixAt(i,g.matrix);F.pose(it,P,i*4,i)}
+    const fl=Math.max(0,l+F.bias);if(F.l!==fl&&F.lods.length){F.l=fl;const r=F.lods[Math.min(fl,F.lods.length-1)];F.geo.setDrawRange(r.start,r.count)}
+    im.visible=any;if(!any)continue;im.instanceMatrix.needsUpdate=true;F.poseA.needsUpdate=true;F.mat.userData.u.uGlow.value=F.glow()}
+  for(const K of Flock.skins){K.mat.userData.u.uGlow.value=K.glow();const r=K.lods[Math.min(l,K.lods.length-1)],x=K.extra?K.extra():0;
+    if(K.l!==l||x!==K.x){K.l=l;K.x=x;let n=r.count;if(x&&r.extra){const e=Object.values(r.extra);for(let i=0;i<x&&i<e.length;i++)n+=e[i][1]}K.geo.setDrawRange(r.start,n)}}}
 
 /* ---------- ambient sound, created on first click ---------- */
 const Sound={ctx:null,on:false,stream:null,rain:null,master:null,
@@ -5317,6 +5488,7 @@ let qWant='auto',qLevel='high',dyn=1,shadowN=99;const Q={...QUAL.high,shadowEver
 // Tomori keeps her body, hair and hat (parts of her from .7 across, measured corner to corner in her own frame so that her pose does not matter). Only shadows this function switched off are switched back on at the other levels. New things (her model, the house as it grows) are caught by the sweep that frame() runs every few seconds at that level.
 const casterBox=new THREE.Box3(),casterSize=new V3(),casterMid=new V3();
 function casterSweep(){const lite=!!Q.lite;scene.traverse(o=>{if(!o.isMesh)return;const u=o.userData;if(!lite){if(u.castLow){o.castShadow=true;u.castLow=0}return}if(!o.castShadow||!o.geometry)return;
+    if(u.owner==='loadCritters'){o.castShadow=false;u.castLow=1;return} // the creatures are all small: none of them casts on Low
     const g=o.geometry;if(!g.boundingBox)g.computeBoundingBox();if(o.isInstancedMesh){g.boundingBox.getSize(casterSize);if(!o.boundingBox)o.computeBoundingBox();if(Math.max(casterSize.x,casterSize.y,casterSize.z)>=.9&&casterBox.copy(o.boundingBox).applyMatrix4(o.matrixWorld).max.y>=.3)return}
     else{casterBox.copy(g.boundingBox).applyMatrix4(o.matrixWorld);casterBox.getSize(casterSize);casterBox.getCenter(casterMid);const wide=Math.max(casterSize.x,casterSize.z),big=Math.max(wide,casterSize.y);
       let hers=false;for(let p=o;p&&!hers;p=p.parent)hers=!!(V.vrm&&p===V.vrm.scene);if(hers&&u.span===undefined){casterBox.setFromBufferAttribute(g.attributes.position);u.span=casterBox.min.distanceTo(casterBox.max)} // her parts share one box per group, so each part is measured from its own points, once
@@ -5696,7 +5868,7 @@ function frame(now,manual){if(!manual){requestAnimationFrame(frame);if(Bench.on|
   // the shadow map is redrawn only every few frames on the lighter levels
   Q.shadowEvery=Q.shadowHz>0?Math.max(1,Math.round(Pace.fps()/Q.shadowHz)):1e9;
   const shd=++shadowN>=Q.shadowEvery||(manual&&!Bench.on);if(shd){shadowN=0;renderer.shadowMap.needsUpdate=true;if(Q.lite&&++casterT>=24){casterT=0;casterSweep()}}
-  underLod();underCull();houseLod();pathLod();pineLod();smallLod();Perf.begin(shd?'sceneS':'scene');renderer.setRenderTarget(rtScene);renderer.render(scene,camera);Perf.end();
+  underLod();underCull();houseLod();pathLod();pineLod();smallLod();critSync();Perf.begin(shd?'sceneS':'scene');renderer.setRenderTarget(rtScene);renderer.render(scene,camera);Perf.end();
   if(useAO){Perf.begin('ao');renderer.setRenderTarget(rtAO);aoQ.render(renderer);Perf.end()}
   // with AO, depth of field and bloom all off there is nothing to composite: the shafts and the final pass read the scene target directly (set every frame, so it never depends on an earlier applyQ)
   const direct=!useAO&&!useDof&&!useBloom,postSrc=direct?rtScene.texture:rtDof.texture;finalQ.material.uniforms.t.value=postSrc;shQ.material.uniforms.t.value=postSrc;
@@ -5774,6 +5946,7 @@ loadHouse().then(loadSmall);
 loadPaths();
 loadPines();
 loadUnder();
+loadCritters();
 </script>
 
 

@@ -1,0 +1,1 @@
+(() => { cancelAnimationFrame(window.__followFrame || 0); window.__followFrame = 0; return 1; })()

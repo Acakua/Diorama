@@ -1,0 +1,1 @@
+(()=>JSON.stringify({cur:window.__dao.AG?window.__dao.AG.cur:null}))()

@@ -1,0 +1,1 @@
+(()=>window.__dao.life.cat.g.rotation.y)()

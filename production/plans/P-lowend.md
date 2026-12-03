@@ -127,3 +127,4 @@ LOD), không theo asset gốc. Skill Blender §3/§4 sửa theo (LOD chain, impo
 - 2026-12-03 B3 thông + cây non: Vector tự chấm 7.0/7.0 (cũ 4.5/3), Claude soát ảnh đồng ý, smoke PASS. Evidence `production/qa/evidence/L4d/B3/`.
 - 2026-12-04 B4 công trình nhỏ (cầu, bến, nhà thuyền, chuồng gà, cối xay, trụ, trại): tự chấm 7–8, Claude đồng ý, smoke PASS. `dao-small.js` dùng atlas B1. Evidence `L4d/B4/`.
 - 2026-12-04 B5 đáy đảo + gầm đảo: tự chấm 7.0/6.5, Claude đồng ý, smoke PASS. `dao-under.js`. Evidence `L4d/B5/`.
+- 2026-12-04 B6 sinh vật gộp instancing (`dao-critters.js`): tự chấm 7.2 (cũ 5.6), dựng hết Thấp 414→278 lượt vẽ, smoke PASS. Evidence `L4d/B6/`.

@@ -1,0 +1,1 @@
+(()=>{const m=window.__dao.crit2.mand[1];return JSON.stringify({state:m.state,y:+m.y.toFixed(3)})})()

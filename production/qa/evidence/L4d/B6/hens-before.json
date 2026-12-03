@@ -1,0 +1,16 @@
+{
+ "day": {
+  "hens": 6,
+  "closest": 0.011,
+  "meanMin": 0.187,
+  "samplesWithOverlap": 0.613,
+  "meanOverlappingPairs": 1.02
+ },
+ "night": {
+  "hens": 6,
+  "closest": 0.003,
+  "meanMin": 0.065,
+  "samplesWithOverlap": 1,
+  "meanOverlappingPairs": 3.51
+ }
+}

@@ -164,3 +164,20 @@ Ghi vào `production/qa/evidence/L4d/B5/` (perf.md + self-review.md; DONE khi kh
 
 ## B5 kết quả (2026-12-04)
 Vector tự chấm: đáy đảo 3.5→7.0, gầm đảo 4→6.5; không P0/P1; 3 P2 của B4 đã sửa. Claude soát ảnh: đồng ý (đáy đảo có lẽ ~6.5). Smoke PASS. P2 để lại cho vòng đánh bóng: phiến đá phẳng như tấm lát khi nhìn gần, các lớp thành vòng đều ("bánh tầng"), mảnh đá treo cùng cỡ, đêm đá gần đen, tim đá kém nổi, lá dây leo là thẻ.
+
+## Vòng B6: Gộp lượt vẽ sinh vật (+ gà chồng nhau)
+Hiện tại: koi, gà, hạc giấy, chim, bướm/chuồn chuồn, Mun (mèo) và các sinh vật nhỏ khác tốn khoảng 125 lượt vẽ (đo lại bằng
+`drawReport` theo owner trước khi làm). Đích: khoảng 12 lượt vẽ cho cả nhóm, không mất chuyển động hay vẻ đẹp.
+Kỹ thuật: mỗi loài một `InstancedMesh` (hoặc `BatchedMesh`) với chuyển động trong vertex shader (vỗ cánh, vẫy đuôi, bơi lượn
+theo `uTime` + pha riêng từng con qua thuộc tính instance) thay cho nhiều mesh/xương riêng; vật liệu dùng chung, màu khác
+nhau qua `instanceColor` hoặc ô atlas. Có thể dựng lại mesh trong Blender cho đẹp hơn (gà bầu bĩnh, koi có vây mềm, hạc giấy
+gấp nếp rõ) với LOD; sinh vật nhỏ (< 0,5) không đổ bóng ở mức Thấp. Mun giữ nguyên nếu đã là một mesh có xương; nếu nhiều
+mảnh thì gộp. Không đụng mô hình Tomori (`dao-model-*.js`).
+Sửa luôn: **gà chồng lên nhau** (tách vị trí/đường đi, khoảng cách tối thiểu giữa các con).
+Giữ: hành vi I1 (gà đẻ trứng, koi theo mùa, chim theo giờ…), số lượng và chỗ xuất hiện theo bậc, đường đi của Tomori.
+Ảnh trước/sau: cận từng loài (Cao, Thấp), góc mặc định Thấp/Cao (dựng hết và save mới), 18h, mùa đông. Số: `drawReport` theo
+owner và `perfReport(['low','high'])` save mới + dựng hết. Ghi vào `production/qa/evidence/L4d/B6/` (perf.md + self-review.md;
+DONE khi không còn P0/P1, lượt vẽ nhóm sinh vật giảm mạnh và hình không xấu đi).
+
+## B6 kết quả (2026-12-04)
+Vector tự chấm: sinh vật trung bình 5.6→7.2; gà hết chồng nhau; không P0/P1. Claude soát ảnh: đồng ý. Smoke PASS. Lượt vẽ cả khung: save mới Thấp 257→188, dựng hết Thấp 414→278, đủ bạn đảo Thấp 513→280. P2 để lại: koi bơi xuyên nhau, đệm rêu mossling khối, salamander cháy trắng, hạc thư sự kiện chưa gộp, còn 16–17 lượt (đích ~12).

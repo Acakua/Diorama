@@ -121,3 +121,14 @@ Bát đất nâu, ống mạch xanh lơ, rễ que, đá nón (11 lượt vẽ) t
 `dao-under.js` 1 152 449 byte. Đảo dựng hết, góc rộng, Thấp: 372 → 363 lượt vẽ, 516 458 → 492 366 tam giác;
 Cao: 374 → 367, 1 123 528 → 1 113 740. Save mới, Thấp: 198 → 194, 326 130 → 317 482; Cao: 198 → 196, 915 088 → 919 876.
 Sửa kèm 3 P2 của B4: mái cầu tan dần khi cận trại, mặt nạ cỏ sân gà theo bậc, cỏ quanh trại không còn túm dẹt.
+
+## Vòng B6: gộp lượt vẽ sinh vật
+
+Chi tiết: `production/qa/evidence/L4d/B6/perf.md`, tự chấm: `production/qa/evidence/L4d/B6/self-review.md`.
+Gà, koi, hạc, sẻ, mossling, mandrake, bướm, bướm đêm thành 8 `InstancedMesh` chạy chuyển động trong một vertex shader chung;
+mèo, cú, cừu mây, rồng, salamander thành `SkinnedMesh` 1 lượt vẽ; mô hình dựng lại trong Blender
+(`dao-critters.js` 259 018 byte). Lượt vẽ sinh vật: save mới 47 → 3; dựng hết 146 → 10 (22h: 125 → 9);
+đủ bạn đảo 236 → 17 (11 loài + 6 đạo cụ không đổi). Đủ bạn đảo, góc rộng, Thấp: 453 → 237 lượt vẽ,
+521 840 → 481 138 tam giác; Cao: 458 → 242, 1 139 092 → 1 100 679.
+Save mới, Thấp: 194 → 149, 317 370 → 316 591.
+Sinh vật không đổ bóng ở Thấp. Sửa gà chồng nhau: ngày 61 % mẫu có cặp < 0,2 → 0 % < 0,44; đêm 100 % → 0 % < 0,2.

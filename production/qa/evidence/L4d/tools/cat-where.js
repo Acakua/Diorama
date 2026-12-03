@@ -1,0 +1,1 @@
+(()=>{const K=window.__dao.life.cat;return JSON.stringify({p:K.g.position.toArray().map(v=>+v.toFixed(2)),state:K.state||K.mode||null,keys:Object.keys(K).slice(0,30)})})()

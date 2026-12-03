@@ -1,0 +1,1 @@
+(()=>{const K=window.__dao.life.cat;return JSON.stringify({keys:Object.keys(K),rot:K.g.rotation.y,charms:(K.charms||[]).map(c=>c.visible)})})()

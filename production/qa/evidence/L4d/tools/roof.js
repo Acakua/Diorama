@@ -1,1 +1,1 @@
-(()=>{window.__dao.toggleRoof(false);window.__dao.settle(10);return 1})()
+(() => { window.__dao.toggleRoof(false); return 1; })()

@@ -1,0 +1,1 @@
+(()=>{const K=window.__dao.life.cat;return JSON.stringify(K.charms.map(c=>c.visible))})()

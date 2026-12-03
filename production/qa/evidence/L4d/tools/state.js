@@ -1,1 +1,5 @@
-JSON.stringify({paths:!!window.__dao.anim.pathArt,house:!!window.__dao.anim.houseArt,check:window.__dao.growArt.v3bPathCheck?window.__dao.growArt.v3bPathCheck().length:null})
+(() => {
+  const D = window.__dao;
+  const errors = (window.__errors || []).slice(-6);
+  return JSON.stringify({ errors, log: (window.__log || []).slice(-6) });
+})()

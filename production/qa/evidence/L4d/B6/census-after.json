@@ -1,0 +1,1002 @@
+{
+ "from numbers6 (taken straight after each state change)": {
+  "saved-low-12h": {
+   "total": 3,
+   "out": {
+    "koi": {
+     "draws": 1,
+     "tris": 1952,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 8
+    },
+    "cat": {
+     "draws": 1,
+     "tris": 1159,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 0
+    },
+    "crane": {
+     "draws": 1,
+     "tris": 168,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 7
+    }
+   }
+  },
+  "saved-high-12h": {
+   "total": 3,
+   "out": {
+    "koi": {
+     "draws": 1,
+     "tris": 4544,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 8
+    },
+    "cat": {
+     "draws": 1,
+     "tris": 1159,
+     "cast": 1,
+     "meshes": 1,
+     "inst": 0
+    },
+    "crane": {
+     "draws": 1,
+     "tris": 168,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 7
+    }
+   }
+  },
+  "saved-high-22h": {
+   "total": 2,
+   "out": {
+    "koi": {
+     "draws": 1,
+     "tris": 4544,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 8
+    },
+    "cat": {
+     "draws": 1,
+     "tris": 1159,
+     "cast": 1,
+     "meshes": 1,
+     "inst": 0
+    }
+   }
+  },
+  "max-low-12h": {
+   "total": 10,
+   "out": {
+    "nest + eggs": {
+     "draws": 2,
+     "tris": 116,
+     "cast": 0,
+     "meshes": 2,
+     "inst": 0
+    },
+    "laundry basket": {
+     "draws": 2,
+     "tris": 228,
+     "cast": 0,
+     "meshes": 2,
+     "inst": 0
+    },
+    "mandrake": {
+     "draws": 1,
+     "tris": 1284,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 3
+    },
+    "koi": {
+     "draws": 1,
+     "tris": 1952,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 8
+    },
+    "sparrow": {
+     "draws": 1,
+     "tris": 2010,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 6
+    },
+    "cat": {
+     "draws": 1,
+     "tris": 1159,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 0
+    },
+    "hen": {
+     "draws": 1,
+     "tris": 6606,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 6
+    },
+    "crane": {
+     "draws": 1,
+     "tris": 168,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 7
+    }
+   }
+  },
+  "max-high-12h": {
+   "total": 10,
+   "out": {
+    "nest + eggs": {
+     "draws": 2,
+     "tris": 116,
+     "cast": 1,
+     "meshes": 2,
+     "inst": 0
+    },
+    "laundry basket": {
+     "draws": 2,
+     "tris": 228,
+     "cast": 2,
+     "meshes": 2,
+     "inst": 0
+    },
+    "mandrake": {
+     "draws": 1,
+     "tris": 1284,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 3
+    },
+    "koi": {
+     "draws": 1,
+     "tris": 4544,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 8
+    },
+    "sparrow": {
+     "draws": 1,
+     "tris": 2010,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 6
+    },
+    "cat": {
+     "draws": 1,
+     "tris": 1159,
+     "cast": 1,
+     "meshes": 1,
+     "inst": 0
+    },
+    "hen": {
+     "draws": 1,
+     "tris": 6606,
+     "cast": 1,
+     "meshes": 1,
+     "inst": 6
+    },
+    "crane": {
+     "draws": 1,
+     "tris": 168,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 7
+    }
+   }
+  },
+  "max-high-22h": {
+   "total": 9,
+   "out": {
+    "nest + eggs": {
+     "draws": 2,
+     "tris": 116,
+     "cast": 1,
+     "meshes": 2,
+     "inst": 0
+    },
+    "laundry basket": {
+     "draws": 2,
+     "tris": 228,
+     "cast": 2,
+     "meshes": 2,
+     "inst": 0
+    },
+    "mandrake": {
+     "draws": 1,
+     "tris": 1284,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 3
+    },
+    "koi": {
+     "draws": 1,
+     "tris": 4544,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 8
+    },
+    "sparrow": {
+     "draws": 1,
+     "tris": 2010,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 6
+    },
+    "cat": {
+     "draws": 1,
+     "tris": 1159,
+     "cast": 1,
+     "meshes": 1,
+     "inst": 0
+    },
+    "hen": {
+     "draws": 1,
+     "tris": 6606,
+     "cast": 1,
+     "meshes": 1,
+     "inst": 6
+    }
+   }
+  },
+  "all-low-12h": {
+   "total": 17,
+   "out": {
+    "owl perch": {
+     "draws": 1,
+     "tris": 32,
+     "cast": 1,
+     "meshes": 1,
+     "inst": 0
+    },
+    "owl": {
+     "draws": 1,
+     "tris": 1049,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 0
+    },
+    "dragon": {
+     "draws": 1,
+     "tris": 1036,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 0
+    },
+    "nest + eggs": {
+     "draws": 2,
+     "tris": 116,
+     "cast": 0,
+     "meshes": 2,
+     "inst": 0
+    },
+    "laundry basket": {
+     "draws": 2,
+     "tris": 228,
+     "cast": 0,
+     "meshes": 2,
+     "inst": 0
+    },
+    "mandrake": {
+     "draws": 1,
+     "tris": 1284,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 3
+    },
+    "cloud sheep": {
+     "draws": 1,
+     "tris": 1102,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 0
+    },
+    "sky lanterns": {
+     "draws": 1,
+     "tris": 1440,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 12
+    },
+    "koi": {
+     "draws": 1,
+     "tris": 1952,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 8
+    },
+    "sparrow": {
+     "draws": 1,
+     "tris": 2010,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 6
+    },
+    "mossling": {
+     "draws": 1,
+     "tris": 5526,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 6
+    },
+    "butterfly": {
+     "draws": 1,
+     "tris": 1920,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 12
+    },
+    "cat": {
+     "draws": 1,
+     "tris": 1159,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 0
+    },
+    "hen": {
+     "draws": 1,
+     "tris": 6606,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 6
+    },
+    "crane": {
+     "draws": 1,
+     "tris": 168,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 7
+    }
+   }
+  },
+  "all-high-12h": {
+   "total": 17,
+   "out": {
+    "owl perch": {
+     "draws": 1,
+     "tris": 32,
+     "cast": 1,
+     "meshes": 1,
+     "inst": 0
+    },
+    "owl": {
+     "draws": 1,
+     "tris": 1049,
+     "cast": 1,
+     "meshes": 1,
+     "inst": 0
+    },
+    "dragon": {
+     "draws": 1,
+     "tris": 1036,
+     "cast": 1,
+     "meshes": 1,
+     "inst": 0
+    },
+    "nest + eggs": {
+     "draws": 2,
+     "tris": 116,
+     "cast": 1,
+     "meshes": 2,
+     "inst": 0
+    },
+    "laundry basket": {
+     "draws": 2,
+     "tris": 228,
+     "cast": 2,
+     "meshes": 2,
+     "inst": 0
+    },
+    "mandrake": {
+     "draws": 1,
+     "tris": 1284,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 3
+    },
+    "cloud sheep": {
+     "draws": 1,
+     "tris": 1102,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 0
+    },
+    "sky lanterns": {
+     "draws": 1,
+     "tris": 1440,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 12
+    },
+    "koi": {
+     "draws": 1,
+     "tris": 4544,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 8
+    },
+    "sparrow": {
+     "draws": 1,
+     "tris": 2010,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 6
+    },
+    "mossling": {
+     "draws": 1,
+     "tris": 5526,
+     "cast": 1,
+     "meshes": 1,
+     "inst": 6
+    },
+    "butterfly": {
+     "draws": 1,
+     "tris": 1920,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 12
+    },
+    "cat": {
+     "draws": 1,
+     "tris": 1159,
+     "cast": 1,
+     "meshes": 1,
+     "inst": 0
+    },
+    "hen": {
+     "draws": 1,
+     "tris": 6606,
+     "cast": 1,
+     "meshes": 1,
+     "inst": 6
+    },
+    "crane": {
+     "draws": 1,
+     "tris": 168,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 7
+    }
+   }
+  },
+  "all-high-22h": {
+   "total": 16,
+   "out": {
+    "owl perch": {
+     "draws": 1,
+     "tris": 32,
+     "cast": 1,
+     "meshes": 1,
+     "inst": 0
+    },
+    "owl": {
+     "draws": 1,
+     "tris": 1049,
+     "cast": 1,
+     "meshes": 1,
+     "inst": 0
+    },
+    "dragon": {
+     "draws": 1,
+     "tris": 1036,
+     "cast": 1,
+     "meshes": 1,
+     "inst": 0
+    },
+    "nest + eggs": {
+     "draws": 2,
+     "tris": 116,
+     "cast": 1,
+     "meshes": 2,
+     "inst": 0
+    },
+    "laundry basket": {
+     "draws": 2,
+     "tris": 228,
+     "cast": 2,
+     "meshes": 2,
+     "inst": 0
+    },
+    "mandrake": {
+     "draws": 1,
+     "tris": 1284,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 3
+    },
+    "cloud sheep": {
+     "draws": 1,
+     "tris": 1102,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 0
+    },
+    "sky lanterns": {
+     "draws": 1,
+     "tris": 1440,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 12
+    },
+    "koi": {
+     "draws": 1,
+     "tris": 4544,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 8
+    },
+    "sparrow": {
+     "draws": 1,
+     "tris": 2010,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 6
+    },
+    "mossling": {
+     "draws": 1,
+     "tris": 5526,
+     "cast": 1,
+     "meshes": 1,
+     "inst": 6
+    },
+    "moth": {
+     "draws": 1,
+     "tris": 40,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 10
+    },
+    "cat": {
+     "draws": 1,
+     "tris": 1159,
+     "cast": 1,
+     "meshes": 1,
+     "inst": 0
+    },
+    "hen": {
+     "draws": 1,
+     "tris": 6606,
+     "cast": 1,
+     "meshes": 1,
+     "inst": 6
+    }
+   }
+  }
+ },
+ "settled (3 s of frames after the hour change)": {
+  "all-high-12h": {
+   "total": 17,
+   "out": {
+    "owl perch": {
+     "draws": 1,
+     "tris": 32,
+     "cast": 1,
+     "meshes": 1,
+     "inst": 0
+    },
+    "owl": {
+     "draws": 1,
+     "tris": 1049,
+     "cast": 1,
+     "meshes": 1,
+     "inst": 0
+    },
+    "dragon": {
+     "draws": 1,
+     "tris": 1036,
+     "cast": 1,
+     "meshes": 1,
+     "inst": 0
+    },
+    "nest + eggs": {
+     "draws": 2,
+     "tris": 116,
+     "cast": 1,
+     "meshes": 2,
+     "inst": 0
+    },
+    "laundry basket": {
+     "draws": 2,
+     "tris": 228,
+     "cast": 2,
+     "meshes": 2,
+     "inst": 0
+    },
+    "mandrake": {
+     "draws": 1,
+     "tris": 1284,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 3
+    },
+    "cloud sheep": {
+     "draws": 1,
+     "tris": 1102,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 0
+    },
+    "sky lanterns": {
+     "draws": 1,
+     "tris": 1440,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 12
+    },
+    "koi": {
+     "draws": 1,
+     "tris": 4544,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 8
+    },
+    "sparrow": {
+     "draws": 1,
+     "tris": 2010,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 6
+    },
+    "mossling": {
+     "draws": 1,
+     "tris": 5526,
+     "cast": 1,
+     "meshes": 1,
+     "inst": 6
+    },
+    "butterfly": {
+     "draws": 1,
+     "tris": 1920,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 12
+    },
+    "cat": {
+     "draws": 1,
+     "tris": 1159,
+     "cast": 1,
+     "meshes": 1,
+     "inst": 0
+    },
+    "hen": {
+     "draws": 1,
+     "tris": 6606,
+     "cast": 1,
+     "meshes": 1,
+     "inst": 6
+    },
+    "crane": {
+     "draws": 1,
+     "tris": 168,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 7
+    }
+   }
+  },
+  "all-high-22h": {
+   "total": 16,
+   "out": {
+    "owl perch": {
+     "draws": 1,
+     "tris": 32,
+     "cast": 1,
+     "meshes": 1,
+     "inst": 0
+    },
+    "owl": {
+     "draws": 1,
+     "tris": 1049,
+     "cast": 1,
+     "meshes": 1,
+     "inst": 0
+    },
+    "dragon": {
+     "draws": 1,
+     "tris": 1036,
+     "cast": 1,
+     "meshes": 1,
+     "inst": 0
+    },
+    "nest + eggs": {
+     "draws": 2,
+     "tris": 116,
+     "cast": 1,
+     "meshes": 2,
+     "inst": 0
+    },
+    "laundry basket": {
+     "draws": 2,
+     "tris": 228,
+     "cast": 2,
+     "meshes": 2,
+     "inst": 0
+    },
+    "mandrake": {
+     "draws": 1,
+     "tris": 1284,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 3
+    },
+    "cloud sheep": {
+     "draws": 1,
+     "tris": 1102,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 0
+    },
+    "sky lanterns": {
+     "draws": 1,
+     "tris": 1440,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 12
+    },
+    "koi": {
+     "draws": 1,
+     "tris": 4544,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 8
+    },
+    "sparrow": {
+     "draws": 1,
+     "tris": 2010,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 6
+    },
+    "mossling": {
+     "draws": 1,
+     "tris": 5526,
+     "cast": 1,
+     "meshes": 1,
+     "inst": 6
+    },
+    "moth": {
+     "draws": 1,
+     "tris": 40,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 10
+    },
+    "cat": {
+     "draws": 1,
+     "tris": 1159,
+     "cast": 1,
+     "meshes": 1,
+     "inst": 0
+    },
+    "hen": {
+     "draws": 1,
+     "tris": 6606,
+     "cast": 1,
+     "meshes": 1,
+     "inst": 6
+    }
+   }
+  },
+  "all-low-12h": {
+   "total": 17,
+   "out": {
+    "owl perch": {
+     "draws": 1,
+     "tris": 32,
+     "cast": 1,
+     "meshes": 1,
+     "inst": 0
+    },
+    "owl": {
+     "draws": 1,
+     "tris": 1049,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 0
+    },
+    "dragon": {
+     "draws": 1,
+     "tris": 1036,
+     "cast": 1,
+     "meshes": 1,
+     "inst": 0
+    },
+    "nest + eggs": {
+     "draws": 2,
+     "tris": 116,
+     "cast": 0,
+     "meshes": 2,
+     "inst": 0
+    },
+    "laundry basket": {
+     "draws": 2,
+     "tris": 228,
+     "cast": 0,
+     "meshes": 2,
+     "inst": 0
+    },
+    "mandrake": {
+     "draws": 1,
+     "tris": 1284,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 3
+    },
+    "cloud sheep": {
+     "draws": 1,
+     "tris": 1102,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 0
+    },
+    "sky lanterns": {
+     "draws": 1,
+     "tris": 1440,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 12
+    },
+    "koi": {
+     "draws": 1,
+     "tris": 1952,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 8
+    },
+    "sparrow": {
+     "draws": 1,
+     "tris": 2010,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 6
+    },
+    "mossling": {
+     "draws": 1,
+     "tris": 5526,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 6
+    },
+    "butterfly": {
+     "draws": 1,
+     "tris": 1920,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 12
+    },
+    "cat": {
+     "draws": 1,
+     "tris": 1215,
+     "cast": 1,
+     "meshes": 1,
+     "inst": 0
+    },
+    "hen": {
+     "draws": 1,
+     "tris": 6606,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 6
+    },
+    "crane": {
+     "draws": 1,
+     "tris": 168,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 7
+    }
+   }
+  },
+  "all-low-22h": {
+   "total": 16,
+   "out": {
+    "owl perch": {
+     "draws": 1,
+     "tris": 32,
+     "cast": 1,
+     "meshes": 1,
+     "inst": 0
+    },
+    "owl": {
+     "draws": 1,
+     "tris": 1049,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 0
+    },
+    "dragon": {
+     "draws": 1,
+     "tris": 1036,
+     "cast": 1,
+     "meshes": 1,
+     "inst": 0
+    },
+    "nest + eggs": {
+     "draws": 2,
+     "tris": 116,
+     "cast": 0,
+     "meshes": 2,
+     "inst": 0
+    },
+    "laundry basket": {
+     "draws": 2,
+     "tris": 228,
+     "cast": 0,
+     "meshes": 2,
+     "inst": 0
+    },
+    "mandrake": {
+     "draws": 1,
+     "tris": 1284,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 3
+    },
+    "cloud sheep": {
+     "draws": 1,
+     "tris": 1102,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 0
+    },
+    "sky lanterns": {
+     "draws": 1,
+     "tris": 1440,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 12
+    },
+    "koi": {
+     "draws": 1,
+     "tris": 1952,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 8
+    },
+    "sparrow": {
+     "draws": 1,
+     "tris": 2010,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 6
+    },
+    "mossling": {
+     "draws": 1,
+     "tris": 5526,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 6
+    },
+    "moth": {
+     "draws": 1,
+     "tris": 40,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 10
+    },
+    "cat": {
+     "draws": 1,
+     "tris": 1215,
+     "cast": 1,
+     "meshes": 1,
+     "inst": 0
+    },
+    "hen": {
+     "draws": 1,
+     "tris": 6606,
+     "cast": 0,
+     "meshes": 1,
+     "inst": 6
+    }
+   }
+  }
+ }
+}
