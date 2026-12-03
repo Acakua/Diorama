@@ -1,0 +1,1548 @@
+{
+ "before": [
+  {
+   "saved": {
+    "canvas": {
+     "w": 1904,
+     "h": 985,
+     "dpr": 1,
+     "pr": 1
+    },
+    "levels": {
+     "low": {
+      "benchMs": 5.28,
+      "calls": 227,
+      "tris": 426357,
+      "gpu": {
+       "sceneS": 5.517,
+       "final": 0.35,
+       "scene": 3.128
+      },
+      "cpu": {
+       "sceneS": 4.087,
+       "final": 0.066,
+       "scene": 3.167
+      },
+      "logic": 1.381,
+      "gpuFrame": 0.902,
+      "cpuFrame": 1.856
+     },
+     "high": {
+      "benchMs": 6.62,
+      "calls": 296,
+      "tris": 1201457,
+      "gpu": {
+       "sceneS": 5.218,
+       "final": 0.111,
+       "ao": 0.03,
+       "dof": 0.456,
+       "bloom": 0.295,
+       "scene": 5.812
+      },
+      "cpu": {
+       "sceneS": 4.071,
+       "ao": 0.044,
+       "dof": 0.022,
+       "bloom": 0.131,
+       "final": 0.014,
+       "scene": 3.201
+      },
+      "logic": 1.262,
+      "gpuFrame": 2.632,
+      "cpuFrame": 2.83
+     }
+    },
+    "top": [
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 327080,
+      "inst": 1,
+      "cast": false
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 228000,
+      "inst": 76000,
+      "cast": false
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 47334,
+      "inst": 69,
+      "cast": true
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 45560,
+      "inst": 68,
+      "cast": true
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 34998,
+      "inst": 57,
+      "cast": true
+     },
+     {
+      "name": "? PlaneGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 31040,
+      "inst": 15520,
+      "cast": false
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 20800,
+      "inst": 1,
+      "cast": true
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 17170,
+      "inst": 1,
+      "cast": true
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 10672,
+      "inst": 1,
+      "cast": true
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "ShaderMaterial",
+      "tris": 10640,
+      "inst": 1,
+      "cast": false
+     },
+     {
+      "name": "Body_(merged)",
+      "type": "SkinnedMesh",
+      "mat": "ShaderMaterial+ShaderMaterial",
+      "tris": 10022,
+      "inst": 1,
+      "cast": true
+     },
+     {
+      "name": "Hair001_(merged)_1",
+      "type": "SkinnedMesh",
+      "mat": "ShaderMaterial+ShaderMaterial",
+      "tris": 10012,
+      "inst": 1,
+      "cast": true
+     },
+     {
+      "name": "? SphereGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 9480,
+      "inst": 1,
+      "cast": false
+     },
+     {
+      "name": "paths 0-1",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 9216,
+      "inst": 1,
+      "cast": false
+     },
+     {
+      "name": "? CircleGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 9058,
+      "inst": 1294,
+      "cast": false
+     }
+    ],
+    "meshes": 181,
+    "totalTris": 908612,
+    "shadowCasters": 70,
+    "shadowTris": 245492,
+    "mats": {
+     "MeshStandardMaterial": 48,
+     "MeshBasicMaterial": 7,
+     "ShaderMaterial": 36,
+     "PointsMaterial": 1,
+     "MeshPhysicalMaterial": 5
+    },
+    "info": {
+     "programs": 165,
+     "geometries": 194,
+     "textures": 76
+    }
+   },
+   "max": {
+    "canvas": {
+     "w": 1904,
+     "h": 985,
+     "dpr": 1,
+     "pr": 1
+    },
+    "levels": {
+     "low": {
+      "benchMs": 6.63,
+      "calls": 400,
+      "tris": 957161,
+      "gpu": {
+       "scene": 5.257,
+       "ao": 0.033,
+       "dof": 0.449,
+       "bloom": 0.274,
+       "final": 0.313,
+       "sceneS": 7.499
+      },
+      "cpu": {
+       "sceneS": 5.127,
+       "final": 0.069,
+       "scene": 4.596
+      },
+      "logic": 1.299,
+      "gpuFrame": 1.063,
+      "cpuFrame": 1.881
+     },
+     "high": {
+      "benchMs": 7.54,
+      "calls": 497,
+      "tris": 1755168,
+      "gpu": {
+       "sceneS": 6.8,
+       "final": 0.119,
+       "ao": 0.029,
+       "dof": 0.43,
+       "bloom": 0.292,
+       "scene": 7.101
+      },
+      "cpu": {
+       "sceneS": 6.03,
+       "ao": 0.025,
+       "dof": 0.029,
+       "bloom": 0.114,
+       "final": 0.021,
+       "scene": 4.733
+      },
+      "logic": 1.375,
+      "gpuFrame": 7.67,
+      "cpuFrame": 7.594
+     }
+    },
+    "top": [
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 327080,
+      "inst": 1,
+      "cast": false
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 228000,
+      "inst": 76000,
+      "cast": false
+     },
+     {
+      "name": "paths 3+",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 217200,
+      "inst": 2715,
+      "cast": false
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 47334,
+      "inst": 69,
+      "cast": true
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 45560,
+      "inst": 68,
+      "cast": true
+     },
+     {
+      "name": "bridge 2+",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 44448,
+      "inst": 1,
+      "cast": false
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 34998,
+      "inst": 57,
+      "cast": true
+     },
+     {
+      "name": "? PlaneGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 31040,
+      "inst": 15520,
+      "cast": false
+     },
+     {
+      "name": "paths 4+",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 29948,
+      "inst": 1,
+      "cast": false
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 25744,
+      "inst": 1,
+      "cast": true
+     },
+     {
+      "name": "wheel 3+",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 22400,
+      "inst": 1,
+      "cast": false
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 20800,
+      "inst": 1,
+      "cast": true
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 17170,
+      "inst": 1,
+      "cast": true
+     },
+     {
+      "name": "mill 1+",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 13888,
+      "inst": 1,
+      "cast": false
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 10672,
+      "inst": 1,
+      "cast": true
+     }
+    ],
+    "meshes": 343,
+    "totalTris": 1407595,
+    "shadowCasters": 100,
+    "shadowTris": 299858,
+    "mats": {
+     "MeshStandardMaterial": 89,
+     "MeshBasicMaterial": 9,
+     "ShaderMaterial": 38,
+     "PointsMaterial": 2,
+     "MeshPhysicalMaterial": 5
+    },
+    "info": {
+     "programs": 178,
+     "geometries": 414,
+     "textures": 86
+    }
+   }
+  },
+  {
+   "saved": {
+    "canvas": {
+     "w": 1904,
+     "h": 985,
+     "dpr": 1,
+     "pr": 1
+    },
+    "levels": {
+     "low": {
+      "benchMs": 4.92,
+      "calls": 232,
+      "tris": 426113,
+      "gpu": {
+       "scene": 3.655,
+       "ao": 0.032,
+       "dof": 0.682,
+       "bloom": 0.267,
+       "final": 0.357,
+       "sceneS": 5.15
+      },
+      "cpu": {
+       "sceneS": 3.551,
+       "final": 0.073,
+       "scene": 3.126
+      },
+      "logic": 1.257,
+      "gpuFrame": 0.872,
+      "cpuFrame": 1.685
+     },
+     "high": {
+      "benchMs": 6.08,
+      "calls": 303,
+      "tris": 1201599,
+      "gpu": {
+       "sceneS": 4.965,
+       "final": 0.153,
+       "ao": 0.032,
+       "dof": 0.47,
+       "bloom": 0.351,
+       "scene": 5.55
+      },
+      "cpu": {
+       "sceneS": 4.318,
+       "ao": 0.037,
+       "dof": 0.046,
+       "bloom": 0.144,
+       "final": 0.037,
+       "scene": 3.315
+      },
+      "logic": 1.289,
+      "gpuFrame": 2.662,
+      "cpuFrame": 2.992
+     }
+    },
+    "top": [
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 327080,
+      "inst": 1,
+      "cast": false
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 228000,
+      "inst": 76000,
+      "cast": false
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 47334,
+      "inst": 69,
+      "cast": true
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 45560,
+      "inst": 68,
+      "cast": true
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 34998,
+      "inst": 57,
+      "cast": true
+     },
+     {
+      "name": "? PlaneGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 31040,
+      "inst": 15520,
+      "cast": false
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 20800,
+      "inst": 1,
+      "cast": true
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 17170,
+      "inst": 1,
+      "cast": true
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 10672,
+      "inst": 1,
+      "cast": true
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "ShaderMaterial",
+      "tris": 10640,
+      "inst": 1,
+      "cast": false
+     },
+     {
+      "name": "Body_(merged)",
+      "type": "SkinnedMesh",
+      "mat": "ShaderMaterial+ShaderMaterial",
+      "tris": 10022,
+      "inst": 1,
+      "cast": true
+     },
+     {
+      "name": "Hair001_(merged)_1",
+      "type": "SkinnedMesh",
+      "mat": "ShaderMaterial+ShaderMaterial",
+      "tris": 10012,
+      "inst": 1,
+      "cast": true
+     },
+     {
+      "name": "? SphereGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 9480,
+      "inst": 1,
+      "cast": false
+     },
+     {
+      "name": "paths 0-1",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 9216,
+      "inst": 1,
+      "cast": false
+     },
+     {
+      "name": "? CircleGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 8995,
+      "inst": 1285,
+      "cast": false
+     }
+    ],
+    "meshes": 186,
+    "totalTris": 908750,
+    "shadowCasters": 70,
+    "shadowTris": 245492,
+    "mats": {
+     "MeshStandardMaterial": 49,
+     "MeshBasicMaterial": 7,
+     "ShaderMaterial": 36,
+     "PointsMaterial": 1,
+     "MeshPhysicalMaterial": 5
+    },
+    "info": {
+     "programs": 165,
+     "geometries": 194,
+     "textures": 76
+    }
+   },
+   "max": {
+    "canvas": {
+     "w": 1904,
+     "h": 985,
+     "dpr": 1,
+     "pr": 1
+    },
+    "levels": {
+     "low": {
+      "benchMs": 9.16,
+      "calls": 398,
+      "tris": 956712,
+      "gpu": {
+       "dof": 0.446,
+       "bloom": 0.277,
+       "final": 0.34,
+       "sceneS": 17.317,
+       "scene": 4.961
+      },
+      "cpu": {
+       "sceneS": 5.337,
+       "final": 0.065,
+       "scene": 8.798
+      },
+      "logic": 1.284,
+      "gpuFrame": 2.071,
+      "cpuFrame": 1.883
+     },
+     "high": {
+      "benchMs": 9.42,
+      "calls": 495,
+      "tris": 1755101,
+      "gpu": {
+       "scene": 7.794,
+       "final": 0.114,
+       "sceneS": 7.19,
+       "ao": 0.045,
+       "dof": 0.474,
+       "bloom": 0.29
+      },
+      "cpu": {
+       "sceneS": 7.833,
+       "ao": 0.054,
+       "dof": 0.037,
+       "bloom": 0.143,
+       "final": 0.018,
+       "scene": 4.983
+      },
+      "logic": 1.608,
+      "gpuFrame": 8.112,
+      "cpuFrame": 9.694
+     }
+    },
+    "top": [
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 327080,
+      "inst": 1,
+      "cast": false
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 228000,
+      "inst": 76000,
+      "cast": false
+     },
+     {
+      "name": "paths 3+",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 217200,
+      "inst": 2715,
+      "cast": false
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 47334,
+      "inst": 69,
+      "cast": true
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 45560,
+      "inst": 68,
+      "cast": true
+     },
+     {
+      "name": "bridge 2+",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 44448,
+      "inst": 1,
+      "cast": false
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 34998,
+      "inst": 57,
+      "cast": true
+     },
+     {
+      "name": "? PlaneGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 31040,
+      "inst": 15520,
+      "cast": false
+     },
+     {
+      "name": "paths 4+",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 29948,
+      "inst": 1,
+      "cast": false
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 25744,
+      "inst": 1,
+      "cast": true
+     },
+     {
+      "name": "wheel 3+",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 22400,
+      "inst": 1,
+      "cast": false
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 20800,
+      "inst": 1,
+      "cast": true
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 17170,
+      "inst": 1,
+      "cast": true
+     },
+     {
+      "name": "mill 1+",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 13888,
+      "inst": 1,
+      "cast": false
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 10672,
+      "inst": 1,
+      "cast": true
+     }
+    ],
+    "meshes": 343,
+    "totalTris": 1407532,
+    "shadowCasters": 100,
+    "shadowTris": 299858,
+    "mats": {
+     "MeshStandardMaterial": 89,
+     "MeshBasicMaterial": 9,
+     "ShaderMaterial": 38,
+     "PointsMaterial": 2,
+     "MeshPhysicalMaterial": 5
+    },
+    "info": {
+     "programs": 177,
+     "geometries": 414,
+     "textures": 86
+    }
+   }
+  }
+ ],
+ "r2": [
+  {
+   "saved": {
+    "canvas": {
+     "w": 1904,
+     "h": 985,
+     "dpr": 1,
+     "pr": 1
+    },
+    "levels": {
+     "low": {
+      "benchMs": 5.11,
+      "calls": 227,
+      "tris": 424455,
+      "gpu": {
+       "scene": 3.874,
+       "ao": 0.032,
+       "dof": 0.459,
+       "bloom": 0.267,
+       "final": 0.288,
+       "sceneS": 5.504
+      },
+      "cpu": {
+       "sceneS": 3.648,
+       "final": 0.06,
+       "scene": 3.465
+      },
+      "logic": 1.189,
+      "gpuFrame": 0.839,
+      "cpuFrame": 1.613
+     },
+     "high": {
+      "benchMs": 5.92,
+      "calls": 298,
+      "tris": 1197661,
+      "gpu": {
+       "sceneS": 4.855,
+       "final": 0.167,
+       "ao": 0.035,
+       "dof": 0.496,
+       "bloom": 0.294,
+       "scene": 5.133
+      },
+      "cpu": {
+       "sceneS": 4.386,
+       "ao": 0.039,
+       "dof": 0.04,
+       "bloom": 0.136,
+       "final": 0.012,
+       "scene": 3.071
+      },
+      "logic": 1.174,
+      "gpuFrame": 2.61,
+      "cpuFrame": 2.864
+     }
+    },
+    "top": [
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 327080,
+      "inst": 1,
+      "cast": false
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 228000,
+      "inst": 76000,
+      "cast": false
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 47334,
+      "inst": 69,
+      "cast": true
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 45560,
+      "inst": 68,
+      "cast": true
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 34998,
+      "inst": 57,
+      "cast": true
+     },
+     {
+      "name": "? PlaneGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 31040,
+      "inst": 15520,
+      "cast": false
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 18880,
+      "inst": 1,
+      "cast": true
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 17170,
+      "inst": 1,
+      "cast": true
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 10672,
+      "inst": 1,
+      "cast": true
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "ShaderMaterial",
+      "tris": 10640,
+      "inst": 1,
+      "cast": false
+     },
+     {
+      "name": "Body_(merged)",
+      "type": "SkinnedMesh",
+      "mat": "ShaderMaterial+ShaderMaterial",
+      "tris": 10022,
+      "inst": 1,
+      "cast": true
+     },
+     {
+      "name": "Hair001_(merged)_1",
+      "type": "SkinnedMesh",
+      "mat": "ShaderMaterial+ShaderMaterial",
+      "tris": 10012,
+      "inst": 1,
+      "cast": true
+     },
+     {
+      "name": "? SphereGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 9480,
+      "inst": 1,
+      "cast": false
+     },
+     {
+      "name": "paths 0-1",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 9216,
+      "inst": 1,
+      "cast": false
+     },
+     {
+      "name": "? CircleGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 9100,
+      "inst": 1300,
+      "cast": false
+     }
+    ],
+    "meshes": 183,
+    "totalTris": 906734,
+    "shadowCasters": 70,
+    "shadowTris": 243572,
+    "mats": {
+     "MeshStandardMaterial": 50,
+     "MeshBasicMaterial": 7,
+     "ShaderMaterial": 36,
+     "PointsMaterial": 1,
+     "MeshPhysicalMaterial": 5
+    },
+    "info": {
+     "programs": 168,
+     "geometries": 196,
+     "textures": 78
+    }
+   },
+   "max": {
+    "canvas": {
+     "w": 1904,
+     "h": 985,
+     "dpr": 1,
+     "pr": 1
+    },
+    "levels": {
+     "low": {
+      "benchMs": 6.76,
+      "calls": 402,
+      "tris": 708230,
+      "gpu": {
+       "sceneS": 5.969,
+       "final": 0.232,
+       "scene": 4.472
+      },
+      "cpu": {
+       "sceneS": 5.528,
+       "final": 0.046,
+       "scene": 4.71
+      },
+      "logic": 1.137,
+      "gpuFrame": 0.829,
+      "cpuFrame": 1.737
+     },
+     "high": {
+      "benchMs": 7.72,
+      "calls": 495,
+      "tris": 1508724,
+      "gpu": {
+       "scene": 6.705,
+       "final": 0.114,
+       "sceneS": 6.788,
+       "ao": 0.03,
+       "dof": 0.488,
+       "bloom": 0.3
+      },
+      "cpu": {
+       "sceneS": 6.345,
+       "ao": 0.044,
+       "dof": 0.029,
+       "bloom": 0.148,
+       "final": 0.018,
+       "scene": 4.959
+      },
+      "logic": 1.313,
+      "gpuFrame": 7.72,
+      "cpuFrame": 7.899
+     }
+    },
+    "top": [
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 327080,
+      "inst": 1,
+      "cast": false
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 228000,
+      "inst": 76000,
+      "cast": false
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 47334,
+      "inst": 69,
+      "cast": true
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 45560,
+      "inst": 68,
+      "cast": true
+     },
+     {
+      "name": "bridge 2+",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 44448,
+      "inst": 1,
+      "cast": false
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 34998,
+      "inst": 57,
+      "cast": true
+     },
+     {
+      "name": "? PlaneGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 31040,
+      "inst": 15520,
+      "cast": false
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 25744,
+      "inst": 1,
+      "cast": true
+     },
+     {
+      "name": "wheel 3+",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 22400,
+      "inst": 1,
+      "cast": false
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 18880,
+      "inst": 1,
+      "cast": true
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 17170,
+      "inst": 1,
+      "cast": true
+     },
+     {
+      "name": "mill 1+",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 13888,
+      "inst": 1,
+      "cast": false
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 10672,
+      "inst": 1,
+      "cast": true
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "ShaderMaterial",
+      "tris": 10640,
+      "inst": 1,
+      "cast": false
+     },
+     {
+      "name": "Body_(merged)",
+      "type": "SkinnedMesh",
+      "mat": "ShaderMaterial+ShaderMaterial",
+      "tris": 10022,
+      "inst": 1,
+      "cast": true
+     }
+    ],
+    "meshes": 343,
+    "totalTris": 1163075,
+    "shadowCasters": 100,
+    "shadowTris": 297938,
+    "mats": {
+     "MeshStandardMaterial": 90,
+     "MeshBasicMaterial": 9,
+     "ShaderMaterial": 38,
+     "PointsMaterial": 2,
+     "MeshPhysicalMaterial": 5
+    },
+    "info": {
+     "programs": 182,
+     "geometries": 414,
+     "textures": 88
+    }
+   }
+  },
+  {
+   "saved": {
+    "canvas": {
+     "w": 1904,
+     "h": 985,
+     "dpr": 1,
+     "pr": 1
+    },
+    "levels": {
+     "low": {
+      "benchMs": 5.64,
+      "calls": 227,
+      "tris": 424245,
+      "gpu": {
+       "sceneS": 4.577,
+       "final": 0.318,
+       "scene": 3.902
+      },
+      "cpu": {
+       "sceneS": 4.096,
+       "final": 0.061,
+       "scene": 3.092
+      },
+      "logic": 1.445,
+      "gpuFrame": 0.776,
+      "cpuFrame": 1.916
+     },
+     "high": {
+      "benchMs": 5.86,
+      "calls": 299,
+      "tris": 1197453,
+      "gpu": {
+       "sceneS": 5.047,
+       "final": 0.14,
+       "ao": 0.038,
+       "dof": 0.417,
+       "bloom": 0.243,
+       "scene": 5.017
+      },
+      "cpu": {
+       "sceneS": 4.192,
+       "ao": 0.063,
+       "dof": 0.018,
+       "bloom": 0.154,
+       "final": 0.027,
+       "scene": 3.072
+      },
+      "logic": 1.237,
+      "gpuFrame": 2.521,
+      "cpuFrame": 2.897
+     }
+    },
+    "top": [
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 327080,
+      "inst": 1,
+      "cast": false
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 228000,
+      "inst": 76000,
+      "cast": false
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 47334,
+      "inst": 69,
+      "cast": true
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 45560,
+      "inst": 68,
+      "cast": true
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 34998,
+      "inst": 57,
+      "cast": true
+     },
+     {
+      "name": "? PlaneGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 31040,
+      "inst": 15520,
+      "cast": false
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 18880,
+      "inst": 1,
+      "cast": true
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 17170,
+      "inst": 1,
+      "cast": true
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 10672,
+      "inst": 1,
+      "cast": true
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "ShaderMaterial",
+      "tris": 10640,
+      "inst": 1,
+      "cast": false
+     },
+     {
+      "name": "Body_(merged)",
+      "type": "SkinnedMesh",
+      "mat": "ShaderMaterial+ShaderMaterial",
+      "tris": 10022,
+      "inst": 1,
+      "cast": true
+     },
+     {
+      "name": "Hair001_(merged)_1",
+      "type": "SkinnedMesh",
+      "mat": "ShaderMaterial+ShaderMaterial",
+      "tris": 10012,
+      "inst": 1,
+      "cast": true
+     },
+     {
+      "name": "? SphereGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 9480,
+      "inst": 1,
+      "cast": false
+     },
+     {
+      "name": "paths 0-1",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 9216,
+      "inst": 1,
+      "cast": false
+     },
+     {
+      "name": "? CircleGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 8890,
+      "inst": 1270,
+      "cast": false
+     }
+    ],
+    "meshes": 183,
+    "totalTris": 906524,
+    "shadowCasters": 70,
+    "shadowTris": 243572,
+    "mats": {
+     "MeshStandardMaterial": 50,
+     "MeshBasicMaterial": 7,
+     "ShaderMaterial": 36,
+     "PointsMaterial": 1,
+     "MeshPhysicalMaterial": 5
+    },
+    "info": {
+     "programs": 168,
+     "geometries": 197,
+     "textures": 78
+    }
+   },
+   "max": {
+    "canvas": {
+     "w": 1904,
+     "h": 985,
+     "dpr": 1,
+     "pr": 1
+    },
+    "levels": {
+     "low": {
+      "benchMs": 6.81,
+      "calls": 400,
+      "tris": 708016,
+      "gpu": {
+       "scene": 4.524,
+       "ao": 0.033,
+       "dof": 0.473,
+       "bloom": 0.287,
+       "final": 0.211,
+       "sceneS": 6.734
+      },
+      "cpu": {
+       "sceneS": 5.559,
+       "final": 0.044,
+       "scene": 4.864
+      },
+      "logic": 1.278,
+      "gpuFrame": 0.885,
+      "cpuFrame": 1.878
+     },
+     "high": {
+      "benchMs": 7.62,
+      "calls": 495,
+      "tris": 1508514,
+      "gpu": {
+       "sceneS": 6.94,
+       "final": 0.119,
+       "ao": 0.046,
+       "dof": 0.452,
+       "bloom": 0.275,
+       "scene": 6.442
+      },
+      "cpu": {
+       "sceneS": 6.066,
+       "ao": 0.041,
+       "dof": 0.025,
+       "bloom": 0.148,
+       "final": 0.005,
+       "scene": 5.016
+      },
+      "logic": 1.352,
+      "gpuFrame": 7.832,
+      "cpuFrame": 7.638
+     }
+    },
+    "top": [
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 327080,
+      "inst": 1,
+      "cast": false
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 228000,
+      "inst": 76000,
+      "cast": false
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 47334,
+      "inst": 69,
+      "cast": true
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 45560,
+      "inst": 68,
+      "cast": true
+     },
+     {
+      "name": "bridge 2+",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 44448,
+      "inst": 1,
+      "cast": false
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 34998,
+      "inst": 57,
+      "cast": true
+     },
+     {
+      "name": "? PlaneGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 31040,
+      "inst": 15520,
+      "cast": false
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 25744,
+      "inst": 1,
+      "cast": true
+     },
+     {
+      "name": "wheel 3+",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 22400,
+      "inst": 1,
+      "cast": false
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 18880,
+      "inst": 1,
+      "cast": true
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 17170,
+      "inst": 1,
+      "cast": true
+     },
+     {
+      "name": "mill 1+",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 13888,
+      "inst": 1,
+      "cast": false
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "MeshStandardMaterial",
+      "tris": 10672,
+      "inst": 1,
+      "cast": true
+     },
+     {
+      "name": "? BufferGeometry",
+      "type": "Mesh",
+      "mat": "ShaderMaterial",
+      "tris": 10640,
+      "inst": 1,
+      "cast": false
+     },
+     {
+      "name": "Body_(merged)",
+      "type": "SkinnedMesh",
+      "mat": "ShaderMaterial+ShaderMaterial",
+      "tris": 10022,
+      "inst": 1,
+      "cast": true
+     }
+    ],
+    "meshes": 343,
+    "totalTris": 1162865,
+    "shadowCasters": 100,
+    "shadowTris": 297938,
+    "mats": {
+     "MeshStandardMaterial": 90,
+     "MeshBasicMaterial": 9,
+     "ShaderMaterial": 38,
+     "PointsMaterial": 2,
+     "MeshPhysicalMaterial": 5
+    },
+    "info": {
+     "programs": 182,
+     "geometries": 415,
+     "textures": 88
+    }
+   }
+  }
+ ]
+}

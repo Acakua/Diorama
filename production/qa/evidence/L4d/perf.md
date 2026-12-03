@@ -93,3 +93,6 @@ tam giác đổ bóng 346 194 → 188 888. Save mới không đổi (nhà chưa 
 
 Chi tiết: `production/qa/evidence/L4d/B2/perf.md`. Đảo dựng hết, Thấp, góc rộng: 361 → 359 lượt vẽ,
 824 766 → 577 855 tam giác. Lối: 250 988 → nhiều nhất 10 285 tam giác, vẫn 3 lượt vẽ.
+
+Vòng 2 (sau Gemini FAIL 6,5): hết vệt đen ở mép atlas, mép lối mềm, tuyết phủ đều; lối nhiều nhất 9 225 tam giác,
+vẫn 3 lượt vẽ; `dao-paths.js` 113 402 byte. Atlas nhà của B1 được nướng lại để sửa cùng lỗi mép.

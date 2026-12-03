@@ -284,17 +284,25 @@ def build_scene(colour, height):
         bpy.data.scenes.remove(old)
     scene = bpy.data.scenes.new(name)
     mesh = bpy.data.meshes.new("TrimGrid")
-    count = SIZE * SIZE
+    # Vertices sit on pixel centres, so a grid of exactly SIZE x SIZE stops half a pixel short of the camera's frame and the
+    # outermost columns and rows render half black: a dark seam wherever U wraps. PAD more columns (wrapped) and rows (repeated) close it.
+    PAD = 3
+    side = SIZE + 2 * PAD
+    count = side * side
     step = UNITS / SIZE
-    xs = (np.arange(SIZE) + 0.5) * step
+    xs = (np.arange(side) - PAD + 0.5) * step
     grid_x, grid_y = np.meshgrid(xs, xs)
+    source_x = (np.arange(side) - PAD) % SIZE
+    source_y = np.clip(np.arange(side) - PAD, 0, SIZE - 1)
+    height = height[source_y][:, source_x]
+    colour = colour[source_y][:, source_x]
     coords = np.empty((count, 3), dtype=np.float32)
     coords[:, 0] = grid_x.ravel()
     coords[:, 1] = grid_y.ravel()
     coords[:, 2] = height.ravel()
-    rows = np.arange(SIZE - 1)
-    base = (rows[:, None] * SIZE + rows[None, :]).ravel()
-    quads = np.stack([base, base + 1, base + SIZE + 1, base + SIZE], axis=1).astype(np.int32)
+    rows = np.arange(side - 1)
+    base = (rows[:, None] * side + rows[None, :]).ravel()
+    quads = np.stack([base, base + 1, base + side + 1, base + side], axis=1).astype(np.int32)
     mesh.vertices.add(count)
     mesh.vertices.foreach_set("co", coords.ravel())
     mesh.loops.add(quads.size)

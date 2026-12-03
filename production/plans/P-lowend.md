@@ -119,3 +119,7 @@ LOD), không theo asset gốc. Skill Blender §3/§4 sửa theo (LOD chain, impo
 - L4d B2 vòng 1 (lối sỏi, `blender/paths.py`, `dao-paths.js` 104 KB): lối 251k → 5–10k tam giác; đảo dựng hết Thấp góc
   rộng 825k → 578k tam giác (perfReport cả khung 957k → 720k). Smoke PASS. Gemini 5 → 6.5 FAIL: P0 vệt đen ở mép atlas
   lặp, P1 mép cắt cứng kiểu decal, P1 mùa đông khe thành lưới trắng → Vector sửa vòng 2.
+- L4d B2 vòng 2: hết vệt đen (atlas lặp tuần hoàn; sửa luôn trim sheet B1, `dao-house.js` đóng gói lại), mép lối là decal
+  mềm, tuyết mỏng đều; cỏ không mọc trên mặt cầu; mũ nấm gộp vào lưới hoa. Smoke PASS, check-page 0 failed.
+  Gemini **hết hạn mức** (mở lại sau ~157 giờ) nên vòng 2 không được Gemini chấm; Claude soát ảnh: 3 lỗi vòng 1 đã hết.
+  P2 còn: ở góc rộng lối chìm hơn sỏi trắng cũ, khó nhận ra hơn. **Tạm dừng theo yêu cầu chủ dự án.**

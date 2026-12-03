@@ -1303,7 +1303,7 @@ function buildGrass(){
     const dens=fbm2(x*.75+40,z*.75,3);if(dens<.47&&rand()>.08)continue;
     const e=.15;if(Math.hypot(hAt(x+e,z)-hAt(x-e,z),hAt(x,z+e)-hAt(x,z-e))/(2*e)>1.15)continue;
     const h=(.14+.8*sstep(.42,.72,dens)*.72+.08)*(w<.5?1.35:1)*rand(.7,1.3);const near=Math.min(rectD(x,z,GARDEN),Math.hypot(x-CAMP.fx,z-CAMP.fz)-1.2,Math.hypot(x-CAMP.tx,z-CAMP.tz)-1.4,Math.hypot(x-COOP[0],z-COOP[1])-1.1,Math.hypot(x-HENS[0],z-HENS[1])-1.45,Math.hypot(x-DECK[0],z-DECK[1])-1.3,Math.hypot(x-CHOP[0],z-CHOP[1])-1),work=.58+.42*sstep(0,1.8,near);o.position.set(x,hAt(x,z)-.01,z);o.rotation.set(0,rand(6.28),0);o.scale.set(rand(.85,1.3),h*work,rand(.85,1.3));o.updateMatrix();inst.setMatrixAt(n,o.matrix);
-    groundCol(x,z,c);c.multiplyScalar(lerp(1.12,rand(.95,1.35),work));inst.setColorAt(n,c);if(gp>=.45)n++} // a blade within the paved width of a path is overwritten by the next one
+    groundCol(x,z,c);c.multiplyScalar(lerp(1.12,rand(.95,1.35),work));inst.setColorAt(n,c);if(gp>=.45&&!(Math.abs(x-BRX)<1.15&&Math.abs(z-BRZ)<.45))n++} // a blade within the paved width of a path, or on the bridge, is overwritten by the next one
   inst.count=n;inst.receiveShadow=true;inst.frustumCulled=false;island.add(inst);anim.grass=inst;anim.grassMax=n;
   // wildflowers
   const fg=new THREE.IcosahedronGeometry(.026,0),fi=new THREE.InstancedMesh(fg,new THREE.MeshStandardMaterial({roughness:.7,flatShading:true}),560),stem=new Batch(plainMat);const cols=['#f3ead0','#f2c63f','#b98bd6','#e8704a','#fff6e6'];
@@ -2042,55 +2042,69 @@ async function loadSoft(){try{window.__daoSoft=null;await loadScript('dao-soft.j
   anim.quiltDay=qd;anim.quiltNight=qn;anim.blanket=bl;if(anim.quiltNight){anim.quiltNight.visible=!!anim.tucked;anim.quiltDay.visible=anim.blanket.visible=!anim.tucked}
   if(anim.houseApplied)GrowArt.apply('house')}catch(e){console.warn('soft furnishings unavailable',e)}}
 // The cobbled paths baked in Blender (blender/paths.py, blender/pack_paths.py -> dao-paths.js) take the place of the 2 715 loose pebbles:
-// a thin ribbon that follows every path over the ground, ragged at the edges through the strip's alpha, with the flowers beside the paths in the same mesh,
-// and loose stones as one InstancedMesh with a near and a far shape. In both the order is: the near network (tier 2), the other paths (tier 3), the bridge deck; then the flowers (tier 4).
-// The glowing mushroom caps, the worn tufts and the stepping stones are the page's own and stay. If the file cannot be read the pebbles stay.
+// a thin ribbon that follows every path over the ground and fades into it through the strip's soft alpha (blended, so it lies in the ground instead of on it);
+// the flowers, the mushrooms' stems and their glowing caps as one opaque mesh; and loose stones as one InstancedMesh with a near and a far shape.
+// In the ribbon and the stones the order is: the near network (tier 2), the other paths (tier 3), the bridge deck. The worn tufts and the stepping stones are the page's own and stay.
+// If the file cannot be read the pebbles and the old flowers stay.
 async function loadPaths(){try{window.__daoPaths=null;await loadScript('dao-paths.js');const F=window.__daoPaths,S=anim.pathSrc;window.__daoPaths=null;if(!F||!S)throw new Error('no paths in the file');
   const load=u=>new Promise((res,rej)=>new THREE.TextureLoader().load(u,res,undefined,rej)),[map,nrm]=await Promise.all([load(F.albedo),load(F.normal)]);
   for(const t of[map,nrm]){t.wrapS=THREE.RepeatWrapping;t.anisotropy=8}map.colorSpace=THREE.SRGBColorSpace;
-  const mat=new THREE.MeshStandardMaterial({map,normalMap:nrm,alphaTest:.5,vertexColors:true,roughness:.9});
-  // winter: snow fills the joints and the soil but only dusts the stones, so the path still reads (the old pebbles took no snow at all)
-  mat.onBeforeCompile=s=>{s.uniforms.uSnow=U.snow;s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float uSnow;')
-    .replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb=mix(diffuseColor.rgb,vec3(.84,.88,.93),uSnow*(.26+.66*(1.-smoothstep(.045,.13,dot(sampledDiffuseColor.rgb,vec3(.3333))))));')};mat.customProgramCacheKey=()=>'paths';
-  const LY=F.layout,W2=LY.width/2,P=[],NR=[],UV=[],C=[],I=[],marks=[],across=[-1,-1/3,1/3,1],vAt=k=>lerp(LY.path[0],LY.path[1],.012+.976*k/3),e=.12,
+  // winter: a thin, uneven dusting over stones and joints alike (so the joints never turn into a white net), thickening to full snow where the ribbon fades out.
+  // The ribbon is a decal: it blends over the ground, writes no depth (the ambient occlusion pass would outline its edge) and is drawn before every other see-through thing.
+  // The solid material also carries the mushroom caps: only the top texel rows glow, with the lanterns.
+  const wear=(m,edge)=>{m.onBeforeCompile=s=>{s.uniforms.uSnow=U.snow;
+      s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vPW;').replace('#include <worldpos_vertex>','#include <worldpos_vertex>\nvPW=worldPosition.xyz;');
+      s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nuniform float uSnow;varying vec3 vPW;
+        float pH(vec2 i){return fract(sin(dot(i,vec2(12.9898,78.233)))*43758.5453);}float pN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(pH(i),pH(i+vec2(1.,0.)),f.x),mix(pH(i+vec2(0.,1.)),pH(i+vec2(1.,1.)),f.x),f.y);}`)
+        .replace('#include <color_fragment>',`#include <color_fragment>\nif(uSnow>.001){float sn=uSnow*(.03+.3*pN(vPW.xz*2.1)+.09*pN(vPW.xz*8.));${edge?'sn=mix(uSnow*.5,sn,smoothstep(.2,.95,diffuseColor.a));':''}diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.78,.82,.88),sn);}`)
+        .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance*=step(.985,vMapUv.y);')};m.customProgramCacheKey=()=>'paths'+edge;return m},
+    mat=wear(new THREE.MeshStandardMaterial({map,normalMap:nrm,transparent:true,depthWrite:false,alphaTest:.03,vertexColors:true,roughness:.9,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}),1),
+    solid=wear(new THREE.MeshStandardMaterial({map,normalMap:nrm,vertexColors:true,roughness:.9,emissive:lanternMat.emissive.clone(),emissiveIntensity:0}),0);
+  const LY=F.layout,W2=LY.width/2,across=[-1,-1/3,1/3,1],vAt=k=>lerp(LY.path[0],LY.path[1],.012+.976*k/3),e=.12,mk=()=>({P:[],N:[],UV:[],C:[],I:[]}),R=mk(),FL=mk(),marks=[],
     // one cross-section of four points on the ground, a little crowned, with the ground's own normal
-    row=(x,z,nx,nz,u,half,lift,fy)=>{for(let k=0;k<4;k++){const o=across[k]*half,px=x+nx*o,pz=z+nz*o,y=fy?fy(px):hAt(px,pz);
-      P.push(px,y+lift+.014*(1-Math.abs(across[k])),pz);const n=fy?tmpV.set(-(fy(px+e)-fy(px-e))/(2*e),1,0):tmpV.set(-(hAt(px+e,pz)-hAt(px-e,pz))/(2*e),1,-(hAt(px,pz+e)-hAt(px,pz-e))/(2*e));n.normalize();
-      NR.push(n.x,n.y,n.z);UV.push(u,vAt(k));const s=Math.abs(across[k])>.5?.9:1;C.push(s,s,s)}},
-    quads=(a,b)=>{for(let k=0;k<3;k++)I.push(a+k,a+k+1,b+k+1,a+k,b+k+1,b+k)};
-  PATHS.forEach(([a,b],si)=>{if(si===7)marks.push(I.length);const dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz),ux=dx/L,uz=dz/L,n=Math.max(1,Math.round((L+.24)/.25)),u0=rand(),lift=.02+si*.0011;let prev=-1;
-    for(let i=0;i<=n;i++){const t=-.12+(L+.24)*i/n,x=a[0]+ux*t,z=a[1]+uz*t;if(isBlocked(x,z,-.2)){prev=-1;continue}const at=P.length/3;row(x,z,-uz,ux,u0+t/LY.units,W2,lift);if(prev>=0)quads(prev,at);prev=at}});
-  if(PATHS.length<=7)marks.push(I.length);marks.push(I.length);
-  {let prev=-1;for(let i=0;i<=10;i++){const x=BRX-1.05+2.1*i/10,at=P.length/3;row(x,BRZ,0,1,i*.21/LY.units,.31,.024,S.by);if(prev>=0)quads(prev,at);prev=at}}marks.push(I.length);
-  // the flowers beside the paths: a thin stem and five cupped petals each, on the strip's neutral rows; the mushrooms' stems too
-  {const pv=(LY.paint[0]+LY.paint[1])/2,fl=['#d98aa6','#f2c86a','#8a6ab0'].map(h=>col(h)),green=col('#4f7433'),pale=col('#e8dcc0'),
-    stem=(x,y,z,r,h,c,sides)=>{const at=P.length/3;for(let k=0;k<sides;k++){const an=k/sides*6.283,cx=Math.cos(an),cz=Math.sin(an);for(const yy of[y,y+h]){P.push(x+cx*r,yy,z+cz*r);NR.push(cx,0,cz);UV.push(.5,pv);C.push(c.r,c.g,c.b)}}
-      for(let k=0;k<sides;k++){const p=at+k*2,q=at+((k+1)%sides)*2;I.push(p,p+1,q+1,p,q+1,q)}};
-    for(const[x,y,z,ci]of S.flowers){stem(x,y,z,.008,.14,green,3);const at=P.length/3,c=fl[ci],spin=rand(6.283);P.push(x,y+.142,z);NR.push(0,1,0);UV.push(.5,pv);C.push(c.r*.8,c.g*.8,c.b*.8);
-      for(let k=0;k<5;k++){const an=spin+k/5*6.283;P.push(x+Math.cos(an)*.045,y+.158,z+Math.sin(an)*.045);NR.push(Math.cos(an)*.4,.9,Math.sin(an)*.4);UV.push(.5,pv);C.push(c.r,c.g,c.b)}
-      for(let k=0;k<5;k++)I.push(at,at+1+(k+1)%5,at+1+k)}
-    for(const[x,y,z]of S.stems)stem(x,y,z,.013,.1,pale,4)}marks.push(I.length);
-  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(P,3));geo.setAttribute('normal',new THREE.Float32BufferAttribute(NR,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(UV,2));
-  geo.setAttribute('color',new THREE.Float32BufferAttribute(C,3));geo.setIndex(I);const ribbon=new THREE.Mesh(geo,mat),deck=geo.index.array.slice(marks[1],marks[2]);
-  // the loose stones: about four and a half to the unit, each turned, flattened and tinted its own way
+    row=(x,z,nx,nz,u,half,lift,fy,a=1)=>{for(let k=0;k<4;k++){const o=across[k]*half,px=x+nx*o,pz=z+nz*o,y=fy?fy(px):hAt(px,pz);
+      R.P.push(px,y+lift+.014*(1-Math.abs(across[k])),pz);const n=fy?tmpV.set(-(fy(px+e)-fy(px-e))/(2*e),1,0):tmpV.set(-(hAt(px+e,pz)-hAt(px-e,pz))/(2*e),1,-(hAt(px,pz+e)-hAt(px,pz-e))/(2*e));n.normalize();
+      R.N.push(n.x,n.y,n.z);R.UV.push(u,vAt(k));R.C.push(1,1,1,a)}},
+    quads=(a,b)=>{for(let k=0;k<3;k++)R.I.push(a+k,a+k+1,b+k+1,a+k,b+k+1,b+k)},
+    build=q=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(q.P||q.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(q.N||q.n,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(q.UV||q.uv,2));
+      g.setAttribute('color',new THREE.Float32BufferAttribute(q.C||q.c,q===R?4:3));g.setIndex(q.I||q.i);return g};
+  PATHS.forEach(([a,b],si)=>{if(si===7)marks.push(R.I.length);const dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz),ux=dx/L,uz=dz/L,n=Math.max(1,Math.round((L+.6)/.25)),u0=rand(),lift=.02+si*.0011,T=[];let prev=-1;
+    // every run reaches .3 past its ends and its first and last cross-sections are fully clear (vertex alpha), so a path never stops at a ruled line; at a node the neighbours overlap and stay solid
+    for(let i=0;i<=n;i++){const t=-.3+(L+.6)*i/n,x=a[0]+ux*t,z=a[1]+uz*t;T.push(isBlocked(x,z,-.2)?null:[t,x,z])}
+    T.forEach((q,i)=>{if(!q){prev=-1;return}const at=R.P.length/3;row(q[1],q[2],-uz,ux,u0+q[0]/LY.units,W2,lift,null,T[i-1]&&T[i+1]?1:0);if(prev>=0)quads(prev,at);prev=at})});
+  if(PATHS.length<=7)marks.push(R.I.length);marks.push(R.I.length);
+  {let prev=-1;for(let i=0;i<=10;i++){const x=BRX-1.05+2.1*i/10,at=R.P.length/3;row(x,BRZ,0,1,i*.21/LY.units,.34,.024,S.by,i%10?1:0);if(prev>=0)quads(prev,at);prev=at}}marks.push(R.I.length);
+  // the flowers beside the paths (a thin stem and five cupped petals each, on the strip's neutral rows) and the mushrooms: stem and a low glowing cap
+  {const pv=(LY.paint[0]+LY.paint[1])/2,glow=LY.paint[1]-.004,fl=['#d98aa6','#f2c86a','#8a6ab0'].map(h=>col(h)),green=col('#4f7433'),pale=col('#e8dcc0'),capC=col('#f2d9a6'),
+    put=(x,y,z,nx,ny,nz,c,v)=>{FL.P.push(x,y,z);FL.N.push(nx,ny,nz);FL.UV.push(.5,v);FL.C.push(c.r,c.g,c.b)},
+    stem=(x,y,z,r,h,c,sides)=>{const at=FL.P.length/3;for(let k=0;k<sides;k++){const an=k/sides*6.283,cx=Math.cos(an),cz=Math.sin(an);put(x+cx*r,y,z+cz*r,cx,0,cz,c,pv);put(x+cx*r,y+h,z+cz*r,cx,0,cz,c,pv)}
+      for(let k=0;k<sides;k++){const p=at+k*2,q=at+((k+1)%sides)*2;FL.I.push(p,p+1,q+1,p,q+1,q)}};
+    for(const[x,y,z,ci]of S.flowers){stem(x,y,z,.008,.14,green,3);const at=FL.P.length/3,c=fl[ci],spin=rand(6.283);put(x,y+.142,z,0,1,0,c.clone().multiplyScalar(.8),pv);
+      for(let k=0;k<5;k++){const an=spin+k/5*6.283;put(x+Math.cos(an)*.045,y+.158,z+Math.sin(an)*.045,Math.cos(an)*.4,.9,Math.sin(an)*.4,c,pv)}
+      for(let k=0;k<5;k++)FL.I.push(at,at+1+(k+1)%5,at+1+k)}
+    for(const[x,y,z]of S.stems){stem(x,y,z,.013,.1,pale,4);const at=FL.P.length/3;put(x,y+.155,z,0,1,0,capC,glow);
+      for(const[r,h]of[[.036,.148],[.06,.122]])for(let k=0;k<6;k++){const an=k/6*6.283,cx=Math.cos(an),cz=Math.sin(an);put(x+cx*r,y+h,z+cz*r,cx*.6,.8,cz*.6,capC,glow)}
+      for(let k=0;k<6;k++){const n1=(k+1)%6;FL.I.push(at,at+1+n1,at+1+k,at+1+k,at+1+n1,at+7+n1,at+1+k,at+7+n1,at+7+k)}}}
+  const geo=build(R),ribbon=new THREE.Mesh(geo,mat),flora=new THREE.Mesh(build(FL),solid),deck=geo.index.array.slice(marks[1],marks[2]);
+  // the loose stones: about four and a half to the unit, low and flat, each turned and tinted its own way within the paving's greys
   const SL=[],sm=[];PATHS.forEach(([a,b],si)=>{if(si===7)sm.push(SL.length);const dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz),ux=dx/L,uz=dz/L;
-    for(let k=Math.round(L*4.5);k>0;k--){const t=rand(0,L),v=rand(-.27,.27),x=a[0]+ux*t-uz*v,z=a[1]+uz*t+ux*v;if(isBlocked(x,z,-.2))continue;SL.push([x,hAt(x,z)+.02,z])}});
-  if(PATHS.length<=7)sm.push(SL.length);sm.push(SL.length);for(let k=0;k<9;k++){const x=BRX+rand(-1,1);SL.push([x,S.by(x)+.03,BRZ+rand(-.26,.26)])}
-  const sg=q=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(q.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(q.n,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(q.uv,2));
-      g.setAttribute('color',new THREE.Float32BufferAttribute(q.c,3));g.setIndex(q.i);return g},stones=[new THREE.InstancedMesh(sg(F.near),mat,SL.length),new THREE.InstancedMesh(sg(F.far),mat,SL.length)],o=new THREE.Object3D(),c=new THREE.Color();
-  SL.forEach((q,i)=>{const s=rand(.07,.115);o.position.set(q[0],q[1],q[2]);o.rotation.set(rand(-.1,.1),rand(6.283),rand(-.1,.1));o.scale.set(s,rand(.034,.055),s*rand(.8,1.25));o.updateMatrix();c.setScalar(rand(.86,1.1));c.b*=rand(.9,1);
+    for(let k=Math.round(L*4.5);k>0;k--){const t=rand(0,L),v=rand(-.24,.24),x=a[0]+ux*t-uz*v,z=a[1]+uz*t+ux*v;if(isBlocked(x,z,-.2))continue;SL.push([x,hAt(x,z)+.016+si*.0011+.014*(1-Math.max(1/3,Math.abs(v)/W2)),z])}}); // a hair under the ribbon's own surface there, so the dark foot of each stone shows
+  if(PATHS.length<=7)sm.push(SL.length);sm.push(SL.length);for(let k=0;k<9;k++){const x=BRX+rand(-1,1);SL.push([x,S.by(x)+.034,BRZ+rand(-.24,.24)])}
+  const stones=[new THREE.InstancedMesh(build(F.near),solid,SL.length),new THREE.InstancedMesh(build(F.far),solid,SL.length)],o=new THREE.Object3D(),c=new THREE.Color(),greys=['#8f8880','#7d766e','#9b8f80','#857a6e'].map(h=>{const q=col(h),b=col('#8a8279');return q.setRGB(q.r/b.r,q.g/b.g,q.b/b.b)}); // over the bare-stone rows (about #8a8279) these land on the paving's own greys
+  SL.forEach((q,i)=>{const s=rand(.07,.11);o.position.set(q[0],q[1],q[2]);o.rotation.set(rand(-.08,.08),rand(6.283),rand(-.08,.08));o.scale.set(s,rand(.025,.04),s*rand(.8,1.25));o.updateMatrix();c.copy(pick(greys)).multiplyScalar(rand(.92,1.08));
     for(const m of stones){m.setMatrixAt(i,o.matrix);m.setColorAt(i,c)}});
-  for(const m of[ribbon,...stones]){m.userData.owner='loadPaths';m.castShadow=false;m.receiveShadow=true;m.frustumCulled=false;island.add(m);m.updateMatrix();m.matrixAutoUpdate=false}ribbon.name='path ribbon';stones[0].name='path stones';stones[1].name='path stones far';
+  for(const m of[ribbon,flora,...stones]){m.userData.owner='loadPaths';m.castShadow=false;m.receiveShadow=true;m.frustumCulled=false;island.add(m);m.updateMatrix();m.matrixAutoUpdate=false}
+  ribbon.name='path ribbon';ribbon.renderOrder=-1;flora.name='path flowers';stones[0].name='path stones';stones[1].name='path stones far';
   for(const m of S.old){if(m.parent)m.parent.remove(m);m.geometry.dispose()}S.old=null;
-  anim.pathArt={l:-1,stones,
+  anim.pathArt={l:-1,stones,solid,
     // the ribbon is one run of indices; a bridge without its deck has that part emptied instead, so the run stays whole
     apply(){const t=anim.pathTier===undefined?Grow.tier('paths'):anim.pathTier,br=(anim.bridgeTier===undefined?Grow.tier('bridge'):anim.bridgeTier)>=2,ix=geo.index;
-      geo.setDrawRange(0,t<2?0:t<3?marks[0]:t<4?marks[2]:marks[3]);if(br!==this.br){this.br=br;if(br)ix.array.set(deck,marks[1]);else ix.array.fill(0,marks[1],marks[2]);ix.needsUpdate=true}
-      for(const m of stones)m.count=t<2?0:t<3?sm[0]:br?SL.length:sm[1]}};
+      geo.setDrawRange(0,t<2?0:t<3?marks[0]:marks[2]);if(br!==this.br){this.br=br;if(br)ix.array.set(deck,marks[1]);else ix.array.fill(0,marks[1],marks[2]);ix.needsUpdate=true}
+      flora.visible=t>=4;for(const m of stones)m.count=t<2?0:t<3?sm[0]:br?SL.length:sm[1]}};
   anim.pathArt.apply();pathLod()}catch(e){console.warn('the baked paths are unavailable',e)}}
-// loose stones: the near shape within 42 of the camera's distance to the island, the far shape to 85, none beyond; the low level starts one step down
+// loose stones: the near shape within 42 of the camera's distance to the island, the far shape to 85, none beyond; the low level starts one step down. The mushroom caps glow with the lanterns.
 function pathLod(){const A=anim.pathArt;if(!A)return;const d=camera.position.length(),k=A.l<0?0:2;let l=d<42+(A.w===0?k:-k)?0:d<85+(A.w<=1?k:-k)?1:2;A.w=l;l=Math.min(2,l+(Q.lite?1:0));
-  if(l!==A.l){A.l=l;A.stones[0].visible=l===0;A.stones[1].visible=l===1}}
+  if(l!==A.l){A.l=l;A.stones[0].visible=l===0;A.stones[1].visible=l===1}A.solid.emissiveIntensity=lanternMat.emissiveIntensity}
 // The house and tower built in Blender on the architecture trim sheet (blender/trim_sheet.py, blender/house.py, blender/pack_house.py -> dao-house.js) take the place of the procedural shell:
 // per level of detail one mesh for the walls and one for the roof (the roof still lifts), the tiers as contiguous index ranges in the order 1-2, 1-3, 1+, 2+, 3+, 4+, 5+,
 // window glass that glows through the atlas alpha (it follows anim.glass, so values above 1 still reach the bloom), and a light proxy on layer 1 for the shadow map.
@@ -2403,7 +2417,7 @@ function buildYard(){
         bloom.P.add(new THREE.CylinderGeometry(.008,.01,.14,5),'#4f7433',M(x,y+.07,z));bloom.P.add(SPH,fl[Math.floor(t*3)%3],M(x,y+.15,z,0,0,0,.04,.02,.04));
         anim.pathSrc.flowers.push([x,y,z,Math.floor(t*3)%3]);
         if(shroom){bloom.P.add(new THREE.CylinderGeometry(.012,.016,.1,6),'#e8dcc0',M(mx,y+.05,mz));bloom.L.add(new THREE.IcosahedronGeometry(1,1),'#f2d9a6',M(mx,y+.12,mz,0,0,0,.06,.035,.06));anim.pathSrc.stems.push([mx,y,mz])}
-        YardPieces.push(['path-flower',x,z,.05]);if(shroom)YardPieces.push(['path-flower',mx,mz,.05])}}bloom.build();anim.pathSrc.old.push(...bloom.grp.children.filter(o=>o.material===plainMat))}
+        YardPieces.push(['path-flower',x,z,.05]);if(shroom)YardPieces.push(['path-flower',mx,mz,.05])}}bloom.build();anim.pathSrc.old.push(...bloom.grp.children.filter(o=>o.material===plainMat||o.material===lanternMat))}
   GrowArt.v3bPathCheck=()=>{const bad=[];for(const[name,x,z,r]of YardPieces){
     for(const k in N)if(Math.hypot(x-N[k][0],z-N[k][1])<.35)bad.push(name+':node:'+k);
     for(const[a,b]of E){const A=N[a],B=N[b],L=Math.hypot(B[0]-A[0],B[1]-A[1]);for(let t=0;t<=L;t+=.05)if(Math.hypot(x-lerp(A[0],B[0],t/L),z-lerp(A[1],B[1],t/L))<.35){bad.push(name+':edge:'+a+'-'+b);break}}

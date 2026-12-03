@@ -1,0 +1,10067 @@
+{
+ "draw": {
+  "saved-low-wide": {
+   "level": "low",
+   "draws": 203,
+   "tris": 332557,
+   "alpha": 80,
+   "cast": 24,
+   "castTris": 148462,
+   "culled": 0,
+   "frame": {
+    "calls": 209,
+    "tris": 364206
+   },
+   "owners": [
+    {
+     "name": "buildCreatures",
+     "draws": 38,
+     "tris": 1092,
+     "alpha": 12,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 38
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 38,
+       "tris": 1092,
+       "alpha": 12,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 38
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildAtmos",
+     "draws": 30,
+     "tris": 2114,
+     "alpha": 28,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 2,
+      "Shader": 12,
+      "Sprite": 15,
+      "Points": 1
+     },
+     "parts": [
+      {
+       "name": "(sprite)",
+       "draws": 15,
+       "tris": 30,
+       "alpha": 15,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Sprite": 15
+       }
+      },
+      {
+       "name": "(instanced)",
+       "draws": 14,
+       "tris": 2084,
+       "alpha": 12,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2,
+        "Shader": 12
+       }
+      },
+      {
+       "name": "(points)",
+       "draws": 1,
+       "tris": 0,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Points": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "loadVRM",
+     "draws": 29,
+     "tris": 35696,
+     "alpha": 29,
+     "cast": 6,
+     "castTris": 24106,
+     "mats": {
+      "Shader": 29
+     },
+     "parts": [
+      {
+       "name": "Body_(merged)",
+       "draws": 2,
+       "tris": 10022,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 10022,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_1",
+       "draws": 2,
+       "tris": 10012,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 10012,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Face_(merged)_3",
+       "draws": 2,
+       "tris": 4232,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Body_(merged)_2",
+       "draws": 2,
+       "tris": 4072,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 4072,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)",
+       "draws": 2,
+       "tris": 1122,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Body_(merged)_1",
+       "draws": 2,
+       "tris": 732,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Body_(merged)_3",
+       "draws": 2,
+       "tris": 700,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_5",
+       "draws": 2,
+       "tris": 248,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_4",
+       "draws": 2,
+       "tris": 238,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_2",
+       "draws": 2,
+       "tris": 206,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_3",
+       "draws": 2,
+       "tris": 64,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Face_(merged)",
+       "draws": 1,
+       "tris": 1696,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_1",
+       "draws": 1,
+       "tris": 528,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_2",
+       "draws": 1,
+       "tris": 528,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_4",
+       "draws": 1,
+       "tris": 528,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_7",
+       "draws": 1,
+       "tris": 384,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_6",
+       "draws": 1,
+       "tris": 224,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_5",
+       "draws": 1,
+       "tris": 160,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildPerson",
+     "draws": 16,
+     "tris": 11944,
+     "alpha": 0,
+     "cast": 1,
+     "castTris": 1008,
+     "mats": {
+      "MeshPhysical": 6,
+      "MeshStandard": 10
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 16,
+       "tris": 11944,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 1008,
+       "mats": {
+        "MeshPhysical": 6,
+        "MeshStandard": 10
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildLife",
+     "draws": 15,
+     "tris": 3112,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 15
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 14,
+       "tris": 2920,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 14
+       }
+      },
+      {
+       "name": "(instanced)",
+       "draws": 1,
+       "tris": 192,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildYard",
+     "draws": 12,
+     "tris": 5054,
+     "alpha": 0,
+     "cast": 4,
+     "castTris": 552,
+     "mats": {
+      "MeshStandard": 12
+     },
+     "parts": [
+      {
+       "name": "bridge 0-1",
+       "draws": 2,
+       "tris": 1836,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "dock 0-1",
+       "draws": 2,
+       "tris": 144,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 96,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "wood 0-1",
+       "draws": 2,
+       "tris": 144,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 96,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "coop 0-1",
+       "draws": 2,
+       "tris": 144,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 96,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "garden 0-1",
+       "draws": 2,
+       "tris": 132,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "paths 0-1",
+       "draws": 1,
+       "tris": 2390,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 264,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 264,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildTrees",
+     "draws": 9,
+     "tris": 112926,
+     "alpha": 4,
+     "cast": 5,
+     "castTris": 110934,
+     "mats": {
+      "MeshStandard": 9
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 4,
+       "tris": 103384,
+       "alpha": 4,
+       "cast": 4,
+       "castTris": 103384,
+       "mats": {
+        "MeshStandard": 4
+       }
+      },
+      {
+       "name": "meadow 1+",
+       "draws": 2,
+       "tris": 476,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 7550,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 7550,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "meadow 0-1",
+       "draws": 1,
+       "tris": 1416,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "meadow 0+",
+       "draws": 1,
+       "tris": 100,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildBowl",
+     "draws": 7,
+     "tris": 12062,
+     "alpha": 1,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 6,
+      "MeshBasic": 1
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 4,
+       "tris": 11182,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3,
+        "MeshBasic": 1
+       }
+      },
+      {
+       "name": "(instanced)",
+       "draws": 3,
+       "tris": 880,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildPlaces",
+     "draws": 7,
+     "tris": 9636,
+     "alpha": 0,
+     "cast": 2,
+     "castTris": 192,
+     "mats": {
+      "MeshStandard": 7
+     },
+     "parts": [
+      {
+       "name": "mill 0-1",
+       "draws": 3,
+       "tris": 264,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 96,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "garden 0-1",
+       "draws": 2,
+       "tris": 144,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 96,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "paths 0-1",
+       "draws": 1,
+       "tris": 9216,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 12,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildZones",
+     "draws": 7,
+     "tris": 5658,
+     "alpha": 0,
+     "cast": 3,
+     "castTris": 858,
+     "mats": {
+      "MeshStandard": 7
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 2,
+       "tris": 2348,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 108,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "(instanced)",
+       "draws": 2,
+       "tris": 750,
+       "alpha": 0,
+       "cast": 2,
+       "castTris": 750,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "stones 0+",
+       "draws": 1,
+       "tris": 960,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "stones 0-2",
+       "draws": 1,
+       "tris": 960,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "stones 0-1",
+       "draws": 1,
+       "tris": 640,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildMagic",
+     "draws": 6,
+     "tris": 54,
+     "alpha": 3,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "Shader": 1,
+      "Sprite": 2,
+      "MeshStandard": 3
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 3,
+       "tris": 50,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "(sprite)",
+       "draws": 2,
+       "tris": 4,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Sprite": 2
+       }
+      },
+      {
+       "name": "(points)",
+       "draws": 1,
+       "tris": 0,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildDepths",
+     "draws": 5,
+     "tris": 11780,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 5
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 4,
+       "tris": 11492,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 4
+       }
+      },
+      {
+       "name": "deep 0-1",
+       "draws": 1,
+       "tris": 288,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildGrass",
+     "draws": 4,
+     "tris": 68012,
+     "alpha": 0,
+     "cast": 1,
+     "castTris": 10620,
+     "mats": {
+      "MeshStandard": 4
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 2,
+       "tris": 46720,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "(mesh)",
+       "draws": 2,
+       "tris": 21292,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 10620,
+       "mats": {
+        "MeshStandard": 2
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildCamp",
+     "draws": 4,
+     "tris": 6063,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 4
+     },
+     "parts": [
+      {
+       "name": "house 0-1",
+       "draws": 4,
+       "tris": 6063,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 4
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildHouse",
+     "draws": 4,
+     "tris": 2148,
+     "alpha": 0,
+     "cast": 1,
+     "castTris": 96,
+     "mats": {
+      "MeshStandard": 4
+     },
+     "parts": [
+      {
+       "name": "house 0-1",
+       "draws": 2,
+       "tris": 2004,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "wheel 0-1",
+       "draws": 2,
+       "tris": 144,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 96,
+       "mats": {
+        "MeshStandard": 2
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildDefence",
+     "draws": 4,
+     "tris": 1032,
+     "alpha": 0,
+     "cast": 1,
+     "castTris": 96,
+     "mats": {
+      "MeshStandard": 4
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 4,
+       "tris": 1032,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 96,
+       "mats": {
+        "MeshStandard": 4
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildWater",
+     "draws": 2,
+     "tris": 11560,
+     "alpha": 2,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "Shader": 2
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 2,
+       "tris": 11560,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 2
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildTerrain",
+     "draws": 1,
+     "tris": 20570,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 1
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 20570,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "Seas.build",
+     "draws": 1,
+     "tris": 9058,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 1
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 1,
+       "tris": 9058,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "setup",
+     "draws": 1,
+     "tris": 2976,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "Shader": 1
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 2976,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "loadFar",
+     "draws": 1,
+     "tris": 10,
+     "alpha": 1,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "Shader": 1
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 1,
+       "tris": 10,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "saved-low-iso": {
+   "level": "low",
+   "draws": 146,
+   "tris": 319864,
+   "alpha": 53,
+   "cast": 24,
+   "castTris": 148462,
+   "culled": 46,
+   "frame": {
+    "calls": 177,
+    "tris": 411925
+   },
+   "owners": [
+    {
+     "name": "loadVRM",
+     "draws": 29,
+     "tris": 35696,
+     "alpha": 29,
+     "cast": 6,
+     "castTris": 24106,
+     "mats": {
+      "Shader": 29
+     },
+     "parts": [
+      {
+       "name": "Body_(merged)",
+       "draws": 2,
+       "tris": 10022,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 10022,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_1",
+       "draws": 2,
+       "tris": 10012,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 10012,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Face_(merged)_3",
+       "draws": 2,
+       "tris": 4232,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Body_(merged)_2",
+       "draws": 2,
+       "tris": 4072,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 4072,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)",
+       "draws": 2,
+       "tris": 1122,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Body_(merged)_1",
+       "draws": 2,
+       "tris": 732,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Body_(merged)_3",
+       "draws": 2,
+       "tris": 700,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_5",
+       "draws": 2,
+       "tris": 248,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_4",
+       "draws": 2,
+       "tris": 238,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_2",
+       "draws": 2,
+       "tris": 206,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_3",
+       "draws": 2,
+       "tris": 64,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Face_(merged)",
+       "draws": 1,
+       "tris": 1696,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_1",
+       "draws": 1,
+       "tris": 528,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_2",
+       "draws": 1,
+       "tris": 528,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_4",
+       "draws": 1,
+       "tris": 528,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_7",
+       "draws": 1,
+       "tris": 384,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_6",
+       "draws": 1,
+       "tris": 224,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_5",
+       "draws": 1,
+       "tris": 160,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildCreatures",
+     "draws": 17,
+     "tris": 987,
+     "alpha": 12,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 17
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 17,
+       "tris": 987,
+       "alpha": 12,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 17
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildPerson",
+     "draws": 16,
+     "tris": 11944,
+     "alpha": 0,
+     "cast": 1,
+     "castTris": 1008,
+     "mats": {
+      "MeshPhysical": 6,
+      "MeshStandard": 10
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 16,
+       "tris": 11944,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 1008,
+       "mats": {
+        "MeshPhysical": 6,
+        "MeshStandard": 10
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildLife",
+     "draws": 15,
+     "tris": 3112,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 15
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 14,
+       "tris": 2920,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 14
+       }
+      },
+      {
+       "name": "(instanced)",
+       "draws": 1,
+       "tris": 192,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildYard",
+     "draws": 12,
+     "tris": 5054,
+     "alpha": 0,
+     "cast": 4,
+     "castTris": 552,
+     "mats": {
+      "MeshStandard": 12
+     },
+     "parts": [
+      {
+       "name": "bridge 0-1",
+       "draws": 2,
+       "tris": 1836,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "dock 0-1",
+       "draws": 2,
+       "tris": 144,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 96,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "wood 0-1",
+       "draws": 2,
+       "tris": 144,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 96,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "coop 0-1",
+       "draws": 2,
+       "tris": 144,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 96,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "garden 0-1",
+       "draws": 2,
+       "tris": 132,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "paths 0-1",
+       "draws": 1,
+       "tris": 2390,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 264,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 264,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildTrees",
+     "draws": 9,
+     "tris": 112926,
+     "alpha": 4,
+     "cast": 5,
+     "castTris": 110934,
+     "mats": {
+      "MeshStandard": 9
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 4,
+       "tris": 103384,
+       "alpha": 4,
+       "cast": 4,
+       "castTris": 103384,
+       "mats": {
+        "MeshStandard": 4
+       }
+      },
+      {
+       "name": "meadow 1+",
+       "draws": 2,
+       "tris": 476,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 7550,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 7550,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "meadow 0-1",
+       "draws": 1,
+       "tris": 1416,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "meadow 0+",
+       "draws": 1,
+       "tris": 100,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildPlaces",
+     "draws": 7,
+     "tris": 9636,
+     "alpha": 0,
+     "cast": 2,
+     "castTris": 192,
+     "mats": {
+      "MeshStandard": 7
+     },
+     "parts": [
+      {
+       "name": "mill 0-1",
+       "draws": 3,
+       "tris": 264,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 96,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "garden 0-1",
+       "draws": 2,
+       "tris": 144,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 96,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "paths 0-1",
+       "draws": 1,
+       "tris": 9216,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 12,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildZones",
+     "draws": 7,
+     "tris": 5658,
+     "alpha": 0,
+     "cast": 3,
+     "castTris": 858,
+     "mats": {
+      "MeshStandard": 7
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 2,
+       "tris": 2348,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 108,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "(instanced)",
+       "draws": 2,
+       "tris": 750,
+       "alpha": 0,
+       "cast": 2,
+       "castTris": 750,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "stones 0+",
+       "draws": 1,
+       "tris": 960,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "stones 0-2",
+       "draws": 1,
+       "tris": 960,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "stones 0-1",
+       "draws": 1,
+       "tris": 640,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildMagic",
+     "draws": 6,
+     "tris": 54,
+     "alpha": 3,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "Shader": 1,
+      "Sprite": 2,
+      "MeshStandard": 3
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 3,
+       "tris": 50,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "(sprite)",
+       "draws": 2,
+       "tris": 4,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Sprite": 2
+       }
+      },
+      {
+       "name": "(points)",
+       "draws": 1,
+       "tris": 0,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildGrass",
+     "draws": 4,
+     "tris": 68012,
+     "alpha": 0,
+     "cast": 1,
+     "castTris": 10620,
+     "mats": {
+      "MeshStandard": 4
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 2,
+       "tris": 46720,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "(mesh)",
+       "draws": 2,
+       "tris": 21292,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 10620,
+       "mats": {
+        "MeshStandard": 2
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildCamp",
+     "draws": 4,
+     "tris": 6063,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 4
+     },
+     "parts": [
+      {
+       "name": "house 0-1",
+       "draws": 4,
+       "tris": 6063,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 4
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildHouse",
+     "draws": 4,
+     "tris": 2148,
+     "alpha": 0,
+     "cast": 1,
+     "castTris": 96,
+     "mats": {
+      "MeshStandard": 4
+     },
+     "parts": [
+      {
+       "name": "house 0-1",
+       "draws": 2,
+       "tris": 2004,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "wheel 0-1",
+       "draws": 2,
+       "tris": 144,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 96,
+       "mats": {
+        "MeshStandard": 2
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildAtmos",
+     "draws": 4,
+     "tris": 1342,
+     "alpha": 2,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 2,
+      "Sprite": 1,
+      "Points": 1
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 2,
+       "tris": 1340,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "(sprite)",
+       "draws": 1,
+       "tris": 2,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Sprite": 1
+       }
+      },
+      {
+       "name": "(points)",
+       "draws": 1,
+       "tris": 0,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Points": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildDefence",
+     "draws": 4,
+     "tris": 1032,
+     "alpha": 0,
+     "cast": 1,
+     "castTris": 96,
+     "mats": {
+      "MeshStandard": 4
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 4,
+       "tris": 1032,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 96,
+       "mats": {
+        "MeshStandard": 4
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildBowl",
+     "draws": 2,
+     "tris": 9482,
+     "alpha": 1,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 1,
+      "MeshBasic": 1
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 2,
+       "tris": 9482,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1,
+        "MeshBasic": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildTerrain",
+     "draws": 1,
+     "tris": 20570,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 1
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 20570,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildWater",
+     "draws": 1,
+     "tris": 10640,
+     "alpha": 1,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "Shader": 1
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 10640,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "Seas.build",
+     "draws": 1,
+     "tris": 9058,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 1
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 1,
+       "tris": 9058,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildDepths",
+     "draws": 1,
+     "tris": 3464,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 1
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 3464,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "setup",
+     "draws": 1,
+     "tris": 2976,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "Shader": 1
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 2976,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "loadFar",
+     "draws": 1,
+     "tris": 10,
+     "alpha": 1,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "Shader": 1
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 1,
+       "tris": 10,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "saved-high-wide": {
+   "level": "high",
+   "draws": 202,
+   "tris": 906677,
+   "alpha": 79,
+   "cast": 76,
+   "castTris": 243572,
+   "culled": 0,
+   "frame": {
+    "calls": 224,
+    "tris": 938342
+   },
+   "owners": [
+    {
+     "name": "buildCreatures",
+     "draws": 38,
+     "tris": 1092,
+     "alpha": 12,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 38
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 38,
+       "tris": 1092,
+       "alpha": 12,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 38
+       }
+      }
+     ]
+    },
+    {
+     "name": "loadVRM",
+     "draws": 29,
+     "tris": 35696,
+     "alpha": 29,
+     "cast": 29,
+     "castTris": 35696,
+     "mats": {
+      "Shader": 29
+     },
+     "parts": [
+      {
+       "name": "Body_(merged)",
+       "draws": 2,
+       "tris": 10022,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 10022,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_1",
+       "draws": 2,
+       "tris": 10012,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 10012,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Face_(merged)_3",
+       "draws": 2,
+       "tris": 4232,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 4232,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Body_(merged)_2",
+       "draws": 2,
+       "tris": 4072,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 4072,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)",
+       "draws": 2,
+       "tris": 1122,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 1122,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Body_(merged)_1",
+       "draws": 2,
+       "tris": 732,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 732,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Body_(merged)_3",
+       "draws": 2,
+       "tris": 700,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 700,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_5",
+       "draws": 2,
+       "tris": 248,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 248,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_4",
+       "draws": 2,
+       "tris": 238,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 238,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_2",
+       "draws": 2,
+       "tris": 206,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 206,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_3",
+       "draws": 2,
+       "tris": 64,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 64,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Face_(merged)",
+       "draws": 1,
+       "tris": 1696,
+       "alpha": 1,
+       "cast": 1,
+       "castTris": 1696,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_1",
+       "draws": 1,
+       "tris": 528,
+       "alpha": 1,
+       "cast": 1,
+       "castTris": 528,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_2",
+       "draws": 1,
+       "tris": 528,
+       "alpha": 1,
+       "cast": 1,
+       "castTris": 528,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_4",
+       "draws": 1,
+       "tris": 528,
+       "alpha": 1,
+       "cast": 1,
+       "castTris": 528,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_7",
+       "draws": 1,
+       "tris": 384,
+       "alpha": 1,
+       "cast": 1,
+       "castTris": 384,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_6",
+       "draws": 1,
+       "tris": 224,
+       "alpha": 1,
+       "cast": 1,
+       "castTris": 224,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_5",
+       "draws": 1,
+       "tris": 160,
+       "alpha": 1,
+       "cast": 1,
+       "castTris": 160,
+       "mats": {
+        "Shader": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildAtmos",
+     "draws": 28,
+     "tris": 2110,
+     "alpha": 26,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 2,
+      "Shader": 12,
+      "Sprite": 13,
+      "Points": 1
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 14,
+       "tris": 2084,
+       "alpha": 12,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2,
+        "Shader": 12
+       }
+      },
+      {
+       "name": "(sprite)",
+       "draws": 13,
+       "tris": 26,
+       "alpha": 13,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Sprite": 13
+       }
+      },
+      {
+       "name": "(points)",
+       "draws": 1,
+       "tris": 0,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Points": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildPerson",
+     "draws": 16,
+     "tris": 11944,
+     "alpha": 0,
+     "cast": 8,
+     "castTris": 3304,
+     "mats": {
+      "MeshPhysical": 6,
+      "MeshStandard": 10
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 16,
+       "tris": 11944,
+       "alpha": 0,
+       "cast": 8,
+       "castTris": 3304,
+       "mats": {
+        "MeshPhysical": 6,
+        "MeshStandard": 10
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildLife",
+     "draws": 15,
+     "tris": 3112,
+     "alpha": 0,
+     "cast": 7,
+     "castTris": 1600,
+     "mats": {
+      "MeshStandard": 15
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 14,
+       "tris": 2920,
+       "alpha": 0,
+       "cast": 6,
+       "castTris": 1408,
+       "mats": {
+        "MeshStandard": 14
+       }
+      },
+      {
+       "name": "(instanced)",
+       "draws": 1,
+       "tris": 192,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 192,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildYard",
+     "draws": 12,
+     "tris": 5054,
+     "alpha": 0,
+     "cast": 5,
+     "castTris": 648,
+     "mats": {
+      "MeshStandard": 12
+     },
+     "parts": [
+      {
+       "name": "bridge 0-1",
+       "draws": 2,
+       "tris": 1836,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "dock 0-1",
+       "draws": 2,
+       "tris": 144,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 96,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "wood 0-1",
+       "draws": 2,
+       "tris": 144,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 96,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "coop 0-1",
+       "draws": 2,
+       "tris": 144,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 96,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "garden 0-1",
+       "draws": 2,
+       "tris": 132,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 96,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "paths 0-1",
+       "draws": 1,
+       "tris": 2390,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 264,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 264,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildTrees",
+     "draws": 10,
+     "tris": 180040,
+     "alpha": 5,
+     "cast": 5,
+     "castTris": 147008,
+     "mats": {
+      "MeshStandard": 10
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 5,
+       "tris": 160878,
+       "alpha": 5,
+       "cast": 4,
+       "castTris": 129838,
+       "mats": {
+        "MeshStandard": 5
+       }
+      },
+      {
+       "name": "meadow 1+",
+       "draws": 2,
+       "tris": 476,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 17170,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 17170,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "meadow 0-1",
+       "draws": 1,
+       "tris": 1416,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "meadow 0+",
+       "draws": 1,
+       "tris": 100,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildBowl",
+     "draws": 7,
+     "tris": 18542,
+     "alpha": 1,
+     "cast": 5,
+     "castTris": 9060,
+     "mats": {
+      "MeshStandard": 6,
+      "MeshBasic": 1
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 4,
+       "tris": 15022,
+       "alpha": 1,
+       "cast": 2,
+       "castTris": 5540,
+       "mats": {
+        "MeshStandard": 3,
+        "MeshBasic": 1
+       }
+      },
+      {
+       "name": "(instanced)",
+       "draws": 3,
+       "tris": 3520,
+       "alpha": 0,
+       "cast": 3,
+       "castTris": 3520,
+       "mats": {
+        "MeshStandard": 3
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildPlaces",
+     "draws": 7,
+     "tris": 9636,
+     "alpha": 0,
+     "cast": 2,
+     "castTris": 192,
+     "mats": {
+      "MeshStandard": 7
+     },
+     "parts": [
+      {
+       "name": "mill 0-1",
+       "draws": 3,
+       "tris": 264,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 96,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "garden 0-1",
+       "draws": 2,
+       "tris": 144,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 96,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "paths 0-1",
+       "draws": 1,
+       "tris": 9216,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 12,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildZones",
+     "draws": 7,
+     "tris": 5658,
+     "alpha": 0,
+     "cast": 4,
+     "castTris": 3098,
+     "mats": {
+      "MeshStandard": 7
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 2,
+       "tris": 2348,
+       "alpha": 0,
+       "cast": 2,
+       "castTris": 2348,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "(instanced)",
+       "draws": 2,
+       "tris": 750,
+       "alpha": 0,
+       "cast": 2,
+       "castTris": 750,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "stones 0+",
+       "draws": 1,
+       "tris": 960,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "stones 0-2",
+       "draws": 1,
+       "tris": 960,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "stones 0-1",
+       "draws": 1,
+       "tris": 640,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildMagic",
+     "draws": 6,
+     "tris": 54,
+     "alpha": 3,
+     "cast": 3,
+     "castTris": 50,
+     "mats": {
+      "Shader": 1,
+      "Sprite": 2,
+      "MeshStandard": 3
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 3,
+       "tris": 50,
+       "alpha": 0,
+       "cast": 3,
+       "castTris": 50,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "(sprite)",
+       "draws": 2,
+       "tris": 4,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Sprite": 2
+       }
+      },
+      {
+       "name": "(points)",
+       "draws": 1,
+       "tris": 0,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildDepths",
+     "draws": 5,
+     "tris": 11780,
+     "alpha": 0,
+     "cast": 3,
+     "castTris": 11204,
+     "mats": {
+      "MeshStandard": 5
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 4,
+       "tris": 11492,
+       "alpha": 0,
+       "cast": 3,
+       "castTris": 11204,
+       "mats": {
+        "MeshStandard": 4
+       }
+      },
+      {
+       "name": "deep 0-1",
+       "draws": 1,
+       "tris": 288,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildGrass",
+     "draws": 4,
+     "tris": 262032,
+     "alpha": 0,
+     "cast": 2,
+     "castTris": 29552,
+     "mats": {
+      "MeshStandard": 4
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 2,
+       "tris": 232480,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "(mesh)",
+       "draws": 2,
+       "tris": 29552,
+       "alpha": 0,
+       "cast": 2,
+       "castTris": 29552,
+       "mats": {
+        "MeshStandard": 2
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildCamp",
+     "draws": 4,
+     "tris": 6063,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 4
+     },
+     "parts": [
+      {
+       "name": "house 0-1",
+       "draws": 4,
+       "tris": 6063,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 4
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildHouse",
+     "draws": 4,
+     "tris": 2148,
+     "alpha": 0,
+     "cast": 2,
+     "castTris": 2064,
+     "mats": {
+      "MeshStandard": 4
+     },
+     "parts": [
+      {
+       "name": "house 0-1",
+       "draws": 2,
+       "tris": 2004,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 1968,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "wheel 0-1",
+       "draws": 2,
+       "tris": 144,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 96,
+       "mats": {
+        "MeshStandard": 2
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildDefence",
+     "draws": 4,
+     "tris": 1032,
+     "alpha": 0,
+     "cast": 1,
+     "castTris": 96,
+     "mats": {
+      "MeshStandard": 4
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 4,
+       "tris": 1032,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 96,
+       "mats": {
+        "MeshStandard": 4
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildWater",
+     "draws": 2,
+     "tris": 11560,
+     "alpha": 2,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "Shader": 2
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 2,
+       "tris": 11560,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 2
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildTerrain",
+     "draws": 1,
+     "tris": 327080,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 1
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 327080,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "Seas.build",
+     "draws": 1,
+     "tris": 9058,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 1
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 1,
+       "tris": 9058,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "setup",
+     "draws": 1,
+     "tris": 2976,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "Shader": 1
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 2976,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "loadFar",
+     "draws": 1,
+     "tris": 10,
+     "alpha": 1,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "Shader": 1
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 1,
+       "tris": 10,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "saved-high-iso": {
+   "level": "high",
+   "draws": 151,
+   "tris": 887534,
+   "alpha": 54,
+   "cast": 69,
+   "castTris": 226772,
+   "culled": 44,
+   "frame": {
+    "calls": 245,
+    "tris": 1161876
+   },
+   "owners": [
+    {
+     "name": "loadVRM",
+     "draws": 29,
+     "tris": 35696,
+     "alpha": 29,
+     "cast": 29,
+     "castTris": 35696,
+     "mats": {
+      "Shader": 29
+     },
+     "parts": [
+      {
+       "name": "Body_(merged)",
+       "draws": 2,
+       "tris": 10022,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 10022,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_1",
+       "draws": 2,
+       "tris": 10012,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 10012,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Face_(merged)_3",
+       "draws": 2,
+       "tris": 4232,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 4232,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Body_(merged)_2",
+       "draws": 2,
+       "tris": 4072,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 4072,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)",
+       "draws": 2,
+       "tris": 1122,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 1122,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Body_(merged)_1",
+       "draws": 2,
+       "tris": 732,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 732,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Body_(merged)_3",
+       "draws": 2,
+       "tris": 700,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 700,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_5",
+       "draws": 2,
+       "tris": 248,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 248,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_4",
+       "draws": 2,
+       "tris": 238,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 238,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_2",
+       "draws": 2,
+       "tris": 206,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 206,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_3",
+       "draws": 2,
+       "tris": 64,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 64,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Face_(merged)",
+       "draws": 1,
+       "tris": 1696,
+       "alpha": 1,
+       "cast": 1,
+       "castTris": 1696,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_1",
+       "draws": 1,
+       "tris": 528,
+       "alpha": 1,
+       "cast": 1,
+       "castTris": 528,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_2",
+       "draws": 1,
+       "tris": 528,
+       "alpha": 1,
+       "cast": 1,
+       "castTris": 528,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_4",
+       "draws": 1,
+       "tris": 528,
+       "alpha": 1,
+       "cast": 1,
+       "castTris": 528,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_7",
+       "draws": 1,
+       "tris": 384,
+       "alpha": 1,
+       "cast": 1,
+       "castTris": 384,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_6",
+       "draws": 1,
+       "tris": 224,
+       "alpha": 1,
+       "cast": 1,
+       "castTris": 224,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_5",
+       "draws": 1,
+       "tris": 160,
+       "alpha": 1,
+       "cast": 1,
+       "castTris": 160,
+       "mats": {
+        "Shader": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildCreatures",
+     "draws": 21,
+     "tris": 1013,
+     "alpha": 12,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 21
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 21,
+       "tris": 1013,
+       "alpha": 12,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 21
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildPerson",
+     "draws": 16,
+     "tris": 11944,
+     "alpha": 0,
+     "cast": 8,
+     "castTris": 3304,
+     "mats": {
+      "MeshPhysical": 6,
+      "MeshStandard": 10
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 16,
+       "tris": 11944,
+       "alpha": 0,
+       "cast": 8,
+       "castTris": 3304,
+       "mats": {
+        "MeshPhysical": 6,
+        "MeshStandard": 10
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildLife",
+     "draws": 15,
+     "tris": 3112,
+     "alpha": 0,
+     "cast": 7,
+     "castTris": 1600,
+     "mats": {
+      "MeshStandard": 15
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 14,
+       "tris": 2920,
+       "alpha": 0,
+       "cast": 6,
+       "castTris": 1408,
+       "mats": {
+        "MeshStandard": 14
+       }
+      },
+      {
+       "name": "(instanced)",
+       "draws": 1,
+       "tris": 192,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 192,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildYard",
+     "draws": 12,
+     "tris": 5054,
+     "alpha": 0,
+     "cast": 5,
+     "castTris": 648,
+     "mats": {
+      "MeshStandard": 12
+     },
+     "parts": [
+      {
+       "name": "bridge 0-1",
+       "draws": 2,
+       "tris": 1836,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "dock 0-1",
+       "draws": 2,
+       "tris": 144,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 96,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "wood 0-1",
+       "draws": 2,
+       "tris": 144,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 96,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "coop 0-1",
+       "draws": 2,
+       "tris": 144,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 96,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "garden 0-1",
+       "draws": 2,
+       "tris": 132,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 96,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "paths 0-1",
+       "draws": 1,
+       "tris": 2390,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 264,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 264,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildTrees",
+     "draws": 10,
+     "tris": 180040,
+     "alpha": 5,
+     "cast": 5,
+     "castTris": 147008,
+     "mats": {
+      "MeshStandard": 10
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 5,
+       "tris": 160878,
+       "alpha": 5,
+       "cast": 4,
+       "castTris": 129838,
+       "mats": {
+        "MeshStandard": 5
+       }
+      },
+      {
+       "name": "meadow 1+",
+       "draws": 2,
+       "tris": 476,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 17170,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 17170,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "meadow 0-1",
+       "draws": 1,
+       "tris": 1416,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "meadow 0+",
+       "draws": 1,
+       "tris": 100,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildPlaces",
+     "draws": 7,
+     "tris": 9636,
+     "alpha": 0,
+     "cast": 2,
+     "castTris": 192,
+     "mats": {
+      "MeshStandard": 7
+     },
+     "parts": [
+      {
+       "name": "mill 0-1",
+       "draws": 3,
+       "tris": 264,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 96,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "garden 0-1",
+       "draws": 2,
+       "tris": 144,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 96,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "paths 0-1",
+       "draws": 1,
+       "tris": 9216,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 12,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildZones",
+     "draws": 7,
+     "tris": 5658,
+     "alpha": 0,
+     "cast": 4,
+     "castTris": 3098,
+     "mats": {
+      "MeshStandard": 7
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 2,
+       "tris": 2348,
+       "alpha": 0,
+       "cast": 2,
+       "castTris": 2348,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "(instanced)",
+       "draws": 2,
+       "tris": 750,
+       "alpha": 0,
+       "cast": 2,
+       "castTris": 750,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "stones 0+",
+       "draws": 1,
+       "tris": 960,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "stones 0-2",
+       "draws": 1,
+       "tris": 960,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "stones 0-1",
+       "draws": 1,
+       "tris": 640,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildMagic",
+     "draws": 6,
+     "tris": 54,
+     "alpha": 3,
+     "cast": 3,
+     "castTris": 50,
+     "mats": {
+      "Shader": 1,
+      "Sprite": 2,
+      "MeshStandard": 3
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 3,
+       "tris": 50,
+       "alpha": 0,
+       "cast": 3,
+       "castTris": 50,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "(sprite)",
+       "draws": 2,
+       "tris": 4,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Sprite": 2
+       }
+      },
+      {
+       "name": "(points)",
+       "draws": 1,
+       "tris": 0,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildGrass",
+     "draws": 4,
+     "tris": 262032,
+     "alpha": 0,
+     "cast": 2,
+     "castTris": 29552,
+     "mats": {
+      "MeshStandard": 4
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 2,
+       "tris": 232480,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "(mesh)",
+       "draws": 2,
+       "tris": 29552,
+       "alpha": 0,
+       "cast": 2,
+       "castTris": 29552,
+       "mats": {
+        "MeshStandard": 2
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildCamp",
+     "draws": 4,
+     "tris": 6063,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 4
+     },
+     "parts": [
+      {
+       "name": "house 0-1",
+       "draws": 4,
+       "tris": 6063,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 4
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildHouse",
+     "draws": 4,
+     "tris": 2148,
+     "alpha": 0,
+     "cast": 2,
+     "castTris": 2064,
+     "mats": {
+      "MeshStandard": 4
+     },
+     "parts": [
+      {
+       "name": "house 0-1",
+       "draws": 2,
+       "tris": 2004,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 1968,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "wheel 0-1",
+       "draws": 2,
+       "tris": 144,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 96,
+       "mats": {
+        "MeshStandard": 2
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildAtmos",
+     "draws": 4,
+     "tris": 1342,
+     "alpha": 2,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 2,
+      "Sprite": 1,
+      "Points": 1
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 2,
+       "tris": 1340,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "(sprite)",
+       "draws": 1,
+       "tris": 2,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Sprite": 1
+       }
+      },
+      {
+       "name": "(points)",
+       "draws": 1,
+       "tris": 0,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Points": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildDefence",
+     "draws": 4,
+     "tris": 1032,
+     "alpha": 0,
+     "cast": 1,
+     "castTris": 96,
+     "mats": {
+      "MeshStandard": 4
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 4,
+       "tris": 1032,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 96,
+       "mats": {
+        "MeshStandard": 4
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildBowl",
+     "draws": 2,
+     "tris": 9482,
+     "alpha": 1,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 1,
+      "MeshBasic": 1
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 2,
+       "tris": 9482,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1,
+        "MeshBasic": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildTerrain",
+     "draws": 1,
+     "tris": 327080,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 1
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 327080,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildWater",
+     "draws": 1,
+     "tris": 10640,
+     "alpha": 1,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "Shader": 1
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 10640,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "Seas.build",
+     "draws": 1,
+     "tris": 9058,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 1
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 1,
+       "tris": 9058,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildDepths",
+     "draws": 1,
+     "tris": 3464,
+     "alpha": 0,
+     "cast": 1,
+     "castTris": 3464,
+     "mats": {
+      "MeshStandard": 1
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 3464,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 3464,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "setup",
+     "draws": 1,
+     "tris": 2976,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "Shader": 1
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 2976,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "loadFar",
+     "draws": 1,
+     "tris": 10,
+     "alpha": 1,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "Shader": 1
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 1,
+       "tris": 10,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "max-low-wide": {
+   "level": "low",
+   "draws": 363,
+   "tris": 576809,
+   "alpha": 113,
+   "cast": 29,
+   "castTris": 187808,
+   "culled": 0,
+   "frame": {
+    "calls": 371,
+    "tris": 608464
+   },
+   "owners": [
+    {
+     "name": "buildCreatures",
+     "draws": 67,
+     "tris": 2441,
+     "alpha": 32,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 67
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 67,
+       "tris": 2441,
+       "alpha": 32,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 67
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildPlaces",
+     "draws": 50,
+     "tris": 56712,
+     "alpha": 2,
+     "cast": 2,
+     "castTris": 68,
+     "mats": {
+      "MeshStandard": 48,
+      "Sprite": 1,
+      "Points": 1
+     },
+     "parts": [
+      {
+       "name": "garden 3+",
+       "draws": 17,
+       "tris": 4636,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 17
+       }
+      },
+      {
+       "name": "mill 1+",
+       "draws": 5,
+       "tris": 14504,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 28,
+       "mats": {
+        "MeshStandard": 5
+       }
+      },
+      {
+       "name": "paths 1+",
+       "draws": 4,
+       "tris": 1776,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3,
+        "Points": 1
+       }
+      },
+      {
+       "name": "meadow 3+",
+       "draws": 4,
+       "tris": 1588,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 4
+       }
+      },
+      {
+       "name": "house 1+",
+       "draws": 4,
+       "tris": 906,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3,
+        "Sprite": 1
+       }
+      },
+      {
+       "name": "mill 2+",
+       "draws": 3,
+       "tris": 400,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "meadow 2+",
+       "draws": 3,
+       "tris": 244,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 40,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "garden 1+",
+       "draws": 2,
+       "tris": 13016,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "paths 4+",
+       "draws": 2,
+       "tris": 9744,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "yard 1+",
+       "draws": 2,
+       "tris": 5160,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "mill 3+",
+       "draws": 1,
+       "tris": 4078,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "yard 0+",
+       "draws": 1,
+       "tris": 432,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "yard 2+",
+       "draws": 1,
+       "tris": 216,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 12,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildAtmos",
+     "draws": 32,
+     "tris": 2118,
+     "alpha": 30,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 2,
+      "Shader": 12,
+      "Sprite": 17,
+      "Points": 1
+     },
+     "parts": [
+      {
+       "name": "(sprite)",
+       "draws": 17,
+       "tris": 34,
+       "alpha": 17,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Sprite": 17
+       }
+      },
+      {
+       "name": "(instanced)",
+       "draws": 14,
+       "tris": 2084,
+       "alpha": 12,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2,
+        "Shader": 12
+       }
+      },
+      {
+       "name": "(points)",
+       "draws": 1,
+       "tris": 0,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Points": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "loadVRM",
+     "draws": 29,
+     "tris": 35696,
+     "alpha": 29,
+     "cast": 6,
+     "castTris": 24106,
+     "mats": {
+      "Shader": 29
+     },
+     "parts": [
+      {
+       "name": "Body_(merged)",
+       "draws": 2,
+       "tris": 10022,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 10022,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_1",
+       "draws": 2,
+       "tris": 10012,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 10012,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Face_(merged)_3",
+       "draws": 2,
+       "tris": 4232,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Body_(merged)_2",
+       "draws": 2,
+       "tris": 4072,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 4072,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)",
+       "draws": 2,
+       "tris": 1122,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Body_(merged)_1",
+       "draws": 2,
+       "tris": 732,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Body_(merged)_3",
+       "draws": 2,
+       "tris": 700,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_5",
+       "draws": 2,
+       "tris": 248,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_4",
+       "draws": 2,
+       "tris": 238,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_2",
+       "draws": 2,
+       "tris": 206,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_3",
+       "draws": 2,
+       "tris": 64,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Face_(merged)",
+       "draws": 1,
+       "tris": 1696,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_1",
+       "draws": 1,
+       "tris": 528,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_2",
+       "draws": 1,
+       "tris": 528,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_4",
+       "draws": 1,
+       "tris": 528,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_7",
+       "draws": 1,
+       "tris": 384,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_6",
+       "draws": 1,
+       "tris": 224,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_5",
+       "draws": 1,
+       "tris": 160,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildHens",
+     "draws": 26,
+     "tris": 18504,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshBasic": 8,
+      "MeshStandard": 18
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 24,
+       "tris": 12504,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshBasic": 6,
+        "MeshStandard": 18
+       }
+      },
+      {
+       "name": "(instanced)",
+       "draws": 2,
+       "tris": 6000,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshBasic": 2
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildHouse",
+     "draws": 24,
+     "tris": 40972,
+     "alpha": 4,
+     "cast": 4,
+     "castTris": 1324,
+     "mats": {
+      "MeshStandard": 24
+     },
+     "parts": [
+      {
+       "name": "house 1+",
+       "draws": 5,
+       "tris": 1366,
+       "alpha": 0,
+       "cast": 2,
+       "castTris": 1120,
+       "mats": {
+        "MeshStandard": 5
+       }
+      },
+      {
+       "name": "house 5+",
+       "draws": 5,
+       "tris": 568,
+       "alpha": 0,
+       "cast": 2,
+       "castTris": 204,
+       "mats": {
+        "MeshStandard": 5
+       }
+      },
+      {
+       "name": "wheel 3+",
+       "draws": 3,
+       "tris": 23580,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "wheel 4+",
+       "draws": 3,
+       "tris": 7084,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "house 4+",
+       "draws": 3,
+       "tris": 6,
+       "alpha": 3,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "wheel 1+",
+       "draws": 2,
+       "tris": 6736,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "wheel 2+",
+       "draws": 2,
+       "tris": 1620,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "house 2+",
+       "draws": 1,
+       "tris": 12,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildYard",
+     "draws": 20,
+     "tris": 88176,
+     "alpha": 0,
+     "cast": 3,
+     "castTris": 28552,
+     "mats": {
+      "MeshStandard": 20
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 3,
+       "tris": 28552,
+       "alpha": 0,
+       "cast": 3,
+       "castTris": 28552,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "bridge 3+",
+       "draws": 3,
+       "tris": 4352,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "dock 1+",
+       "draws": 2,
+       "tris": 3068,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "coop 2+",
+       "draws": 2,
+       "tris": 480,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "yard 1+",
+       "draws": 2,
+       "tris": 148,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "dock 2+",
+       "draws": 2,
+       "tris": 92,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "bridge 2+",
+       "draws": 1,
+       "tris": 44448,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "wood 0+",
+       "draws": 1,
+       "tris": 2848,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "garden 2+",
+       "draws": 1,
+       "tris": 2304,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "garden 0+",
+       "draws": 1,
+       "tris": 1824,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "dock 4+",
+       "draws": 1,
+       "tris": 36,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "wood 3+",
+       "draws": 1,
+       "tris": 24,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildPerson",
+     "draws": 16,
+     "tris": 11944,
+     "alpha": 0,
+     "cast": 1,
+     "castTris": 1008,
+     "mats": {
+      "MeshPhysical": 6,
+      "MeshStandard": 10
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 16,
+       "tris": 11944,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 1008,
+       "mats": {
+        "MeshPhysical": 6,
+        "MeshStandard": 10
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildLife",
+     "draws": 16,
+     "tris": 5192,
+     "alpha": 0,
+     "cast": 2,
+     "castTris": 2464,
+     "mats": {
+      "MeshStandard": 16
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 14,
+       "tris": 2920,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 384,
+       "mats": {
+        "MeshStandard": 14
+       }
+      },
+      {
+       "name": "(instanced)",
+       "draws": 2,
+       "tris": 2272,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 2080,
+       "mats": {
+        "MeshStandard": 2
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildCreatures2",
+     "draws": 15,
+     "tris": 4692,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 15
+     },
+     "parts": [
+      {
+       "name": "garden 3+",
+       "draws": 15,
+       "tris": 4692,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 15
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildZones",
+     "draws": 13,
+     "tris": 21694,
+     "alpha": 1,
+     "cast": 3,
+     "castTris": 4608,
+     "mats": {
+      "MeshStandard": 12,
+      "MeshBasic": 1
+     },
+     "parts": [
+      {
+       "name": "stones 2+",
+       "draws": 4,
+       "tris": 9724,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3,
+        "MeshBasic": 1
+       }
+      },
+      {
+       "name": "stones 3+",
+       "draws": 3,
+       "tris": 3522,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "(instanced)",
+       "draws": 2,
+       "tris": 4500,
+       "alpha": 0,
+       "cast": 2,
+       "castTris": 4500,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "(mesh)",
+       "draws": 2,
+       "tris": 2348,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 108,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "stones 0+",
+       "draws": 1,
+       "tris": 960,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "stones 1+",
+       "draws": 1,
+       "tris": 640,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildTrees",
+     "draws": 11,
+     "tris": 124054,
+     "alpha": 4,
+     "cast": 5,
+     "castTris": 110934,
+     "mats": {
+      "MeshStandard": 11
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 4,
+       "tris": 103384,
+       "alpha": 4,
+       "cast": 4,
+       "castTris": 103384,
+       "mats": {
+        "MeshStandard": 4
+       }
+      },
+      {
+       "name": "meadow 2+",
+       "draws": 2,
+       "tris": 452,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "meadow 3+",
+       "draws": 1,
+       "tris": 9360,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 7550,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 7550,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "meadow 1+",
+       "draws": 1,
+       "tris": 3120,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "meadow 0+",
+       "draws": 1,
+       "tris": 100,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "meadow 4+",
+       "draws": 1,
+       "tris": 88,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildDepths",
+     "draws": 10,
+     "tris": 28214,
+     "alpha": 3,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 7,
+      "Sprite": 1,
+      "Shader": 2
+     },
+     "parts": [
+      {
+       "name": "deep 1+",
+       "draws": 4,
+       "tris": 13646,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2,
+        "Sprite": 1,
+        "Shader": 1
+       }
+      },
+      {
+       "name": "(mesh)",
+       "draws": 4,
+       "tris": 11492,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 4
+       }
+      },
+      {
+       "name": "deep 2+",
+       "draws": 1,
+       "tris": 3072,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "deep 3+",
+       "draws": 1,
+       "tris": 4,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildBowl",
+     "draws": 8,
+     "tris": 12302,
+     "alpha": 1,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 7,
+      "MeshBasic": 1
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 4,
+       "tris": 11182,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3,
+        "MeshBasic": 1
+       }
+      },
+      {
+       "name": "(instanced)",
+       "draws": 4,
+       "tris": 1120,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 4
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildMagic",
+     "draws": 6,
+     "tris": 54,
+     "alpha": 3,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "Shader": 1,
+      "Sprite": 2,
+      "MeshStandard": 3
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 3,
+       "tris": 50,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "(sprite)",
+       "draws": 2,
+       "tris": 4,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Sprite": 2
+       }
+      },
+      {
+       "name": "(points)",
+       "draws": 1,
+       "tris": 0,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildGrass",
+     "draws": 4,
+     "tris": 68012,
+     "alpha": 0,
+     "cast": 1,
+     "castTris": 10620,
+     "mats": {
+      "MeshStandard": 4
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 2,
+       "tris": 46720,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "(mesh)",
+       "draws": 2,
+       "tris": 21292,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 10620,
+       "mats": {
+        "MeshStandard": 2
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildDefence",
+     "draws": 4,
+     "tris": 1032,
+     "alpha": 0,
+     "cast": 1,
+     "castTris": 96,
+     "mats": {
+      "MeshStandard": 4
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 4,
+       "tris": 1032,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 96,
+       "mats": {
+        "MeshStandard": 4
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildWater",
+     "draws": 2,
+     "tris": 11560,
+     "alpha": 2,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "Shader": 2
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 2,
+       "tris": 11560,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 2
+       }
+      }
+     ]
+    },
+    {
+     "name": "loadSoft",
+     "draws": 2,
+     "tris": 4172,
+     "alpha": 0,
+     "cast": 1,
+     "castTris": 4028,
+     "mats": {
+      "MeshStandard": 2
+     },
+     "parts": [
+      {
+       "name": "a_base_src001",
+       "draws": 1,
+       "tris": 4028,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 4028,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "a_base_src001_1",
+       "draws": 1,
+       "tris": 144,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "loadPaths",
+     "draws": 2,
+     "tris": 3951,
+     "alpha": 1,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 2
+     },
+     "parts": [
+      {
+       "name": "path flowers",
+       "draws": 1,
+       "tris": 2049,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "path ribbon",
+       "draws": 1,
+       "tris": 1902,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "loadHouse",
+     "draws": 2,
+     "tris": 2703,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 2
+     },
+     "parts": [
+      {
+       "name": "body2",
+       "draws": 1,
+       "tris": 1719,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "roof2",
+       "draws": 1,
+       "tris": 984,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildTerrain",
+     "draws": 1,
+     "tris": 20570,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 1
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 20570,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "Seas.build",
+     "draws": 1,
+     "tris": 9058,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 1
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 1,
+       "tris": 9058,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "setup",
+     "draws": 1,
+     "tris": 2976,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "Shader": 1
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 2976,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "loadFar",
+     "draws": 1,
+     "tris": 10,
+     "alpha": 1,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "Shader": 1
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 1,
+       "tris": 10,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "max-low-iso": {
+   "level": "low",
+   "draws": 301,
+   "tris": 561659,
+   "alpha": 81,
+   "cast": 28,
+   "castTris": 187772,
+   "culled": 49,
+   "frame": {
+    "calls": 309,
+    "tris": 593314
+   },
+   "owners": [
+    {
+     "name": "buildPlaces",
+     "draws": 50,
+     "tris": 56712,
+     "alpha": 2,
+     "cast": 2,
+     "castTris": 68,
+     "mats": {
+      "MeshStandard": 48,
+      "Sprite": 1,
+      "Points": 1
+     },
+     "parts": [
+      {
+       "name": "garden 3+",
+       "draws": 17,
+       "tris": 4636,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 17
+       }
+      },
+      {
+       "name": "mill 1+",
+       "draws": 5,
+       "tris": 14504,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 28,
+       "mats": {
+        "MeshStandard": 5
+       }
+      },
+      {
+       "name": "paths 1+",
+       "draws": 4,
+       "tris": 1776,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3,
+        "Points": 1
+       }
+      },
+      {
+       "name": "meadow 3+",
+       "draws": 4,
+       "tris": 1588,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 4
+       }
+      },
+      {
+       "name": "house 1+",
+       "draws": 4,
+       "tris": 906,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3,
+        "Sprite": 1
+       }
+      },
+      {
+       "name": "mill 2+",
+       "draws": 3,
+       "tris": 400,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "meadow 2+",
+       "draws": 3,
+       "tris": 244,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 40,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "garden 1+",
+       "draws": 2,
+       "tris": 13016,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "paths 4+",
+       "draws": 2,
+       "tris": 9744,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "yard 1+",
+       "draws": 2,
+       "tris": 5160,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "mill 3+",
+       "draws": 1,
+       "tris": 4078,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "yard 0+",
+       "draws": 1,
+       "tris": 432,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "yard 2+",
+       "draws": 1,
+       "tris": 216,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 12,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildCreatures",
+     "draws": 48,
+     "tris": 2349,
+     "alpha": 32,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 48
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 48,
+       "tris": 2349,
+       "alpha": 32,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 48
+       }
+      }
+     ]
+    },
+    {
+     "name": "loadVRM",
+     "draws": 29,
+     "tris": 35696,
+     "alpha": 29,
+     "cast": 6,
+     "castTris": 24106,
+     "mats": {
+      "Shader": 29
+     },
+     "parts": [
+      {
+       "name": "Body_(merged)",
+       "draws": 2,
+       "tris": 10022,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 10022,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_1",
+       "draws": 2,
+       "tris": 10012,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 10012,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Face_(merged)_3",
+       "draws": 2,
+       "tris": 4232,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Body_(merged)_2",
+       "draws": 2,
+       "tris": 4072,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 4072,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)",
+       "draws": 2,
+       "tris": 1122,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Body_(merged)_1",
+       "draws": 2,
+       "tris": 732,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Body_(merged)_3",
+       "draws": 2,
+       "tris": 700,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_5",
+       "draws": 2,
+       "tris": 248,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_4",
+       "draws": 2,
+       "tris": 238,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_2",
+       "draws": 2,
+       "tris": 206,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_3",
+       "draws": 2,
+       "tris": 64,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Face_(merged)",
+       "draws": 1,
+       "tris": 1696,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_1",
+       "draws": 1,
+       "tris": 528,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_2",
+       "draws": 1,
+       "tris": 528,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_4",
+       "draws": 1,
+       "tris": 528,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_7",
+       "draws": 1,
+       "tris": 384,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_6",
+       "draws": 1,
+       "tris": 224,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_5",
+       "draws": 1,
+       "tris": 160,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildHens",
+     "draws": 26,
+     "tris": 18504,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshBasic": 8,
+      "MeshStandard": 18
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 24,
+       "tris": 12504,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshBasic": 6,
+        "MeshStandard": 18
+       }
+      },
+      {
+       "name": "(instanced)",
+       "draws": 2,
+       "tris": 6000,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshBasic": 2
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildHouse",
+     "draws": 23,
+     "tris": 40936,
+     "alpha": 4,
+     "cast": 3,
+     "castTris": 1288,
+     "mats": {
+      "MeshStandard": 23
+     },
+     "parts": [
+      {
+       "name": "house 1+",
+       "draws": 5,
+       "tris": 1366,
+       "alpha": 0,
+       "cast": 2,
+       "castTris": 1120,
+       "mats": {
+        "MeshStandard": 5
+       }
+      },
+      {
+       "name": "house 5+",
+       "draws": 4,
+       "tris": 532,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 168,
+       "mats": {
+        "MeshStandard": 4
+       }
+      },
+      {
+       "name": "wheel 3+",
+       "draws": 3,
+       "tris": 23580,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "wheel 4+",
+       "draws": 3,
+       "tris": 7084,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "house 4+",
+       "draws": 3,
+       "tris": 6,
+       "alpha": 3,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "wheel 1+",
+       "draws": 2,
+       "tris": 6736,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "wheel 2+",
+       "draws": 2,
+       "tris": 1620,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "house 2+",
+       "draws": 1,
+       "tris": 12,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildYard",
+     "draws": 20,
+     "tris": 88176,
+     "alpha": 0,
+     "cast": 3,
+     "castTris": 28552,
+     "mats": {
+      "MeshStandard": 20
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 3,
+       "tris": 28552,
+       "alpha": 0,
+       "cast": 3,
+       "castTris": 28552,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "bridge 3+",
+       "draws": 3,
+       "tris": 4352,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "dock 1+",
+       "draws": 2,
+       "tris": 3068,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "coop 2+",
+       "draws": 2,
+       "tris": 480,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "yard 1+",
+       "draws": 2,
+       "tris": 148,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "dock 2+",
+       "draws": 2,
+       "tris": 92,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "bridge 2+",
+       "draws": 1,
+       "tris": 44448,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "wood 0+",
+       "draws": 1,
+       "tris": 2848,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "garden 2+",
+       "draws": 1,
+       "tris": 2304,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "garden 0+",
+       "draws": 1,
+       "tris": 1824,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "dock 4+",
+       "draws": 1,
+       "tris": 36,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "wood 3+",
+       "draws": 1,
+       "tris": 24,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildPerson",
+     "draws": 16,
+     "tris": 11944,
+     "alpha": 0,
+     "cast": 1,
+     "castTris": 1008,
+     "mats": {
+      "MeshPhysical": 6,
+      "MeshStandard": 10
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 16,
+       "tris": 11944,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 1008,
+       "mats": {
+        "MeshPhysical": 6,
+        "MeshStandard": 10
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildLife",
+     "draws": 16,
+     "tris": 5192,
+     "alpha": 0,
+     "cast": 2,
+     "castTris": 2464,
+     "mats": {
+      "MeshStandard": 16
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 14,
+       "tris": 2920,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 384,
+       "mats": {
+        "MeshStandard": 14
+       }
+      },
+      {
+       "name": "(instanced)",
+       "draws": 2,
+       "tris": 2272,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 2080,
+       "mats": {
+        "MeshStandard": 2
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildCreatures2",
+     "draws": 15,
+     "tris": 4692,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 15
+     },
+     "parts": [
+      {
+       "name": "garden 3+",
+       "draws": 15,
+       "tris": 4692,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 15
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildZones",
+     "draws": 13,
+     "tris": 21694,
+     "alpha": 1,
+     "cast": 3,
+     "castTris": 4608,
+     "mats": {
+      "MeshStandard": 12,
+      "MeshBasic": 1
+     },
+     "parts": [
+      {
+       "name": "stones 2+",
+       "draws": 4,
+       "tris": 9724,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3,
+        "MeshBasic": 1
+       }
+      },
+      {
+       "name": "stones 3+",
+       "draws": 3,
+       "tris": 3522,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "(instanced)",
+       "draws": 2,
+       "tris": 4500,
+       "alpha": 0,
+       "cast": 2,
+       "castTris": 4500,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "(mesh)",
+       "draws": 2,
+       "tris": 2348,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 108,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "stones 0+",
+       "draws": 1,
+       "tris": 960,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "stones 1+",
+       "draws": 1,
+       "tris": 640,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildTrees",
+     "draws": 11,
+     "tris": 124054,
+     "alpha": 4,
+     "cast": 5,
+     "castTris": 110934,
+     "mats": {
+      "MeshStandard": 11
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 4,
+       "tris": 103384,
+       "alpha": 4,
+       "cast": 4,
+       "castTris": 103384,
+       "mats": {
+        "MeshStandard": 4
+       }
+      },
+      {
+       "name": "meadow 2+",
+       "draws": 2,
+       "tris": 452,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "meadow 3+",
+       "draws": 1,
+       "tris": 9360,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 7550,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 7550,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "meadow 1+",
+       "draws": 1,
+       "tris": 3120,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "meadow 0+",
+       "draws": 1,
+       "tris": 100,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "meadow 4+",
+       "draws": 1,
+       "tris": 88,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildMagic",
+     "draws": 6,
+     "tris": 54,
+     "alpha": 3,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "Shader": 1,
+      "Sprite": 2,
+      "MeshStandard": 3
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 3,
+       "tris": 50,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "(sprite)",
+       "draws": 2,
+       "tris": 4,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Sprite": 2
+       }
+      },
+      {
+       "name": "(points)",
+       "draws": 1,
+       "tris": 0,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildGrass",
+     "draws": 4,
+     "tris": 68012,
+     "alpha": 0,
+     "cast": 1,
+     "castTris": 10620,
+     "mats": {
+      "MeshStandard": 4
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 2,
+       "tris": 46720,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "(mesh)",
+       "draws": 2,
+       "tris": 21292,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 10620,
+       "mats": {
+        "MeshStandard": 2
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildAtmos",
+     "draws": 4,
+     "tris": 1342,
+     "alpha": 2,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 2,
+      "Sprite": 1,
+      "Points": 1
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 2,
+       "tris": 1340,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "(sprite)",
+       "draws": 1,
+       "tris": 2,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Sprite": 1
+       }
+      },
+      {
+       "name": "(points)",
+       "draws": 1,
+       "tris": 0,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Points": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildDefence",
+     "draws": 4,
+     "tris": 1032,
+     "alpha": 0,
+     "cast": 1,
+     "castTris": 96,
+     "mats": {
+      "MeshStandard": 4
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 4,
+       "tris": 1032,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 96,
+       "mats": {
+        "MeshStandard": 4
+       }
+      }
+     ]
+    },
+    {
+     "name": "loadPaths",
+     "draws": 3,
+     "tris": 8346,
+     "alpha": 1,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 3
+     },
+     "parts": [
+      {
+       "name": "path stones far",
+       "draws": 1,
+       "tris": 4395,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "path flowers",
+       "draws": 1,
+       "tris": 2049,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "path ribbon",
+       "draws": 1,
+       "tris": 1902,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildBowl",
+     "draws": 2,
+     "tris": 9482,
+     "alpha": 1,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 1,
+      "MeshBasic": 1
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 2,
+       "tris": 9482,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1,
+        "MeshBasic": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "loadHouse",
+     "draws": 2,
+     "tris": 9480,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 2
+     },
+     "parts": [
+      {
+       "name": "body1",
+       "draws": 1,
+       "tris": 5574,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "roof1",
+       "draws": 1,
+       "tris": 3906,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildDepths",
+     "draws": 2,
+     "tris": 6536,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 2
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 3464,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "deep 2+",
+       "draws": 1,
+       "tris": 3072,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "loadSoft",
+     "draws": 2,
+     "tris": 4172,
+     "alpha": 0,
+     "cast": 1,
+     "castTris": 4028,
+     "mats": {
+      "MeshStandard": 2
+     },
+     "parts": [
+      {
+       "name": "a_base_src001",
+       "draws": 1,
+       "tris": 4028,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 4028,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "a_base_src001_1",
+       "draws": 1,
+       "tris": 144,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildTerrain",
+     "draws": 1,
+     "tris": 20570,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 1
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 20570,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildWater",
+     "draws": 1,
+     "tris": 10640,
+     "alpha": 1,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "Shader": 1
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 10640,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "Seas.build",
+     "draws": 1,
+     "tris": 9058,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 1
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 1,
+       "tris": 9058,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "setup",
+     "draws": 1,
+     "tris": 2976,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "Shader": 1
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 2976,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "loadFar",
+     "draws": 1,
+     "tris": 10,
+     "alpha": 1,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "Shader": 1
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 1,
+       "tris": 10,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "max-high-wide": {
+   "level": "high",
+   "draws": 364,
+   "tris": 1162823,
+   "alpha": 113,
+   "cast": 105,
+   "castTris": 297938,
+   "culled": 0,
+   "frame": {
+    "calls": 388,
+    "tris": 1194494
+   },
+   "owners": [
+    {
+     "name": "buildCreatures",
+     "draws": 67,
+     "tris": 2441,
+     "alpha": 32,
+     "cast": 3,
+     "castTris": 288,
+     "mats": {
+      "MeshStandard": 67
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 67,
+       "tris": 2441,
+       "alpha": 32,
+       "cast": 3,
+       "castTris": 288,
+       "mats": {
+        "MeshStandard": 67
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildPlaces",
+     "draws": 50,
+     "tris": 56712,
+     "alpha": 2,
+     "cast": 5,
+     "castTris": 728,
+     "mats": {
+      "MeshStandard": 48,
+      "Sprite": 1,
+      "Points": 1
+     },
+     "parts": [
+      {
+       "name": "garden 3+",
+       "draws": 17,
+       "tris": 4636,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 17
+       }
+      },
+      {
+       "name": "mill 1+",
+       "draws": 5,
+       "tris": 14504,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 28,
+       "mats": {
+        "MeshStandard": 5
+       }
+      },
+      {
+       "name": "paths 1+",
+       "draws": 4,
+       "tris": 1776,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3,
+        "Points": 1
+       }
+      },
+      {
+       "name": "meadow 3+",
+       "draws": 4,
+       "tris": 1588,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 4
+       }
+      },
+      {
+       "name": "house 1+",
+       "draws": 4,
+       "tris": 906,
+       "alpha": 1,
+       "cast": 2,
+       "castTris": 552,
+       "mats": {
+        "MeshStandard": 3,
+        "Sprite": 1
+       }
+      },
+      {
+       "name": "mill 2+",
+       "draws": 3,
+       "tris": 400,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "meadow 2+",
+       "draws": 3,
+       "tris": 244,
+       "alpha": 0,
+       "cast": 2,
+       "castTris": 148,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "garden 1+",
+       "draws": 2,
+       "tris": 13016,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "paths 4+",
+       "draws": 2,
+       "tris": 9744,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "yard 1+",
+       "draws": 2,
+       "tris": 5160,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "mill 3+",
+       "draws": 1,
+       "tris": 4078,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "yard 0+",
+       "draws": 1,
+       "tris": 432,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "yard 2+",
+       "draws": 1,
+       "tris": 216,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 12,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildAtmos",
+     "draws": 31,
+     "tris": 2116,
+     "alpha": 29,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 2,
+      "Shader": 12,
+      "Sprite": 16,
+      "Points": 1
+     },
+     "parts": [
+      {
+       "name": "(sprite)",
+       "draws": 16,
+       "tris": 32,
+       "alpha": 16,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Sprite": 16
+       }
+      },
+      {
+       "name": "(instanced)",
+       "draws": 14,
+       "tris": 2084,
+       "alpha": 12,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2,
+        "Shader": 12
+       }
+      },
+      {
+       "name": "(points)",
+       "draws": 1,
+       "tris": 0,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Points": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "loadVRM",
+     "draws": 29,
+     "tris": 35696,
+     "alpha": 29,
+     "cast": 29,
+     "castTris": 35696,
+     "mats": {
+      "Shader": 29
+     },
+     "parts": [
+      {
+       "name": "Body_(merged)",
+       "draws": 2,
+       "tris": 10022,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 10022,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_1",
+       "draws": 2,
+       "tris": 10012,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 10012,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Face_(merged)_3",
+       "draws": 2,
+       "tris": 4232,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 4232,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Body_(merged)_2",
+       "draws": 2,
+       "tris": 4072,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 4072,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)",
+       "draws": 2,
+       "tris": 1122,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 1122,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Body_(merged)_1",
+       "draws": 2,
+       "tris": 732,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 732,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Body_(merged)_3",
+       "draws": 2,
+       "tris": 700,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 700,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_5",
+       "draws": 2,
+       "tris": 248,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 248,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_4",
+       "draws": 2,
+       "tris": 238,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 238,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_2",
+       "draws": 2,
+       "tris": 206,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 206,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_3",
+       "draws": 2,
+       "tris": 64,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 64,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Face_(merged)",
+       "draws": 1,
+       "tris": 1696,
+       "alpha": 1,
+       "cast": 1,
+       "castTris": 1696,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_1",
+       "draws": 1,
+       "tris": 528,
+       "alpha": 1,
+       "cast": 1,
+       "castTris": 528,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_2",
+       "draws": 1,
+       "tris": 528,
+       "alpha": 1,
+       "cast": 1,
+       "castTris": 528,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_4",
+       "draws": 1,
+       "tris": 528,
+       "alpha": 1,
+       "cast": 1,
+       "castTris": 528,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_7",
+       "draws": 1,
+       "tris": 384,
+       "alpha": 1,
+       "cast": 1,
+       "castTris": 384,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_6",
+       "draws": 1,
+       "tris": 224,
+       "alpha": 1,
+       "cast": 1,
+       "castTris": 224,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_5",
+       "draws": 1,
+       "tris": 160,
+       "alpha": 1,
+       "cast": 1,
+       "castTris": 160,
+       "mats": {
+        "Shader": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildHens",
+     "draws": 26,
+     "tris": 18504,
+     "alpha": 0,
+     "cast": 14,
+     "castTris": 15048,
+     "mats": {
+      "MeshBasic": 8,
+      "MeshStandard": 18
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 24,
+       "tris": 12504,
+       "alpha": 0,
+       "cast": 12,
+       "castTris": 9048,
+       "mats": {
+        "MeshBasic": 6,
+        "MeshStandard": 18
+       }
+      },
+      {
+       "name": "(instanced)",
+       "draws": 2,
+       "tris": 6000,
+       "alpha": 0,
+       "cast": 2,
+       "castTris": 6000,
+       "mats": {
+        "MeshBasic": 2
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildHouse",
+     "draws": 24,
+     "tris": 40972,
+     "alpha": 4,
+     "cast": 8,
+     "castTris": 1688,
+     "mats": {
+      "MeshStandard": 24
+     },
+     "parts": [
+      {
+       "name": "house 1+",
+       "draws": 5,
+       "tris": 1366,
+       "alpha": 0,
+       "cast": 4,
+       "castTris": 1156,
+       "mats": {
+        "MeshStandard": 5
+       }
+      },
+      {
+       "name": "house 5+",
+       "draws": 5,
+       "tris": 568,
+       "alpha": 0,
+       "cast": 4,
+       "castTris": 532,
+       "mats": {
+        "MeshStandard": 5
+       }
+      },
+      {
+       "name": "wheel 3+",
+       "draws": 3,
+       "tris": 23580,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "wheel 4+",
+       "draws": 3,
+       "tris": 7084,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "house 4+",
+       "draws": 3,
+       "tris": 6,
+       "alpha": 3,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "wheel 1+",
+       "draws": 2,
+       "tris": 6736,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "wheel 2+",
+       "draws": 2,
+       "tris": 1620,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "house 2+",
+       "draws": 1,
+       "tris": 12,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildYard",
+     "draws": 20,
+     "tris": 88176,
+     "alpha": 0,
+     "cast": 4,
+     "castTris": 28556,
+     "mats": {
+      "MeshStandard": 20
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 3,
+       "tris": 28552,
+       "alpha": 0,
+       "cast": 3,
+       "castTris": 28552,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "bridge 3+",
+       "draws": 3,
+       "tris": 4352,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "dock 1+",
+       "draws": 2,
+       "tris": 3068,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "coop 2+",
+       "draws": 2,
+       "tris": 480,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "yard 1+",
+       "draws": 2,
+       "tris": 148,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 4,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "dock 2+",
+       "draws": 2,
+       "tris": 92,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "bridge 2+",
+       "draws": 1,
+       "tris": 44448,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "wood 0+",
+       "draws": 1,
+       "tris": 2848,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "garden 2+",
+       "draws": 1,
+       "tris": 2304,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "garden 0+",
+       "draws": 1,
+       "tris": 1824,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "dock 4+",
+       "draws": 1,
+       "tris": 36,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "wood 3+",
+       "draws": 1,
+       "tris": 24,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildPerson",
+     "draws": 16,
+     "tris": 11944,
+     "alpha": 0,
+     "cast": 8,
+     "castTris": 3304,
+     "mats": {
+      "MeshPhysical": 6,
+      "MeshStandard": 10
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 16,
+       "tris": 11944,
+       "alpha": 0,
+       "cast": 8,
+       "castTris": 3304,
+       "mats": {
+        "MeshPhysical": 6,
+        "MeshStandard": 10
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildLife",
+     "draws": 16,
+     "tris": 5192,
+     "alpha": 0,
+     "cast": 8,
+     "castTris": 3680,
+     "mats": {
+      "MeshStandard": 16
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 14,
+       "tris": 2920,
+       "alpha": 0,
+       "cast": 6,
+       "castTris": 1408,
+       "mats": {
+        "MeshStandard": 14
+       }
+      },
+      {
+       "name": "(instanced)",
+       "draws": 2,
+       "tris": 2272,
+       "alpha": 0,
+       "cast": 2,
+       "castTris": 2272,
+       "mats": {
+        "MeshStandard": 2
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildCreatures2",
+     "draws": 15,
+     "tris": 4692,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 15
+     },
+     "parts": [
+      {
+       "name": "garden 3+",
+       "draws": 15,
+       "tris": 4692,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 15
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildZones",
+     "draws": 13,
+     "tris": 21694,
+     "alpha": 1,
+     "cast": 4,
+     "castTris": 6848,
+     "mats": {
+      "MeshStandard": 12,
+      "MeshBasic": 1
+     },
+     "parts": [
+      {
+       "name": "stones 2+",
+       "draws": 4,
+       "tris": 9724,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3,
+        "MeshBasic": 1
+       }
+      },
+      {
+       "name": "stones 3+",
+       "draws": 3,
+       "tris": 3522,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "(instanced)",
+       "draws": 2,
+       "tris": 4500,
+       "alpha": 0,
+       "cast": 2,
+       "castTris": 4500,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "(mesh)",
+       "draws": 2,
+       "tris": 2348,
+       "alpha": 0,
+       "cast": 2,
+       "castTris": 2348,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "stones 0+",
+       "draws": 1,
+       "tris": 960,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "stones 1+",
+       "draws": 1,
+       "tris": 640,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildTrees",
+     "draws": 12,
+     "tris": 191168,
+     "alpha": 5,
+     "cast": 5,
+     "castTris": 147008,
+     "mats": {
+      "MeshStandard": 12
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 5,
+       "tris": 160878,
+       "alpha": 5,
+       "cast": 4,
+       "castTris": 129838,
+       "mats": {
+        "MeshStandard": 5
+       }
+      },
+      {
+       "name": "meadow 2+",
+       "draws": 2,
+       "tris": 452,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 17170,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 17170,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "meadow 3+",
+       "draws": 1,
+       "tris": 9360,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "meadow 1+",
+       "draws": 1,
+       "tris": 3120,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "meadow 0+",
+       "draws": 1,
+       "tris": 100,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "meadow 4+",
+       "draws": 1,
+       "tris": 88,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildDepths",
+     "draws": 10,
+     "tris": 28214,
+     "alpha": 3,
+     "cast": 3,
+     "castTris": 11204,
+     "mats": {
+      "MeshStandard": 7,
+      "Sprite": 1,
+      "Shader": 2
+     },
+     "parts": [
+      {
+       "name": "deep 1+",
+       "draws": 4,
+       "tris": 13646,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2,
+        "Sprite": 1,
+        "Shader": 1
+       }
+      },
+      {
+       "name": "(mesh)",
+       "draws": 4,
+       "tris": 11492,
+       "alpha": 0,
+       "cast": 3,
+       "castTris": 11204,
+       "mats": {
+        "MeshStandard": 4
+       }
+      },
+      {
+       "name": "deep 2+",
+       "draws": 1,
+       "tris": 3072,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "deep 3+",
+       "draws": 1,
+       "tris": 4,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildBowl",
+     "draws": 8,
+     "tris": 19502,
+     "alpha": 1,
+     "cast": 6,
+     "castTris": 10020,
+     "mats": {
+      "MeshStandard": 7,
+      "MeshBasic": 1
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 4,
+       "tris": 15022,
+       "alpha": 1,
+       "cast": 2,
+       "castTris": 5540,
+       "mats": {
+        "MeshStandard": 3,
+        "MeshBasic": 1
+       }
+      },
+      {
+       "name": "(instanced)",
+       "draws": 4,
+       "tris": 4480,
+       "alpha": 0,
+       "cast": 4,
+       "castTris": 4480,
+       "mats": {
+        "MeshStandard": 4
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildMagic",
+     "draws": 6,
+     "tris": 54,
+     "alpha": 3,
+     "cast": 3,
+     "castTris": 50,
+     "mats": {
+      "Shader": 1,
+      "Sprite": 2,
+      "MeshStandard": 3
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 3,
+       "tris": 50,
+       "alpha": 0,
+       "cast": 3,
+       "castTris": 50,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "(sprite)",
+       "draws": 2,
+       "tris": 4,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Sprite": 2
+       }
+      },
+      {
+       "name": "(points)",
+       "draws": 1,
+       "tris": 0,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildGrass",
+     "draws": 4,
+     "tris": 262032,
+     "alpha": 0,
+     "cast": 2,
+     "castTris": 29552,
+     "mats": {
+      "MeshStandard": 4
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 2,
+       "tris": 232480,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "(mesh)",
+       "draws": 2,
+       "tris": 29552,
+       "alpha": 0,
+       "cast": 2,
+       "castTris": 29552,
+       "mats": {
+        "MeshStandard": 2
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildDefence",
+     "draws": 4,
+     "tris": 1032,
+     "alpha": 0,
+     "cast": 1,
+     "castTris": 96,
+     "mats": {
+      "MeshStandard": 4
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 4,
+       "tris": 1032,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 96,
+       "mats": {
+        "MeshStandard": 4
+       }
+      }
+     ]
+    },
+    {
+     "name": "loadPaths",
+     "draws": 3,
+     "tris": 8346,
+     "alpha": 1,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 3
+     },
+     "parts": [
+      {
+       "name": "path stones far",
+       "draws": 1,
+       "tris": 4395,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "path flowers",
+       "draws": 1,
+       "tris": 2049,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "path ribbon",
+       "draws": 1,
+       "tris": 1902,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildWater",
+     "draws": 2,
+     "tris": 11560,
+     "alpha": 2,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "Shader": 2
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 2,
+       "tris": 11560,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 2
+       }
+      }
+     ]
+    },
+    {
+     "name": "loadHouse",
+     "draws": 2,
+     "tris": 9480,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 2
+     },
+     "parts": [
+      {
+       "name": "body1",
+       "draws": 1,
+       "tris": 5574,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "roof1",
+       "draws": 1,
+       "tris": 3906,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "loadSoft",
+     "draws": 2,
+     "tris": 4172,
+     "alpha": 0,
+     "cast": 2,
+     "castTris": 4172,
+     "mats": {
+      "MeshStandard": 2
+     },
+     "parts": [
+      {
+       "name": "a_base_src001",
+       "draws": 1,
+       "tris": 4028,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 4028,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "a_base_src001_1",
+       "draws": 1,
+       "tris": 144,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 144,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildTerrain",
+     "draws": 1,
+     "tris": 327080,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 1
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 327080,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "Seas.build",
+     "draws": 1,
+     "tris": 9058,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 1
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 1,
+       "tris": 9058,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "setup",
+     "draws": 1,
+     "tris": 2976,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "Shader": 1
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 2976,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "loadFar",
+     "draws": 1,
+     "tris": 10,
+     "alpha": 1,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "Shader": 1
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 1,
+       "tris": 10,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "max-high-iso": {
+   "level": "high",
+   "draws": 303,
+   "tris": 1148258,
+   "alpha": 82,
+   "cast": 96,
+   "castTris": 280142,
+   "culled": 45,
+   "frame": {
+    "calls": 328,
+    "tris": 1179930
+   },
+   "owners": [
+    {
+     "name": "buildPlaces",
+     "draws": 50,
+     "tris": 56712,
+     "alpha": 2,
+     "cast": 5,
+     "castTris": 728,
+     "mats": {
+      "MeshStandard": 48,
+      "Sprite": 1,
+      "Points": 1
+     },
+     "parts": [
+      {
+       "name": "garden 3+",
+       "draws": 17,
+       "tris": 4636,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 17
+       }
+      },
+      {
+       "name": "mill 1+",
+       "draws": 5,
+       "tris": 14504,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 28,
+       "mats": {
+        "MeshStandard": 5
+       }
+      },
+      {
+       "name": "paths 1+",
+       "draws": 4,
+       "tris": 1776,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3,
+        "Points": 1
+       }
+      },
+      {
+       "name": "meadow 3+",
+       "draws": 4,
+       "tris": 1588,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 4
+       }
+      },
+      {
+       "name": "house 1+",
+       "draws": 4,
+       "tris": 906,
+       "alpha": 1,
+       "cast": 2,
+       "castTris": 552,
+       "mats": {
+        "MeshStandard": 3,
+        "Sprite": 1
+       }
+      },
+      {
+       "name": "mill 2+",
+       "draws": 3,
+       "tris": 400,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "meadow 2+",
+       "draws": 3,
+       "tris": 244,
+       "alpha": 0,
+       "cast": 2,
+       "castTris": 148,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "garden 1+",
+       "draws": 2,
+       "tris": 13016,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "paths 4+",
+       "draws": 2,
+       "tris": 9744,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "yard 1+",
+       "draws": 2,
+       "tris": 5160,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "mill 3+",
+       "draws": 1,
+       "tris": 4078,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "yard 0+",
+       "draws": 1,
+       "tris": 432,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "yard 2+",
+       "draws": 1,
+       "tris": 216,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 12,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildCreatures",
+     "draws": 49,
+     "tris": 2351,
+     "alpha": 32,
+     "cast": 3,
+     "castTris": 288,
+     "mats": {
+      "MeshStandard": 49
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 49,
+       "tris": 2351,
+       "alpha": 32,
+       "cast": 3,
+       "castTris": 288,
+       "mats": {
+        "MeshStandard": 49
+       }
+      }
+     ]
+    },
+    {
+     "name": "loadVRM",
+     "draws": 29,
+     "tris": 35696,
+     "alpha": 29,
+     "cast": 29,
+     "castTris": 35696,
+     "mats": {
+      "Shader": 29
+     },
+     "parts": [
+      {
+       "name": "Body_(merged)",
+       "draws": 2,
+       "tris": 10022,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 10022,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_1",
+       "draws": 2,
+       "tris": 10012,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 10012,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Face_(merged)_3",
+       "draws": 2,
+       "tris": 4232,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 4232,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Body_(merged)_2",
+       "draws": 2,
+       "tris": 4072,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 4072,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)",
+       "draws": 2,
+       "tris": 1122,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 1122,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Body_(merged)_1",
+       "draws": 2,
+       "tris": 732,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 732,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Body_(merged)_3",
+       "draws": 2,
+       "tris": 700,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 700,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_5",
+       "draws": 2,
+       "tris": 248,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 248,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_4",
+       "draws": 2,
+       "tris": 238,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 238,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_2",
+       "draws": 2,
+       "tris": 206,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 206,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Hair001_(merged)_3",
+       "draws": 2,
+       "tris": 64,
+       "alpha": 2,
+       "cast": 2,
+       "castTris": 64,
+       "mats": {
+        "Shader": 2
+       }
+      },
+      {
+       "name": "Face_(merged)",
+       "draws": 1,
+       "tris": 1696,
+       "alpha": 1,
+       "cast": 1,
+       "castTris": 1696,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_1",
+       "draws": 1,
+       "tris": 528,
+       "alpha": 1,
+       "cast": 1,
+       "castTris": 528,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_2",
+       "draws": 1,
+       "tris": 528,
+       "alpha": 1,
+       "cast": 1,
+       "castTris": 528,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_4",
+       "draws": 1,
+       "tris": 528,
+       "alpha": 1,
+       "cast": 1,
+       "castTris": 528,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_7",
+       "draws": 1,
+       "tris": 384,
+       "alpha": 1,
+       "cast": 1,
+       "castTris": 384,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_6",
+       "draws": 1,
+       "tris": 224,
+       "alpha": 1,
+       "cast": 1,
+       "castTris": 224,
+       "mats": {
+        "Shader": 1
+       }
+      },
+      {
+       "name": "Face_(merged)_5",
+       "draws": 1,
+       "tris": 160,
+       "alpha": 1,
+       "cast": 1,
+       "castTris": 160,
+       "mats": {
+        "Shader": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildHens",
+     "draws": 26,
+     "tris": 18504,
+     "alpha": 0,
+     "cast": 14,
+     "castTris": 15048,
+     "mats": {
+      "MeshBasic": 8,
+      "MeshStandard": 18
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 24,
+       "tris": 12504,
+       "alpha": 0,
+       "cast": 12,
+       "castTris": 9048,
+       "mats": {
+        "MeshBasic": 6,
+        "MeshStandard": 18
+       }
+      },
+      {
+       "name": "(instanced)",
+       "draws": 2,
+       "tris": 6000,
+       "alpha": 0,
+       "cast": 2,
+       "castTris": 6000,
+       "mats": {
+        "MeshBasic": 2
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildHouse",
+     "draws": 23,
+     "tris": 40936,
+     "alpha": 4,
+     "cast": 7,
+     "castTris": 1652,
+     "mats": {
+      "MeshStandard": 23
+     },
+     "parts": [
+      {
+       "name": "house 1+",
+       "draws": 5,
+       "tris": 1366,
+       "alpha": 0,
+       "cast": 4,
+       "castTris": 1156,
+       "mats": {
+        "MeshStandard": 5
+       }
+      },
+      {
+       "name": "house 5+",
+       "draws": 4,
+       "tris": 532,
+       "alpha": 0,
+       "cast": 3,
+       "castTris": 496,
+       "mats": {
+        "MeshStandard": 4
+       }
+      },
+      {
+       "name": "wheel 3+",
+       "draws": 3,
+       "tris": 23580,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "wheel 4+",
+       "draws": 3,
+       "tris": 7084,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "house 4+",
+       "draws": 3,
+       "tris": 6,
+       "alpha": 3,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "wheel 1+",
+       "draws": 2,
+       "tris": 6736,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "wheel 2+",
+       "draws": 2,
+       "tris": 1620,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "house 2+",
+       "draws": 1,
+       "tris": 12,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildYard",
+     "draws": 20,
+     "tris": 88176,
+     "alpha": 0,
+     "cast": 4,
+     "castTris": 28556,
+     "mats": {
+      "MeshStandard": 20
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 3,
+       "tris": 28552,
+       "alpha": 0,
+       "cast": 3,
+       "castTris": 28552,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "bridge 3+",
+       "draws": 3,
+       "tris": 4352,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "dock 1+",
+       "draws": 2,
+       "tris": 3068,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "coop 2+",
+       "draws": 2,
+       "tris": 480,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "yard 1+",
+       "draws": 2,
+       "tris": 148,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 4,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "dock 2+",
+       "draws": 2,
+       "tris": 92,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "bridge 2+",
+       "draws": 1,
+       "tris": 44448,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "wood 0+",
+       "draws": 1,
+       "tris": 2848,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "garden 2+",
+       "draws": 1,
+       "tris": 2304,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "garden 0+",
+       "draws": 1,
+       "tris": 1824,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "dock 4+",
+       "draws": 1,
+       "tris": 36,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "wood 3+",
+       "draws": 1,
+       "tris": 24,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildPerson",
+     "draws": 16,
+     "tris": 11944,
+     "alpha": 0,
+     "cast": 8,
+     "castTris": 3304,
+     "mats": {
+      "MeshPhysical": 6,
+      "MeshStandard": 10
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 16,
+       "tris": 11944,
+       "alpha": 0,
+       "cast": 8,
+       "castTris": 3304,
+       "mats": {
+        "MeshPhysical": 6,
+        "MeshStandard": 10
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildLife",
+     "draws": 16,
+     "tris": 5192,
+     "alpha": 0,
+     "cast": 8,
+     "castTris": 3680,
+     "mats": {
+      "MeshStandard": 16
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 14,
+       "tris": 2920,
+       "alpha": 0,
+       "cast": 6,
+       "castTris": 1408,
+       "mats": {
+        "MeshStandard": 14
+       }
+      },
+      {
+       "name": "(instanced)",
+       "draws": 2,
+       "tris": 2272,
+       "alpha": 0,
+       "cast": 2,
+       "castTris": 2272,
+       "mats": {
+        "MeshStandard": 2
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildCreatures2",
+     "draws": 15,
+     "tris": 4692,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 15
+     },
+     "parts": [
+      {
+       "name": "garden 3+",
+       "draws": 15,
+       "tris": 4692,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 15
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildZones",
+     "draws": 13,
+     "tris": 21694,
+     "alpha": 1,
+     "cast": 4,
+     "castTris": 6848,
+     "mats": {
+      "MeshStandard": 12,
+      "MeshBasic": 1
+     },
+     "parts": [
+      {
+       "name": "stones 2+",
+       "draws": 4,
+       "tris": 9724,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3,
+        "MeshBasic": 1
+       }
+      },
+      {
+       "name": "stones 3+",
+       "draws": 3,
+       "tris": 3522,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "(instanced)",
+       "draws": 2,
+       "tris": 4500,
+       "alpha": 0,
+       "cast": 2,
+       "castTris": 4500,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "(mesh)",
+       "draws": 2,
+       "tris": 2348,
+       "alpha": 0,
+       "cast": 2,
+       "castTris": 2348,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "stones 0+",
+       "draws": 1,
+       "tris": 960,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "stones 1+",
+       "draws": 1,
+       "tris": 640,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildTrees",
+     "draws": 12,
+     "tris": 191168,
+     "alpha": 5,
+     "cast": 5,
+     "castTris": 147008,
+     "mats": {
+      "MeshStandard": 12
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 5,
+       "tris": 160878,
+       "alpha": 5,
+       "cast": 4,
+       "castTris": 129838,
+       "mats": {
+        "MeshStandard": 5
+       }
+      },
+      {
+       "name": "meadow 2+",
+       "draws": 2,
+       "tris": 452,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 17170,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 17170,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "meadow 3+",
+       "draws": 1,
+       "tris": 9360,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "meadow 1+",
+       "draws": 1,
+       "tris": 3120,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "meadow 0+",
+       "draws": 1,
+       "tris": 100,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "meadow 4+",
+       "draws": 1,
+       "tris": 88,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildMagic",
+     "draws": 6,
+     "tris": 54,
+     "alpha": 3,
+     "cast": 3,
+     "castTris": 50,
+     "mats": {
+      "Shader": 1,
+      "Sprite": 2,
+      "MeshStandard": 3
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 3,
+       "tris": 50,
+       "alpha": 0,
+       "cast": 3,
+       "castTris": 50,
+       "mats": {
+        "MeshStandard": 3
+       }
+      },
+      {
+       "name": "(sprite)",
+       "draws": 2,
+       "tris": 4,
+       "alpha": 2,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Sprite": 2
+       }
+      },
+      {
+       "name": "(points)",
+       "draws": 1,
+       "tris": 0,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildGrass",
+     "draws": 4,
+     "tris": 262032,
+     "alpha": 0,
+     "cast": 2,
+     "castTris": 29552,
+     "mats": {
+      "MeshStandard": 4
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 2,
+       "tris": 232480,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "(mesh)",
+       "draws": 2,
+       "tris": 29552,
+       "alpha": 0,
+       "cast": 2,
+       "castTris": 29552,
+       "mats": {
+        "MeshStandard": 2
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildAtmos",
+     "draws": 4,
+     "tris": 1342,
+     "alpha": 2,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 2,
+      "Sprite": 1,
+      "Points": 1
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 2,
+       "tris": 1340,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 2
+       }
+      },
+      {
+       "name": "(sprite)",
+       "draws": 1,
+       "tris": 2,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Sprite": 1
+       }
+      },
+      {
+       "name": "(points)",
+       "draws": 1,
+       "tris": 0,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Points": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildDefence",
+     "draws": 4,
+     "tris": 1032,
+     "alpha": 0,
+     "cast": 1,
+     "castTris": 96,
+     "mats": {
+      "MeshStandard": 4
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 4,
+       "tris": 1032,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 96,
+       "mats": {
+        "MeshStandard": 4
+       }
+      }
+     ]
+    },
+    {
+     "name": "loadPaths",
+     "draws": 3,
+     "tris": 9225,
+     "alpha": 1,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 3
+     },
+     "parts": [
+      {
+       "name": "path stones",
+       "draws": 1,
+       "tris": 5274,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "path flowers",
+       "draws": 1,
+       "tris": 2049,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "path ribbon",
+       "draws": 1,
+       "tris": 1902,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "loadHouse",
+     "draws": 2,
+     "tris": 27554,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 2
+     },
+     "parts": [
+      {
+       "name": "body0",
+       "draws": 1,
+       "tris": 16712,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "roof0",
+       "draws": 1,
+       "tris": 10842,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildBowl",
+     "draws": 2,
+     "tris": 9482,
+     "alpha": 1,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 1,
+      "MeshBasic": 1
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 2,
+       "tris": 9482,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1,
+        "MeshBasic": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildDepths",
+     "draws": 2,
+     "tris": 6536,
+     "alpha": 0,
+     "cast": 1,
+     "castTris": 3464,
+     "mats": {
+      "MeshStandard": 2
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 3464,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 3464,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "deep 2+",
+       "draws": 1,
+       "tris": 3072,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "loadSoft",
+     "draws": 2,
+     "tris": 4172,
+     "alpha": 0,
+     "cast": 2,
+     "castTris": 4172,
+     "mats": {
+      "MeshStandard": 2
+     },
+     "parts": [
+      {
+       "name": "a_base_src001",
+       "draws": 1,
+       "tris": 4028,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 4028,
+       "mats": {
+        "MeshStandard": 1
+       }
+      },
+      {
+       "name": "a_base_src001_1",
+       "draws": 1,
+       "tris": 144,
+       "alpha": 0,
+       "cast": 1,
+       "castTris": 144,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildTerrain",
+     "draws": 1,
+     "tris": 327080,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 1
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 327080,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "buildWater",
+     "draws": 1,
+     "tris": 10640,
+     "alpha": 1,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "Shader": 1
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 10640,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "Seas.build",
+     "draws": 1,
+     "tris": 9058,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "MeshStandard": 1
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 1,
+       "tris": 9058,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "MeshStandard": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "setup",
+     "draws": 1,
+     "tris": 2976,
+     "alpha": 0,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "Shader": 1
+     },
+     "parts": [
+      {
+       "name": "(mesh)",
+       "draws": 1,
+       "tris": 2976,
+       "alpha": 0,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "loadFar",
+     "draws": 1,
+     "tris": 10,
+     "alpha": 1,
+     "cast": 0,
+     "castTris": 0,
+     "mats": {
+      "Shader": 1
+     },
+     "parts": [
+      {
+       "name": "(instanced)",
+       "draws": 1,
+       "tris": 10,
+       "alpha": 1,
+       "cast": 0,
+       "castTris": 0,
+       "mats": {
+        "Shader": 1
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "perf": {
+  "saved": {
+   "canvas": {
+    "w": 1904,
+    "h": 985,
+    "dpr": 1,
+    "pr": 1
+   },
+   "levels": {
+    "low": {
+     "benchMs": 5.92,
+     "calls": 236,
+     "tris": 425242,
+     "gpu": {
+      "scene": 3.774,
+      "ao": 0.032,
+      "dof": 0.683,
+      "bloom": 0.278,
+      "final": 0.23,
+      "sceneS": 4.934
+     },
+     "cpu": {
+      "sceneS": 4.075,
+      "final": 0.061,
+      "scene": 3.923
+     },
+     "logic": 1.518,
+     "gpuFrame": 0.724,
+     "cpuFrame": 1.987
+    },
+    "high": {
+     "benchMs": 7.06,
+     "calls": 307,
+     "tris": 1199744,
+     "gpu": {
+      "sceneS": 6.264,
+      "final": 0.108,
+      "ao": 0.03,
+      "dof": 0.423,
+      "bloom": 0.264,
+      "scene": 5.841
+     },
+     "cpu": {
+      "sceneS": 5.274,
+      "ao": 0.053,
+      "dof": 0.043,
+      "bloom": 0.159,
+      "final": 0.037,
+      "scene": 3.71
+     },
+     "logic": 1.466,
+     "gpuFrame": 2.912,
+     "cpuFrame": 3.517
+    }
+   },
+   "top": [
+    {
+     "name": "? BufferGeometry",
+     "type": "Mesh",
+     "mat": "MeshStandardMaterial",
+     "tris": 327080,
+     "inst": 1,
+     "cast": false
+    },
+    {
+     "name": "? BufferGeometry",
+     "type": "Mesh",
+     "mat": "MeshStandardMaterial",
+     "tris": 228000,
+     "inst": 76000,
+     "cast": false
+    },
+    {
+     "name": "? BufferGeometry",
+     "type": "Mesh",
+     "mat": "MeshStandardMaterial",
+     "tris": 47334,
+     "inst": 69,
+     "cast": true
+    },
+    {
+     "name": "? BufferGeometry",
+     "type": "Mesh",
+     "mat": "MeshStandardMaterial",
+     "tris": 45560,
+     "inst": 68,
+     "cast": true
+    },
+    {
+     "name": "? BufferGeometry",
+     "type": "Mesh",
+     "mat": "MeshStandardMaterial",
+     "tris": 34998,
+     "inst": 57,
+     "cast": true
+    },
+    {
+     "name": "? PlaneGeometry",
+     "type": "Mesh",
+     "mat": "MeshStandardMaterial",
+     "tris": 31040,
+     "inst": 15520,
+     "cast": false
+    },
+    {
+     "name": "? BufferGeometry",
+     "type": "Mesh",
+     "mat": "MeshStandardMaterial",
+     "tris": 18880,
+     "inst": 1,
+     "cast": true
+    },
+    {
+     "name": "? BufferGeometry",
+     "type": "Mesh",
+     "mat": "MeshStandardMaterial",
+     "tris": 17170,
+     "inst": 1,
+     "cast": true
+    },
+    {
+     "name": "? BufferGeometry",
+     "type": "Mesh",
+     "mat": "MeshStandardMaterial",
+     "tris": 10672,
+     "inst": 1,
+     "cast": true
+    },
+    {
+     "name": "? BufferGeometry",
+     "type": "Mesh",
+     "mat": "ShaderMaterial",
+     "tris": 10640,
+     "inst": 1,
+     "cast": false
+    },
+    {
+     "name": "Body_(merged)",
+     "type": "SkinnedMesh",
+     "mat": "ShaderMaterial+ShaderMaterial",
+     "tris": 10022,
+     "inst": 1,
+     "cast": true
+    },
+    {
+     "name": "Hair001_(merged)_1",
+     "type": "SkinnedMesh",
+     "mat": "ShaderMaterial+ShaderMaterial",
+     "tris": 10012,
+     "inst": 1,
+     "cast": true
+    },
+    {
+     "name": "? SphereGeometry",
+     "type": "Mesh",
+     "mat": "MeshStandardMaterial",
+     "tris": 9480,
+     "inst": 1,
+     "cast": false
+    },
+    {
+     "name": "paths 0-1",
+     "type": "Mesh",
+     "mat": "MeshStandardMaterial",
+     "tris": 9216,
+     "inst": 1,
+     "cast": false
+    },
+    {
+     "name": "? CircleGeometry",
+     "type": "Mesh",
+     "mat": "MeshStandardMaterial",
+     "tris": 9058,
+     "inst": 1294,
+     "cast": false
+    }
+   ],
+   "meshes": 189,
+   "totalTris": 907853,
+   "shadowCasters": 71,
+   "shadowTris": 244532,
+   "mats": {
+    "MeshStandardMaterial": 51,
+    "MeshBasicMaterial": 7,
+    "ShaderMaterial": 36,
+    "PointsMaterial": 1,
+    "MeshPhysicalMaterial": 5
+   },
+   "info": {
+    "programs": 189,
+    "geometries": 419,
+    "textures": 88
+   }
+  },
+  "max": {
+   "canvas": {
+    "w": 1904,
+    "h": 985,
+    "dpr": 1,
+    "pr": 1
+   },
+   "levels": {
+    "low": {
+     "benchMs": 8.38,
+     "calls": 399,
+     "tris": 708564,
+     "gpu": {
+      "scene": 5.012,
+      "ao": 0.033,
+      "dof": 0.482,
+      "bloom": 0.307,
+      "final": 0.241,
+      "sceneS": 8.156
+     },
+     "cpu": {
+      "sceneS": 6.624,
+      "final": 0.035,
+      "scene": 5.351
+     },
+     "logic": 1.668,
+     "gpuFrame": 1.056,
+     "cpuFrame": 2.365
+    },
+    "high": {
+     "benchMs": 9.3,
+     "calls": 493,
+     "tris": 1508678,
+     "gpu": {
+      "scene": 6.91,
+      "final": 0.114,
+      "sceneS": 8.254,
+      "ao": 0.031,
+      "dof": 0.521,
+      "bloom": 0.434
+     },
+     "cpu": {
+      "sceneS": 7.434,
+      "ao": 0.035,
+      "dof": 0.029,
+      "bloom": 0.175,
+      "final": 0.013,
+      "scene": 7.643
+     },
+     "logic": 1.586,
+     "gpuFrame": 9.354,
+     "cpuFrame": 9.271
+    }
+   },
+   "top": [
+    {
+     "name": "? BufferGeometry",
+     "type": "Mesh",
+     "mat": "MeshStandardMaterial",
+     "tris": 327080,
+     "inst": 1,
+     "cast": false
+    },
+    {
+     "name": "? BufferGeometry",
+     "type": "Mesh",
+     "mat": "MeshStandardMaterial",
+     "tris": 228000,
+     "inst": 76000,
+     "cast": false
+    },
+    {
+     "name": "? BufferGeometry",
+     "type": "Mesh",
+     "mat": "MeshStandardMaterial",
+     "tris": 47334,
+     "inst": 69,
+     "cast": true
+    },
+    {
+     "name": "? BufferGeometry",
+     "type": "Mesh",
+     "mat": "MeshStandardMaterial",
+     "tris": 45560,
+     "inst": 68,
+     "cast": true
+    },
+    {
+     "name": "bridge 2+",
+     "type": "Mesh",
+     "mat": "MeshStandardMaterial",
+     "tris": 44448,
+     "inst": 1,
+     "cast": false
+    },
+    {
+     "name": "? BufferGeometry",
+     "type": "Mesh",
+     "mat": "MeshStandardMaterial",
+     "tris": 34998,
+     "inst": 57,
+     "cast": true
+    },
+    {
+     "name": "? PlaneGeometry",
+     "type": "Mesh",
+     "mat": "MeshStandardMaterial",
+     "tris": 31040,
+     "inst": 15520,
+     "cast": false
+    },
+    {
+     "name": "? BufferGeometry",
+     "type": "Mesh",
+     "mat": "MeshStandardMaterial",
+     "tris": 25744,
+     "inst": 1,
+     "cast": true
+    },
+    {
+     "name": "wheel 3+",
+     "type": "Mesh",
+     "mat": "MeshStandardMaterial",
+     "tris": 22400,
+     "inst": 1,
+     "cast": false
+    },
+    {
+     "name": "? BufferGeometry",
+     "type": "Mesh",
+     "mat": "MeshStandardMaterial",
+     "tris": 18880,
+     "inst": 1,
+     "cast": true
+    },
+    {
+     "name": "? BufferGeometry",
+     "type": "Mesh",
+     "mat": "MeshStandardMaterial",
+     "tris": 17170,
+     "inst": 1,
+     "cast": true
+    },
+    {
+     "name": "mill 1+",
+     "type": "Mesh",
+     "mat": "MeshStandardMaterial",
+     "tris": 13888,
+     "inst": 1,
+     "cast": false
+    },
+    {
+     "name": "? BufferGeometry",
+     "type": "Mesh",
+     "mat": "MeshStandardMaterial",
+     "tris": 10672,
+     "inst": 1,
+     "cast": true
+    },
+    {
+     "name": "? BufferGeometry",
+     "type": "Mesh",
+     "mat": "ShaderMaterial",
+     "tris": 10640,
+     "inst": 1,
+     "cast": false
+    },
+    {
+     "name": "Body_(merged)",
+     "type": "SkinnedMesh",
+     "mat": "ShaderMaterial+ShaderMaterial",
+     "tris": 10022,
+     "inst": 1,
+     "cast": true
+    }
+   ],
+   "meshes": 343,
+   "totalTris": 1163033,
+   "shadowCasters": 100,
+   "shadowTris": 297938,
+   "mats": {
+    "MeshStandardMaterial": 90,
+    "MeshBasicMaterial": 9,
+    "ShaderMaterial": 38,
+    "PointsMaterial": 2,
+    "MeshPhysicalMaterial": 5
+   },
+   "info": {
+    "programs": 189,
+    "geometries": 419,
+    "textures": 88
+   }
+  }
+ }
+}

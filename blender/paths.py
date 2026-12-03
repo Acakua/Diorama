@@ -73,9 +73,11 @@ def author():
     # ---- stone seeds: big in the middle of the path, small towards the edges; x wraps
     seeds = []
     for _ in range(9000):
-        x, y = RNG.uniform(0, WIDTH), RNG.uniform(6, PATH_ROWS - 6)
+        x, y = RNG.uniform(0, WIDTH), RNG.uniform(14, PATH_ROWS - 14)
         off = abs(y - middle) / middle
         radius = 21.0 - 9.0 * off + RNG.uniform(-2.5, 4.0)
+        if y < radius + 12 or y > PATH_ROWS - radius - 12:
+            continue
         ok = True
         for sx, sy, sr in seeds:
             dx = abs(x - sx)
@@ -89,7 +91,7 @@ def author():
     count = len(seeds)
     off_centre = np.abs(seeds[:, 1] - middle) / middle
     # the core is always paved; towards the edge more and more stones are missing
-    keep = RNG.random(count) > np.clip((off_centre - 0.6) / 0.36, 0, 1) ** 1.3
+    keep = RNG.random(count) > np.clip((off_centre - 0.52) / 0.36, 0, 1) ** 1.3
     palette = np.array([srgb(c) for c in ("#8f8880", "#7d766e", "#9b8f80", "#857a6e", "#8a8178")])
     base = palette[RNG.integers(0, len(palette), count)] * RNG.uniform(0.9, 1.1, count)[:, None]
     slate = RNG.random(count) < 0.12
@@ -98,14 +100,18 @@ def author():
     tilt = RNG.uniform(-0.012, 0.012, (count, 2))
 
     ys, xs = np.mgrid[0:PATH_ROWS, 0:WIDTH].astype(np.float32)
+    # a gentle warp of the plane before the cells are measured rounds the stones' outlines
+    warp_x = (fbm(PATH_ROWS, WIDTH, 32, 6, 51, 3) - 0.5) * 16.0
+    warp_y = (fbm(PATH_ROWS, WIDTH, 32, 6, 53, 3) - 0.5) * 16.0
+    xw, yw = xs + warp_x.astype(np.float32), ys + warp_y.astype(np.float32)
     first = np.full((PATH_ROWS, WIDTH), 1e9, dtype=np.float32)
     second = np.full((PATH_ROWS, WIDTH), 1e9, dtype=np.float32)
     owner = np.zeros((PATH_ROWS, WIDTH), dtype=np.int32)
     for index, (sx, sy, sr) in enumerate(seeds):
-        dx = np.abs(xs - sx)
+        dx = np.abs(xw - sx) % WIDTH
         dx = np.minimum(dx, WIDTH - dx)
         # larger stones claim more ground: distance is measured in stone radii
-        d = np.sqrt(dx * dx + (ys - sy) ** 2) / sr
+        d = np.sqrt(dx * dx + (yw - sy) ** 2) / sr
         closer = d < first
         second = np.where(closer, first, np.minimum(second, d))
         owner = np.where(closer, index, owner)
@@ -113,10 +119,14 @@ def author():
     radius_px = seeds[owner, 2]
     edge = (second - first) * radius_px * 0.5           # px to the joint
     joint = 2.6
-    profile = np.clip((edge - joint) / 6.5, 0, 1)
+    profile = np.clip((edge - joint) / 8.0, 0, 1)
     profile = profile * profile * (3 - 2 * profile)
     kept = keep[owner]
-    stone = kept & (edge > joint)
+    # a cell at the rim of the path would run on to the border of the strip: a stone ends a little past its own radius
+    reach = np.clip((1.22 - first) / 0.22, 0, 1)
+    profile = profile * reach * reach * (3 - 2 * reach)
+    kept = kept & (first < 1.3)
+    stone = kept & (edge > joint) & (profile > 0.02)
 
     grain = fbm(PATH_ROWS, WIDTH, 256, 48, 31, 3)
     bumps = fbm(PATH_ROWS, WIDTH, 96, 18, 33, 4)
@@ -127,7 +137,7 @@ def author():
     # moss creeps in from the edges and sits in the joints
     off_px = np.abs(ys - middle) / middle
     moss_noise = fbm(PATH_ROWS, WIDTH, 24, 5, 37, 4)
-    moss = np.clip((off_px - 0.45) / 0.4, 0, 1) * np.clip((moss_noise - 0.35) / 0.3, 0, 1)
+    moss = np.clip((off_px - 0.33) / 0.4, 0, 1) * np.clip((moss_noise - 0.3) / 0.3, 0, 1)
     moss = np.maximum(moss, np.clip((moss_noise - 0.62) / 0.2, 0, 1) * 0.6) * (1 - 0.55 * profile)
     stone_colour = stone_colour * (1 - 0.7 * moss[:, :, None]) + srgb("#5f6c34")[None, None, :] * 0.7 * moss[:, :, None]
     soil_moss = np.clip((off_px - 0.3) / 0.5, 0, 1)[:, :, None] * 0.5
@@ -135,10 +145,29 @@ def author():
     colour[:PATH_ROWS] = np.where(stone[:, :, None], stone_colour, soil)
     stone_height = (lift[owner] + tilt[owner, 0] * rel_x / 20.0 + tilt[owner, 1] * rel_y / 20.0) * profile + (bumps - 0.5) * 0.008 * profile
     height[:PATH_ROWS] = np.where(stone, stone_height, (bumps - 0.5) * 0.006)
-    # ground shows where a stone is missing; the soil collar of a kept stone stays
-    alpha[:PATH_ROWS] = np.where(kept, 1.0, 0.0)
+    # Outside the kept stones there is an apron of soil that turns to moss and fades out: the alpha is a blurred copy of the
+    # paved area, broken up with noise, so the path has no cut edge and lies in the ground instead of on it.
+    paved = kept.astype(np.float64)
+    for axis in (1, 0, 1, 0):
+        total = np.zeros_like(paved)
+        for shift in range(-7, 8):
+            moved = np.roll(paved, shift, axis=axis)
+            if axis == 0:  # no wrap across the width of the path
+                if shift > 0:
+                    moved[:shift] = 0
+                elif shift < 0:
+                    moved[shift:] = 0
+            total += moved
+        paved = total / 15.0
+    ragged = paved + (fbm(PATH_ROWS, WIDTH, 48, 9, 55, 3) - 0.5) * 0.3
+    soft = np.clip((ragged - 0.2) / 0.5, 0, 1)
+    soft = soft * soft * (3 - 2 * soft)
     margin = np.minimum(ys, PATH_ROWS - 1 - ys)
-    alpha[:PATH_ROWS] *= (margin > 2.5)
+    soft *= np.clip((margin - 2.0) / 10.0, 0, 1)
+    apron = np.clip(1.0 - paved * 1.15, 0, 1)[:, :, None]
+    apron_colour = soil * (1 - 0.75 * apron) + srgb("#566f2c")[None, None, :] * 0.75 * apron * (0.8 + 0.4 * moss_noise[:, :, None])
+    colour[:PATH_ROWS] = np.where(stone[:, :, None], colour[:PATH_ROWS], apron_colour)
+    alpha[:PATH_ROWS] = np.maximum(soft, stone * np.clip(profile * 3.0, 0, 1))
 
     # ---- bare stone for the loose stones
     r0, r1 = STONE_ROWS
@@ -164,13 +193,21 @@ def build_scene(colour, height):
         bpy.data.scenes.remove(old)
     scene = bpy.data.scenes.new(name)
     mesh = bpy.data.meshes.new("PathGrid")
-    count = WIDTH * HEIGHT
+    # Vertices sit on pixel centres, so a grid of exactly WIDTH x HEIGHT stops half a pixel short of the camera's frame and the
+    # outermost columns and rows render half black. PAD more columns (wrapped, the strip tiles along U) and rows (repeated) close it.
+    PAD = 3
+    cols, rows = WIDTH + 2 * PAD, HEIGHT + 2 * PAD
+    count = cols * rows
     step = UNITS / WIDTH
-    grid_x, grid_y = np.meshgrid((np.arange(WIDTH) + 0.5) * step, (np.arange(HEIGHT) + 0.5) * step)
+    grid_x, grid_y = np.meshgrid((np.arange(cols) - PAD + 0.5) * step, (np.arange(rows) - PAD + 0.5) * step)
+    source_x = (np.arange(cols) - PAD) % WIDTH
+    source_y = np.clip(np.arange(rows) - PAD, 0, HEIGHT - 1)
+    height = height[source_y][:, source_x]
+    colour = colour[source_y][:, source_x]
     coords = np.empty((count, 3), dtype=np.float32)
     coords[:, 0], coords[:, 1], coords[:, 2] = grid_x.ravel(), grid_y.ravel(), height.ravel()
-    base = (np.arange(HEIGHT - 1)[:, None] * WIDTH + np.arange(WIDTH - 1)[None, :]).ravel()
-    quads = np.stack([base, base + 1, base + WIDTH + 1, base + WIDTH], axis=1).astype(np.int32)
+    base = (np.arange(rows - 1)[:, None] * cols + np.arange(cols - 1)[None, :]).ravel()
+    quads = np.stack([base, base + 1, base + cols + 1, base + cols], axis=1).astype(np.int32)
     mesh.vertices.add(count)
     mesh.vertices.foreach_set("co", coords.ravel())
     mesh.loops.add(quads.size)
@@ -255,7 +292,7 @@ def loose_stone(sides, seed):
         angle = 2 * math.pi * k / sides + rng.uniform(-0.12, 0.12)
         r = rng.uniform(0.86, 1.08)
         bottom.append(bm.verts.new((math.cos(angle) * r, math.sin(angle) * r, 0.0)))
-        shoulder.append(bm.verts.new((math.cos(angle) * r * 0.74, math.sin(angle) * r * 0.74, rng.uniform(0.62, 0.8))))
+        shoulder.append(bm.verts.new((math.cos(angle) * r * 0.72, math.sin(angle) * r * 0.72, rng.uniform(0.78, 0.9))))
     top = bm.verts.new((rng.uniform(-0.1, 0.1), rng.uniform(-0.1, 0.1), 1.0))
     for k in range(sides):
         n = (k + 1) % sides
@@ -274,7 +311,8 @@ def loose_stone(sides, seed):
         length = math.sqrt(nx * nx + ny * ny + nz * nz)
         normals.extend([round(nx / length, 3), round(nz / length, 3), round(-ny / length, 3)])
         uvs.extend([round(0.03 + (x + 1.1) * 0.02, 4), round(v0 + 0.02 + (y + 1.1) / 2.2 * (v1 - v0 - 0.04), 4)])
-        shade = round(0.62 + 0.38 * min(1.0, z / 0.7), 3)
+        # dark at the foot, so a stone still sits on the ground where no ambient occlusion pass runs (the low level)
+        shade = round(0.34 + 0.66 * z ** 1.6, 3)
         colours.extend([shade, shade, shade])
     indices = []
     for face in bm.faces:
@@ -303,7 +341,7 @@ def main(out_dir):
     image.file_format = "PNG"
     image.save()
     bpy.data.images.remove(image)
-    stones = {"near": loose_stone(6, 3), "far": loose_stone(4, 5),
+    stones = {"near": loose_stone(6, 3), "far": loose_stone(5, 5),
               "layout": {"units": UNITS, "path": [0, PATH_ROWS / HEIGHT], "stone": [STONE_ROWS[0] / HEIGHT, STONE_ROWS[1] / HEIGHT],
                          "paint": [PAINT_ROWS[0] / HEIGHT, PAINT_ROWS[1] / HEIGHT], "width": UNITS * PATH_ROWS / WIDTH}}
     with open(os.path.join(out_dir, "stones.json"), "w", encoding="utf-8") as handle:
