@@ -6,6 +6,11 @@ File này dành cho worker nhận việc qua opencode. Nếu bạn là **art dir
 `tools/orchestra/CRITIC.md` thay cho file này. Nếu bạn là phiên Claude Code điều
 phối, đọc `HANDOFF.md` rồi `tools/orchestra/RUNBOOK.md`.
 
+**Vector (app Vector, Claude Fable 5.2):** trước mọi việc dựng hay sửa asset trong Blender, đọc
+`tools/orchestra/vector-skills/blender-stylized-diorama.md`; trước mọi việc sửa code đồ họa hay
+mức chất lượng, đọc `tools/orchestra/vector-skills/web-lowend-perf.md`. Chủ dự án yêu cầu: làm mọi
+thứ đều đẹp, và nhẹ cho laptop Iris Xe.
+
 ## Bạn là ai
 
 Bạn là lập trình viên được giao **một** việc, mô tả trong một file ở `production/briefs/`. Bạn

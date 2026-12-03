@@ -477,6 +477,10 @@ class Batch{
     g.setAttribute('color',new THREE.BufferAttribute(c,3));this.g.push(g);return g}
   build(parent,cast=true,recv=true){if(!this.g.length)return null;const m=new THREE.Mesh(mergeGeometries(this.g),this.mat);m.castShadow=cast;m.receiveShadow=recv;parent.add(m);this.g=[];return m}
 }
+// A batch can carry lighter copies of its pieces for the low level. The merged mesh holds the full pieces first, then the lighter ones and, last, still lighter ones for the low level's shadow pass;
+// only the range that is drawn changes with the level, so no object, material or shader is added.
+function buildLite(parent,full,lite,shadow){const n=B=>B?B.g.reduce((s,g)=>s+g.attributes.position.count,0):0,nF=n(full),nL=n(lite),nS=n(shadow);full.g.push(...lite.g,...(shadow?shadow.g:[]));lite.g=[];if(shadow)shadow.g=[];
+  const m=full.build(parent),g=m.geometry;g.setDrawRange(0,nF);m.onBeforeRender=()=>Q.lite?g.setDrawRange(nF,nL):g.setDrawRange(0,nF);m.onBeforeShadow=()=>Q.lite?g.setDrawRange(nS?nF+nL:nF,nS||nL):g.setDrawRange(0,nF);return m}
 const jitter=(hex,a=.08)=>{const c=col(hex);const k=1+rand(-a,a);return c.multiplyScalar(k)};
 const BOX=new THREE.BoxGeometry(1,1,1),CYL=new THREE.CylinderGeometry(1,1,1,10),CYLT=new THREE.CylinderGeometry(.82,1,1,10),SPH=new THREE.SphereGeometry(1,12,9);
 function rockGeo(seed,detail=3,rough=.42){let g=new THREE.IcosahedronGeometry(1,detail);g.deleteAttribute('normal');g.deleteAttribute('uv');g=mergeVertices(g,1e-3);
@@ -484,6 +488,8 @@ function rockGeo(seed,detail=3,rough=.42){let g=new THREE.IcosahedronGeometry(1,
   g.computeVertexNormals();g=g.toNonIndexed();const n=g.attributes.position.count;g.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(n*2),2));
   const q=g.attributes.position;for(let i=0;i<n;i++)g.attributes.uv.setXY(i,q.getX(i)*.5,q.getZ(i)*.5);return g}
 const ROCKS=[0,1,2,3].map(i=>rockGeo(i+1));
+// the same four rocks from a coarser ball (180 and 80 triangles instead of 320): the low level draws the first and casts shadows with the second
+const ROCKS_L=[0,1,2,3].map(i=>rockGeo(i+1,2)),ROCKS_S=[0,1,2,3].map(i=>rockGeo(i+1,1));
 function taperTube(pts,radii,radial=7){const pos=[],nor=[],uv=[],idx=[];const up=new V3(0,1,0);
   for(let i=0;i<pts.length;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)],t=b.clone().sub(a).normalize();
     let s=new V3().crossVectors(t,Math.abs(t.y)>.95?new V3(1,0,0):up).normalize();const q=new V3().crossVectors(t,s);
@@ -613,13 +619,19 @@ function buildTerrain(T){
   for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x0=(i/N*2-1)*ext,x1=((i+1)/N*2-1)*ext,z0=(j/N*2-1)*ext,z1=((j+1)/N*2-1)*ext;
     const cx=Math.max(x0,Math.min(0,x1)),cz=Math.max(z0,Math.min(0,z1));if(cx*cx+cz*cz>ext*ext)continue;
     const a=j*(N+1)+i,b=a+1,d=a+N+1,e=d+1;pi.push(a,d,b,b,d,e)}
+  // the same grid at half the density (every other point), kept behind the full one in the index: the low level casts the ground's shadow from it
+  const full=pi.length;for(let j=0;j<N;j+=2)for(let i=0;i<N;i+=2){const x0=(i/N*2-1)*ext,x1=((i+2)/N*2-1)*ext,z0=(j/N*2-1)*ext,z1=((j+2)/N*2-1)*ext;
+    const cx=Math.max(x0,Math.min(0,x1)),cz=Math.max(z0,Math.min(0,z1));if(cx*cx+cz*cz>ext*ext)continue;
+    const a=j*(N+1)+i,b=a+2,d=a+2*(N+1),e=d+2;pi.push(a,d,b,b,d,e)}
   const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.Float32BufferAttribute(pp,3));pg.setIndex(pi);
   const proxy=new THREE.Mesh(pg,new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false}));
   proxy.castShadow=true;proxy.receiveShadow=false;proxy.layers.set(1);island.add(proxy);
+  // it writes neither colour nor depth, so outside the shadow pass nothing of it is drawn
+  pg.setDrawRange(0,0);proxy.onBeforeShadow=()=>{if(Q.lite)pg.setDrawRange(full,pi.length-full);else pg.setDrawRange(0,full)};proxy.onAfterShadow=()=>pg.setDrawRange(0,0);
 }
 
 function buildBowl(){
-  const sw=240,sh=96,g=new THREE.SphereGeometry(R,sw,sh,Math.PI/2,6.2832,Math.PI/2,Math.PI/2);
+  const n0=island.children.length,sw=120,sh=40,g=new THREE.SphereGeometry(R,sw,sh,Math.PI/2,6.2832,Math.PI/2,Math.PI/2);
   const p=g.attributes.position,c=new Float32Array(p.count*3),D=.92;const a=col('#4a3a2e'),b=col('#725845'),d=col('#5e4d41'),e=col('#382b22');const q=new THREE.Color();
   for(let i=0;i<p.count;i++){const v=new V3().fromBufferAttribute(p,i),dep=clamp(-v.y/R),amp=sstep(.0,.16,dep);
     const n=fbm3(v.x*.28+5,v.y*.28,v.z*.28,5),n2=fbm3(v.x*1.3,v.y*2.6,v.z*1.3,3);
@@ -629,26 +641,30 @@ function buildBowl(){
   g.setAttribute('color',new THREE.BufferAttribute(c,3));g.computeVertexNormals();
   {const n=g.attributes.normal,w=sw+1;for(let j=0;j<=sh;j++){const i0=j*w,i1=i0+sw;const x=n.getX(i0)+n.getX(i1),y=n.getY(i0)+n.getY(i1),z=n.getZ(i0)+n.getZ(i1),l=Math.hypot(x,y,z)||1;n.setXYZ(i0,x/l,y/l,z/l);n.setXYZ(i1,x/l,y/l,z/l)}}
   g.attributes.uv.array.forEach((_,i,arr)=>{arr[i]*=i%2?5:9});
-  const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.92,map:stoneMat.map,bumpMap:stoneMat.map,bumpScale:1.4,side:THREE.DoubleSide}));m.castShadow=false;m.receiveShadow=true;island.add(m);Deep.bowlMat=m.material;
+  const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.92,map:stoneMat.map,bumpMap:stoneMat.map,bumpScale:1.4,side:THREE.DoubleSide}));m.castShadow=false;m.receiveShadow=true;island.add(m);Deep.bowlMat=m.material;Deep.bowl=m;
   const bs=new THREE.SphereGeometry(R,48,12,Math.PI/2,6.2832,Math.PI/2,Math.PI/2),bp=bs.attributes.position;
   for(let i=0;i<bp.count;i++){const v=new V3().fromBufferAttribute(bp,i),dep=clamp(-v.y/R),amp=sstep(.0,.16,dep);
     const n=fbm3(v.x*.28+5,v.y*.28,v.z*.28,5),n2=fbm3(v.x*1.3,v.y*2.6,v.z*1.3,3);
     v.multiplyScalar(1+(n-.5)*.05*amp+(n2-.5)*.012*amp);v.y=v.y*D+.02;bp.setXYZ(i,v.x,v.y,v.z)}
   const bproxy=new THREE.Mesh(bs,new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false,side:THREE.DoubleSide}));
-  bproxy.castShadow=true;bproxy.receiveShadow=false;bproxy.layers.set(1);island.add(bproxy);
-  const B=new Batch(stoneMat);
-  for(let i=0;i<16;i++){const a=rand(6.283),dep=rand(.05,.5),r=R*Math.sqrt(1-dep*dep)*.99,s=rand(.08,.2);B.add(pick(ROCKS),jitter(pick(['#6f4a33','#8b5a3a','#5a3d2c']),.15),M(Math.cos(a)*r,-dep*R*.92,Math.sin(a)*r,rand(3),rand(3),rand(3),s,s*.7,s))}
-  B.build(island);
+  bproxy.castShadow=true;bproxy.receiveShadow=false;bproxy.layers.set(1);island.add(bproxy);bs.setDrawRange(0,0);bproxy.onBeforeShadow=()=>bs.setDrawRange(0,Infinity);bproxy.onAfterShadow=()=>bs.setDrawRange(0,0);
+  const B=new Batch(stoneMat),BL=new Batch(stoneMat);
+  for(let i=0;i<16;i++){const a=rand(6.283),dep=rand(.05,.5),r=R*Math.sqrt(1-dep*dep)*.99,s=rand(.08,.2),g0=pick(ROCKS),c=jitter(pick(['#6f4a33','#8b5a3a','#5a3d2c']),.15),m=M(Math.cos(a)*r,-dep*R*.92,Math.sin(a)*r,rand(3),rand(3),rand(3),s,s*.7,s);B.add(g0,c,m);BL.add(ROCKS_S[ROCKS.indexOf(g0)],c,m)}
+  buildLite(island,B,BL);
   const W=new Batch(woodMat);
   for(let i=0;i<7;i++){const a=rand(6.283),dep=rand(.04,.3),r=R*Math.sqrt(1-dep*dep)*.99,p0=new V3(Math.cos(a)*r,-dep*R*.92,Math.sin(a)*r),pts=[],rad=[];let q=p0.clone();const dir=new V3(Math.cos(a)*.35,-1,Math.sin(a)*.35).normalize(),L=rand(.7,2.2);
     for(let k=0;k<7;k++){pts.push(q.clone());rad.push(lerp(.045,.006,k/6));dir.add(unit().multiplyScalar(.28)).normalize();dir.y=Math.min(dir.y,-.4);q=q.clone().addScaledVector(dir,L/6)}
     W.add(taperTube(pts,rad,5),jitter('#4a3322',.2))}
   W.build(island);
   // small rocks drifting under the island
-  const fl=[];for(let i=0;i<14;i++){const g2=pick(ROCKS),mesh=new THREE.Mesh(g2,new THREE.MeshStandardMaterial({color:jitter('#7a4e33',.2),roughness:.85,map:stoneMat.map}));const s=rand(.07,.24),a=rand(6.283),r=rand(4.5,13.6);mesh.scale.set(s,s*.75,s);mesh.position.set(Math.cos(a)*r,rand(-15,-9.8),Math.sin(a)*r);mesh.castShadow=true;scene.add(mesh);fl.push({mesh,a,r,y:mesh.position.y,ph:rand(6),sp:rand(.01,.03)})}
-  anim.floaters=fl;
+  // One instanced mesh per rock shape, coloured per rock (they were 14 meshes with a material each). The lighter rock for the low level sits behind the full one in the same geometry.
+  const fl=[],flM=new THREE.MeshStandardMaterial({roughness:.85,map:stoneMat.map}),flI=ROCKS.map((g0,k)=>{const g=mergeGeometries([g0,ROCKS_S[k]]),nF=g0.attributes.position.count,nL=ROCKS_S[k].attributes.position.count,im=new THREE.InstancedMesh(g,flM,14);
+    im.count=0;im.castShadow=true;im.frustumCulled=false;g.setDrawRange(0,nF);im.onBeforeRender=im.onBeforeShadow=()=>Q.lite?g.setDrawRange(nF,nL):g.setDrawRange(0,nF);scene.add(im);return im});
+  for(let i=0;i<14;i++){const im=flI[ROCKS.indexOf(pick(ROCKS))],c=jitter('#7a4e33',.2),s=rand(.07,.24),a=rand(6.283),r=rand(4.5,13.6),y=rand(-15,-9.8);im.setColorAt(im.count,c);fl.push({im,i:im.count++,m:new THREE.Matrix4(),sv:new V3(s,s*.75,s),rot:0,a,r,y,ph:rand(6),sp:rand(.01,.03)})}
+  anim.floaters=fl;anim.floatCull={all:flI,f:new THREE.Frustum(),m:new THREE.Matrix4(),s:new THREE.Sphere(new V3(),.6)}; // the rocks circle the whole island, so one sphere around a shape's copies is always in view: frame() shows a shape only while one of its rocks is in the camera's view
   const shadowT=canvasTex(256,(g,S)=>{const r=g.createRadialGradient(S/2,S/2,0,S/2,S/2,S/2);r.addColorStop(0,'rgba(0,0,0,.95)');r.addColorStop(.45,'rgba(0,0,0,.45)');r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,S,S)},false,false);
   const gs=new THREE.Mesh(new THREE.PlaneGeometry(66,66),new THREE.MeshBasicMaterial({map:shadowT,transparent:true,depthWrite:false,color:'#0c1a22',opacity:.55}));gs.rotation.x=-Math.PI/2;gs.position.y=-22;gs.renderOrder=-1;scene.add(gs);anim.groundShadow=gs;
+  for(let i=n0;i<island.children.length;i++)island.children[i].userData.under=1; // what this function hung on the island is the underside: see underCull
 }
 
 /* ---------- below and beyond: hanging roots, glowing crystals, the island's heart stone and its veins; small isles drifting far off ---------- */
@@ -657,7 +673,7 @@ const Deep={};
 function bowlAt(a,dep){const r=R*Math.sqrt(Math.max(0,1-dep*dep)),y=-dep*R*.92+.02;return{p:new V3(Math.cos(a)*r,y,Math.sin(a)*r),n:new V3(Math.cos(a)*r,(y-.02)/.8464,Math.sin(a)*r).normalize()}}
 function hazeMat(k){const m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.9,flatShading:true});m.onBeforeCompile=s=>{s.uniforms.uHor=U.hor;s.uniforms.uHaze={value:k};
   s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 uHor;uniform float uHaze;').replace('#include <opaque_fragment>','#include <opaque_fragment>\ngl_FragColor.rgb=mix(gl_FragColor.rgb,uHor*.92,uHaze);')};return m}
-function buildDepths(){const up=new V3(0,1,0),q=new THREE.Quaternion(),o=new THREE.Object3D();
+function buildDepths(){const up=new V3(0,1,0),q=new THREE.Quaternion(),o=new THREE.Object3D(),n0=island.children.length;
   // ---- crystal clusters grow out of the underside, violet and teal
   const shard=lathe([[0,0],[.5,0],[.5,.62],[0,1]],6);
   const mk=(c,e)=>new THREE.MeshStandardMaterial({color:c,emissive:e,emissiveIntensity:.9,roughness:.18,metalness:.05,flatShading:true});
@@ -718,13 +734,108 @@ function buildDepths(){const up=new V3(0,1,0),q=new THREE.Quaternion(),o=new THR
       for(let k=0;k<4;k++){const wx=rand(-r*.5,r*.5),wz=rand(-r*.5,r*.5);wo.position.set(wx,.45+rand(-.1,.35),wz);wo.rotation.set(0,-a+Math.PI/2+rand(-.2,.2),0);wo.scale.setScalar(1);wo.updateMatrix();wi.setMatrixAt(k,wo.matrix)}
       wi.castShadow=false;wi.frustumCulled=false;wi.count=0;g.add(wi);GrowArt.add('deep',3,Infinity,wi);(Deep.windows||(Deep.windows=[])).push(wi)}
     Deep.isles.push({g,a,dist,y,ph:rand(6),sp:rand(.0015,.004)*(rand()<.5?-1:1)})}
+  for(let i=n0;i<island.children.length;i++)island.children[i].userData.under=1;
 }
 function stepDepths(dt,h){const t=U.time.value,night=clamp(1-sstep(5.2,6.6,h)+sstep(17.8,19,h)),beat=.5+.5*Math.sin(t*1.25);
   const glow=Deep.glow===undefined?1:Deep.glow;
   Deep.cm[0].emissiveIntensity=(.55+.9*night+.25*Math.sin(t*.9))*glow;Deep.cm[1].emissiveIntensity=(.55+.9*night+.25*Math.sin(t*.9+2))*glow;
   Deep.heart.material.emissiveIntensity=(1.1+1.2*night+.6*beat)*glow;Deep.halo.material.opacity=(.25+.35*night+.2*beat)*glow;Deep.halo.scale.setScalar(6.5+beat*.8);Deep.veinM.uniforms.uI.value=(.3+1.15*night)*glow;
   if(Math.random()<dt*3){const p=tmpV.copy(Deep.heartP).add(new V3(rand(-1.5,1.5),rand(-3.5,-.5),rand(-1.5,1.5)));p.y+=island.position.y;Magic.emit(p,new V3(rand(-.1,.1),rand(-.05,.12),rand(-.1,.1)),Magic.C.aqua,rand(2,3.5),.06,0,.995)}
-  for(const s of Deep.isles){s.a+=dt*s.sp;s.g.position.set(Math.cos(s.a)*s.dist,s.y+Math.sin(t*.18+s.ph)*.45,Math.sin(s.a)*s.dist);s.g.rotation.y+=dt*s.sp*2}}
+  for(const s of Deep.isles){s.a+=dt*s.sp;s.g.position.set(Math.cos(s.a)*s.dist,s.y+Math.sin(t*.18+s.ph)*.45,Math.sin(s.a)*s.dist);s.g.rotation.y+=dt*s.sp*2}
+  // the cards follow their isles; the crowns on them ease towards the season's colour
+  if(Deep.cards){Deep.paneMat.emissiveIntensity=damp(Deep.paneMat.emissiveIntensity,1.5*clamp(sstep(17.3,18.1,h)+1-sstep(5.4,6.2,h)),3,dt); // window light from dusk to dawn
+    const C=Deep.cards,L=FAR_SEASON[Sea.cur>=0?Sea.cur:seasonNow()],k=1-Math.exp(-Math.abs(dt)*.8),u=Deep.farLeaf;u.set(lerp(u.x,L[0],k),lerp(u.y,L[1],k),lerp(u.z,L[2],k),lerp(u.w,L[3],k));
+    Deep.isles.forEach((s,i)=>{C.im.setMatrixAt(i,C.m.setPosition(s.g.position));if(s.wg){s.wg.position.copy(s.g.position);s.wg.quaternion.copy(camera.quaternion);s.wg.visible=Deep.paneMat.emissiveIntensity>.02}});C.im.instanceMatrix.needsUpdate=true}}
+
+// The far isles are pictures made in Blender (blender/far_isles.py, packed into dao-far.js): each isle is one card that turns to the camera and drifts as the rock cone did; if the file cannot be read, the cones built in buildDepths stay.
+// One instanced mesh draws all five from one atlas, which holds each isle twice: in leaf, and in winter (bare crowns, snow on the grass, the roofs and the pines, none on the stone); the card fades from one to the other with the snow.
+// A second small atlas says, for the isle in leaf, how much sun each point gets, which leaves follow the season, where water falls and where blossom sits, so the cards keep the hour's light, the season and the far haze through uniforms.
+// The lit windows are the same instanced panes as before, now laid on the card where the picture has its windows (a third larger than the painted pane, so the light reads from afar).
+const FAR_SEASON=[[.9,1.45,.38,.85],[1,1,1,0],[2.14,.63,.07,.9],[1.5,.87,.42,1]]; // spring, summer, autumn, winter (dry leaves, while the picture fades to the bare one): colour the round crowns take (times their own brightness) and how much of it
+async function loadFar(){try{window.__daoFar=null;await loadScript('dao-far.js');const F=window.__daoFar;window.__daoFar=null;if(!F||!Deep.isles||F.isles.length<Deep.isles.length)throw new Error('no far isles in the file');
+  const load=u=>new Promise((res,rej)=>new THREE.TextureLoader().load(u,res,undefined,rej)),[map,mask]=await Promise.all([load(F.img),load(F.mask)]);map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=4;
+  const n=Deep.isles.length,g=new THREE.PlaneGeometry(1,1),rect=new Float32Array(n*4),card=new Float32Array(n*4),tw=1/F.cols,th=1/F.rows,pad=.5/256;
+  Deep.farL=new THREE.Color(1,1,1);Deep.farLeaf=new THREE.Vector4(1,1,1,0);Deep.farShade=new THREE.Vector4(1,1,1,1);
+  // the panes get a copy of the lantern material (same program), lit by the hour alone: the shared one follows Tomori's own house and bedtime, so on a young island the far windows never glowed
+  Deep.paneMat=lanternMat.clone();Deep.paneMat.emissive.set('#ffb35c');Deep.paneMat.color.set('#a8703a'); // a dim pane, so the low sun does not bleach the amber
+  const mat=new THREE.ShaderMaterial({transparent:true,uniforms:{map:{value:map},mask:{value:mask},uHor:U.hor,uLight:{value:Deep.farL},uLeaf:{value:Deep.farLeaf},uShade:{value:Deep.farShade},uSnow:U.snow,uBloom:U.bloom,uTime:U.time},
+    vertexShader:`attribute vec4 aRect,aCard;varying vec2 vUv,vQ;varying float vHaze;
+      void main(){vec3 c=(modelMatrix*instanceMatrix*vec4(0.,0.,0.,1.)).xyz,rt=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]),up=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]);
+        vUv=aRect.xy+uv*aRect.zw;vQ=uv;vHaze=aCard.w;gl_Position=projectionMatrix*viewMatrix*vec4(c+rt*(position.x*aCard.x+aCard.y)+up*(position.y*aCard.x+aCard.z),1.);}`,
+    // vUv is in the upper row (the isle in leaf); the winter picture is the same place half the atlas lower, the masks the same place in an atlas of one row
+    fragmentShader:`uniform sampler2D map,mask;uniform vec3 uHor,uLight;uniform vec4 uLeaf,uShade;uniform float uSnow,uBloom,uTime;varying vec2 vUv,vQ;varying float vHaze;
+      void main(){vec4 t=texture2D(map,vUv),tw=texture2D(map,vUv-vec2(0.,.5)),m=texture2D(mask,vec2(vUv.x,vUv.y*2.-1.));float a=mix(t.a,tw.a,uSnow);if(a<.06)discard;
+        vec3 c=t.rgb;float l=dot(c,vec3(.3,.55,.15));
+        c=mix(c,l*uLeaf.rgb,m.g*uLeaf.a);c=mix(c,vec3(.905,.381,.539)*(.55+1.6*l),smoothstep(.25,.6,m.a)*uBloom);
+        // water loses its white as the light goes (uShade.a), and its glints with it; when the sun is low, what it does not reach is darker and cooler (uShade.rgb) and what it reaches a little brighter
+        c*=mix(1.,uShade.a,m.b);c+=m.b*vec3(.5,.6,.65)*(.03+.08*sin(vQ.y*90.+uTime*7.))*uShade.a*uShade.a;
+        vec3 sun=vec3(1.+.55*(1.-uShade.r));float lit=smoothstep(.12,.6,m.r);c*=mix(uShade.rgb,sun,lit);vec3 cw=tw.rgb*mix(uShade.rgb,sun,max(lit,m.g));
+        c=mix(c*t.a,cw*tw.a,uSnow)/max(a,.001);
+        // the haze keeps some of the shade (as the clouds keep their dark undersides at dusk), so a low sun does not flatten the rock; at noon uShade is 1 and nothing changes
+        c*=uLight;c=mix(c,uHor*.92*mix(vec3(1.),uShade.rgb,.5*(1.-mix(lit,max(lit,m.g),uSnow))),vHaze);gl_FragColor=vec4(c,a);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`});
+  const im=new THREE.InstancedMesh(g,mat,n),m4=new THREE.Matrix4(),wo=new THREE.Object3D();im.frustumCulled=false;im.castShadow=false;im.userData.owner='loadFar';
+  Deep.isles.forEach((s,i)=>{const f=F.isles[i],cx=i%F.cols,cy=Math.floor(i/F.cols);rect.set([cx*tw+pad,1-(cy+1)*th+pad,tw-2*pad,th-2*pad],i*4);card.set([f.size,f.cx,f.cy,clamp(.28+s.dist/170,0,.72)],i*4);im.setMatrixAt(i,m4.setPosition(s.g.position));
+    // the rock cone goes; the window panes move onto the card, in a group that faces the camera with it
+    for(const ch of[...s.g.children]){if(ch.isInstancedMesh){s.wg=new THREE.Group();s.wg.userData.owner='loadFar';scene.add(s.wg);s.wg.add(ch);ch.material=Deep.paneMat;f.windows.forEach((w,k)=>{wo.position.set(f.cx+w[0],f.cy+w[1],.12);wo.rotation.set(0,0,0);wo.scale.set(w[2]/.13*1.3,w[3]/.17*1.3,1);wo.updateMatrix();ch.setMatrixAt(k,wo.matrix)});ch.instanceMatrix.needsUpdate=true}
+      else{s.g.remove(ch);ch.geometry.dispose();ch.material.dispose()}}});
+  g.setAttribute('aRect',new THREE.InstancedBufferAttribute(rect,4));g.setAttribute('aCard',new THREE.InstancedBufferAttribute(card,4));scene.add(im);Deep.cards={im,m:m4};applyTime(hour,-1)}catch(e){console.warn('far isle pictures unavailable',e)}}
+
+/* ---------- the underside is drawn only while the camera can see some of it ---------- */
+// What hangs under the island is hidden by the island itself from most places the camera goes. The test is geometry with margins, not a guess, so no picture changes.
+// Each thing is cut into level slabs; all of a slab lies under its top plane, within a reach R of the island's axis. A ray from the camera gets into the slab only by crossing that plane
+// inside the hull of the circle of radius R and the point under the camera. The ground stops the ray if, on its way down, it is still within 12.85 of the axis at the height of the lowest ground there
+// (the outer rings of the ground lie at -.05 or higher; from there down to -.55 everything within 12.85 is inside the island, and the ground is nowhere lower than -.16). Seen from the camera that disc shades
+// a larger disc of the slab's plane. So a slab can show only where the screen, cut by its plane, meets the hull outside that shade.
+// The bowl's top band is the rim itself: its lip stands above the edge of the ground and shows from the inside too, so it counts as hidden only when every ray that could reach it has sunk under the ground before the rim.
+// Only what buildBowl and buildDepths hung under the island is handled (things parked out of sight elsewhere are left alone). A thing none of whose slabs can show is taken off every layer (not drawn, no shadow) without touching .visible, which the growth stages own; it is put back the frame a slab can show again.
+const Under={list:null,cam:new THREE.Matrix4(),proj:new THREE.Matrix4(),seen:new Map(),d:[new V3(),new V3(),new V3(),new V3()],lite:-1,fl:-1};
+const UNDER_CUTS=[.1,-.45,-.7,-1,-1.5,-2.2,-3.2,-4.6,-6.5,-9,-12.5,-1e9],UNDER_DISC=12.85,UNDER_Y=-.14; // slab levels; the disc inside the island: its radius and its height in the world (.07 of slack each way for the island's bobbing)
+function underCollect(){const L=[],inv=new THREE.Matrix4().copy(island.matrixWorld).invert(),m=new THREE.Matrix4(),a=new V3(),b=new V3(),c=new V3(),box=new THREE.Box3();
+  for(const top of island.children)if(top.userData.under)top.traverse(o=>{if(!(o.isMesh||o.isSprite)||!o.geometry||o.material.colorWrite===false)return;const bowl=o===Deep.bowl,S=UNDER_CUTS.map(()=>null);let high=-1e9;m.multiplyMatrices(inv,o.matrixWorld);
+    // one piece (a triangle, an instance's box, a sprite) widens every slab it passes through
+    const piece=(y0,y1,r)=>{high=Math.max(high,y1);for(let k=0;k<UNDER_CUTS.length-1;k++){if(y1<=UNDER_CUTS[k+1]||y0>UNDER_CUTS[k])continue;const s=S[k]||(S[k]=[-1e9,0]);s[0]=Math.max(s[0],Math.min(y1,UNDER_CUTS[k]));s[1]=Math.max(s[1],r)}};
+    const g=o.geometry,p=g.attributes.position;
+    if(o.isSprite){const r=Math.max(o.scale.x,o.scale.y)*.75;a.setFromMatrixPosition(m);piece(a.y-r,a.y+r,Math.hypot(a.x,a.z)+r)}
+    else if(o.isInstancedMesh){if(!g.boundingBox)g.computeBoundingBox();const im=new THREE.Matrix4();for(let i=0;i<o.instanceMatrix.count;i++){o.getMatrixAt(i,im);im.premultiply(m);let y0=1e9,y1=-1e9,r=0;
+        for(let q=0;q<8;q++){a.set(q&1?g.boundingBox.max.x:g.boundingBox.min.x,q&2?g.boundingBox.max.y:g.boundingBox.min.y,q&4?g.boundingBox.max.z:g.boundingBox.min.z).applyMatrix4(im);y0=Math.min(y0,a.y);y1=Math.max(y1,a.y);r=Math.max(r,Math.hypot(a.x,a.z))}piece(y0,y1,r)}}
+    else{const ix=g.index,n=ix?ix.count:p.count;for(let t=0;t<n;t+=3){a.fromBufferAttribute(p,ix?ix.getX(t):t).applyMatrix4(m);b.fromBufferAttribute(p,ix?ix.getX(t+1):t+1).applyMatrix4(m);c.fromBufferAttribute(p,ix?ix.getX(t+2):t+2).applyMatrix4(m);
+        piece(Math.min(a.y,b.y,c.y),Math.max(a.y,b.y,c.y),Math.max(Math.hypot(a.x,a.z),Math.hypot(b.x,b.z),Math.hypot(c.x,c.z)))}}
+    if(high<-1e8||(!bowl&&high>UNDER_CUTS[1]))return; // nothing, or it reaches above the level where the island surely covers it
+    // rounded up (to .05 in height, .1 in reach), so things of like extent share one answer
+    L.push({o,mask:o.layers.mask,on:true,s:S.map((s,k)=>s&&[Math.ceil(s[0]*20)/20,Math.ceil(s[1]*10)/10,k==0]).filter(s=>s)})});
+  return L}
+// can the camera see into a slab: top plane at height top, reach R; band = the bowl's top band
+function underSeen(top,R,band){const cp=camera.position,cx=cp.x-island.position.x,cz=cp.z-island.position.z,h=cp.y-top-.07,D=Math.hypot(cx,cz),Q=[];if(h<.3||(D<13.1&&cp.y-island.position.y<hAt(cx,cz)+.35))return true; // level with it or under it, or in the ground (where the camera looks out through the island)
+  // where the screen (a little widened) meets the slab's plane; a corner ray that does not come down is replaced by the ray on that screen edge that just does
+  let down=0;for(let i=0;i<4;i++){const d=Under.d[i],e=Under.d[(i+1)%4],di=d.y<-1e-4,ei=e.y<-1e-4;if(di){down++;Q.push(cx-d.x*h/d.y,cz-d.z*h/d.y)}
+    if(di!=ei){const s=(d.y+1e-4)/(d.y-e.y),x=d.x+(e.x-d.x)*s,z=d.z+(e.z-d.z)*s;Q.push(cx+x*h*1e4,cz+z*h*1e4)}}
+  if(!down)return false;
+  // the hull the ray must cross the plane in
+  const Rr=R+.05,f=Math.atan2(cz,cx);let E;
+  {const be=D>Rr?Math.acos(Rr/D):0,N=40,st=(2*Math.PI-2*be)/N,r1=Rr/Math.cos(st/2);E=D>Rr?[cx,cz]:[];for(let i=0;i<=N-(D>Rr?0:1);i++){const t=f+be+st*i;E.push(Math.cos(t)*r1,Math.sin(t)*r1)}}
+  // cut the hull down to the part on screen
+  let area=0;for(let i=0,n=Q.length/2;i<n;i++){const j=(i+1)%n;area+=Q[i*2]*Q[j*2+1]-Q[j*2]*Q[i*2+1]}const sg=area<0?-1:1;
+  for(let i=0,n=Q.length/2;i<n&&E.length;i++){const j=(i+1)%n,ax=Q[i*2],az=Q[i*2+1],ex=Q[j*2]-ax,ez=Q[j*2+1]-az,O=[];
+    for(let k=0,q=E.length/2;k<q;k++){const l=(k+1)%q,px=E[k*2],pz=E[k*2+1],qx=E[l*2],qz=E[l*2+1],da=sg*(ex*(pz-az)-ez*(px-ax)),db=sg*(ex*(qz-az)-ez*(qx-ax));if(da>=0)O.push(px,pz);if((da>=0)!=(db>=0)){const t=da/(da-db);O.push(px+(qx-px)*t,pz+(qz-pz)*t)}}E=O}
+  if(E.length<6)return false;
+  // is all of that part in the shade of the island's top?
+  // the band: the flattest ray that reaches it sinks .4 (from this plane to under the lowest ground) within that many units, so only rays crossing the plane nearer the axis than this are stopped
+  if(band){let far=0;for(let k=0;k<E.length;k+=2)far=Math.max(far,Math.hypot(E[k]-cx,E[k+1]-cz));const rin=UNDER_DISC-.05-.4*far/h;for(let k=0;k<E.length;k+=2)if(Math.hypot(E[k],E[k+1])>rin)return true;return false}
+  const la=(cp.y-UNDER_Y)/h,rs=(UNDER_DISC-.05)/la,sx=cx*(1-1/la),sz=cz*(1-1/la);
+  for(let k=0;k<E.length;k+=2)if(Math.hypot(E[k]-sx,E[k+1]-sz)>rs)return true;return false}
+// a point under the island: true when the island's top does not hide it from the camera
+function underOpen(x,y,z){const cp=camera.position,cy=cp.y-UNDER_Y;if(cy<.3||y>-.5)return true;const la=cy/(cp.y-y);return Math.hypot(cp.x+(x-cp.x)*la,cp.z+(z-cp.z)*la)>UNDER_DISC-.5}
+function underCull(){if(!Deep.bowl)return;if(!Under.list)Under.list=underCollect();camera.updateMatrixWorld();
+  const fl=anim.floatCull&&anim.floatCull.all.some(im=>im.visible)?1:0,moved=!Under.cam.equals(camera.matrixWorld)||!Under.proj.equals(camera.projectionMatrix);if(!moved&&fl===Under.fl&&Q.lite===Under.lite)return;
+  if(moved){Under.cam.copy(camera.matrixWorld);Under.proj.copy(camera.projectionMatrix);Under.seen.clear();const N=[[-1,-1],[1,-1],[1,1],[-1,1]];for(let i=0;i<4;i++)Under.d[i].set(N[i][0]*1.06,N[i][1]*1.06,.5).unproject(camera).sub(camera.position).normalize()}
+  Under.fl=fl;Under.lite=Q.lite;
+  // a drifting rock in view may be shaded by what hangs above it, so where small things cast shadows nothing is hidden while one is in view
+  const keep=fl&&!Q.lite;
+  for(const u of Under.list){let on=!!keep;for(let i=0;i<u.s.length&&!on;i++){const s=u.s[i],k=s[0]*1e4+s[1]+(s[2]?.05:0);let v=Under.seen.get(k);if(v===undefined){v=underSeen(s[0],s[1],s[2]);Under.seen.set(k,v)}on=v}
+    if(on!==u.on){u.on=on;u.o.layers.mask=on?u.mask:0}}}
 
 /* ---------- places of Vân Miên Đảo: a windmill, crystal lamps, a moon garden, a swing, a tea table, wind chimes, the porch clutter, the little sun, the night wards ---------- */
 const Place={};
@@ -1085,24 +1196,25 @@ function crownGeometry(seed=771){let g=new THREE.IcosahedronGeometry(1,1).toNonI
 
 function buildTrees(){
   const barkMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.95,map:woodMat.map,bumpMap:woodMat.map,bumpScale:3});
-  const bark=new Batch(barkMat);
+  // barkL: the same trunks and branches with fewer sides (and twigs with fewer rings) for the low level and its shadows
+  const bark=new Batch(barkMat),barkL=new Batch(barkMat),thin=a=>[a[0],a[2],a[4],a[5]];
   const PAL=[['#e0812c','#d56a22','#ee9f30','#c4551c','#f4b63f'],['#d9642a','#c94f1f','#e6802d','#b8421c','#eaa235'],['#ecb535','#df9a2c','#f2cb48','#d2842a','#b3a83c']];
   const leaves=[];
   function branch(p0,dir,len,r0,depth,blobs,cr){const n=5,pts=[p0.clone()],rad=[r0];let d=dir.clone(),q=p0.clone();const r1=r0*.62;
     for(let i=1;i<=n;i++){d.add(unit().multiplyScalar(.14)).normalize();q=q.clone().addScaledVector(d,len/n);pts.push(q.clone());rad.push(lerp(r0,r1,i/n))}
-    bark.add(taperTube(pts,rad,depth>2?8:5),jitter('#54392a',.18));
+    const bc=jitter('#54392a',.18);bark.add(taperTube(pts,rad,depth>2?8:5),bc);barkL.add(depth>1?taperTube(pts,rad,depth>2?6:4):taperTube(thin(pts),thin(rad),3),bc);
     if(depth<=0){blobs.push(q.clone());return}
     const kids=depth>=3?3:rand()>.5?3:2;for(let k=0;k<kids;k++){const a=rand(6.283),nd=d.clone().add(new V3(Math.cos(a),.15,Math.sin(a)).multiplyScalar(rand(.55,.95))).normalize();nd.y=Math.max(nd.y,.12);branch(pts[Math.floor(rand(n*.55,n+.99))],nd,len*rand(.62,.78),r1*rand(.65,.82),depth-1,blobs,cr)}}
   for(const t of TREES){const y=hAt(t.x,t.z)-.1,base=new V3(t.x,y,t.z),blobs=[];const trunk=t.h*.36,r=.09+t.c*.055;
     // flared root
-    for(let i=0;i<5;i++){const a=i/5*6.283+rand(.5),pts=[new V3(t.x+Math.cos(a)*r*.55,y+trunk*.22,t.z+Math.sin(a)*r*.55),new V3(t.x+Math.cos(a)*r*1.3,y+trunk*.05,t.z+Math.sin(a)*r*1.3),new V3(t.x+Math.cos(a)*r*2.3,y-.04,t.z+Math.sin(a)*r*2.3)];bark.add(taperTube(pts,[r*.45,r*.3,r*.1],6),jitter('#54392a',.15))}
+    for(let i=0;i<5;i++){const a=i/5*6.283+rand(.5),pts=[new V3(t.x+Math.cos(a)*r*.55,y+trunk*.22,t.z+Math.sin(a)*r*.55),new V3(t.x+Math.cos(a)*r*1.3,y+trunk*.05,t.z+Math.sin(a)*r*1.3),new V3(t.x+Math.cos(a)*r*2.3,y-.04,t.z+Math.sin(a)*r*2.3)];const rc=jitter('#54392a',.15);bark.add(taperTube(pts,[r*.45,r*.3,r*.1],6),rc);barkL.add(taperTube(pts,[r*.45,r*.3,r*.1],4),rc)}
     branch(base,new V3(rand(-.08,.08),1,rand(-.08,.08)).normalize(),trunk,r,3,blobs,t.c);
     const cen=new V3(t.x,y+t.h*.72,t.z),pal=PAL[t.p];
     for(const b of blobs){const br=t.c*rand(.3,.46),u=unit(),q=b.clone();const out=q.clone().sub(cen),rn=clamp(out.length()/(t.c*1.15)),nrm=out.normalize().add(new V3(0,.35,0)).normalize();
       const shade=(.5+.62*rn)*(.76+.32*clamp(nrm.y*.5+.5)),leafColor=col(pick(pal)).offsetHSL(rand(-.025,.025),rand(-.04,.04),rand(-.07,.07));leaves.push({q,n:nrm,s:br*1.15,c:leafColor.multiplyScalar(shade),f:shade,k:0,variant:Math.floor(rand(3))})}}
-  for(const t of PINES){const y=hAt(t.x,t.z)-.08;const pts=[],rad=[];for(let i=0;i<=5;i++){pts.push(new V3(t.x+rand(-.02,.02),y+t.h*.9*i/5,t.z+rand(-.02,.02)));rad.push(lerp(t.h*.035,.015,i/5))}bark.add(taperTube(pts,rad,7),jitter('#3f2c20',.12));
+  for(const t of PINES){const y=hAt(t.x,t.z)-.08;const pts=[],rad=[];for(let i=0;i<=5;i++){pts.push(new V3(t.x+rand(-.02,.02),y+t.h*.9*i/5,t.z+rand(-.02,.02)));rad.push(lerp(t.h*.035,.015,i/5))}const pc=jitter('#3f2c20',.12);bark.add(taperTube(pts,rad,7),pc);barkL.add(taperTube(thin(pts),thin(rad),5),pc);
     const layers=Math.round(t.h*4);for(let l=0;l<layers;l++){const f=l/layers,yy=y+t.h*(.16+.84*f),rr=t.h*.27*(1-f)+.05,shade=.72+.4*f,q=new V3(t.x,yy-rr*.22,t.z);leaves.push({q,n:new V3(0,1,0),s:rr*1.1,c:col('#3b674b').multiplyScalar(shade),f:shade,k:1,cone:true,height:rr*.9+.12})}}
-  bark.build(island);
+  buildLite(island,bark,barkL);
   const sr=mulberry(1777);for(let i=leaves.length-1;i>0;i--){const j=Math.floor(sr()*(i+1));const tmp=leaves[i];leaves[i]=leaves[j];leaves[j]=tmp}
   const m=foliageMaterial(),m0g=[crownGeometry(771),crownGeometry(1771),crownGeometry(2771)],pineGeo=new THREE.ConeGeometry(1,1,7,1,false).toNonIndexed(),makeMesh=(items,geometry)=>{const g=geometry,inst=new THREE.InstancedMesh(g,m,items.length),o=new THREE.Object3D();
     items.forEach((l,i)=>{o.position.copy(l.q);o.rotation.set(0,rand(6.28),0);o.scale.set(l.cone?l.s:l.s*.8*rand(.9,1.1),l.cone?l.height:l.s*.8*rand(.9,1.1),l.cone?l.s:l.s*.8*rand(.9,1.1));o.updateMatrix();inst.setMatrixAt(i,o.matrix);inst.setColorAt(i,l.c.clone().multiplyScalar(l.cone?1:.55))});
@@ -1150,7 +1262,7 @@ function buildTrees(){
     for(const l of lv){grouped[l.variant].push(l);for(let j=0;j<80;j++){const v=1-2*(j+.5)/80,z=v+rand(-.012,.012),a=j*2.399963+rand(-.12,.12),r=Math.sqrt(Math.max(0,1-z*z)),n=new V3(r*Math.cos(a),z,r*Math.sin(a)).normalize(),qrot=new THREE.Quaternion().setFromUnitVectors(new V3(0,0,1),n);qrot.multiply(new THREE.Quaternion().setFromAxisAngle(new V3(0,0,1),rand(6.283)));const o=new THREE.Object3D();o.position.copy(l.q).addScaledVector(n,l.s*rand(.92,1.05));o.quaternion.copy(qrot);o.scale.set(l.s*rand(.45,.6),l.s*rand(.45,.6),1);o.updateMatrix();cardItems.push({m:o.matrix,c:l.c.clone(),k:0,f:l.f,ny:n.y})}}}
   tree.build();
   for(let v=0;v<4;v++)if(grouped[v].length)all.push(makeMesh(grouped[v],v===3?pineGeo:m0g[v]));
-  const shell=new THREE.InstancedMesh(sg,m,cardItems.length);for(let i=0;i<cardItems.length;i++){shell.setMatrixAt(i,cardItems[i].m);shell.setColorAt(i,cardItems[i].c)}shell.castShadow=false;shell.receiveShadow=true;shell.frustumCulled=false;island.add(shell);const shellA={inst:shell,k:Uint8Array.from(cardItems,x=>x.k),f:Float32Array.from(cardItems,x=>x.f),ny:Float32Array.from(cardItems,x=>x.ny),m0:shell.instanceMatrix.array.slice(),c0:shell.instanceColor.array.slice(),card:true};all.push(shellA);
+  const shell=new THREE.InstancedMesh(sg,m,cardItems.length);for(let i=0;i<cardItems.length;i++){shell.setMatrixAt(i,cardItems[i].m);shell.setColorAt(i,cardItems[i].c)}shell.castShadow=false;shell.receiveShadow=true;shell.frustumCulled=false;island.add(shell);anim.leafShell=shell;const shellA={inst:shell,k:Uint8Array.from(cardItems,x=>x.k),f:Float32Array.from(cardItems,x=>x.f),ny:Float32Array.from(cardItems,x=>x.ny),m0:shell.instanceMatrix.array.slice(),c0:shell.instanceColor.array.slice(),card:true};all.push(shellA);
   anim.leaves={inst:all[0].inst,all,k:Uint8Array.from(leaves,l=>l.k),f:Float32Array.from(leaves,l=>l.f),ny:Float32Array.from(leaves,l=>l.n.y),m0:all[0].m0,c0:all[0].c0};
   for(const[from,n]of[[1,34],[3,68]]){const f=growBand('meadow',from,Infinity,island);
     for(let i=0;i<n;i++){const x=rand(-7.5,7.5),z=rand(-5,9);if(!clear(x,z,.05))continue;const y=hAt(x,z)+rand(.2,.4);
@@ -1167,9 +1279,11 @@ const isBlocked=(x,z,m=0)=>{const[lx,lz]=hinv(x,z),mm=m/HS;
   if(Math.abs(x-WC[0])<.6&&Math.abs(z-WC[1])<1.1)return true;
   if(Math.hypot(x-(CAMP.fx+CAMP.tx)/2,z-(CAMP.fz+CAMP.tz)/2)<1.5+m)return true;
   if(Math.abs(x-CAMP.tx)<.8+m&&Math.abs(z-CAMP.tz)<.65+m)return true;return false};
+// A tuft is three blades. The low level draws two, so the geometry also holds those two again, GRASS_WIDE times as wide at the foot, and that level draws these instead (index 9 on).
+const GRASS_WIDE=1.2;
 function buildGrass(){
   const blade=(ox,oz,w,h,lean,rot)=>{const c=Math.cos(rot),s=Math.sin(rot),P=[[-w*1.25,0],[w*1.25,0],[0,1]];return P.map(p=>[ox+p[0]*c+p[1]*lean*s,p[1]*h,oz+p[0]*s-p[1]*lean*c,p[1]])};
-  const pos=[],uv=[],nor=[],idx=[];let b=0;for(const[o,z,w,h,l,r]of[[0,0,.032,1,.2,0],[.05,.03,.028,.78,.17,2.1],[-.05,.02,.026,.86,.22,4.2]]){for(const v of blade(o,z,w,h,l,r)){pos.push(v[0],v[1],v[2]);uv.push(0,v[3]);nor.push(0,1,0)}idx.push(b,b+1,b+2);b+=3}
+  const pos=[],uv=[],nor=[],idx=[];let b=0;for(const[o,z,w,h,l,r]of[[0,0,.032,1,.2,0],[.05,.03,.028,.78,.17,2.1],[-.05,.02,.026,.86,.22,4.2],[0,0,.032*GRASS_WIDE,1,.2,0],[.05,.03,.028*GRASS_WIDE,.78,.17,2.1]]){for(const v of blade(o,z,w,h,l,r)){pos.push(v[0],v[1],v[2]);uv.push(0,v[3]);nor.push(0,1,0)}idx.push(b,b+1,b+2);b+=3}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setIndex(idx);
   const m=new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:.85});
   m.onBeforeCompile=s=>{s.uniforms.uGH=U.grassH;s.uniforms.uClr=U.clear;s.uniforms.uGT=U.grassT;s.uniforms.uSnow=U.snow;s.uniforms.uTime=U.time;s.uniforms.uWind=U.wind;s.uniforms.uTrans=U.trans;
@@ -1184,20 +1298,21 @@ function buildGrass(){
      .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*uTrans*.16*vH;');};
   const MAX=76000,inst=new THREE.InstancedMesh(g,m,MAX),o=new THREE.Object3D(),c=new THREE.Color();let n=0,tries=0;
   while(n<MAX&&tries<820000){tries++;const a=rand(6.283),r=(R-.18)*Math.sqrt(rand()),x=Math.cos(a)*r,z=Math.sin(a)*r;
-    const w=samp(GW,x,z);if(w<.1)continue;if(samp(GP,x,z)<.3)continue;if(isBlocked(x,z))continue;if(rectD(x,z,GARDEN)<.05)continue;
+    const w=samp(GW,x,z);if(w<.1)continue;const gp=samp(GP,x,z);if(gp<.3)continue;if(isBlocked(x,z))continue;if(rectD(x,z,GARDEN)<.05)continue;
     if(Math.hypot(x-CHOP[0],z-CHOP[1]-.2)<1)continue;if(Math.hypot(x-HENS[0],z-HENS[1])<1.45||Math.hypot(x-COOP[0],z-COOP[1])<1.1||Math.hypot(x+2.6,z-3.3)<1.25||Math.hypot(x-7.1,z-7.6)<1.0||Math.hypot(x+5,z-5.1)<.75||Math.hypot(x+4.6,z-3.95)<.72)continue;if(Math.hypot(x-CIRCLE[0],z-CIRCLE[1])<1.15)continue;if(Math.hypot(x-RING[0],z-RING[1])<1.75)continue;if(Math.abs(x-DECK[0])<1.1&&Math.abs(z-DECK[1])<.9)continue;
     const dens=fbm2(x*.75+40,z*.75,3);if(dens<.47&&rand()>.08)continue;
     const e=.15;if(Math.hypot(hAt(x+e,z)-hAt(x-e,z),hAt(x,z+e)-hAt(x,z-e))/(2*e)>1.15)continue;
     const h=(.14+.8*sstep(.42,.72,dens)*.72+.08)*(w<.5?1.35:1)*rand(.7,1.3);const near=Math.min(rectD(x,z,GARDEN),Math.hypot(x-CAMP.fx,z-CAMP.fz)-1.2,Math.hypot(x-CAMP.tx,z-CAMP.tz)-1.4,Math.hypot(x-COOP[0],z-COOP[1])-1.1,Math.hypot(x-HENS[0],z-HENS[1])-1.45,Math.hypot(x-DECK[0],z-DECK[1])-1.3,Math.hypot(x-CHOP[0],z-CHOP[1])-1),work=.58+.42*sstep(0,1.8,near);o.position.set(x,hAt(x,z)-.01,z);o.rotation.set(0,rand(6.28),0);o.scale.set(rand(.85,1.3),h*work,rand(.85,1.3));o.updateMatrix();inst.setMatrixAt(n,o.matrix);
-    groundCol(x,z,c);c.multiplyScalar(lerp(1.12,rand(.95,1.35),work));inst.setColorAt(n,c);n++}
+    groundCol(x,z,c);c.multiplyScalar(lerp(1.12,rand(.95,1.35),work));inst.setColorAt(n,c);if(gp>=.45)n++} // a blade within the paved width of a path is overwritten by the next one
   inst.count=n;inst.receiveShadow=true;inst.frustumCulled=false;island.add(inst);anim.grass=inst;anim.grassMax=n;
   // wildflowers
   const fg=new THREE.IcosahedronGeometry(.026,0),fi=new THREE.InstancedMesh(fg,new THREE.MeshStandardMaterial({roughness:.7,flatShading:true}),560),stem=new Batch(plainMat);const cols=['#f3ead0','#f2c63f','#b98bd6','#e8704a','#fff6e6'];
   for(let i=0,k=0;i<560&&k<40000;k++){const a=rand(6.283),r=(R-.5)*Math.sqrt(rand()),x=Math.cos(a)*r,z=Math.sin(a)*r;if(fbm2(x*.5+70,z*.5,3)<.52||Math.hypot(x+2.6,z-3.3)<1.2||Math.hypot(x-7.1,z-7.6)<1.0||Math.hypot(x+4.6,z-3.95)<.8||samp(GW,x,z)<.12||samp(GP,x,z)<.3||isBlocked(x,z)||rectD(x,z,GARDEN)<.1)continue;const y=hAt(x,z)+rand(.2,.38);o.position.set(x,y,z);o.rotation.set(rand(3),rand(3),0);o.scale.set(1,.7,1);o.updateMatrix();fi.setMatrixAt(i,o.matrix);fi.setColorAt(i,col(pick(cols)));i++}
   fi.castShadow=false;fi.receiveShadow=true;fi.frustumCulled=false;island.add(fi);anim.flowers=fi;anim.flowersMax=fi.count;
   // rocks & mushrooms
-  const B=new Batch(stoneMat),moss=col('#6f8238');
-  const rock=(x,z,s,sq=.72,base='#8a8078')=>{const y=hAt(x,z);const g2=B.add(pick(ROCKS),jitter(base,.12),M(x,y+s*.12,z,rand(.4),rand(6),rand(.4),s,s*sq,s));const col2=g2.attributes.color,nor2=g2.attributes.normal;for(let i=0;i<col2.count;i++){const up=sstep(.45,.9,nor2.getY(i));if(up>0){const c0=new THREE.Color(col2.getX(i),col2.getY(i),col2.getZ(i)).lerp(moss,up*.75);col2.setXYZ(i,c0.r,c0.g,c0.b)}}};
+  const B=new Batch(stoneMat),BL=new Batch(stoneMat),BS=new Batch(stoneMat),moss=col('#6f8238');
+  const rock=(x,z,s,sq=.72,base='#8a8078')=>{const y=hAt(x,z),g0=pick(ROCKS),k=ROCKS.indexOf(g0),c=jitter(base,.12),m=M(x,y+s*.12,z,rand(.4),rand(6),rand(.4),s,s*sq,s);BS.add(ROCKS_S[k],c,m);
+    for(const g2 of[B.add(g0,c,m),BL.add(ROCKS_L[k],c,m)]){const col2=g2.attributes.color,nor2=g2.attributes.normal;for(let i=0;i<col2.count;i++){const up=sstep(.45,.9,nor2.getY(i));if(up>0){const c0=new THREE.Color(col2.getX(i),col2.getY(i),col2.getZ(i)).lerp(moss,up*.75);col2.setXYZ(i,c0.r,c0.g,c0.b)}}}};
   const nodesXZ=Object.values(N);
   const okRock=([x,z,s])=>Math.hypot(x,z)<R-.5&&samp(GP,x,z)>s+.4&&!isBlocked(x,z,.3)&&rectD(x,z,GARDEN)>.4&&TREES.every(t=>Math.hypot(x-t.x,z-t.z)>s+.5)&&PINES.every(t=>Math.hypot(x-t.x,z-t.z)>s+.4)&&nodesXZ.every(q=>Math.hypot(x-q[0],z-q[1])>s+.7)&&Math.hypot(x-CIRCLE[0],z-CIRCLE[1])>2.2&&Math.hypot(x-RING[0],z-RING[1])>1.6&&Math.hypot(x-7.1,z-7.6)>s+1.0&&Math.hypot(x+2.6,z-3.3)>s+1.2&&Math.hypot(x+5,z-5.1)>s+.8&&Math.hypot(x+4.6,z-3.95)>s+.75;
   [[-7.6,-6.6,.62],[-8.2,-5.8,.46],[-6.8,-6.9,.4],[-7.0,-5.4,.32],[-6.3,-6.4,.26],[-4.8,-4.9,.3],[-4.0,-6.4,.36],[-2.6,-4.2,.28],[-2.5,-5.8,.32],
@@ -1205,7 +1320,7 @@ function buildGrass(){
    [-4.7,7.7,.64],[-1.6,7.9,.58],[-6.4,6.0,.48],[-9.6,5.1,.52],[8.2,-1.2,.36],[1.3,1.6,.2],[-3.2,2.4,.3],[-11.2,2.1,.62],[-10.4,3.6,.36],[10.5,-1.8,.57],[10.8,.5,.34],
    [-4.2,-11.2,.42],[3.2,-11.6,.47],[9.0,8.1,.52],[-5.1,10.1,.52],[-9.4,-1.2,.32],[-11.4,-1.6,.5],[11.6,3.0,.44],[2.6,11.6,.5],[-7.4,9.4,.42],[11.0,-4.2,.4],[-2.0,-12.2,.36]].filter(okRock).forEach(a=>rock(a[0],a[1],a[2]));
   for(const s of STREAM)if(rand()<.1&&s.w<.6){const a=rand(6.28),d=s.w*rand(.55,1.15);rock(s.x+Math.cos(a)*d,s.z+Math.sin(a)*d,rand(.07,.17),.7,'#7d7770')}
-  B.build(island);
+  buildLite(island,B,BL,BS);
   const P2=new Batch(plainMat);for(let i=0;i<46;i++){const t=pick(TREES),a=rand(6.283),d=rand(.5,t.c*1.1),x=t.x+Math.cos(a)*d,z=t.z+Math.sin(a)*d,y=hAt(x,z),s=rand(.035,.07);P2.add(CYL,'#e8dfca',M(x,y+s*.7,z,0,0,0,s*.35,s*1.4,s*.35));P2.add(SPH,pick(['#b5482c','#c98a3e','#a84a2a']),M(x,y+s*1.45,z,0,0,0,s,s*.6,s))}
   P2.build(island);
 }
@@ -1228,7 +1343,8 @@ function buildHouse(){
   const cW=()=>jitter(pick(['#a0704c','#915f40','#aa7a55','#865a3c']),.1),cD=()=>jitter(pick(['#4d3221','#563925','#432c1d']),.1),cS=()=>jitter(pick(['#8f8880','#7d766e','#9b8f80','#857a6e','#968a7c']),.09),cP=()=>jitter('#e4d8bf',.04);
   const roofY=z=>APEX-slope*Math.abs(z),inHall=(x,z,m=0)=>Math.abs(x)<hx-m&&Math.abs(z)<hz-m,inTower=(x,z,m=0)=>Math.hypot(x-TX,z-TZ)<TR+m;
   const glassM=new THREE.MeshStandardMaterial({color:'#1b2a33',roughness:.08,metalness:.3,emissive:'#ffb35c',emissiveIntensity:0,side:THREE.DoubleSide});anim.glass=glassM;
-  const glassAt=(w,h,m,parent)=>{const q=new THREE.Mesh(new THREE.PlaneGeometry(w,h),glassM);q.applyMatrix4(m);q.receiveShadow=true;parent.add(q);return q};
+  anim.shellGlass=[];
+  const glassAt=(w,h,m,parent)=>{const q=new THREE.Mesh(new THREE.PlaneGeometry(w,h),glassM);q.applyMatrix4(m);q.receiveShadow=true;parent.add(q);anim.shellGlass.push(q);return q};
   const bands=[];
   const band=(from,to,roof)=>{const grp=new THREE.Group();(roof?lift:g).add(grp);GrowArt.add('house',from,to,grp);
     const b={grp,W:new Batch(woodMat),DK:new Batch(woodMat),ST:new Batch(stoneMat),PS:new Batch(plasterMat),P:new Batch(plainMat),IR:new Batch(ironMat)};
@@ -1489,7 +1605,7 @@ function buildHouse(){
    // tier 5+: crystal string lights with the lantern's glow, bunting, a cat vane and flowers on the roof
    {const crystalMat=new THREE.MeshStandardMaterial({color:'#6b5a88',emissive:'#ffd08a',emissiveIntensity:0,roughness:.35,metalness:.15});
     Object.defineProperty(crystalMat,'emissiveIntensity',{get:()=>anim.lamp.material.emissiveIntensity,set:()=>{},configurable:true});
-    const CR=new Batch(crystalMat);for(let i=0;i<14;i++){const t=i/13;CR.add(new THREE.OctahedronGeometry(.035),'#ffe0a0',M(lerp(-1.48,1.48,t),1.85-.2*Math.sin(Math.PI*t),2.92))}CR.build(witch.grp);
+    const CR=new Batch(crystalMat);for(let i=0;i<14;i++){const t=i/13;CR.add(new THREE.OctahedronGeometry(.035),'#ffe0a0',M(lerp(-1.48,1.48,t),1.6-.14*Math.sin(Math.PI*t),3.03))}CR.build(witch.grp); // hung in front of the porch fascia, clear of the shingles
     for(let i=0;i<12;i++){const t=i/11;witch.P.add(new THREE.ConeGeometry(.05,.09,3),pick(['#d84a33','#e9c23f','#5d8a3c','#7a5ea8']),M(lerp(-1.4,1.4,t),1.72-.16*Math.sin(Math.PI*t),2.72,Math.PI,0,0))}}
    {const sh=new THREE.Shape();sh.moveTo(-.09,-.12);sh.lineTo(.09,-.12);sh.lineTo(.11,.06);sh.lineTo(.05,.16);sh.lineTo(.02,.1);sh.lineTo(-.02,.16);sh.lineTo(-.07,.06);sh.lineTo(-.12,.18);sh.lineTo(-.15,.15);sh.lineTo(-.1,-.02);sh.lineTo(-.09,-.12);
     const vane=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.02,bevelEnabled:false}),ironMat);vane.position.set(-1.5,APEX+.52,0);witchL.grp.add(vane);
@@ -1497,11 +1613,13 @@ function buildHouse(){
     witchL.IR.add(BX(.3,.012,.012),'#1e1c1b',M(-1.5,APEX+.56,0));witchL.IR.add(BX(.012,.012,.24),'#1e1c1b',M(-1.5,APEX+.56,0));
     for(const[x,z]of[[-2.1,.85],[.25,.7],[1.95,.8],[-.45,1.35],[2.15,1.15]])for(let i=0;i<6;i++)
       witchL.P.add(SPH,pick(['#f4a6c2','#ffffff','#ffe9a8']),M(x+rand(-.12,.12),roofY(z)+.045,z+rand(-.12,.12),0,0,0,rand(.02,.035)))}
-  buildInterior(g,band);
+  const shellBands=bands.slice();buildInterior(g,band);
 
-  for(const b of bands)b.build();
-  W.build(g);DK.build(g);ST.build(g);PS.build(g);P.build(g);IR.build(g);
-  for(const B of[LD,LW,LS,LP,LSL,LI,LPl])B.build(lift);
+  // the walls, roof and tower built above are the procedural shell: loadHouse swaps them for the Blender house, so they are tagged and kept out of foldRigid
+  const shell=anim.houseShell=[],tag=m=>{if(m&&m.isMesh){m.userData.shell=true;shell.push(m)}};
+  for(const b of bands){const n=b.grp.children.length;b.build();if(shellBands.includes(b))for(const m of b.grp.children.slice(n))tag(m)}
+  for(const B of[W,DK,ST,PS,P,IR])tag(B.build(g));
+  for(const B of[LD,LW,LS,LP,LSL,LI,LPl])tag(B.build(lift));
   anim.roofMeshes=[];lift.traverse(o=>{if(o.isMesh)anim.roofMeshes.push(o)});
   GrowArt.add('house',1,Infinity,g);
   siteMarker('house',H.x,H.z,HOUSE.hx*2*HS,HOUSE.hz*2*HS,H.rot,{stones:true,openSide:2});
@@ -1915,7 +2033,7 @@ async function loadSoft(){try{window.__daoSoft=null;await loadScript('dao-soft.j
   const mats={Quilt:new THREE.MeshStandardMaterial({map:T.quilt,roughness:.92,side:THREE.DoubleSide}),Pillow:new THREE.MeshStandardMaterial({map:T.linen,roughness:.95}),Blanket:new THREE.MeshStandardMaterial({map:T.knit,roughness:1}),
     Runner:new THREE.MeshStandardMaterial({map:T.runner,roughness:.9,side:THREE.DoubleSide}),Upholstery:new THREE.MeshStandardMaterial({map:T.velvet,roughness:.85}),Wood:new THREE.MeshStandardMaterial({color:'#4d3221',roughness:.6}),
     Curtain:new THREE.MeshStandardMaterial({map:T.curtain,roughness:.9,side:THREE.DoubleSide}),Cushion:new THREE.MeshStandardMaterial({map:T.plaid,roughness:.95})};
-  gltf.scene.traverse(o=>{if(!o.isMesh)return;o.castShadow=o.receiveShadow=true;const set=m=>mats[m.name]||m;o.material=Array.isArray(o.material)?o.material.map(set):set(o.material)});
+  gltf.scene.traverse(o=>{if(!o.isMesh)return;o.userData.owner='loadSoft';o.castShadow=o.receiveShadow=true;const set=m=>mats[m.name]||m;o.material=Array.isArray(o.material)?o.material.map(set):set(o.material)});
   const ch=gltf.scene.getObjectByName('Armchair');if(ch){ch.position.set(1.98,.3,.08);ch.rotation.set(0,-Math.PI/2,0)}
   anim.houseG.add(gltf.scene);anim.soft=gltf.scene;Inner.scan();
   const IB=anim.innerBands,qd=gltf.scene.getObjectByName('Quilt'),qn=gltf.scene.getObjectByName('QuiltSleep'),bl=gltf.scene.getObjectByName('Blanket');
@@ -1923,6 +2041,120 @@ async function loadSoft(){try{window.__daoSoft=null;await loadScript('dao-soft.j
   if(ch){const gc=ch.clone();gc.position.set(2.15,.3,.92);gc.rotation.set(0,-Math.PI/2,0);IB.guest.grp.add(gc)}
   anim.quiltDay=qd;anim.quiltNight=qn;anim.blanket=bl;if(anim.quiltNight){anim.quiltNight.visible=!!anim.tucked;anim.quiltDay.visible=anim.blanket.visible=!anim.tucked}
   if(anim.houseApplied)GrowArt.apply('house')}catch(e){console.warn('soft furnishings unavailable',e)}}
+// The cobbled paths baked in Blender (blender/paths.py, blender/pack_paths.py -> dao-paths.js) take the place of the 2 715 loose pebbles:
+// a thin ribbon that follows every path over the ground, ragged at the edges through the strip's alpha, with the flowers beside the paths in the same mesh,
+// and loose stones as one InstancedMesh with a near and a far shape. In both the order is: the near network (tier 2), the other paths (tier 3), the bridge deck; then the flowers (tier 4).
+// The glowing mushroom caps, the worn tufts and the stepping stones are the page's own and stay. If the file cannot be read the pebbles stay.
+async function loadPaths(){try{window.__daoPaths=null;await loadScript('dao-paths.js');const F=window.__daoPaths,S=anim.pathSrc;window.__daoPaths=null;if(!F||!S)throw new Error('no paths in the file');
+  const load=u=>new Promise((res,rej)=>new THREE.TextureLoader().load(u,res,undefined,rej)),[map,nrm]=await Promise.all([load(F.albedo),load(F.normal)]);
+  for(const t of[map,nrm]){t.wrapS=THREE.RepeatWrapping;t.anisotropy=8}map.colorSpace=THREE.SRGBColorSpace;
+  const mat=new THREE.MeshStandardMaterial({map,normalMap:nrm,alphaTest:.5,vertexColors:true,roughness:.9});
+  // winter: snow fills the joints and the soil but only dusts the stones, so the path still reads (the old pebbles took no snow at all)
+  mat.onBeforeCompile=s=>{s.uniforms.uSnow=U.snow;s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float uSnow;')
+    .replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb=mix(diffuseColor.rgb,vec3(.84,.88,.93),uSnow*(.26+.66*(1.-smoothstep(.045,.13,dot(sampledDiffuseColor.rgb,vec3(.3333))))));')};mat.customProgramCacheKey=()=>'paths';
+  const LY=F.layout,W2=LY.width/2,P=[],NR=[],UV=[],C=[],I=[],marks=[],across=[-1,-1/3,1/3,1],vAt=k=>lerp(LY.path[0],LY.path[1],.012+.976*k/3),e=.12,
+    // one cross-section of four points on the ground, a little crowned, with the ground's own normal
+    row=(x,z,nx,nz,u,half,lift,fy)=>{for(let k=0;k<4;k++){const o=across[k]*half,px=x+nx*o,pz=z+nz*o,y=fy?fy(px):hAt(px,pz);
+      P.push(px,y+lift+.014*(1-Math.abs(across[k])),pz);const n=fy?tmpV.set(-(fy(px+e)-fy(px-e))/(2*e),1,0):tmpV.set(-(hAt(px+e,pz)-hAt(px-e,pz))/(2*e),1,-(hAt(px,pz+e)-hAt(px,pz-e))/(2*e));n.normalize();
+      NR.push(n.x,n.y,n.z);UV.push(u,vAt(k));const s=Math.abs(across[k])>.5?.9:1;C.push(s,s,s)}},
+    quads=(a,b)=>{for(let k=0;k<3;k++)I.push(a+k,a+k+1,b+k+1,a+k,b+k+1,b+k)};
+  PATHS.forEach(([a,b],si)=>{if(si===7)marks.push(I.length);const dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz),ux=dx/L,uz=dz/L,n=Math.max(1,Math.round((L+.24)/.25)),u0=rand(),lift=.02+si*.0011;let prev=-1;
+    for(let i=0;i<=n;i++){const t=-.12+(L+.24)*i/n,x=a[0]+ux*t,z=a[1]+uz*t;if(isBlocked(x,z,-.2)){prev=-1;continue}const at=P.length/3;row(x,z,-uz,ux,u0+t/LY.units,W2,lift);if(prev>=0)quads(prev,at);prev=at}});
+  if(PATHS.length<=7)marks.push(I.length);marks.push(I.length);
+  {let prev=-1;for(let i=0;i<=10;i++){const x=BRX-1.05+2.1*i/10,at=P.length/3;row(x,BRZ,0,1,i*.21/LY.units,.31,.024,S.by);if(prev>=0)quads(prev,at);prev=at}}marks.push(I.length);
+  // the flowers beside the paths: a thin stem and five cupped petals each, on the strip's neutral rows; the mushrooms' stems too
+  {const pv=(LY.paint[0]+LY.paint[1])/2,fl=['#d98aa6','#f2c86a','#8a6ab0'].map(h=>col(h)),green=col('#4f7433'),pale=col('#e8dcc0'),
+    stem=(x,y,z,r,h,c,sides)=>{const at=P.length/3;for(let k=0;k<sides;k++){const an=k/sides*6.283,cx=Math.cos(an),cz=Math.sin(an);for(const yy of[y,y+h]){P.push(x+cx*r,yy,z+cz*r);NR.push(cx,0,cz);UV.push(.5,pv);C.push(c.r,c.g,c.b)}}
+      for(let k=0;k<sides;k++){const p=at+k*2,q=at+((k+1)%sides)*2;I.push(p,p+1,q+1,p,q+1,q)}};
+    for(const[x,y,z,ci]of S.flowers){stem(x,y,z,.008,.14,green,3);const at=P.length/3,c=fl[ci],spin=rand(6.283);P.push(x,y+.142,z);NR.push(0,1,0);UV.push(.5,pv);C.push(c.r*.8,c.g*.8,c.b*.8);
+      for(let k=0;k<5;k++){const an=spin+k/5*6.283;P.push(x+Math.cos(an)*.045,y+.158,z+Math.sin(an)*.045);NR.push(Math.cos(an)*.4,.9,Math.sin(an)*.4);UV.push(.5,pv);C.push(c.r,c.g,c.b)}
+      for(let k=0;k<5;k++)I.push(at,at+1+(k+1)%5,at+1+k)}
+    for(const[x,y,z]of S.stems)stem(x,y,z,.013,.1,pale,4)}marks.push(I.length);
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(P,3));geo.setAttribute('normal',new THREE.Float32BufferAttribute(NR,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(UV,2));
+  geo.setAttribute('color',new THREE.Float32BufferAttribute(C,3));geo.setIndex(I);const ribbon=new THREE.Mesh(geo,mat),deck=geo.index.array.slice(marks[1],marks[2]);
+  // the loose stones: about four and a half to the unit, each turned, flattened and tinted its own way
+  const SL=[],sm=[];PATHS.forEach(([a,b],si)=>{if(si===7)sm.push(SL.length);const dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz),ux=dx/L,uz=dz/L;
+    for(let k=Math.round(L*4.5);k>0;k--){const t=rand(0,L),v=rand(-.27,.27),x=a[0]+ux*t-uz*v,z=a[1]+uz*t+ux*v;if(isBlocked(x,z,-.2))continue;SL.push([x,hAt(x,z)+.02,z])}});
+  if(PATHS.length<=7)sm.push(SL.length);sm.push(SL.length);for(let k=0;k<9;k++){const x=BRX+rand(-1,1);SL.push([x,S.by(x)+.03,BRZ+rand(-.26,.26)])}
+  const sg=q=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(q.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(q.n,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(q.uv,2));
+      g.setAttribute('color',new THREE.Float32BufferAttribute(q.c,3));g.setIndex(q.i);return g},stones=[new THREE.InstancedMesh(sg(F.near),mat,SL.length),new THREE.InstancedMesh(sg(F.far),mat,SL.length)],o=new THREE.Object3D(),c=new THREE.Color();
+  SL.forEach((q,i)=>{const s=rand(.07,.115);o.position.set(q[0],q[1],q[2]);o.rotation.set(rand(-.1,.1),rand(6.283),rand(-.1,.1));o.scale.set(s,rand(.034,.055),s*rand(.8,1.25));o.updateMatrix();c.setScalar(rand(.86,1.1));c.b*=rand(.9,1);
+    for(const m of stones){m.setMatrixAt(i,o.matrix);m.setColorAt(i,c)}});
+  for(const m of[ribbon,...stones]){m.userData.owner='loadPaths';m.castShadow=false;m.receiveShadow=true;m.frustumCulled=false;island.add(m);m.updateMatrix();m.matrixAutoUpdate=false}ribbon.name='path ribbon';stones[0].name='path stones';stones[1].name='path stones far';
+  for(const m of S.old){if(m.parent)m.parent.remove(m);m.geometry.dispose()}S.old=null;
+  anim.pathArt={l:-1,stones,
+    // the ribbon is one run of indices; a bridge without its deck has that part emptied instead, so the run stays whole
+    apply(){const t=anim.pathTier===undefined?Grow.tier('paths'):anim.pathTier,br=(anim.bridgeTier===undefined?Grow.tier('bridge'):anim.bridgeTier)>=2,ix=geo.index;
+      geo.setDrawRange(0,t<2?0:t<3?marks[0]:t<4?marks[2]:marks[3]);if(br!==this.br){this.br=br;if(br)ix.array.set(deck,marks[1]);else ix.array.fill(0,marks[1],marks[2]);ix.needsUpdate=true}
+      for(const m of stones)m.count=t<2?0:t<3?sm[0]:br?SL.length:sm[1]}};
+  anim.pathArt.apply();pathLod()}catch(e){console.warn('the baked paths are unavailable',e)}}
+// loose stones: the near shape within 42 of the camera's distance to the island, the far shape to 85, none beyond; the low level starts one step down
+function pathLod(){const A=anim.pathArt;if(!A)return;const d=camera.position.length(),k=A.l<0?0:2;let l=d<42+(A.w===0?k:-k)?0:d<85+(A.w<=1?k:-k)?1:2;A.w=l;l=Math.min(2,l+(Q.lite?1:0));
+  if(l!==A.l){A.l=l;A.stones[0].visible=l===0;A.stones[1].visible=l===1}}
+// The house and tower built in Blender on the architecture trim sheet (blender/trim_sheet.py, blender/house.py, blender/pack_house.py -> dao-house.js) take the place of the procedural shell:
+// per level of detail one mesh for the walls and one for the roof (the roof still lifts), the tiers as contiguous index ranges in the order 1-2, 1-3, 1+, 2+, 3+, 4+, 5+,
+// window glass that glows through the atlas alpha (it follows anim.glass, so values above 1 still reach the bloom), and a light proxy on layer 1 for the shadow map.
+// The door, the sign, the lamps, the marks and the rooms are the page's own and stay. If the file cannot be read the procedural shell stays.
+async function loadHouse(){try{window.__daoHouse=null;await loadScript('dao-house.js');const F=window.__daoHouse;window.__daoHouse=null;if(!F||!anim.houseG||!anim.houseShell)throw new Error('no house in the file');
+  const raw=Uint8Array.from(atob(F.bin),c=>c.charCodeAt(0)),buf=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  const load=u=>new Promise((res,rej)=>new THREE.TextureLoader().load(u,res,undefined,rej)),[map,nrm]=await Promise.all([load(F.albedo),load(F.normal)]);
+  for(const t of[map,nrm]){t.wrapS=THREE.RepeatWrapping;t.anisotropy=8;t.repeat.setScalar(1/F.uvScale)}map.colorSpace=THREE.SRGBColorSpace;
+  // vertex colour is tint x baked occlusion at 1/colScale; alpha 0 in the atlas is glass: smooth, a little metallic, and the only part the emissive reaches
+  const mat=new THREE.MeshStandardMaterial({map,normalMap:nrm,vertexColors:true,roughness:.88,color:new THREE.Color().setScalar(255/F.colScale),emissive:'#ffb35c',emissiveIntensity:0});
+  mat.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nfloat hGlass=smoothstep(.5,.72,1.-sampledDiffuseColor.a);roughnessFactor=mix(roughnessFactor,.1,hGlass);')
+    .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor=mix(metalnessFactor,.3,hGlass);').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance*=hGlass;')};
+  mat.customProgramCacheKey=()=>'house';addSnow(mat);
+  const g=anim.houseG,lift=anim.roof,geo=k=>{const m=F.meshes[k],q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.BufferAttribute(new Int16Array(buf,m.p,m.verts*3),3));
+      q.setAttribute('normal',new THREE.BufferAttribute(new Int8Array(buf,m.n,m.verts*3),3,true));q.setAttribute('uv',new THREE.BufferAttribute(new Uint16Array(buf,m.uv,m.verts*2),2));
+      q.setAttribute('color',new THREE.BufferAttribute(new Uint8Array(buf,m.c,m.verts*3),3,true));q.setIndex(new THREE.BufferAttribute(m.i16?new Uint16Array(buf,m.i,m.tris*3):new Uint32Array(buf,m.i,m.tris*3),1));q.userData.ranges=m.ranges;return q},
+    mk=(k,parent,m)=>{const o=new THREE.Mesh(geo(k),m);o.name=k;o.userData.owner='loadHouse';o.scale.setScalar(1/F.posScale);o.castShadow=false;o.receiveShadow=true;parent.add(o);o.updateMatrix();o.matrixAutoUpdate=false;return o},
+    span=F.bands.map(b=>{const m=/^(\d)(?:-(\d)|\+)$/.exec(b);return[+m[1],m[2]?+m[2]:99]}),proxyM=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false,side:THREE.DoubleSide});
+  const A={mat,l:-1,c:new V3(H.x,H.y+2.5*HS,H.z),lods:[0,1,2].map(l=>({body:mk('body'+l,g,mat),roof:mk('roof'+l,lift,mat)})),shadow:[mk('bodyShadow',g,proxyM),mk('roofShadow',lift,proxyM)],
+    // every tier is one run of indices in each mesh
+    apply(t){for(const o of[...this.lods.flatMap(q=>[q.body,q.roof]),...this.shadow]){const r=o.geometry.userData.ranges;let a=-1,n=0;span.forEach((q,i)=>{if(t>=q[0]&&t<q[1]&&r[i][1]){if(a<0)a=r[i][0];n=r[i][0]+r[i][1]-a}});o.userData.run=[Math.max(a,0),n];o.geometry.setDrawRange(...(o.userData.proxy?[0,0]:o.userData.run))}}};
+  // like the terrain's proxy: the camera sees layer 1 (the shadow pass asks it), so the proxies hold no triangles except while the shadow map is drawn
+  for(const o of A.shadow){o.userData.proxy=true;o.castShadow=true;o.receiveShadow=false;o.layers.set(1);o.onBeforeShadow=()=>o.geometry.setDrawRange(...o.userData.run);o.onAfterShadow=()=>o.geometry.setDrawRange(0,0)}
+  for(const o of[...anim.houseShell,...anim.shellGlass]){if(o.parent)o.parent.remove(o);o.geometry.dispose()}anim.houseShell=anim.shellGlass=null;
+  anim.roofMeshes=anim.roofMeshes.filter(o=>o.parent);anim.roofMeshes.push(A.shadow[1]);
+  anim.houseArt=A;A.apply(anim.houseTier===undefined?Grow.tier('house'):anim.houseTier);houseLod();g.updateMatrixWorld(true);shadowN=99}catch(e){console.warn('the Blender house is unavailable',e)}}
+// nearest level within 34, the middle one to 75, the far one beyond (with a little slack so it does not flicker); the low level starts one step down. The glass follows the page's own window glow.
+function houseLod(){const A=anim.houseArt;if(!A)return;const d=camera.position.distanceTo(A.c),k=A.l<0?0:1.5;let l=d<34+(A.w===0?k:-k)?0:d<75+(A.w<=1?k:-k)?1:2;A.w=l;l=Math.min(2,l+(Q.lite?1:0));
+  if(l!==A.l){A.l=l;A.lods.forEach((q,i)=>{q.body.visible=q.roof.visible=i===l})}A.mat.emissiveIntensity=anim.glass.emissiveIntensity}
+// the three leafy crowns built in Blender (blender/crowns.py, dao-crowns.js) take the place of the procedural crownGeometry ones; if the file cannot be read the procedural ones stay
+async function loadCrowns(){try{window.__daoCrowns=null;await loadScript('dao-crowns.js');const b=atob(window.__daoCrowns),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);window.__daoCrowns=null;
+  const{GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');const gltf=await new Promise((res,rej)=>new GLTFLoader().parse(u.buffer,'',res,rej)),geos=[],own=[],LEAVES=.75,GROW=1.09,rnd=x=>{const s=Math.sin(x*917.3+1.7)*43758.5453;return s-Math.floor(s)};
+  for(let v=0;v<3;v++){const o=gltf.scene.getObjectByName('Crown'+v);if(!o||!o.isMesh)throw new Error('Crown'+v+' is missing');const s=o.geometry,p=s.attributes.position,q=s.attributes.normal,c0=s.attributes.color,n=p.count,pp=new Float32Array(n*3),nn=new Float32Array(n*3),gg=new Float32Array(n),tt=new Float32Array(n),hh=new Float32Array(n);
+    // the file holds whole numbers to stay small, so plain float attributes are built here. Size: the farthest leaf lies 1.25 from the middle with the height counted at full size (the old ball reached 1.13; the leaf cards hang from 1.15 on). The file's grey is kept a quarter lighter (a crown is drawn at .55 of its tree's colour); its alpha is the leaf's own number
+    let far=0;for(let i=0;i<n;i++)far=Math.max(far,Math.hypot(p.getX(i),p.getY(i)/.8,p.getZ(i)));const k=1.25/far;
+    for(let i=0;i<n;i++){const y=p.getY(i)*k,h=clamp((y+1)/2),l=q?Math.hypot(q.getX(i),q.getY(i),q.getZ(i))||1:1;pp[i*3]=p.getX(i)*k;pp[i*3+1]=y;pp[i*3+2]=p.getZ(i)*k;if(q){nn[i*3]=q.getX(i)/l;nn[i*3+1]=q.getY(i)/l;nn[i*3+2]=q.getZ(i)/l}gg[i]=c0?c0.getX(i)*1.25:.55+.4*h;tt[i]=c0&&c0.itemSize>3?c0.getW(i)*2-1:0;hh[i]=h}
+    // colour stays a 3-float attribute so the foliage program is the one already compiled
+    const g=new THREE.BufferGeometry();g.setIndex(s.index);g.setAttribute('position',new THREE.Float32BufferAttribute(pp,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nn,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(n*2),2));g.setAttribute('color',new THREE.Float32BufferAttribute(new Float32Array(n*3),3));g.setAttribute('crownHeight',new THREE.Float32BufferAttribute(hh,1));g.setAttribute('leafCard',new THREE.Float32BufferAttribute(new Float32Array(n),1));if(!q)g.computeVertexNormals();g.userData.grey=gg;g.userData.lean=tt;geos.push(g)}
+  // anim.leaves.all holds the three crown variants first, then the pines and the leaf cards; only a mesh that still carries a crown (it has leafCard and is not the cards) is given the new shape
+  // The old ball stays on as the crown's shadow at the low level: its 80 triangles are put in front of the crown's own in the same mesh, the picture is drawn from the crown's range and, at the low level, the shadow from the ball's. No extra object, draw call or shader.
+  // Each corner of the ball is moved out or in to where the crown's leaves reach in that direction, so the shadow has the crown's lumps instead of a circle
+  const L=anim.leaves;if(L)for(let v=0;v<3;v++){const A=L.all[v];if(!A||A.card||!A.inst.geometry.attributes.leafCard)continue;const old=A.inst.geometry,g=geos[v],op=old.attributes.position,m=op.count,n=g.attributes.position.count,ix=[];
+    for(const k in g.attributes){const a=g.attributes[k],s=a.itemSize,arr=new Float32Array((n+m)*s);arr.set(a.array);if(k=='position')for(let i=0;i<m;i++){const d=new V3(op.getX(i),op.getY(i),op.getZ(i)),len=d.length();d.divideScalar(len);let far=0;for(let j=0;j<n;j++){const x=a.array[j*3],y=a.array[j*3+1],z=a.array[j*3+2],l=Math.hypot(x,y,z);if(l>far&&x*d.x+y*d.y+z*d.z>l*.9)far=l}const r=far?far*.94:len*1.1;arr[(n+i)*3]=d.x*r;arr[(n+i)*3+1]=d.y*r;arr[(n+i)*3+2]=d.z*r}g.setAttribute(k,new THREE.Float32BufferAttribute(arr,s))}
+    for(let i=0;i<m;i++)ix.push(n+i);for(let i=0;i<g.index.count;i++)ix.push(g.index.getX(i));g.setIndex(ix);
+    // The low level also draws a lighter crown from the same mesh: the core and a LEAVES share of the leaves, each made GROW times as large about its own middle so they still cover the crown. Those copies sit at the end of the index.
+    // The share is taken separately from the dark red, amber and yellow leaves of autumn and from the leaves that blossom in spring, so the lighter crown keeps the full crown's mix; within each kind the first leaves in file order are kept (the file lists leaves so that any first share is spread evenly). Blossom leaves keep their size: enlarged, the pink ran into patches
+    const P=g.attributes.position,at=new Map(),leaf=[];for(let t=m;t<ix.length;t+=3){const k=ix[t]<42?0:[ix[t],ix[t+1],ix[t+2]].map(i=>at.get(i)).find(x=>x)||0;let id=k;if(!id&&ix[t]>=42){leaf.push([]);id=leaf.length}for(let j=0;j<3;j++)if(ix[t+j]>=42)at.set(ix[t+j],id);if(id)leaf[id-1].push(t)}
+    const T=g.userData.lean,kind=l=>{const t=T[ix[leaf[l][0]]];return(t>.4?0:t<-.4?1:2)+(rnd(t)<.15?3:0)},all=[0,0,0,0,0,0],got=[0,0,0,0,0,0],extra=[],moved=new Map(),cols=Object.keys(g.attributes);let nv=n+m;
+    for(let l=0;l<leaf.length;l++)all[kind(l)]++;
+    for(let t=m;t<ix.length;t+=3)if(ix[t]<42)extra.push(ix[t],ix[t+1],ix[t+2]);
+    for(let l=0;l<leaf.length;l++){const q=kind(l);if(got[q]>=Math.round(all[q]*LEAVES))continue;got[q]++;const grow=q>2?1:GROW,vs=[...new Set(leaf[l].flatMap(t=>[ix[t],ix[t+1],ix[t+2]]))],c=new V3();for(const i of vs)c.add(new V3().fromBufferAttribute(P,i));c.divideScalar(vs.length);for(const i of vs)moved.set(i,[nv++,c,grow]);for(const t of leaf[l])extra.push(moved.get(ix[t])[0],moved.get(ix[t+1])[0],moved.get(ix[t+2])[0])}
+    // enlarged leaves would reach past the full crown's outline, so the lighter crown's leaves are drawn back in until its farthest point is the full crown's (1.25)
+    let reach=0;for(const[i,[j,c,grow]]of moved)reach=Math.max(reach,Math.hypot(c.x+(P.getX(i)-c.x)*grow,(c.y+(P.getY(i)-c.y)*grow)/.8,c.z+(P.getZ(i)-c.z)*grow));const fit=Math.min(1,1.25/reach);
+    for(const k of cols){const a=g.attributes[k],s=a.itemSize,arr=new Float32Array(nv*s);arr.set(a.array);for(const[i,[j,c,grow]]of moved){for(let q=0;q<s;q++)arr[j*s+q]=a.array[i*s+q];if(k=='position'){arr[j*3]=(c.x+(a.array[i*3]-c.x)*grow)*fit;arr[j*3+1]=(c.y+(a.array[i*3+1]-c.y)*grow)*fit;arr[j*3+2]=(c.z+(a.array[i*3+2]-c.z)*grow)*fit}}g.setAttribute(k,new THREE.Float32BufferAttribute(arr,s))}
+    const lod=ix.length;g.setIndex(ix.concat(extra));g.userData.src=[...moved].map(([i,[j]])=>[i,j]);const range=()=>Q.lite&&LEAVES<1?g.setDrawRange(lod,extra.length):g.setDrawRange(m,lod-m);range();
+    A.inst.geometry=g;A.inst.onBeforeShadow=()=>{if(Q.lite)g.setDrawRange(0,m)};A.inst.onAfterShadow=A.inst.onBeforeRender=range;old.dispose();own.push(A)}
+  // A crown is its tree's colour times this per-point colour, so hue inside one crown comes from here; only attributes are rewritten, no shader changes. Every leaf: a little lighter or darker (12% either way).
+  // Autumn: the crown's own colour is pulled most of the way to amber and each leaf leans dark red, stays amber or leans warm yellow by its own number, so the three are scattered leaf by leaf instead of crown by crown.
+  // Spring: crowns stay green (a whole crown in blossom white read as snow) and about one leaf in seven is peach pink. Summer keeps its greens; in winter the crowns are not drawn.
+  anim.crownTint=si=>{for(const g of geos){const c=g.attributes.color,G=g.userData.grey,T=g.userData.lean;for(let i=0;i<G.length;i++){const t=T[i],a=Math.min(1,Math.abs(t)*1.2),d=G[i]*(1+.24*(rnd(t+.37)-.5)),w=si===2?(t>.4?[.74,.41,.46]:t<-.4?[1.18,1.8,1.45]:null):si===0&&rnd(t)<.15?[2.05,.52,2.15]:null,m=si===2?a:1;
+        if(w)c.setXYZ(i,d*lerp(1,w[0],m),d*lerp(1,w[1],m),d*lerp(1,w[2],m));else c.setXYZ(i,d,d,d)}for(const[i,j]of g.userData.src||[])c.setXYZ(j,c.getX(i),c.getY(i),c.getZ(i));c.needsUpdate=true}
+    const amber=new THREE.Color('#e0812c'),green=new THREE.Color();for(const A of own){const ci=A.inst.instanceColor.array;for(let i=0;i<A.k.length;i++){const f=A.f[i]*.55,h=hash(i+A.k.length);
+        if(si===2){ci[i*3]=lerp(A.c0[i*3],amber.r*f,.8);ci[i*3+1]=lerp(A.c0[i*3+1],amber.g*f,.8);ci[i*3+2]=lerp(A.c0[i*3+2],amber.b*f,.8)}else if(si===0&&h<.16){green.set(pickH(SEAP.leaf[0],h*13+5)).multiplyScalar(f);ci[i*3]=green.r;ci[i*3+1]=green.g;ci[i*3+2]=green.b}}A.inst.instanceColor.needsUpdate=true}};
+  anim.crownTint(Sea.cur>=0?Sea.cur:seasonNow())}catch(e){console.warn('tree crowns unavailable',e)}}
 
 const furn={pumpkins:[]};
 function buildYard(){
@@ -2147,8 +2379,10 @@ function buildYard(){
   for(let x=BRX-1.05;x<=BRX+1.05;x+=.1)for(let v=-.3;v<=.3;v+=.1)put(x+rand(-.02,.02),by(x)+.018,BRZ+v+rand(-.02,.02));
   const forge=list=>{const im=new THREE.InstancedMesh(cg,cobM,list.length),co=new THREE.Object3D();list.forEach((q,i)=>{co.position.set(q[0],q[1],q[2]);co.rotation.set(rand(.25),rand(6.28),rand(.25));const s=rand(.052,.082);co.scale.set(s,s*.6,s*rand(.85,1.15));co.updateMatrix();im.setMatrixAt(i,co.matrix);im.setColorAt(i,jitter(pick(['#c9bda6','#b8ab94','#d6cbb6','#a3977f']),.1))});im.castShadow=false;im.receiveShadow=true;im.frustumCulled=false;return im};
   const ci=forge(pts);island.add(ci);GrowArt.add('paths',3,Infinity,ci);
-  const near=growBand('paths',2,3,island);near.grp.add(forge(nearPts));near.build();
+  const near=growBand('paths',2,3,island),nearIm=forge(nearPts);near.grp.add(nearIm);near.build();
   anim.bridgeCobble={mesh:ci,bank:bankN,bridge:pts.length-bankN};
+  // loadPaths swaps the pebbles (and the flowers' batch) for the baked ribbon; it needs the bridge's curve and where the flowers stand
+  anim.pathSrc={by,old:[ci,nearIm],flowers:[],stems:[]};
   {const worn=growBand('paths',0,1,island);for(const[a,b]of PATHS){const dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz),ux=dx/L,uz=dz/L;
       for(let t=.1;t<L;t+=.55)for(const sd of[-1,1]){const x=a[0]+ux*t-uz*sd*.36,z=a[1]+uz*t+ux*sd*.36;if(isBlocked(x,z,-.15))continue;
         worn.P.add(new THREE.ConeGeometry(.05,.3,5),pick(['#5f7a34','#6f8238','#4f7433']),M(x,hAt(x,z)+.15,z,rand(-.2,.2),0,rand(-.2,.2)))}}worn.build()}
@@ -2167,8 +2401,9 @@ function buildYard(){
         if(!clear(x,z)||shroom&&!clear(mx,mz))continue;
         const y=hAt(x,z);
         bloom.P.add(new THREE.CylinderGeometry(.008,.01,.14,5),'#4f7433',M(x,y+.07,z));bloom.P.add(SPH,fl[Math.floor(t*3)%3],M(x,y+.15,z,0,0,0,.04,.02,.04));
-        if(shroom){bloom.P.add(new THREE.CylinderGeometry(.012,.016,.1,6),'#e8dcc0',M(mx,y+.05,mz));bloom.L.add(SPH,'#f2d9a6',M(mx,y+.12,mz,0,0,0,.06,.035,.06))}
-        YardPieces.push(['path-flower',x,z,.05]);if(shroom)YardPieces.push(['path-flower',mx,mz,.05])}}bloom.build()}
+        anim.pathSrc.flowers.push([x,y,z,Math.floor(t*3)%3]);
+        if(shroom){bloom.P.add(new THREE.CylinderGeometry(.012,.016,.1,6),'#e8dcc0',M(mx,y+.05,mz));bloom.L.add(new THREE.IcosahedronGeometry(1,1),'#f2d9a6',M(mx,y+.12,mz,0,0,0,.06,.035,.06));anim.pathSrc.stems.push([mx,y,mz])}
+        YardPieces.push(['path-flower',x,z,.05]);if(shroom)YardPieces.push(['path-flower',mx,mz,.05])}}bloom.build();anim.pathSrc.old.push(...bloom.grp.children.filter(o=>o.material===plainMat))}
   GrowArt.v3bPathCheck=()=>{const bad=[];for(const[name,x,z,r]of YardPieces){
     for(const k in N)if(Math.hypot(x-N[k][0],z-N[k][1])<.35)bad.push(name+':node:'+k);
     for(const[a,b]of E){const A=N[a],B=N[b],L=Math.hypot(B[0]-A[0],B[1]-A[1]);for(let t=0;t<=L;t+=.05)if(Math.hypot(x-lerp(A[0],B[0],t/L),z-lerp(A[1],B[1],t/L))<.35){bad.push(name+':edge:'+a+'-'+b);break}}
@@ -2287,7 +2522,7 @@ const STOPS=[[0,'#0f162c','#1e2c4c','#9cb4f0',1.25,.96,'#344062','#1d243e'],[4.8
   [6.5,'#3a6a78','#e6b187','#ffb06a',2.1,.72,'#f4d1b4','#a88e96'],[8,'#3f8284','#8fb9a9','#ffd09a',3.3,.95,'#fff0da','#a99e94'],[11,'#478a90','#9cc2b6','#fff1dc',3.7,1.0,'#ffffff','#b0b6b6'],
   [15.5,'#468488','#a2c4b2','#ffe6c6',3.5,1.0,'#fff8ec','#aeb0ac'],[17.5,'#5a7c96','#f2c28e','#ffb46a',2.8,.92,'#ffe0ba','#a68c92'],[18.5,'#4b5582','#f5a066','#ff8045',1.5,.88,'#f0a67c','#6e567a'],
   [19.2,'#222c54','#866078','#8aa0de',.0,.8,'#765e7e','#363254'],[20.2,'#111933','#233356','#9cb4f0',1.25,.96,'#384468','#202744'],[24,'#0f162c','#1e2c4c','#9cb4f0',1.25,.96,'#344062','#1d243e']].map(s=>[s[0],col(s[1]),col(s[2]),col(s[3]),s[4],s[5],col(s[6]),col(s[7])]);
-const sky0={z:new THREE.Color(),h:new THREE.Color(),s:new THREE.Color(),c1:new THREE.Color(),c2:new THREE.Color()};let rainK=0,envLvl=1;
+const sky0={z:new THREE.Color(),h:new THREE.Color(),s:new THREE.Color(),c1:new THREE.Color(),c2:new THREE.Color()},farSun=new THREE.Color();let rainK=0,envLvl=1;
 function applyTime(h,dt){
   let i=0;while(i<STOPS.length-2&&h>=STOPS[i+1][0])i++;const a=STOPS[i],b=STOPS[i+1],t=fade((h-a[0])/(b[0]-a[0]));
   const grey=col('#6a7780');if(stormK>0)grey.lerp(col('#465363'),stormK);
@@ -2306,6 +2541,10 @@ function applyTime(h,dt){
   U.wind.value=1+rainK*1.3+stormK*1.6+snowK*.3+.4*Math.sin(simT*.11)+(W.moodKind=='annoyed'?Math.max(0,-(W.mood??0)-.1)*2:0);
   pool.cloudM[0].color.copy(sky0.c1).multiplyScalar(1.15);pool.cloudM[1].color.copy(sky0.c2);
   if(anim.groundShadow)anim.groundShadow.material.opacity=.55*(.25+.75*clamp(si/3));
+  // the light the far-isle pictures are shown in: the sun or moon by its strength plus the sky's own light (about 1 at noon)
+  if(Deep.farL){Deep.farL.copy(sky0.h).lerp(sky0.z,.4).multiplyScalar(envLvl*1.1).add(farSun.copy(sky0.s).multiplyScalar(si*.19));
+    // low sun or moon: the unlit sides go darker and cooler (as the undersides of the clouds do), so the isles keep their form; the falls keep little of their white at night
+    const low=clamp((1-si/3.7)*1.6),day=isDay?si/3.7:0;Deep.farShade.set(lerp(1,.36,low),lerp(1,.4,low),lerp(1,.62,low),.08+.92*sstep(.3,.9,day))}
   if(Math.abs(h-lastEnvH)>.18||dt<0){lastEnvH=h;refreshEnv(dt<0)}
 }
 
@@ -2894,11 +3133,13 @@ async function loadVRM(buf,remember,bundled){
   for(const n of['hips','spine','chest','neck','head','leftUpperArm','leftLowerArm','rightUpperArm','rightLowerArm','leftUpperLeg','leftLowerLeg','rightUpperLeg','rightLowerLeg','leftFoot','rightFoot'])V.b[n]=vrm.humanoid.getNormalizedBoneNode(n);
   V.raw.hand=vrm.humanoid.getRawBoneNode('rightHand');V.raw.head=vrm.humanoid.getRawBoneNode('head');V.raw.neck=vrm.humanoid.getRawBoneNode('neck')||V.raw.head;
   vrm.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false}});
+  // The outline hull is a second pass over the same triangles of a part. Drawn into the shadow map it only repeats that part's own shadow, so the shadow pass draws nothing for it (all levels).
+  vrm.scene.traverse(o=>{if(o.isMesh&&Array.isArray(o.material)&&o.material.some(m=>m.isOutline)){o.onBeforeShadow=(r,ob,c,sc,g,dm,grp)=>{if(grp&&o.material[grp.materialIndex]?.isOutline)g.setDrawRange(0,0)};o.onAfterShadow=()=>{o.geometry.setDrawRange(0,Infinity)}}});
   // size the model so its hips sit where the seats and furniture expect them
   vrm.scene.updateMatrixWorld(true);const hipW=V.b.hips.getWorldPosition(new V3());const h0=Math.max(.1,hipW.y);V.s=.5/h0;
   const box=new THREE.Box3();vrm.scene.traverse(o=>{if(o.isMesh&&o.geometry.boundingBox===null)o.geometry.computeBoundingBox();if(o.isMesh)box.expandByPoint(new V3().copy(o.geometry.boundingBox.max).applyMatrix4(o.matrixWorld))});
   const headW=V.raw.head.getWorldPosition(new V3());
-  V.group=new THREE.Group();V.group.scale.setScalar(V.s);V.group.add(vrm.scene);P_.root.add(V.group);
+  V.group=new THREE.Group();V.group.userData.owner='loadVRM';V.group.scale.setScalar(V.s);V.group.add(vrm.scene);P_.root.add(V.group);
   // move held and worn things onto anchors that follow this skeleton
   V.handA=new THREE.Group();V.handA.scale.setScalar(HS);scene.add(V.handA);V.headA=new THREE.Group();V.headA.scale.setScalar(HS);scene.add(V.headA);
   for(const q of[P_.wand,...Object.values(P_.props)])V.handA.add(q);
@@ -3229,7 +3470,7 @@ const Grow={
 
 const GrowArt={bands:{},hooks:{},
   /** show obj only while the zone's tier t is from <= t < to (to defaults to Infinity); returns obj */
-  add(z,from,to,obj){(this.bands[z]||(this.bands[z]=[])).push({from,to:to===undefined?Infinity:to,obj});return obj},
+  add(z,from,to,obj){(this.bands[z]||(this.bands[z]=[])).push({from,to:to===undefined?Infinity:to,obj});if(!obj.name)obj.name=z+' '+from+(to===undefined||to===Infinity?'+':'-'+to);return obj},
   /** set every band of zone z for tier t (default Grow.tier(z)), then call hooks[z](t) if any */
   apply(z,t){if(t===undefined)t=z==='pals'?W.grow.pal:Grow.tier(z);for(const b of this.bands[z]||[])b.obj.visible=t>=b.from&&t<b.to;const h=this.hooks[z];if(h)h(t)},
   /** apply the saved tier of every registered zone */
@@ -3334,9 +3575,10 @@ GrowArt.waterPathCheck=()=>{
 GrowArt.hooks.wheel=t=>{anim.wheelSpin=t>=1};
 GrowArt.hooks.dock=t=>{const n=[2,4,4,6,8][Math.min(t,4)];for(let i=0;i<Crit.koi.length;i++)Crit.koi[i].g.visible=i<n||(i===4&&!!W.goldKoi);
   const A=dockWoodArt;if(A.mesh){const k=Math.max(0,Math.min(t,4)),end=A.r[k]||0;A.mesh.geometry.setDrawRange(0,end)}};
-GrowArt.hooks.bridge=t=>{const C=anim.bridgeCobble;if(C)C.mesh.count=C.bank+(t>=2?C.bridge:0)};
+GrowArt.hooks.bridge=t=>{anim.bridgeTier=t;if(anim.pathArt)anim.pathArt.apply();const C=anim.bridgeCobble;if(C)C.mesh.count=C.bank+(t>=2?C.bridge:0)};
 let houseOn=true;
 GrowArt.hooks.house=t=>{
+  anim.houseTier=t;if(anim.houseArt)anim.houseArt.apply(t);
   anim.houseApplied=true;houseOn=t>=1;U.houseOn.value=houseOn?1:0;
   if(Life.pile)Life.pile.visible=houseOn;
   if(anim.chimneyTop&&anim.chimneyLow)anim.chimneyTop.copy(t>=2?anim.chimneyHigh:anim.chimneyLow);
@@ -3368,7 +3610,7 @@ function yardRoofLook(){const ok=Grow.tier('yard')>=2&&Grow.tier('house')>=2;
 GrowArt.hooks.mill=t=>{const i=Math.min(Math.max(t|0,0),3),M=Place.mill;M.spin=[0,.5,1,1][i];
   const P=Crit2.perch,B=Crit2.birds;if(P&&B){const s=P.length-1,b=B[5];if(i>=3){if(b.pi!==s){b.pi=s;b.state='perch';b.st=rand(2,6);b.p.copy(P[s]());b.g.position.copy(b.p)}}else if(b.pi===s){b.pi=15;b.state='perch';b.st=rand(2,6);b.p.copy(P[15]());b.g.position.copy(b.p)}}};
 /** paths look: lit lamp count and colour are uniform or instance-colour changes, never new meshes */
-GrowArt.hooks.paths=t=>{const i=Math.min(Math.max(t|0,0),4),n=Math.min([0,6,10,14,14][i],Place.lamps.length),ci=Place.lampInst,T=Place.lampTint;
+GrowArt.hooks.paths=t=>{anim.pathTier=t;if(anim.pathArt)anim.pathArt.apply();const i=Math.min(Math.max(t|0,0),4),n=Math.min([0,6,10,14,14][i],Place.lamps.length),ci=Place.lampInst,T=Place.lampTint;
   if(ci&&T){ci.count=n;for(let k=0;k<Place.lamps.length;k++)ci.setColorAt(k,i===1?T.violet:i===2?(k%2?T.teal:T.violet):T.warm);
     if(ci.instanceColor)ci.instanceColor.needsUpdate=true}
   const gp=Place.lampGlow[0];if(gp){gp.geometry.setDrawRange(0,n);const C=gp.geometry.getAttribute('color'),GC=Place.lampGlowCols;
@@ -4691,7 +4933,7 @@ const finalQ=new FullScreenQuad(new THREE.ShaderMaterial({uniforms:{t:{value:rtD
       c=pow(max(c,0.),vec3(1./2.2));
       float g=fract(sin(dot(gl_FragCoord.xy+fract(time)*91.,vec2(12.9898,78.233)))*43758.5453)-.5;c+=g*.018;
       gl_FragColor=vec4(c,1.);}`}));
-let pr=Math.min(devicePixelRatio||1,1.5),useAO=true,useDof=true;const rtPrep=mkRT();dofQ.material.uniforms.tP.value=rtPrep.texture;
+let pr=Math.min(devicePixelRatio||1,1.5),useAO=true,useDof=true,useBloom=true;const rtPrep=mkRT();dofQ.material.uniforms.tP.value=rtPrep.texture;
 // sun shafts are soft, low-frequency light: tracing them at a quarter of the resolution costs a sixteenth and looks the same once stretched
 const rtSh=new THREE.WebGLRenderTarget(4,4,{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter}),shQ=new FullScreenQuad(new THREE.ShaderMaterial({uniforms:{t:{value:rtDof.texture},sunUv:finalQ.material.uniforms.sunUv,shN:finalQ.material.uniforms.shN},vertexShader:postV,
   fragmentShader:`varying vec2 vUv;uniform sampler2D t;uniform vec2 sunUv;uniform float shN;
@@ -4893,14 +5135,26 @@ controls.addEventListener('change',()=>{Pace.idle=0});
 // quality levels, measured at 1080p on a GTX 1660 SUPER with the Windows GPU counters at 30 frames a second:
 // Tối đa (the old look: 4096 shadow map redrawn every frame) ~11 ms of GPU a frame, Cao ~10, Vừa ~6, Thấp ~3.5. The shadow map is redrawn about shadowHz times a second.
 // mp: the most megapixels a level draws; a large window is drawn smaller and stretched back with a light sharpen, so a 1440p screen costs about what 1080p does
-const QUAL={low:{ground:'low',scale:.75,mp:1.0,msaa:0,ao:0,dof:0,shafts:0,shadow:2048,shadowHz:10,grass:.3,leaf:.25},mid:{ground:'mid',scale:.9,mp:1.6,msaa:0,ao:1,dof:1,shafts:12,shadow:2048,shadowHz:15,grass:.5,leaf:.5},high:{ground:'high',scale:1,mp:2.4,msaa:4,ao:1,dof:1,shafts:18,shadow:2048,shadowHz:24,grass:1,leaf:1},max:{ground:'high',scale:1,mp:0,msaa:4,ao:1,dof:1,shafts:18,shadow:4096,shadowHz:1e3,grass:1,leaf:1}};
+const QUAL={low:{ground:'low',scale:.75,mp:1.0,msaa:0,ao:0,dof:0,bloom:0,shafts:0,shadow:1024,shadowHz:6,soft:0,cards:0,lite:1,blades:2,grass:.3,leaf:.25},mid:{ground:'mid',scale:.9,mp:1.6,msaa:0,ao:1,dof:1,bloom:1,shafts:12,shadow:2048,shadowHz:15,soft:1,cards:1,lite:0,blades:3,grass:.5,leaf:.5},high:{ground:'high',scale:1,mp:2.4,msaa:4,ao:1,dof:1,bloom:1,shafts:18,shadow:2048,shadowHz:24,soft:1,cards:1,lite:0,blades:3,grass:1,leaf:1},max:{ground:'high',scale:1,mp:0,msaa:4,ao:1,dof:1,bloom:1,shafts:18,shadow:4096,shadowHz:1e3,soft:1,cards:1,lite:0,blades:3,grass:1,leaf:1}};
 const QNAME={low:'Thấp',mid:'Vừa',high:'Cao',max:'Tối đa'},STAGE={sceneS:'Cảnh + vẽ lại bóng đổ',scene:'Cảnh (dùng lại bóng)',ao:'Đổ bóng góc (AO)',dof:'Độ sâu trường ảnh',bloom:'Phát sáng',shafts:'Tia nắng',final:'Chỉnh màu cuối'};
 let qWant='auto',qLevel='high',dyn=1,shadowN=99;const Q={...QUAL.high,shadowEvery:1};
+// At the low level only things that are large and stand on the island cast shadows: not what is smaller than half a unit, flat on the ground (paving, low fences) or below the rim (the rocks and roots under the island, which shade nothing that is seen).
+// Tomori keeps her body, hair and hat (parts of her from .7 across, measured corner to corner in her own frame so that her pose does not matter). Only shadows this function switched off are switched back on at the other levels. New things (her model, the house as it grows) are caught by the sweep that frame() runs every few seconds at that level.
+const casterBox=new THREE.Box3(),casterSize=new V3(),casterMid=new V3();
+function casterSweep(){const lite=!!Q.lite;scene.traverse(o=>{if(!o.isMesh)return;const u=o.userData;if(!lite){if(u.castLow){o.castShadow=true;u.castLow=0}return}if(!o.castShadow||!o.geometry)return;
+    const g=o.geometry;if(!g.boundingBox)g.computeBoundingBox();if(o.isInstancedMesh){g.boundingBox.getSize(casterSize);if(!o.boundingBox)o.computeBoundingBox();if(Math.max(casterSize.x,casterSize.y,casterSize.z)>=.9&&casterBox.copy(o.boundingBox).applyMatrix4(o.matrixWorld).max.y>=.3)return}
+    else{casterBox.copy(g.boundingBox).applyMatrix4(o.matrixWorld);casterBox.getSize(casterSize);casterBox.getCenter(casterMid);const wide=Math.max(casterSize.x,casterSize.z),big=Math.max(wide,casterSize.y);
+      let hers=false;for(let p=o;p&&!hers;p=p.parent)hers=!!(V.vrm&&p===V.vrm.scene);if(hers&&u.span===undefined){casterBox.setFromBufferAttribute(g.attributes.position);u.span=casterBox.min.distanceTo(casterBox.max)} // her parts share one box per group, so each part is measured from its own points, once
+      if(hers?u.span*o.matrixWorld.getMaxScaleOnAxis()>=.7:big>=.5&&casterMid.y+casterSize.y/2>=.3&&casterSize.y>=.35&&!(casterSize.y<1&&wide>4))return}
+    o.castShadow=false;u.castLow=1})}
+let casterT=0;
 function applyQ(o){Object.assign(Q,o);if(terrain&&anim.terrainGeo&&terrain.geometry!==anim.terrainGeo[Q.ground])terrain.geometry=anim.terrainGeo[Q.ground];const b=Math.min(devicePixelRatio||1,1.5),nat=innerWidth*innerHeight*b*b;pr=b*Math.min(Q.scale,Q.mp?Math.sqrt(Q.mp*1e6/nat):1)*dyn;
   if(rtScene.samples!==Q.msaa){rtScene.samples=Q.msaa;rtScene.dispose()}
-  useAO=!!Q.ao;prepQ.material.uniforms.useAO.value=useAO?1:0;useDof=!!Q.dof;finalQ.material.uniforms.shN.value=Q.shafts;
+  useAO=!!Q.ao;prepQ.material.uniforms.useAO.value=useAO?1:0;useDof=!!Q.dof;useBloom=!!Q.bloom;finalQ.material.uniforms.shN.value=Q.shafts;
   if(sun.shadow.mapSize.x!==Q.shadow){sun.shadow.mapSize.set(Q.shadow,Q.shadow);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}
-  if(anim.grass)anim.grass.count=Math.floor(anim.grassMax*Q.grass);if(anim.flowers){const si=Sea.cur>=0?Sea.cur:seasonNow();anim.flowers.count=Math.round(anim.flowersMax*SEAP.flowers[si]*Q.leaf)};shadowN=99;resize()}
+  // the shadow filter is compiled into every lit material, so a change of kind drops the map and marks all materials for a rebuild; skipped while the kind stays the same
+  {const ty=Q.soft?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;if(renderer.shadowMap.type!==ty){renderer.shadowMap.type=ty;if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}scene.traverse(o=>{const ms=Array.isArray(o.material)?o.material:[o.material];for(const m of ms)if(m)m.needsUpdate=true})}}
+  if(anim.leafShell)anim.leafShell.visible=!!Q.cards;casterSweep();if(anim.grass)anim.grass.geometry.setDrawRange(Q.lite?9:0,Q.blades*3);if(anim.grass)anim.grass.count=Math.floor(anim.grassMax*Q.grass);if(anim.flowers){const si=Sea.cur>=0?Sea.cur:seasonNow();anim.flowers.count=Math.round(anim.flowersMax*SEAP.flowers[si]*Q.leaf)};shadowN=99;resize()}
 function setLevel(l){qLevel=l;applyQ(QUAL[l]);PerfUI.mark()}
 // "auto" starts high; it steps down only when the GPU is clearly the slower side and needs more than ~60% of each frame, and back up when it idles
 const Auto={t:0,hi:0,lo:0,
@@ -4978,7 +5232,7 @@ function foldRigid(){const held=new Set(),seen=new Set();
   const roots=[];for(const c of[...scene.children,...island.children,...anim.roof.children])if(c.isGroup&&c!==anim.houseG&&c!==island){let sk=false;c.traverse(o=>{if(o.isSkinnedMesh)sk=true});if(!sk)roots.push(c)}
   const stdKey=m=>['std',m.roughness,m.metalness,m.emissive.getHexString(),m.emissiveIntensity,m.side,m.flatShading?1:0].join('|'),mats=new Map();let before=0,after=0;
   for(const r of roots){const groups=new Map();
-    r.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh||o.children.length||held.has(o)||!o.visible||o.renderOrder||o.onBeforeRender!==THREE.Object3D.prototype.onBeforeRender)return;const m=o.material;if(Array.isArray(m)||o.geometry.morphAttributes&&Object.keys(o.geometry.morphAttributes).length)return;
+    r.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh||o.children.length||held.has(o)||o.userData.shell||!o.visible||o.renderOrder||o.onBeforeRender!==THREE.Object3D.prototype.onBeforeRender)return;const m=o.material;if(Array.isArray(m)||o.geometry.morphAttributes&&Object.keys(o.geometry.morphAttributes).length)return;
       const plain=m.isMeshStandardMaterial&&!m.isMeshPhysicalMaterial&&!held.has(m)&&!m.map&&!m.alphaMap&&!m.normalMap&&!m.bumpMap&&!m.emissiveMap&&!m.roughnessMap&&!m.transparent&&!m.vertexColors&&m.alphaTest===0;
       const k=o.parent.uuid+'|'+(plain?stdKey(m):'same|'+m.uuid);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(o)});
     for(const[k,list]of groups){if(list.length<2)continue;const p=list[0].parent,m0=list[0].material,plain=!k.includes('|same|');
@@ -4989,7 +5243,7 @@ function foldRigid(){const held=new Set(),seen=new Set();
         if(c)g.setAttribute('color',new THREE.BufferAttribute(c,3));g.applyMatrix4(o.matrix);geos.push(g);cast=cast||o.castShadow;recv=recv||o.receiveShadow}
       const geo=mergeGeometries(geos);if(!geo)continue;for(const o of list)p.remove(o);before+=list.length;after++;
       let mat=m0;if(plain){const sk=stdKey(m0);if(!mats.has(sk))mats.set(sk,new THREE.MeshStandardMaterial({vertexColors:true,roughness:m0.roughness,metalness:m0.metalness,emissive:m0.emissive,emissiveIntensity:m0.emissiveIntensity,side:m0.side,flatShading:m0.flatShading}));mat=mats.get(sk)}
-      const mm=new THREE.Mesh(geo,mat);mm.castShadow=cast;mm.receiveShadow=recv;p.add(mm)}}
+      const mm=new THREE.Mesh(geo,mat);mm.castShadow=cast;mm.receiveShadow=recv;mm.userData.owner=list[0].userData.owner;mm.userData.folded=list.length;p.add(mm)}}
   anim.roofMeshes=[];anim.roof.traverse(o=>{if(o.isMesh)anim.roofMeshes.push(o)});return{before,after,roots:roots.length,held}}
 
 /* ---------- stop recomposing matrices that never change ---------- */
@@ -5049,7 +5303,7 @@ const Sea={cur:-1,started:false,
         else if(si===1)c.set(pickH(SEAP.leaf[1],h*13)).multiplyScalar(A.f[i]*(A.card?1:.55));
         ci[i*3]=c.r;ci[i*3+1]=c.g;ci[i*3+2]=c.b}
       A.inst.instanceColor.needsUpdate=A.inst.instanceMatrix.needsUpdate=true}}
-    U.grassT.value.setRGB(...SEAP.grass[si]);if(si!=0)W.sown=0;Seas.season(si);if(anim.flowers)anim.flowers.count=Math.round(anim.flowersMax*SEAP.flowers[si]*Q.leaf);
+    if(anim.crownTint)anim.crownTint(si);U.grassT.value.setRGB(...SEAP.grass[si]);if(si!=0)W.sown=0;Seas.season(si);if(anim.flowers)anim.flowers.count=Math.round(anim.flowersMax*SEAP.flowers[si]*Q.leaf);
     // autumn sheds leaves, spring sheds petals, summer and winter shed nothing
     const F=anim.fallLeaves;if(F){F.off=si==1||si==3;const ci=F.mesh.instanceColor.array;if(si==0)for(let i=0;i<F.items.length;i++){const c=new THREE.Color(pickH(SEAP.petal,hash(i+77)));ci[i*3]=c.r;ci[i*3+1]=c.g;ci[i*3+2]=c.b}else ci.set(F.c0);F.mesh.instanceColor.needsUpdate=true}},
   step(dt){const si=seasonNow();if(si!==this.cur){const first=this.cur<0;this.cur=si;this.apply(si);if(!first)logJ(['Mùa xuân về trên đảo, cây trổ lộc non và hoa nở hồng cả tán.','Mùa hạ tới: lá xanh đậm, đêm đêm đom đóm bay khắp đồng cỏ.','Mùa thu về, lá chuyển vàng cam và bắt đầu rụng.','Mùa đông đến, cây trút sạch lá. Tomori lấy thêm chăn ra phơi.'][si]);WxUI.mark()}
@@ -5194,7 +5448,8 @@ function frame(now,manual){if(!manual){requestAnimationFrame(frame);if(Bench.on|
   // wheel, floaters, island bob
   anim.wheelSpeed=damp(anim.wheelSpeed||0,anim.wheelSpin?.55:0,1.7,dt);anim.wheel.rotation.x-=dt*anim.wheelSpeed;if(anim.wheel2)anim.wheel2.rotation.x-=dt*anim.wheelSpeed;
   island.position.y=Math.sin(U.time.value*.31)*.06;
-  for(const f of anim.floaters){f.a+=dt*f.sp;f.mesh.position.set(Math.cos(f.a)*f.r,f.y+Math.sin(U.time.value*.4+f.ph)*.25,Math.sin(f.a)*f.r);f.mesh.rotation.y+=dt*.04}
+  const FC=anim.floatCull;FC.f.setFromProjectionMatrix(FC.m.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));for(const im of FC.all)im.visible=false;
+  for(const f of anim.floaters){f.a+=dt*f.sp;f.rot+=dt*.04;FC.s.center.set(Math.cos(f.a)*f.r,f.y+Math.sin(U.time.value*.4+f.ph)*.25,Math.sin(f.a)*f.r);f.im.setMatrixAt(f.i,f.m.makeRotationY(f.rot).scale(f.sv).setPosition(FC.s.center));f.im.instanceMatrix.needsUpdate=true;if(FC.f.intersectsSphere(FC.s)&&underOpen(FC.s.center.x,FC.s.center.y,FC.s.center.z))f.im.visible=true}
   for(const c of anim.clouds){c.a+=dt*c.sp*.5;c.g.position.set(Math.cos(c.a)*c.r,c.base.y+Math.sin(U.time.value*.1+c.a)*.2,Math.sin(c.a)*c.r);const up=camera.position.y>c.g.position.y;c.top.renderOrder=up?3.01:3;c.bot.renderOrder=up?3:3.01}
   // night-life lights
   const night=clamp(1-sstep(5.2,6.6,hour)+sstep(17.0,18.4,hour)),inhab=AG.inside&&AG.cur!='sleep',awake=hour>5.5&&hour<22.1;
@@ -5265,11 +5520,13 @@ function frame(now,manual){if(!manual){requestAnimationFrame(frame);if(Bench.on|
   Inner.step();Perf.logic=Perf.ema(Perf.logic,performance.now()-tF);
   // the shadow map is redrawn only every few frames on the lighter levels
   Q.shadowEvery=Q.shadowHz>0?Math.max(1,Math.round(Pace.fps()/Q.shadowHz)):1e9;
-  const shd=++shadowN>=Q.shadowEvery||(manual&&!Bench.on);if(shd){shadowN=0;renderer.shadowMap.needsUpdate=true}
-  Perf.begin(shd?'sceneS':'scene');renderer.setRenderTarget(rtScene);renderer.render(scene,camera);Perf.end();
+  const shd=++shadowN>=Q.shadowEvery||(manual&&!Bench.on);if(shd){shadowN=0;renderer.shadowMap.needsUpdate=true;if(Q.lite&&++casterT>=24){casterT=0;casterSweep()}}
+  underCull();houseLod();pathLod();Perf.begin(shd?'sceneS':'scene');renderer.setRenderTarget(rtScene);renderer.render(scene,camera);Perf.end();
   if(useAO){Perf.begin('ao');renderer.setRenderTarget(rtAO);aoQ.render(renderer);Perf.end()}
-  Perf.begin('dof');if(useDof){renderer.setRenderTarget(rtPrep);prepQ.render(renderer);renderer.setRenderTarget(rtDof);dofQ.render(renderer)}else{renderer.setRenderTarget(rtDof);prepQ.render(renderer)}Perf.end();
-  Perf.begin('bloom');bloom.render(renderer,null,rtDof,dt,false);Perf.end();
+  // with AO, depth of field and bloom all off there is nothing to composite: the shafts and the final pass read the scene target directly (set every frame, so it never depends on an earlier applyQ)
+  const direct=!useAO&&!useDof&&!useBloom,postSrc=direct?rtScene.texture:rtDof.texture;finalQ.material.uniforms.t.value=postSrc;shQ.material.uniforms.t.value=postSrc;
+  if(!direct){Perf.begin('dof');if(useDof){renderer.setRenderTarget(rtPrep);prepQ.render(renderer);renderer.setRenderTarget(rtDof);dofQ.render(renderer)}else{renderer.setRenderTarget(rtDof);prepQ.render(renderer)}Perf.end();
+    if(useBloom){Perf.begin('bloom');bloom.render(renderer,null,rtDof,dt,false);Perf.end()}}
   {const fc=finalQ.material.uniforms.flareC.value;if(Q.shafts&&fc.r+fc.g+fc.b>.01){Perf.begin('shafts');renderer.setRenderTarget(rtSh);shQ.render(renderer);Perf.end()}}
   Perf.begin('final');renderer.setRenderTarget(null);finalQ.render(renderer);Perf.end();
   Perf.calls=renderer.info.render.calls;Perf.tris=renderer.info.render.triangles;if(Bench.on){Perf.cframes.push(performance.now()-tF);if(Perf.cframes.length>600)Perf.cframes.splice(0,300)}
@@ -5283,6 +5540,35 @@ const TX=buildTextures();
 // render n frames back to back and wait for the GPU: rough cost of one frame plus draw calls and triangles
 window.__dao.bench=(n=30)=>{const gl=renderer.getContext(),px=new Uint8Array(4);let t=last;const t0=performance.now();for(let i=0;i<n;i++){t+=16.7;frame(t,true)}gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);
   const ms=(performance.now()-t0)/n,r={ms:+ms.toFixed(2),calls:Perf.calls,tris:Perf.tris};return r};
+// one shared measurement for every tuning pass: per quality level the bench time, draw calls, triangles and averaged GPU/CPU stage times, then the heaviest visible meshes at the last level measured; the level in use is put back at the end
+// for checks from outside: the camera, and what underCull manages (on = drawn, s = slabs as [top, reach, band], why = which slabs can show now)
+window.__dao.underCamera=camera;window.__dao.under=()=>Under.list&&Under.list.map(u=>({on:u.on,s:u.s,why:u.s.map(s=>underSeen(s[0],s[1],s[2])?1:0).join(''),tris:Math.floor(((u.o.geometry.index||u.o.geometry.attributes.position).count)/3),name:u.o.type}));
+window.__dao.perfReport=async(levels=['low','mid','high','max'])=>{const D=window.__dao,r3=x=>+(+x||0).toFixed(3),r3o=o=>{const r={};for(const k in o)r[k]=r3(o[k]);return r},want0=qWant,level0=qLevel,out={canvas:null,levels:{}};
+  try{for(const l of levels){if(!QUAL[l])continue;D.perf.setQ(l);D.bench(10);Perf.reset();for(let i=0;i<12;i++){D.bench(10);Perf.poll();await new Promise(r=>setTimeout(r,30))}
+      const b=D.bench(60);out.levels[l]={benchMs:b.ms,calls:b.calls,tris:b.tris,gpu:r3o(Perf.gpu),cpu:r3o(Perf.cpu),logic:r3(Perf.logic),gpuFrame:r3(Perf.gpuFrame()),cpuFrame:r3(Perf.cpuFrame())}}
+    // inventory of what is drawn right now: an object counts only when it and every parent are visible
+    const list=[],seen=new Map(),mats={};let totalTris=0,shadowCasters=0,shadowTris=0;out.canvas={w:canvas.width,h:canvas.height,dpr:devicePixelRatio||1,pr:r3(pr)};
+    scene.traverseVisible(o=>{if(!(o.isMesh||o.isPoints||o.isLine)||!o.geometry||!o.layers.test(camera.layers))return;const g=o.geometry,a=g.index||g.attributes.position,n=a?Math.max(0,Math.min(a.count-g.drawRange.start,g.drawRange.count)):0,inst=o.isInstancedMesh?o.count:1,tris=Math.floor(n/3)*inst,ms=Array.isArray(o.material)?o.material:[o.material];
+      let p=o;while(p&&!p.name)p=p.parent;for(const m of ms)if(m)seen.set(m.uuid,m.type);totalTris+=tris;if(o.castShadow){shadowCasters++;shadowTris+=tris}
+      list.push({name:p?p.name:'? '+g.type,type:o.type,mat:ms.map(m=>m?m.type:'?').join('+'),tris,inst,cast:!!o.castShadow})});
+    for(const t of seen.values())mats[t]=(mats[t]||0)+1;list.sort((a,b)=>b.tris-a.tris);Object.assign(out,{top:list.slice(0,15),meshes:list.length,totalTris,shadowCasters,shadowTris,mats})
+  }finally{D.perf.setQ(want0=='auto'?'auto':level0)}
+  return out};
+// what the scene pass draws right now, grouped by builder (userData.owner, set at boot by own()) and under it by part (the nearest name up the tree, such as a GrowArt band "coop 1-3"):
+// draw calls after the frustum test the renderer makes, triangles, material types, how many draws blend or alpha-test, and how many also go into the shadow map (the light's own culling is not applied)
+window.__dao.drawReport=()=>{scene.updateMatrixWorld();const fr=new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)),O=new Map(),
+  T={draws:0,tris:0,alpha:0,cast:0,castTris:0},mk=k=>({name:k,draws:0,tris:0,alpha:0,cast:0,castTris:0,mats:{}});let culled=0;
+  scene.traverseVisible(o=>{if(!(o.isMesh||o.isPoints||o.isLine||o.isSprite)||!o.layers.test(camera.layers))return;
+    const g=o.geometry,a=g&&(g.index||g.attributes.position),n=a?Math.max(0,Math.min(a.count-g.drawRange.start,g.drawRange.count)):0,inst=o.isInstancedMesh?o.count:1;if(!inst||!n&&!o.isSprite)return;
+    const ms=(Array.isArray(o.material)?(g.groups.length?g.groups.map(q=>o.material[q.materialIndex]):o.material.slice(0,1)):[o.material]).filter(m=>m&&m.visible);if(!ms.length)return;
+    if(o.frustumCulled&&!(o.isSprite?fr.intersectsSprite(o):fr.intersectsObject(o))){culled++;return}
+    let owner='',part='';for(let p=o;p&&p!==scene;p=p.parent){if(!part&&p.name)part=p.name;if(!owner&&p.userData.owner)owner=p.userData.owner}
+    const t=o.isSprite?2:o.isMesh?Math.floor(n/3)*inst:0,alpha=ms.filter(m=>m.transparent||m.alphaTest>0).length,cast=o.castShadow&&o.isMesh?ms.length:0;
+    if(!O.has(owner=owner||'(untagged)'))O.set(owner,Object.assign(mk(owner),{parts:new Map()}));const R=O.get(owner),k=part||'('+(o.isSprite?'sprite':o.isPoints?'points':o.isLine?'line':o.isInstancedMesh?'instanced':'mesh')+')';
+    if(!R.parts.has(k))R.parts.set(k,mk(k));
+    for(const r of[T,R,R.parts.get(k)]){r.draws+=ms.length;r.tris+=t;r.alpha+=alpha;r.cast+=cast;if(cast)r.castTris+=t;if(r.mats)for(const m of ms){const y=m.type.replace('Material','');r.mats[y]=(r.mats[y]||0)+1}}});
+  const by=(a,b)=>b.draws-a.draws||b.tris-a.tris;
+  return{level:qLevel,...T,culled,frame:{calls:Perf.calls,tris:Perf.tris},owners:[...O.values()].sort(by).map(r=>({...r,parts:[...r.parts.values()].sort(by)}))}};
 window.__dao.interiorCheck=(r=.12)=>{const B=anim.blk,SEATS={tableS:['chair1'],deskS:['deskchair'],chairS:['armchair'],bedS:['bed'],fireS:['hearth']},
   hit=(x,z,skip)=>{for(const b of B){if(skip&&skip.includes(b.tag))continue;if(b.t=='r'?(x>b.x0-r&&x<b.x1+r&&z>b.z0-r&&z<b.z1+r):Math.hypot(x-b.x,z-b.z)<b.r+r)return b.tag}return null},
   L=k=>hinv(N[k][0],N[k][1]),seg=(A,C,skip)=>{const n=Math.max(1,Math.ceil(Math.hypot(C[0]-A[0],C[1]-A[1])/.03));for(let i=0;i<=n;i++){const h=hit(lerp(A[0],C[0],i/n),lerp(A[1],C[1],i/n),skip);if(h)return h}return null},out={edges:[],nodes:[],acts:[]};
@@ -5291,11 +5577,14 @@ window.__dao.interiorCheck=(r=.12)=>{const B=anim.blk,SEATS={tableS:['chair1'],d
   for(const id in ACT){const q=ACT[id];if(!q.inside)continue;if(q.spots){const S=q.spots.map(s=>hinv(s[1][0],s[1][1]));let h=seg(L(q.spots[0][0]),S[0],[]);for(let i=0;i<S.length&&!h;i++)if(!(q.once&&i==S.length-1))h=seg(S[i],S[(i+1)%S.length],[]);if(h)out.acts.push(id+':'+h);continue}
     if(!q.at)continue;const p=q.at(),h=seg(L(q.node),hinv(p[0],p[1]),SEATS[q.node]||[]);if(h)out.acts.push(id+':'+h)}
   return out};
-buildTerrain(TX);buildBowl();buildDepths();buildWater();buildTrees();buildGrass();buildHouse();buildCamp();buildYard();buildZones();buildAtmos();buildPerson();buildMagic();loadW();Box.init();Away.init();makePlan();buildLife();buildHens();buildCreatures();buildPlaces();buildDefence();buildCreatures2();buildLife2();buildSpots();Pins.build();Card.build();Mun.build();Orders.build();Upg.build();Def.build();Kitchen.build();Market.build();Goals.build();LedgerUI.build();Away.show();
+// for drawReport: whatever a builder leaves untagged in the scene gets the builder's name in userData.owner (builders run one after another, so one sweep after each is enough);
+// the loaders that finish later tag their own roots, and an object made during play takes the owner of the group it is put in
+const own=(name,fn)=>{const r=fn?fn():undefined;scene.traverse(o=>{if(o!==scene&&o!==island&&!o.userData.owner)o.userData.owner=name});return r};own('setup');
+own('buildTerrain',()=>buildTerrain(TX));own('buildBowl',buildBowl);own('buildDepths',buildDepths);own('buildWater',buildWater);own('buildTrees',buildTrees);own('buildGrass',buildGrass);own('buildHouse',buildHouse);own('buildCamp',buildCamp);own('buildYard',buildYard);own('buildZones',buildZones);own('buildAtmos',buildAtmos);own('buildPerson',buildPerson);own('buildMagic',buildMagic);own('loadW',loadW);own('Box.init',()=>Box.init());own('Away.init',()=>Away.init());own('makePlan',makePlan);own('buildLife',buildLife);own('buildHens',buildHens);own('buildCreatures',buildCreatures);own('buildPlaces',buildPlaces);own('buildDefence',buildDefence);own('buildCreatures2',buildCreatures2);own('buildLife2',buildLife2);own('buildSpots',buildSpots);own('Pins.build',()=>Pins.build());own('Card.build',()=>Card.build());own('Mun.build',()=>Mun.build());own('Orders.build',()=>Orders.build());own('Upg.build',()=>Upg.build());own('Def.build',()=>Def.build());own('Kitchen.build',()=>Kitchen.build());own('Market.build',()=>Market.build());own('Goals.build',()=>Goals.build());own('LedgerUI.build',()=>LedgerUI.build());own('Away.show',()=>Away.show());
 Cloud.boot();
 Object.assign(window.__dao,{mun:Mun,card:Card,spots:SPOTS,spotAt,SLOTS,cloud:{init:(db,u)=>Cloud.init(db,u),flush:(force)=>Cloud.flush(force),status:()=>Cloud.status(),reset:()=>resetGame()}});
 for(const u of[aoQ,prepQ]){u.material.uniforms.near.value=camera.near;u.material.uniforms.far.value=camera.far}
-Seas.build();perfInit();Inner.scan();trimCasters();window.__dao.perf.fold=foldRigid();window.__dao.perf.frozen=freezeStatic(window.__dao.perf.fold.held);buildWeather();WxUI.build();Sea.step(0);plan(schedule(hour,false),true);AG.y=groundAt(AG.x,AG.z);
+own('Seas.build',()=>Seas.build());perfInit();Inner.scan();trimCasters();window.__dao.perf.fold=foldRigid();window.__dao.perf.frozen=freezeStatic(window.__dao.perf.fold.held);own('boot');own('buildWeather',buildWeather);WxUI.build();Sea.step(0);plan(schedule(hour,false),true);AG.y=groundAt(AG.x,AG.z);
 applyTime(hour,-1);refreshEnv(true);
 // compile every program before the first frame, hidden ones too (rain, snow, the bolt, the furniture behind the walls, the moon moths), so none of them
 // stalls the island the first time it shows (up to ~0.35 s each on a cold shader cache); the scene is drawn into rtScene, so the keys must be made for that target.
@@ -5304,6 +5593,10 @@ applyTime(hour,-1);refreshEnv(true);
 requestAnimationFrame(t=>{last=t;frame(t);const L=$('load');if(L){L.style.opacity=0;setTimeout(()=>L.remove(),1000)}});
 idbGet().then(b=>{if(b)loadVRM(b,false).catch(()=>loadBundled());else loadBundled()});
 loadSoft();
+loadCrowns();
+loadFar();
+loadHouse();
+loadPaths();
 </script>
 
 

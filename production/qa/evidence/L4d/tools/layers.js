@@ -1,0 +1,1 @@
+JSON.stringify({cam:window.__dao.underCamera.layers.mask,proxy:window.__dao.anim.houseArt.shadow.map(o=>[o.layers.mask,o.castShadow,o.visible])})

@@ -1,0 +1,1 @@
+(()=>{const D=window.__dao;D.growArt.applyAll();if(5>=0)D.growArt.apply('house',5);return D.anim.houseTier})()

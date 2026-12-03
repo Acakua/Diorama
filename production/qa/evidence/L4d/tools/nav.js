@@ -1,0 +1,1 @@
+(()=>{location.href='/dao-coi-nuoc.html?t='+Date.now();return 1})()

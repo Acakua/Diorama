@@ -1,0 +1,1 @@
+(()=>{const D=window.__dao,scene=D.deep.cards.im.parent;let n=0;scene.traverse(o=>{if(o.isInstancedMesh&&o.userData.owner==='buildAtmos'&&o.material.type==='ShaderMaterial'){o.visible=false;n++}});return n})()

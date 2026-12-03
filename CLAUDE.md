@@ -29,7 +29,14 @@ Talk to the user in Vietnamese.
   (user decision: "bạn được quyền tham gia vào sửa mã nguồn để tăng tốc dự án"). It
   still reviews every change (parse check, boot check, screenshots) and commits. Read
   `HANDOFF.md`, then `tools/orchestra/RUNBOOK.md`.
-- **Workers** (opencode models, `tools/orchestra/roles.conf`) follow `AGENTS.md`.
+- **Vector replaces the workers** (user decision, 2026-12-03: "thay vì dùng các worker thì
+  hãy dùng vector cho việc xây dựng dự án diorama"). Vector is the desktop app
+  `C:\Users\Admin\AppData\Local\Vector\Vector.exe` running Claude Fable 5.2 High; Claude Code
+  drives it by computer use and reviews its work as before. Its Blender integration is
+  connected (Blender at `D:\Blender\blender.exe`; start Blender first). How-to:
+  `tools/orchestra/RUNBOOK.md` section 00.
+- **Workers** (opencode models, `tools/orchestra/roles.conf`) follow `AGENTS.md`; they are
+  now only the fallback when Vector cannot be used.
 - **Art director: Gemini 4 Hydrogen via the Antigravity CLI `agy`**, following
   `tools/orchestra/ART-DIRECTOR.md`. It owns `design/art-bible.md`, reviews
   screenshots, and may edit the art parts of `dao-coi-nuoc.html`.

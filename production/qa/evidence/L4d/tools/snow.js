@@ -1,0 +1,1 @@
+JSON.stringify({snow:+window.__dao.dbg.U.snow.value.toFixed(2)})

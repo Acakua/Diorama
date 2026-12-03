@@ -1,0 +1,109 @@
+# L4d giai đoạn B: làm lại asset theo kiểu AAA (Vector)
+
+Đọc trước:
+- `production/briefs/L4d-low-draws-tris.md` (mục tiêu, kỹ thuật, "Xong khi");
+- hai bảng giai đoạn A của bạn;
+- nhận xét của Gemini: `production/qa/evidence/L4d/gemini-audit-review.md`. Đọc hết; mục 2 là hướng mỹ thuật cho từng
+  nhóm, bắt buộc theo.
+
+## Gemini sửa điểm (dùng điểm này làm mốc "trước")
+| Asset | Điểm |
+|---|---|
+| Nhà + tháp | 6.5 |
+| Cối nước | 6.5 |
+| Cầu | 4.5 |
+| Lối sỏi | 5 |
+| Đá tảng | 4.5 |
+| Vòng đá | 4.5 |
+| Đáy đảo | 3.5 |
+| Lòng đảo | 4 |
+| Lều | 4 |
+| Vườn | 5.5 |
+| Trụ phòng thủ | 3 |
+| Tấm lá | 6.5 |
+
+Lỗi kèm theo cần sửa khi chạm tới chỗ đó:
+- cỏ đâm xuyên mái cầu, chân cối nước, mép trại;
+- gà chồng lên nhau;
+- Tomori lẹm vào khúc gỗ ở trại.
+
+## Thứ tự (theo Gemini; mỗi mục là một vòng riêng: Blender → trang → đo → ảnh → Gemini → sửa tới PASS)
+1. **Nhà + tháp (bậc 1–5):** lập atlas kiến trúc chung và mẫu bản bóng nhẹ mà các công trình nhỏ sẽ dùng lại.
+2. Lối sỏi cuội.
+3. Thông + cây non.
+4. Công trình nhỏ xấu nhất + vật giữ chỗ: nhà thuyền, cầu, chuồng gà, cối xay gió, trụ phòng thủ, lều trại. Dùng
+   chung atlas của mục 1; mặt nạ không cho cỏ mọc xuyên.
+5. Đáy đảo + lòng đảo: bỏ ống xanh lơ kiểu sci-fi, thay bằng khe đá có tinh thể.
+6. Gộp lượt vẽ sinh vật: koi, gà, hạc giấy, chim, Mun (khoảng 125 → khoảng 12 lượt vẽ).
+7. Công trình nhỏ còn lại, đá và đạo cụ: cối nước, vườn, kho gỗ, sân, vòng đá, đá tảng, nấm.
+8. Mây, khói, sương: còn 2–3 lượt vẽ.
+9. LOD mặt đất ở mức Cao; giảm lưới đồ vải.
+
+## Công nghệ: KHÔNG làm (Gemini, mục 4)
+1. Không giảm đèn điểm xuống 1–2. Giữ ít nhất 3–4 đèn chính (trong nhà, hiên, lối/bếp). Mọi thay đổi về đèn phải có ảnh
+   18h và 22h trước/sau.
+2. Không đổi `rtScene` sang RGBA8 ở mức Thấp. Giữ HalfFloat.
+3. Không bỏ AO (`aoQ`) ở mức Vừa trước khi mọi asset đã có AO nướng. Có thể chạy AO ở nửa độ phân giải.
+4. Không tắt `bumpMap` toàn cục. Chỉ bỏ ở từng asset sau khi asset đó đã có atlas nướng.
+5. Không đổi đồ vật ngoài trời sang Lambert (nó bỏ qua ánh trời PMREM). Giảm lượt vẽ bằng gộp và atlas.
+6. Không thu bloom xuống 3 tầng nửa độ phân giải khi chưa có ảnh A/B lúc 22h chứng minh quầng sáng vẫn mềm.
+7. Không tắt DOF ở mức Vừa. Được giảm DOF khi máy quay vào gần, và giữ mờ xa nhẹ ở Vừa.
+8. `refreshEnv` không làm mới theo bước giờ cố định. Làm mới khi màu trời đổi quá một ngưỡng.
+
+Được làm ngay:
+- MeshPhysical (sheen) → MeshStandard;
+- sprite → hạt instancing;
+- gộp mây;
+- bản bóng nhẹ cho nhà.
+
+## Vòng B1: Nhà + tháp
+Hướng mỹ thuật (Gemini):
+- **Dáng:** bầu bĩnh kiểu truyện cổ, nóc võng nhẹ, xà gỗ vát cạnh, đầu hồi gọn. Bỏ 4 khối nêm trắng nhô khỏi mái.
+  Ống khói đá thon và không đều, không phải lưới gạch đều.
+- **Màu:**
+
+  | Phần | Màu |
+  |---|---|
+  | Gỗ khung | `#4d3221` / `#432c1d` |
+  | Ván | `#a0704c` |
+  | Vữa | `#e4d8bf` |
+  | Ngói | `#5a3a2a`, rêu `#5f6c34` |
+  | Tháp đá phiến | `#3d4250` / `#454a59` |
+  | Đèn cửa sổ | `#ffb35c` |
+
+  Độ nhám 0.85–0.92, một atlas chung.
+- **Chi tiết:** ngói lệch nhẹ từng viên, con sơn chạm dưới mái, khung cửa sổ lõm có chậu hoa, AO nướng dưới mái.
+- **Kỹ thuật:**
+  - mỗi bậc 1–3 lượt vẽ (khoảng 60 lượt hiện nay);
+  - LOD0/LOD1/LOD2;
+  - một bản bóng nhẹ (khoảng 44 vật đổ bóng hiện nay);
+  - kính cửa sổ phát sáng giữ được giá trị > 1 cho bloom.
+- **Giữ nguyên:**
+  - từng bậc nâng cấp hiện và ẩn đúng như cũ (`GrowArt`);
+  - mở mái để xem nội thất;
+  - các dấu I1 trên hiên và trong tháp;
+  - đèn trong nhà và đèn hiên.
+- **Ảnh (mỗi bậc 1–5):**
+  - trước/sau ở cự ly gần, mức Cao;
+  - góc mặc định ở mức Thấp và mức Cao;
+  - 18h và 22h ở bậc 5;
+  - ảnh mở mái.
+- **Số:** `drawReport` và `perfReport(['low','high'])`, đo khi đảo dựng hết và khi save mới.
+- Ghi vào `production/qa/evidence/L4d/B1/`. Báo STATUS khi xong vòng B1; người điều phối cho Gemini chấm rồi mới sang B2.
+
+## B1 kết quả (2026-12-03)
+Gemini PASS 8.8/10 (cũ 6.5). Smoke PASS. P2 để lại: mây sau chóp tháp ở góc mặc định; nón tháp không nhận tuyết; LOD0 bậc 5
+27,5k (hơn mốc 38%, chấp nhận vì LOD1/LOD2 gọn); cỏ xuyên thềm hiên và mái chuồng gà (sửa ở B4).
+
+## Vòng B2: Lối sỏi cuội
+Hiện tại: 2 715 viên × 80 tam giác = 217 200 tam giác (đắt nhất trên đảo dựng hết). Gemini chấm 5: "như sỏi đổ vãi viền một
+tấm đất be nhạt, cỏ đâm xuyên".
+Hướng mỹ thuật (Gemini): dải lát đá cuội/đá phiến lượn nhẹ gắn phẳng vào viền đất, chỉ 4–6 viên nổi mỗi mét; đá xám ấm
+`#8f8880`/`#7d766e` nằm trong khe đất `#4d3221`, rêu mép `#5f6c34`; độ nhám ~0.9; atlas nướng (màu + AO + pháp tuyến) từ bản
+chi tiết dựng trong Blender; cỡ đá khác nhau, mép vát mềm, mép lối hòa vào đất sân và cỏ (không cắt cứng).
+Kỹ thuật: dải lát là lưới mỏng theo đúng đường lối hiện tại (mọi bậc `paths`), dùng atlas mới hoặc dải trong trim sheet B1;
+viên nổi là `InstancedMesh` có LOD; cỏ không mọc trên mặt lối (mặt nạ cỏ). Đích ≤ 12k tam giác cho cả lối, 1–3 lượt vẽ.
+Giữ: lối đi theo đúng chỗ, bậc nâng cấp hiện/ẩn đúng, Tomori đi trên lối không lơ lửng hay lún, đá bước và hoa ven lối (gộp
+nếu được), đèn đường.
+Ảnh trước/sau: cận lối trước nhà và sân (mức Cao), cận ở mức Thấp, góc mặc định Thấp/Cao, 18h có đèn, mùa đông, mỗi bậc
+`paths`. Số: `drawReport` và `perfReport(['low','high'])` đảo dựng hết và save mới. Ghi vào `production/qa/evidence/L4d/B2/`.

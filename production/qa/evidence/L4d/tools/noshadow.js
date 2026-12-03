@@ -1,0 +1,1 @@
+(()=>{for(const o of window.__dao.anim.houseArt.shadow)o.castShadow=false;return 1})()

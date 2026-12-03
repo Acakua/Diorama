@@ -1,0 +1,1 @@
+JSON.stringify({paths:!!window.__dao.anim.pathArt,house:!!window.__dao.anim.houseArt,check:window.__dao.growArt.v3bPathCheck?window.__dao.growArt.v3bPathCheck().length:null})

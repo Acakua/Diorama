@@ -9,6 +9,40 @@ Bạn (Claude Code) là **người điều hành** (trưởng phòng). Worker l�
 chế độ nền, soát kết quả bằng chính tay mình (chạy kiểm, đọc diff, chụp ảnh), rồi mới báo người
 dùng và commit. Báo cáo của worker là lời khai, không phải bằng chứng.
 
+## 00. Vector thay worker (người dùng chốt, 2026-12-03)
+
+> "thay vì dùng các worker thì hãy dùng vector cho việc xây dựng dự án diorama"
+
+Từ 2026-12-03 việc dựng dự án giao cho **Vector** thay cho các worker opencode/Codex. Các mục
+dưới đây về worker (2, 3, run-worker.sh) chỉ còn là đường lui khi Vector không dùng được.
+Luật 2026-12-01 vẫn giữ: Claude Code được tự sửa mã trang khi nhanh hơn.
+
+- **Vector là gì:** app desktop `C:\Users\Admin\AppData\Local\Vector\Vector.exe` (Vector Copilot
+  LLC, Electron, bản 0.1.3), một trợ lý chat CAD/3D. Ô chọn model để **Claude Fable 5.2 High**.
+  Không có CLI hay API: Claude Code điều khiển nó bằng computer use (gõ yêu cầu, chờ, chụp màn hình
+  đọc kết quả).
+- **Quyền computer use:** xin cả `Vector` và `vector.exe` (cửa sổ thuộc tiến trình con). Cửa sổ có
+  thể nằm ở màn hình VX2758A-2K hoặc S22D300: chụp cả hai nếu không thấy. Game toàn màn hình (TFT,
+  LoL) giữ tiêu điểm thì Windows chặn chuột/phím (UIPI): nhờ người dùng thu nhỏ game.
+- **Nối Blender:** Blender 5.2.3 nằm ở `D:\Blender\blender.exe`. Registry vẫn ghi chỗ cài cũ `D:\`
+  nên Vector chỉ thấy Blender khi nó **đang chạy**: mở Blender trước
+  (`Start-Process D:\Blender\blender.exe -WorkingDirectory D:\Blender`), rồi Settings → Integrations
+  của Vector báo Blender "Connected". Vector cài add-on `vector_blender` và chạy script `bpy` trong
+  Blender qua một cổng cục bộ. Thử đầu tiên (đọc scene mặc định) đúng:
+  `production/qa/evidence/vector-blender-connected-2026-12-03.jpg`.
+- **Giao việc:** mỗi yêu cầu cho Vector là một brief ngắn (mục 4) dán vào ô chat: mục tiêu, file
+  được sửa, giá trị cụ thể, điều kiện xong. Hợp nhất với việc dựng/sửa mô hình trong Blender
+  (`blender/`, xuất glTF cho `dao-soft.js`). Việc sửa `dao-coi-nuoc.html` qua Vector chưa thử:
+  Vector chưa gắn thư mục dự án ("No project"), nên thử trên một việc nhỏ trước.
+- **Gemini chấm ảnh (chỉ đọc), 2026-12-03:** `--dangerously-skip-permissions` bị bộ lọc an toàn
+  của Claude Code chặn. Cách chạy được: chép ảnh vào `production/qa/evidence/<vòng>/` (agy không
+  thấy `.orchestra/`), đưa **đường dẫn tuyệt đối** trong lời nhắc, dặn "mở ảnh bằng công cụ xem
+  file, không chạy lệnh, không sửa file", và cho quyền đọc thôi:
+  `agy -p "<lời nhắc>" --model gemini-4-hydrogen-high --settings '{"permissions":{"allow":["read(*)","read_file(*)","view_file(*)","view(*)"],"deny":["command(*)","write(*)","edit(*)"]}}'`.
+  Gemini hết hạn mức thì đưa việc chấm cho Vector.
+- **Soát như cũ:** lời báo của Vector là lời khai. Claude Code tự đọc `git diff`, chạy check-page,
+  mở trang, chụp ảnh (mục 5, 7) rồi mới báo người dùng và commit.
+
 ## 0. Luật gốc (người dùng chốt, 2026-11-26)
 
 1. **Trưởng phòng chỉ điều hành.** Không tự viết hay sửa code trang, shader, CSS, asset, kể cả
@@ -36,6 +70,7 @@ dùng và commit. Báo cáo của worker là lời khai, không phải bằng ch
 
 | Chức vụ | Model | Chạy bằng | Nhìn ảnh | Dùng cho |
 |---|---|---|---|---|
+| **`vector`** (chính, từ 2026-12-03) | Claude Fable 5.2 High | app Vector, computer use | có | Dựng dự án; Blender qua tích hợp của Vector (mục 00). |
 | `art-director` | `gemini-4-hydrogen-high` | agy | có | Art bible, chấm ảnh, sửa mỹ thuật. |
 | `art-director-max` | `gemini-4-hydrogen-xhigh` | agy | có | Art bible lần đầu, ca khó. Chậm hơn. |
 | `art-gemini-fast` | `gemini-4-hydrogen-low` | agy | có | Vòng chỉnh nhanh đã có lời chê cụ thể (flash-high đã rời agy, 2026-12-01). |

@@ -1,0 +1,1 @@
+JSON.stringify(window.__dao.underCamera.position.toArray().map(v=>+v.toFixed(1)))

@@ -1,0 +1,1 @@
+(()=>{window.__dao.setHour(12);return 1})()

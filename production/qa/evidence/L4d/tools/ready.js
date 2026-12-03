@@ -1,0 +1,1 @@
+!!(window.__dao&&window.__dao.V&&window.__dao.V.vrm&&window.__dao.deep&&window.__dao.deep.cards)

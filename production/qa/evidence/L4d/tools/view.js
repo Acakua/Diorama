@@ -1,0 +1,1 @@
+(()=>{const D=window.__dao;D.anchor=false;D.setView([-32.6, 29.5, 36.3],[0, 1, 0]);return 1})()

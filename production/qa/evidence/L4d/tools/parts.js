@@ -1,0 +1,1 @@
+JSON.stringify(window.__dao.drawReport().owners.filter(o=>o.name==='buildHouse')[0].parts.map(p=>[p.name,p.draws,p.tris,p.cast]))
