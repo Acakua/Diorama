@@ -130,3 +130,19 @@ dùng chung tán L4a.
 
 ## B3 kết quả (2026-12-03)
 Vector tự chấm: thông 4.5 → 7.0, cây non 3 → 7.0; không P0/P1. Claude soát ảnh: đồng ý. Smoke PASS. Thông 3 `InstancedMesh` (lượt vẽ +2…3), tam giác thông ở Thấp 2 126 → 1 734. P2 để lại: cành gần nhìn như lưỡi rộng, chồi ngọn trơ, LOD1 ở Thấp còn thô, cây non chưa xem xuân/hạ.
+
+## Vòng B4: Công trình nhỏ xấu nhất + vật giữ chỗ
+Gồm: nhà thuyền/bến, cầu (Gemini 4.5), chuồng gà, cối xay gió, trụ phòng thủ (3), lều trại (4). Mỗi thứ mọi bậc nâng cấp.
+Hướng mỹ thuật: cùng ngôn ngữ với nhà B1 (bầu bĩnh truyện cổ, gỗ `#4d3221`/`#a0704c`, vữa `#e4d8bf`, ngói `#5a3a2a` + rêu
+`#5f6c34`, đá `#8f8880`, độ nhám 0.85–0.92); xà vát cạnh, ván lệch nhẹ, AO nướng dưới mái và chân cột. Trụ phòng thủ: cột đá
+cổ có khắc rune và tinh thể phát sáng nhẹ, không sci-fi. Lều: vải bạt `#c9b48a` võng giữa cọc, dây néo, có miếng vá.
+Kỹ thuật: **dùng chung atlas kiến trúc B1** (màu + pháp tuyến) để gộp; mỗi công trình mỗi bậc 1–2 lượt vẽ; LOD0/LOD1/LOD2
+(Thấp lùi một bậc); bản bóng nhẹ; bỏ `bumpMap` ở asset nào đã có atlas. **Mặt nạ cỏ**: cỏ không mọc xuyên mái cầu, sàn bến,
+mái/sân chuồng gà, chân cối nước, mép trại, thềm hiên nhà (P2 từ B1). Sửa luôn: Tomori lẹm khúc gỗ ở trại.
+Giữ: `GrowArt` hiện/ẩn đúng từng bậc, dấu I1, đèn, đường đi của Tomori và gà, cánh cối xay quay.
+Ảnh trước/sau mỗi công trình: cận Cao, cận Thấp, góc mặc định Thấp/Cao (đảo dựng hết), 18h có đèn, mùa đông. Số: `drawReport`
+và `perfReport(['low','high'])` save mới + dựng hết. Ghi vào `production/qa/evidence/L4d/B4/` (perf.md + self-review.md, tự chấm
+từng công trình, DONE khi không còn P0/P1 và mỗi cái mới ≥ cũ + 1,5).
+
+## B4 kết quả (2026-12-04)
+Vector tự chấm: cầu 4.5→7.5, nhà thuyền 4→7, bến 6.5→8, chuồng gà 5→7.5, cối xay 5.5→7.5, trụ 3→7.5, lều 4→7, trại 5→7; không P0/P1. Claude soát ảnh: đồng ý. Smoke PASS. Đảo dựng hết, Thấp: −10 lượt vẽ, −67k tam giác. P2 để lại: mái cầu cao che tiền cảnh khi cận trại; mặt nạ cỏ sân gà hiện cả khi chưa dựng sân; cỏ quanh trại cắt thành túm dẹt; ba trụ rune giống nhau.

@@ -103,3 +103,12 @@ Chi tiết: `production/qa/evidence/L4d/B3/perf.md`, tự chấm: `production/qa
 Thông: 2 126 → 1 734 tam giác ở Thấp, 2 366 → 15 402 ở Cao (cành thật, 3 biến thể, 3 LOD), 1 → 3 lượt vẽ, bóng 628.
 Đảo dựng hết, Thấp, góc rộng: 359 → 364 lượt vẽ, 576 773 → 576 762 tam giác. `dao-pines.js` 125 567 byte.
 Sửa kèm: tán cây trẻ bậc 4 không còn lơ lửng khi chưa tới bậc.
+
+## Vòng B4: công trình nhỏ + vật giữ chỗ
+
+Chi tiết: `production/qa/evidence/L4d/B4/perf.md`, tự chấm: `production/qa/evidence/L4d/B4/self-review.md`.
+Cầu, bến + nhà thuyền, chuồng gà, cối xay gió, trại, trụ phòng thủ dựng lại trong Blender trên atlas kiến trúc B1
+(`dao-small.js` 842 295 byte, không có texture riêng), mỗi công trình 1 lượt vẽ (cối xay 2, ba trụ 4 instanced), 3 LOD.
+Đảo dựng hết (kể cả chuồng bậc 3 và trụ cấp 10; cách đo khác B3), Thấp, góc rộng: 384 → 372 lượt vẽ,
+585 924 → 516 304 tam giác; Cao: 387 → 372, 1 185 641 → 1 123 370. Save mới, Thấp: 198 → 198, 330 509 → 325 976.
+Thêm mặt nạ cỏ; sửa Tomori lẹm khúc gỗ.

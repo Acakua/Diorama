@@ -869,7 +869,7 @@ function buildPlaces(){const std=(c,o={})=>new THREE.MeshStandardMaterial({color
     feast.P.add(new THREE.CylinderGeometry(.018,.024,.24,6),'#4a3a2a',M(3.2,.11,1.1));
     for(let i=0;i<14;i++){const[x,y,z]=ropeAt(i/13);feast.P.add(new THREE.ConeGeometry(.07,.16,3),flagCols[i%4],M(x,y-.07,z,Math.PI,0,0))}
     for(let i=0;i<20;i++){const a=i/20*6.283;feast.P.add(SPH,i%3?'#d98aa6':'#5d8a3c',M(Math.cos(a)*.63,1.85+Math.sin(a*3)*.1,Math.sin(a)*.63,0,0,0,.05,.035,.05))}feast.build();
-    Place.mill={g,hub,stop:0,spin:1};siteMarker('mill',x,z,1.4,1.4,-.9);}
+    Place.mill={g,hub,stop:0,spin:1};oldArt.mill=[body.grp,sailHigh.grp,grind.grp,feast.grp];siteMarker('mill',x,z,1.4,1.4,-.9);}
   // ---- crystal lamps along the paths: dark iron posts with a caged crystal; they wake at dusk and sleep when she does
   {const posts=growBand('paths',1,Infinity,island),IR=posts.IR,lamps=[],cands=[['doorOut','yard'],['yard','gate'],['bE','yard'],['bW','wj'],['dj','dbank'],['wj','bj'],['bj','bench'],['wj','circle'],['ej','wood'],['nj','nj2'],['nj2','grove'],['sj','spr'],['hj','deck'],['gate','ej']];
    const segD=(x,z,a,b)=>{const dx=b[0]-a[0],dz=b[1]-a[1],t=clamp(((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz||1));return Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t)};
@@ -1296,15 +1296,20 @@ const isBlocked=(x,z,m=0)=>{const[lx,lz]=hinv(x,z),mm=m/HS;
   if(Math.abs(x-CAMP.tx)<.8+m&&Math.abs(z-CAMP.tz)<.65+m)return true;return false};
 // A tuft is three blades. The low level draws two, so the geometry also holds those two again, GRASS_WIDE times as wide at the foot, and that level draws these instead (index 9 on).
 const GRASS_WIDE=1.2;
+// where a small structure's floor, roof or yard is, or the porch steps and the foot of the waterwheel, no blade stands. The blade is still made (at no size), so the island's random numbers keep their order.
+const artBare=(()=>{let B=null;const box=(ox,oz,ry,lx,lz,hx,hz)=>{const c=Math.cos(ry),s=Math.sin(ry),cx=ox+lx*c+lz*s,cz=oz-lx*s+lz*c;return(x,z)=>{const dx=x-cx,dz=z-cz;return Math.abs(dx*c-dz*s)<hx&&Math.abs(dx*s+dz*c)<hz}};
+  return(x,z)=>{if(!B){const da=N.dbank,db=N.dockEnd,dx=db[0]-da[0],dz=db[1]-da[1];
+      B=[box(BRX,BRZ,0,0,0,1.45,.8),box(da[0],da[1],Math.atan2(dx,dz),0,.15,.46,.55),box(2,7.4,2.3,0,-.1,.98,1.05),box(COOP[0],COOP[1],-2.8,1.3,-.15,1.45,.82),box(7.1,7.6,-.9,.3,1.25,.8,.55),box(6.25,5.55,0,0,0,.4,.4),box(5.65,6.22,0,0,0,.3,.3)]}
+    for(const f of B)if(f(x,z))return true;const[lx,lz]=hinv(x,z);return Math.abs(lx)<1.9&&lz>1.85&&lz<3.3||Math.abs(lx-HOUSE.wheel[0])<.5&&Math.abs(lz-HOUSE.wheel[1])<1.2}})();
 function buildGrass(){
   const blade=(ox,oz,w,h,lean,rot)=>{const c=Math.cos(rot),s=Math.sin(rot),P=[[-w*1.25,0],[w*1.25,0],[0,1]];return P.map(p=>[ox+p[0]*c+p[1]*lean*s,p[1]*h,oz+p[0]*s-p[1]*lean*c,p[1]])};
   const pos=[],uv=[],nor=[],idx=[];let b=0;for(const[o,z,w,h,l,r]of[[0,0,.032,1,.2,0],[.05,.03,.028,.78,.17,2.1],[-.05,.02,.026,.86,.22,4.2],[0,0,.032*GRASS_WIDE,1,.2,0],[.05,.03,.028*GRASS_WIDE,.78,.17,2.1]]){for(const v of blade(o,z,w,h,l,r)){pos.push(v[0],v[1],v[2]);uv.push(0,v[3]);nor.push(0,1,0)}idx.push(b,b+1,b+2);b+=3}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setIndex(idx);
   const m=new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:.85});
-  m.onBeforeCompile=s=>{s.uniforms.uGH=U.grassH;s.uniforms.uClr=U.clear;s.uniforms.uGT=U.grassT;s.uniforms.uSnow=U.snow;s.uniforms.uTime=U.time;s.uniforms.uWind=U.wind;s.uniforms.uTrans=U.trans;
-    s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>\nuniform float uTime,uWind,uGH;uniform vec4 uClr;varying float vH;`)
+  m.onBeforeCompile=s=>{s.uniforms.uGH=U.grassH;s.uniforms.uClr=U.clear;s.uniforms.uCamp=U.camp;s.uniforms.uCampK=U.campK;s.uniforms.uGT=U.grassT;s.uniforms.uSnow=U.snow;s.uniforms.uTime=U.time;s.uniforms.uWind=U.wind;s.uniforms.uTrans=U.trans;
+    s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>\nuniform float uTime,uWind,uGH,uCampK;uniform vec4 uClr,uCamp;varying float vH;`)
      .replace('#include <defaultnormal_vertex>','vec3 transformedNormal=normalMatrix*vec3(0.,1.,0.);vH=uv.y;')
-     .replace('#include <project_vertex>',`float gcl=uClr.w*(1.-smoothstep(uClr.z*.55,uClr.z,length(instanceMatrix[3].xz-uClr.xy)));vec4 wp=instanceMatrix*vec4(transformed*vec3(1.,uGH*(1.-.92*gcl),1.),1.);float k=uv.y*uv.y;
+     .replace('#include <project_vertex>',`float gcl=uClr.w*(1.-smoothstep(uClr.z*.55,uClr.z,length(instanceMatrix[3].xz-uClr.xy)));vec2 cq=instanceMatrix[3].xz-uCamp.xy,cd=uCamp.zw-uCamp.xy;gcl=max(gcl,uCampK*(1.-smoothstep(.95,1.5,length(cq-cd*clamp(dot(cq,cd)/dot(cd,cd),0.,1.)))));vec4 wp=instanceMatrix*vec4(transformed*vec3(1.,uGH*(1.-.92*gcl),1.),1.);float k=uv.y*uv.y;
        float wv=sin(uTime*1.7+wp.x*1.4+wp.z*1.1)+.5*sin(uTime*3.7+wp.x*3.+wp.z*2.6);wp.x+=wv*uWind*.055*k;wp.z+=wv*uWind*.035*k;
        vec4 mvPosition=modelViewMatrix*wp;gl_Position=projectionMatrix*mvPosition;`);
     s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying float vH;uniform vec3 uTrans,uGT;uniform float uSnow;`)
@@ -1317,7 +1322,7 @@ function buildGrass(){
     if(Math.hypot(x-CHOP[0],z-CHOP[1]-.2)<1)continue;if(Math.hypot(x-HENS[0],z-HENS[1])<1.45||Math.hypot(x-COOP[0],z-COOP[1])<1.1||Math.hypot(x+2.6,z-3.3)<1.25||Math.hypot(x-7.1,z-7.6)<1.0||Math.hypot(x+5,z-5.1)<.75||Math.hypot(x+4.6,z-3.95)<.72)continue;if(Math.hypot(x-CIRCLE[0],z-CIRCLE[1])<1.15)continue;if(Math.hypot(x-RING[0],z-RING[1])<1.75)continue;if(Math.abs(x-DECK[0])<1.1&&Math.abs(z-DECK[1])<.9)continue;
     const dens=fbm2(x*.75+40,z*.75,3);if(dens<.47&&rand()>.08)continue;
     const e=.15;if(Math.hypot(hAt(x+e,z)-hAt(x-e,z),hAt(x,z+e)-hAt(x,z-e))/(2*e)>1.15)continue;
-    const h=(.14+.8*sstep(.42,.72,dens)*.72+.08)*(w<.5?1.35:1)*rand(.7,1.3);const near=Math.min(rectD(x,z,GARDEN),Math.hypot(x-CAMP.fx,z-CAMP.fz)-1.2,Math.hypot(x-CAMP.tx,z-CAMP.tz)-1.4,Math.hypot(x-COOP[0],z-COOP[1])-1.1,Math.hypot(x-HENS[0],z-HENS[1])-1.45,Math.hypot(x-DECK[0],z-DECK[1])-1.3,Math.hypot(x-CHOP[0],z-CHOP[1])-1),work=.58+.42*sstep(0,1.8,near);o.position.set(x,hAt(x,z)-.01,z);o.rotation.set(0,rand(6.28),0);o.scale.set(rand(.85,1.3),h*work,rand(.85,1.3));o.updateMatrix();inst.setMatrixAt(n,o.matrix);
+    const h=(.14+.8*sstep(.42,.72,dens)*.72+.08)*(w<.5?1.35:1)*rand(.7,1.3);const near=Math.min(rectD(x,z,GARDEN),Math.hypot(x-CAMP.fx,z-CAMP.fz)-1.2,Math.hypot(x-CAMP.tx,z-CAMP.tz)-1.4,Math.hypot(x-COOP[0],z-COOP[1])-1.1,Math.hypot(x-HENS[0],z-HENS[1])-1.45,Math.hypot(x-DECK[0],z-DECK[1])-1.3,Math.hypot(x-CHOP[0],z-CHOP[1])-1),work=.58+.42*sstep(0,1.8,near);o.position.set(x,hAt(x,z)-.01,z);o.rotation.set(0,rand(6.28),0);o.scale.set(rand(.85,1.3),h*work,rand(.85,1.3));if(artBare(x,z))o.scale.setScalar(0);o.updateMatrix();inst.setMatrixAt(n,o.matrix);
     groundCol(x,z,c);c.multiplyScalar(lerp(1.12,rand(.95,1.35),work));inst.setColorAt(n,c);if(gp>=.45&&!(Math.abs(x-BRX)<1.15&&Math.abs(z-BRZ)<.45))n++} // a blade within the paved width of a path, or on the bridge, is overwritten by the next one
   inst.count=n;inst.receiveShadow=true;inst.frustumCulled=false;island.add(inst);anim.grass=inst;anim.grassMax=n;
   // wildflowers
@@ -2129,10 +2134,10 @@ async function loadHouse(){try{window.__daoHouse=null;await loadScript('dao-hous
   const load=u=>new Promise((res,rej)=>new THREE.TextureLoader().load(u,res,undefined,rej)),[map,nrm]=await Promise.all([load(F.albedo),load(F.normal)]);
   for(const t of[map,nrm]){t.wrapS=THREE.RepeatWrapping;t.anisotropy=8;t.repeat.setScalar(1/F.uvScale)}map.colorSpace=THREE.SRGBColorSpace;
   // vertex colour is tint x baked occlusion at 1/colScale; alpha 0 in the atlas is glass: smooth, a little metallic, and the only part the emissive reaches
-  const mat=new THREE.MeshStandardMaterial({map,normalMap:nrm,vertexColors:true,roughness:.88,color:new THREE.Color().setScalar(255/F.colScale),emissive:'#ffb35c',emissiveIntensity:0});
+  const trim=emissive=>{const mat=new THREE.MeshStandardMaterial({map,normalMap:nrm,vertexColors:true,roughness:.88,color:new THREE.Color().setScalar(255/F.colScale),emissive,emissiveIntensity:0});
   mat.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nfloat hGlass=smoothstep(.5,.72,1.-sampledDiffuseColor.a);roughnessFactor=mix(roughnessFactor,.1,hGlass);')
     .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor=mix(metalnessFactor,.3,hGlass);').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance*=hGlass;')};
-  mat.customProgramCacheKey=()=>'house';addSnow(mat);
+  mat.customProgramCacheKey=()=>'house';addSnow(mat);return mat},mat=trim('#ffb35c');anim.arch={trim,colScale:F.colScale,uvScale:F.uvScale}; // the same sheet and recipe serve loadSmall
   const g=anim.houseG,lift=anim.roof,geo=k=>{const m=F.meshes[k],q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.BufferAttribute(new Int16Array(buf,m.p,m.verts*3),3));
       q.setAttribute('normal',new THREE.BufferAttribute(new Int8Array(buf,m.n,m.verts*3),3,true));q.setAttribute('uv',new THREE.BufferAttribute(new Uint16Array(buf,m.uv,m.verts*2),2));
       q.setAttribute('color',new THREE.BufferAttribute(new Uint8Array(buf,m.c,m.verts*3),3,true));q.setIndex(new THREE.BufferAttribute(m.i16?new Uint16Array(buf,m.i,m.tris*3):new Uint32Array(buf,m.i,m.tris*3),1));q.userData.ranges=m.ranges;return q},
@@ -2149,6 +2154,45 @@ async function loadHouse(){try{window.__daoHouse=null;await loadScript('dao-hous
 // nearest level within 34, the middle one to 75, the far one beyond (with a little slack so it does not flicker); the low level starts one step down. The glass follows the page's own window glow.
 function houseLod(){const A=anim.houseArt;if(!A)return;const d=camera.position.distanceTo(A.c),k=A.l<0?0:1.5;let l=d<34+(A.w===0?k:-k)?0:d<75+(A.w<=1?k:-k)?1:2;A.w=l;l=Math.min(2,l+(Q.lite?1:0));
   if(l!==A.l){A.l=l;A.lods.forEach((q,i)=>{q.body.visible=q.roof.visible=i===l})}A.mat.emissiveIntensity=anim.glass.emissiveIntensity}
+// The small structures built in Blender on the house's trim sheet (blender/small.py, blender/pack_small.py -> dao-small.js) take the place of their procedural stand-ins:
+// the bridge, the dock with its boathouse, the hen coop, the windmill and its sails, the camp, and the ward pillars with their crystal, rune ring and cap.
+// Each is one mesh holding three levels of detail; the last level is also what casts its shadow. Inside a level the parts lie in the order of the tiers they show at, so a tier is one run of indices.
+// A structure hangs on the page object it always hung on, or is made of pieces that are moved here to named anchors, because only the page knows the ground there.
+// Lantern panes and lit windows are the sheet's glass, which glows with the page's lamps; the pillars' runes glow with their crystals. If the file cannot be read the stand-ins stay.
+async function loadSmall(){try{const K=anim.arch;if(!K)throw new Error('the trim sheet is not loaded');window.__daoSmall=null;await loadScript('dao-small.js');const F=window.__daoSmall;window.__daoSmall=null;if(!F)throw new Error('no structures in the file');
+  const raw=Uint8Array.from(atob(F.bin),c=>c.charCodeAt(0)),buf=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  const da=N.dbank,db=N.dockEnd,dx=db[0]-da[0],dz=db[1]-da[1],dl=Math.hypot(dx,dz),G=(x,z,ry=0,y=hAt(x,z))=>M(x,y,z,0,ry,0);
+  const anchor={bridge:G(BRX,BRZ,0,BRY),dock:G(da[0]-dx/dl*.2,da[1]-dz/dl*.2,Math.atan2(dx,dz),furn.dockY),rack:G(6.25,5.55,-.9),stool:G(5.65,6.22),frog:G(6.3,6.4),boathouse:G(2,7.4,2.3),
+    campTent:G(CAMP.tx,CAMP.tz),campFire:G(CAMP.fx,CAMP.fz),campSeat:G(CAMP.sx,CAMP.sz),campCrate:G(CAMP.cx,CAMP.cz)};
+  // plain: for a part drawn with one of the page's own materials, the colour is brought back from the sheet's paint strip to itself
+  const geo=(k,plain)=>{const m=F.meshes[k],n=m.verts,q=new THREE.BufferGeometry(),P=new Float32Array(n*3),Q=new Float32Array(n*3),p=new Int16Array(buf,m.p,n*3),nn=new Int8Array(buf,m.n,n*3),pc=m.k===undefined?null:new Uint8Array(buf,m.k,n),
+      at=(m.pieces||[]).map(a=>anchor[a]),v=new V3();
+    for(let i=0;i<n;i++){const mm=at.length?at[pc?pc[i]:0]:null;v.set(p[i*3],p[i*3+1],p[i*3+2]).multiplyScalar(1/F.posScale);if(mm)v.applyMatrix4(mm);P[i*3]=v.x;P[i*3+1]=v.y;P[i*3+2]=v.z;
+      v.set(nn[i*3],nn[i*3+1],nn[i*3+2]);if(mm)v.transformDirection(mm);else v.normalize();Q[i*3]=v.x;Q[i*3+1]=v.y;Q[i*3+2]=v.z}
+    q.setAttribute('position',new THREE.BufferAttribute(P,3));q.setAttribute('normal',new THREE.BufferAttribute(Q,3));
+    if(plain){const c=new Uint8Array(buf,m.c,n*3),C=new Float32Array(n*3);for(let i=0;i<n*3;i++)C[i]=c[i]/F.colScale*F.paintBase;q.setAttribute('color',new THREE.BufferAttribute(C,3))}
+    else{q.setAttribute('uv',new THREE.BufferAttribute(new Uint16Array(buf,m.uv,n*2),2));q.setAttribute('color',new THREE.BufferAttribute(new Uint8Array(buf,m.c,n*3),3,true))}
+    q.setIndex(new THREE.BufferAttribute(m.i16?new Uint16Array(buf,m.i,m.tris*3):new Uint32Array(buf,m.i,m.tris*3),1));q.computeBoundingSphere();return q};
+  // art(k,o): o draws structure k; show(tier,level) picks the run of indices, and the shadow pass borrows the far level's
+  const all=[],art=(k,o,zone,far)=>{const m=F.meshes[k],g=o.geometry,span=m.bands.map(b=>{const q=/^(\d)(?:-(\d)|\+)$/.exec(b);return[+q[1],q[2]?+q[2]:99]}),
+      run=(t,l)=>{let a=-1,n=0;m.ranges[l].forEach((r,i)=>{if(t>=span[i][0]&&t<span[i][1]&&r[1]){if(a<0)a=r[0];n=r[0]+r[1]-a}});return[Math.max(a,0),n]};
+    const A={k,o,zone,far,t:1,l:-1,w:-1,c:g.boundingSphere.center.clone(),run:[0,0],dark:[0,0],show(t,l){this.t=t;this.l=l;this.run=run(t,l);this.dark=run(t,2);g.setDrawRange(...this.run);if(!o.isInstancedMesh)o.visible=this.run[1]>0}};
+    o.userData.owner='loadSmall';o.onBeforeShadow=()=>g.setDrawRange(...A.dark);o.onAfterShadow=()=>g.setDrawRange(...A.run);all.push(A);return A},
+    mesh=(k,parent,mat,zone)=>{const o=new THREE.Mesh(geo(k),mat);o.name='small '+k;o.castShadow=true;o.receiveShadow=true;parent.add(o);o.updateMatrix();o.matrixAutoUpdate=false;return art(k,o,zone)},
+    swap=(k,im,mat,plain,shift)=>{const g=geo(k,plain);if(shift){g.translate(0,shift,0);g.computeBoundingSphere()}im.geometry.dispose();im.geometry=g;if(mat)im.material=mat;im.name='small '+k;return art(k,im,null,true)};
+  const lamp=K.trim('#ffb15a'),rune=K.trim('#c9a8ff'),D=Place.def,drop=o=>{if(!o)return;if(o.isMesh){if(o.parent)o.parent.remove(o);o.geometry.dispose()}else for(const c of[...o.children])drop(c)};
+  const S={bridge:mesh('bridge',island,lamp,'bridge'),dock:mesh('dock',island,lamp,'dock'),coop:mesh('coop',anim.coopBody,lamp,'coop'),mill:mesh('mill',Place.mill.g,lamp,'mill'),sails:mesh('sails',Place.mill.hub,lamp,'mill'),camp:mesh('camp',island,lamp,'house')};
+  // the pillar's stand-in was drawn about its middle, 0.8 up; the crystal, the ring and the cap about the points they float at
+  if(D)Object.assign(S,{pillar:swap('pillar',D.pillar,rune,false,-.8),crystal:swap('crystal',D.crystal,null,true),rune:swap('rune',D.rune,null,true),cap:swap('cap',D.cap,null,true)});
+  for(const k in oldArt)for(const o of oldArt[k])drop(o);dockWoodArt.mesh=null;anim.coopDraw=null;
+  // each zone's hook now also sets its structures; a tier that is on show already (a preview too) is taken from GrowArt
+  for(const z of['bridge','dock','coop','mill','house']){const old=GrowArt.hooks[z],mine=all.filter(A=>A.zone===z),set=t=>{for(const A of mine)A.show(t,Math.max(A.l,0))};
+    GrowArt.hooks[z]=t=>{if(old)old(t);set(t)};set(GrowArt.shown[z]===undefined?Grow.tier(z):GrowArt.shown[z])}
+  anim.smallArt={all,S,lamp,rune,v:new V3()};smallLod();island.updateMatrixWorld(true);shadowN=99}catch(e){console.warn('the Blender structures are unavailable',e)}}
+// nearest level within 30 of the camera, the middle one to 72, the far one beyond (with a little slack so it does not flicker); the low level starts one step down
+function smallLod(){const Z=anim.smallArt;if(!Z)return;const lite=Q.lite?1:0,home=camera.position.distanceTo(island.position);
+  for(const A of Z.all){const d=A.far?home:camera.position.distanceTo(Z.v.copy(A.c).applyMatrix4(A.o.matrixWorld)),k=A.w<0?0:1.5;let l=d<30+(A.w===0?k:-k)?0:d<72+(A.w<=1?k:-k)?1:2;A.w=l;l=Math.min(2,l+lite);if(l!==A.l)A.show(A.t,l)}
+  Z.lamp.emissiveIntensity=Math.max(lanternMat.emissiveIntensity,anim.campEmberMat?anim.campEmberMat.emissiveIntensity*.85:0);const D=Place.def;if(D)Z.rune.emissiveIntensity=D.crystal.material.emissiveIntensity*2.2}
 // the pines built in Blender (blender/pines.py, dao-pines.js): three shapes, two trees of each; every shape is one instanced mesh that holds its three levels of detail one after the other, trunk included.
 // Vertex colour is needle or bark colour with the occlusion baked in; uv.x is how far a point sways in the wind, uv.y how much snow it holds (the upper faces of the boughs).
 // Each tree is turned so that its short side faces the island's rim. The stacked cones and their trunks stay only if the file cannot be read.
@@ -2254,6 +2298,7 @@ function buildYard(){
    for(const dx of[-1.05,1.05])for(let i=0;i<5;i++){const x=BRX+dx,y=by(BRX+dx)+.15+i*.19,z=BRZ-.42;
      roofed.P.add(SPH,'#4f7433',M(x,y,z,0,0,0,.045,.03,.045));if(i%2)roofed.P.add(SPH,'#d98aa6',M(x+.02,y+.03,z,0,0,0,.025))}
    roofed.build();WaterPieces.push(['bridge-roof',BRX,BRZ,1.2,'bridge'])}
+  oldArt.bridge=[trunk.grp,planksB.grp,arch.grp,roofed.grp];
   // dock: 1 today's deck and basket, 2 longer deck, 3 stool, 4 boathouse
   const da=N.dbank,db=N.dockEnd,dx=db[0]-da[0],dz=db[1]-da[1],dl=Math.hypot(dx,dz),rot=Math.atan2(dx,dz);furn.dockY=.68;
   const ex=[db[0]+dx/dl*.28,db[1]+dz/dl*.28],sa=[da[0]-dx/dl*.2,da[1]-dz/dl*.2];
@@ -2266,7 +2311,7 @@ function buildYard(){
    {const ex2=[db[0]+dx/dl*1.18,db[1]+dz/dl*1.18];
     for(let t=0;t<=1.001;t+=.12){const x=lerp(ex[0],ex2[0],t),z=lerp(ex[1],ex2[1],t);dockWood.add(BOX,md(),M(x,furn.dockY,z,0,rot,0,.72,.04,.115))}
     dockWood.add(new THREE.CylinderGeometry(.04,.045,1.1,8),dk(),M(ex2[0],furn.dockY-.05,ex2[1]));longer.L.add(BX(.1,.14,.1),'#f2d9a6',M(ex2[0],furn.dockY+.52,ex2[1]));
-    const rx=4,rz=4.2,ry=hAt(rx,rz);
+    const rx=6.25,rz=5.55,ry=hAt(rx,rz); // on the bank beside the dock (it used to stand where the hen yard is fenced at tier 3)
     dockWood.add(rbox(.5,.05,.05,.008),'#6b4a30',M(rx,ry+.55,rz));for(const sd of[-1,1])dockWood.add(CYL,dk(),M(rx+sd*.22,ry+.28,rz,0,0,0,.035,.56,.035));
     for(const sd of[-1,1])longer.MT.add(CYL,'#c8ccd2',M(rx+sd*.08,ry+.62,rz,1.15,0,0,.012,.7,.012));
     longer.build();dockWoodArt.r.push(dn());WaterPieces.push(['dock-lantern',ex2[0],ex2[1],.15,'dbank-dockEnd']);WaterPieces.push(['rod-rack',rx,rz,.35])}
@@ -2275,15 +2320,15 @@ function buildYard(){
     dockWood.add(new THREE.CylinderGeometry(.19,.19,.035,14),'#8d6743',M(sx,sy+.36,sz));
     const fx=6.3,fz=6.4,fy=hAt(fx,fz);dockWood.add(CYL,dk(),M(fx,fy+.22,fz,0,0,0,.04,.44,.04));
     dockWood.add(SPH,'#8f9a6a',M(fx,fy+.47,fz,0,0,0,.1,.07,.085));for(const sd of[-1,1])dockWood.add(SPH,'#9aa47a',M(fx+sd*.05,fy+.53,fz+.05,0,0,0,.03));
-    third.build();dockWoodArt.r.push(dn());WaterPieces.push(['stool',sx,sz,.3]);WaterPieces.push(['stone-frog',fx,fz,.25])}
+    third.build();oldArt.dock3=[third.grp];dockWoodArt.r.push(dn());WaterPieces.push(['stool',sx,sz,.3]);WaterPieces.push(['stone-frog',fx,fz,.25])}
    {const fourth=growBand('dock',4,Infinity,island),bx=2,bz=7.4,by=hAt(bx,bz),bhM=M(bx,by,bz,0,2.3,0);
     const BP=new Batch(plasterMat),put=(geo,c,m)=>dockWood.add(geo,c,bhM.clone().multiply(m));
     for(const[x,z]of[[-.7,-.6],[.7,-.6],[-.7,.6],[.7,.6]])put(rbox(.09,1.15,.09,.01),'#6b4a30',M(x,.575,z));
     BP.add(BOX,'#e4d8bf',bhM.clone().multiply(M(0,.6,-.6,0,0,0,1.4,1.05,.07)));for(const x of[-.7,.7])BP.add(BOX,'#e4d8bf',bhM.clone().multiply(M(x,.6,0,0,0,0,.07,1.05,1.2)));
     for(const sd of[-1,1])shingleSlope(dockWood,bhM,0,1.42,0,1.7,.78,.3,sd);
     put(rbox(1,.18,.34,.08),'#8a6a40',M(0,.12,0));for(const x of[-.25,.25])put(BX(.3,.03,.3),'#a07a40',M(x,.22,0));put(BX(.006,.01,.3),'#b8a888',M(.45,.5,.2));
-    BP.build(fourth.grp,false);fourth.build();dockWoodArt.r.push(dn());WaterPieces.push(['boathouse',bx,bz,1])}
-  GrowArt.add('dock',1,Infinity,dockWoodArt.mesh=dockWood.build(island,false));
+    BP.build(fourth.grp,false);fourth.build();oldArt.dock4=[fourth.grp];dockWoodArt.r.push(dn());WaterPieces.push(['boathouse',bx,bz,1])}
+  GrowArt.add('dock',1,Infinity,dockWoodArt.mesh=dockWood.build(island,false));oldArt.dock=[deck.grp,longer.grp,dockWoodArt.mesh];
   siteMarker('dock',da[0]+Math.cos(rot)*.7,da[1]-Math.sin(rot)*.7,.9,1.2,rot);
   // chop block + wood pile: today's parts stay in the yard wood mesh, other tiers use draw ranges
   const cb=CHOP,cby=at(cb[0],cb[1]);
@@ -2403,7 +2448,7 @@ function buildYard(){
   const[cx,cz]=COOP,coopG=new THREE.Group();coopG.position.set(cx,at(cx,cz),cz);coopG.rotation.y=-2.8;island.add(coopG);anim.coopBody=coopG;
   const C2=new Batch(woodMat);
   C2.add(BOX,md(),M(0,.32,0,0,0,0,.8,.4,.55));C2.add(BOX,'#2b1e16',M(.05,.26,.28,0,0,0,.2,.22,.03));C2.add(BOX,dk(),M(0,.6,.15,.55,0,0,.95,.04,.42));C2.add(BOX,dk(),M(0,.6,-.15,-.55,0,0,.95,.04,.42));
-  for(const[a,b]of[[-.35,.22],[.35,.22],[-.35,-.22],[.35,-.22]])C2.add(BOX,dk(),M(a,.07,b,0,0,0,.05,.16,.05));C2.add(BOX,md(),M(.05,.09,.46,-.42,0,0,.18,.02,.4));C2.build(coopG);
+  for(const[a,b]of[[-.35,.22],[.35,.22],[-.35,-.22],[.35,-.22]])C2.add(BOX,dk(),M(a,.07,b,0,0,0,.05,.16,.05));C2.add(BOX,md(),M(.05,.09,.46,-.42,0,0,.18,.02,.4));oldArt.coop=[C2.build(coopG)];oldArt.coop[0].userData.shell=true;
   siteMarker('coop',cx,cz,1,.95,-2.8,{pile:'left'});
   const cwt=(x,z)=>[cx+Math.cos(-2.8)*x+Math.sin(-2.8)*z,cz-Math.sin(-2.8)*x+Math.cos(-2.8)*z];
   {const cw=growBand('coop',2,Infinity,coopG);
@@ -2419,7 +2464,7 @@ function buildYard(){
     cw.W.add(BX(.04,.34,.04),'#6b4a30',M(0,1.08,0));cw.W.add(BX(.2,.11,.025),'#a0704c',M(-.1,1.2,0));cw.W.add(new THREE.ConeGeometry(.04,.09,5),'#e0a838',M(-.22,1.2,0,0,0,Math.PI/2));
     cw.W.add(SPH,'#8d6743',M(-.06,1.24,0,0,0,0,.09,.05,.045));cw.W.add(new THREE.ConeGeometry(.05,.17,5),'#a0704c',M(.06,1.29,0,0,0,-1.15));cw.W.add(BX(.012,.035,.012),'#c0392b',M(-.1,1.32,0));
    const W3=vc(cw.W),P3=vc(cw.P);
-   anim.coopDraw={w:{mesh:cw.W.build(cw.grp,false),r:[[0,W2],[0,W3]]},p:{mesh:cw.P.build(cw.grp,false),r:[[0,P2],[0,P3]]}};
+   anim.coopDraw={w:{mesh:cw.W.build(cw.grp,false),r:[[0,W2],[0,W3]]},p:{mesh:cw.P.build(cw.grp,false),r:[[0,P2],[0,P3]]}};oldArt.coop.push(cw.grp);
    for(const[x,z]of[[1.6,.5],[2.6,.5],[1.6,-.8],[2.6,-.8]])FarmPieces.push(['hen-yard',...cwt(x,z),.07]);
    FarmPieces.push(['water-trough',...cwt(2.1,-.35),.3],['grain-sack',...cwt(1.9,-.6),.22])}
   // the scarecrow's crossed stick stands at every tier; its clothes come from the garden bands
@@ -3530,11 +3575,11 @@ const Grow={
   cache:null,dirty:true
 };
 
-const GrowArt={bands:{},hooks:{},
+const GrowArt={bands:{},hooks:{},shown:{},
   /** show obj only while the zone's tier t is from <= t < to (to defaults to Infinity); returns obj */
   add(z,from,to,obj){(this.bands[z]||(this.bands[z]=[])).push({from,to:to===undefined?Infinity:to,obj});if(!obj.name)obj.name=z+' '+from+(to===undefined||to===Infinity?'+':'-'+to);return obj},
   /** set every band of zone z for tier t (default Grow.tier(z)), then call hooks[z](t) if any */
-  apply(z,t){if(t===undefined)t=z==='pals'?W.grow.pal:Grow.tier(z);for(const b of this.bands[z]||[])b.obj.visible=t>=b.from&&t<b.to;const h=this.hooks[z];if(h)h(t)},
+  apply(z,t){if(t===undefined)t=z==='pals'?W.grow.pal:Grow.tier(z);this.shown[z]=t;for(const b of this.bands[z]||[])b.obj.visible=t>=b.from&&t<b.to;const h=this.hooks[z];if(h)h(t)},
   /** apply the saved tier of every registered zone */
   applyAll(){for(const z in this.bands)this.apply(z);this.apply('pals');this.apply('marks')},
   /** test hook: show tier t of zone z without saving (screenshots); apply(z) puts it back */
@@ -3551,7 +3596,7 @@ const GrowArt={bands:{},hooks:{},
     for(const s of SPOTS)if(hit(s.p0.x,s.p0.z)||hit(s.p1.x,s.p1.z))bad.push('spot:'+s.a);
     return bad}};
 const lanternMat=new THREE.MeshStandardMaterial({emissive:'#ffb15a',emissiveIntensity:0,roughness:.35,vertexColors:true});
-const WaterPieces=[],dockWoodArt={};
+const WaterPieces=[],dockWoodArt={},oldArt={}; // oldArt: the procedural stand-ins that loadSmall takes away, by structure
 /** a GrowArt band with its own batches on the shared materials; call b.build() at the end of the builder */
 const growBand=(zone,from,to,parent)=>{
   const grp=new THREE.Group();(parent||island).add(grp);GrowArt.add(zone,from,to,grp);
@@ -3599,7 +3644,7 @@ function buildCamp(){
   b.W.add(BX(.5,.34,.4),'#8a6440',M(cx,cy+.17,cz));
   const bottle=lathe([[0,0],[.04,0],[.045,.02],[.04,.1],[.02,.14],[.018,.19],[.022,.2],[0,.2]],10);
   for(const[c,dx]of[['#7a3dff',-.12],['#1fc8b0',0],['#ffb15a',.12]])b.W.add(bottle,c,M(cx+dx,cy+.35,cz));
-  cloth.build(b.grp,false);b.W.build(b.grp,false);b.IR.build(b.grp,false);anim.campEmberMesh=embers.build(fireG,false);
+  oldArt.camp=[cloth.build(b.grp,false),b.W.build(b.grp,false)];for(const o of oldArt.camp)o.userData.shell=true;b.IR.build(b.grp,false);anim.campEmberMesh=embers.build(fireG,false);
   const pieces=[['fire',fx,fz,.4],['seat',sx,sz,.36],['tent',tx,tz,.9],['crate',cx,cz,.35]],campEdges=new Set(['yard-camp','camp-campSeat','camp-tent']),campNodes=new Set(['camp','campSeat','tent']);
   GrowArt.campPathCheck=()=>{const bad=[],near=(x,z,a,b,r)=>{const dx=b[0]-a[0],dz=b[1]-a[1],L=dx*dx+dz*dz,t=L?clamp(((x-a[0])*dx+(z-a[1])*dz)/L,0,1):0;return Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t)<r};
     for(const[name,x,z,r]of pieces){for(const k in N)if(!campNodes.has(k)&&Math.hypot(x-N[k][0],z-N[k][1])<r+.12)bad.push(name+':node:'+k);
@@ -3639,7 +3684,7 @@ GrowArt.hooks.dock=t=>{const n=[2,4,4,6,8][Math.min(t,4)];for(let i=0;i<Crit.koi
   const A=dockWoodArt;if(A.mesh){const k=Math.max(0,Math.min(t,4)),end=A.r[k]||0;A.mesh.geometry.setDrawRange(0,end)}};
 GrowArt.hooks.bridge=t=>{anim.bridgeTier=t;if(anim.pathArt)anim.pathArt.apply();const C=anim.bridgeCobble;if(C)C.mesh.count=C.bank+(t>=2?C.bridge:0)};
 let houseOn=true;
-GrowArt.hooks.house=t=>{
+GrowArt.hooks.house=t=>{U.campK.value=t<1?1:0;
   anim.houseTier=t;if(anim.houseArt)anim.houseArt.apply(t);
   anim.houseApplied=true;houseOn=t>=1;U.houseOn.value=houseOn?1:0;
   if(Life.pile)Life.pile.visible=houseOn;
@@ -5412,7 +5457,7 @@ $('wClose').onclick=()=>$('bWx').click();
 /* ---------- seasonal life ---------- */
 // What the season changes besides the colours: what Tomori wears, a chore now and then (sowing, firefly watching, raking, a snowman),
 // a frozen pond, leaves lying under the trees, taller summer grass, and the sounds of the season.
-U.ice={value:0};U.grassH={value:1};U.clear={value:new THREE.Vector4(0,0,1,0)};
+U.ice={value:0};U.grassH={value:1};U.clear={value:new THREE.Vector4(0,0,1,0)};U.camp={value:new THREE.Vector4(CAMP.sx+.2,CAMP.sz,CAMP.tx+.55,CAMP.tz+.3)};U.campK={value:0}; // camp: the trodden ground from the log seat to the far end of the tent, short while the camp stands
 const SPOT={pile:[2.25,2.9],stand:[1.98,2.3]};   // the snowman and the leaf pile share one clearing between the yard and the stream
 const Seas={chore:['sow','fireflies','rake','snowman'],last:'',done:{},ff:false,ffK:0,ffP:new V3(),sproutK:-1,melt:1,
   build(){this.leafG=new THREE.CircleGeometry(.055,7).scale(1,1.45,1);const x=SPOT.pile[0],z=SPOT.pile[1],y=hAt(x,z),face=Math.atan2(HERO_DIR.x,HERO_DIR.z),std=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.85,...o});
@@ -5583,7 +5628,7 @@ function frame(now,manual){if(!manual){requestAnimationFrame(frame);if(Bench.on|
   // the shadow map is redrawn only every few frames on the lighter levels
   Q.shadowEvery=Q.shadowHz>0?Math.max(1,Math.round(Pace.fps()/Q.shadowHz)):1e9;
   const shd=++shadowN>=Q.shadowEvery||(manual&&!Bench.on);if(shd){shadowN=0;renderer.shadowMap.needsUpdate=true;if(Q.lite&&++casterT>=24){casterT=0;casterSweep()}}
-  underCull();houseLod();pathLod();pineLod();Perf.begin(shd?'sceneS':'scene');renderer.setRenderTarget(rtScene);renderer.render(scene,camera);Perf.end();
+  underCull();houseLod();pathLod();pineLod();smallLod();Perf.begin(shd?'sceneS':'scene');renderer.setRenderTarget(rtScene);renderer.render(scene,camera);Perf.end();
   if(useAO){Perf.begin('ao');renderer.setRenderTarget(rtAO);aoQ.render(renderer);Perf.end()}
   // with AO, depth of field and bloom all off there is nothing to composite: the shafts and the final pass read the scene target directly (set every frame, so it never depends on an earlier applyQ)
   const direct=!useAO&&!useDof&&!useBloom,postSrc=direct?rtScene.texture:rtDof.texture;finalQ.material.uniforms.t.value=postSrc;shQ.material.uniforms.t.value=postSrc;
@@ -5657,7 +5702,7 @@ idbGet().then(b=>{if(b)loadVRM(b,false).catch(()=>loadBundled());else loadBundle
 loadSoft();
 loadCrowns();
 loadFar();
-loadHouse();
+loadHouse().then(loadSmall);
 loadPaths();
 loadPines();
 </script>

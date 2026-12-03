@@ -125,3 +125,4 @@ LOD), không theo asset gốc. Skill Blender §3/§4 sửa theo (LOD chain, impo
   P2 còn: ở góc rộng lối chìm hơn sỏi trắng cũ, khó nhận ra hơn. **Tạm dừng theo yêu cầu chủ dự án.**
 
 - 2026-12-03 B3 thông + cây non: Vector tự chấm 7.0/7.0 (cũ 4.5/3), Claude soát ảnh đồng ý, smoke PASS. Evidence `production/qa/evidence/L4d/B3/`.
+- 2026-12-04 B4 công trình nhỏ (cầu, bến, nhà thuyền, chuồng gà, cối xay, trụ, trại): tự chấm 7–8, Claude đồng ý, smoke PASS. `dao-small.js` dùng atlas B1. Evidence `L4d/B4/`.

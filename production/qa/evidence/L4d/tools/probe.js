@@ -1,0 +1,1 @@
+(()=>{const A=window.__dao.anim.smallArt.S.sails,c=A.o.geometry.attributes.color.array;let s=0;for(let i=0;i<c.length;i++)s+=c[i];return JSON.stringify({sum:s,n:c.length})})()

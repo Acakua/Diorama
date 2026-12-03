@@ -1,0 +1,6 @@
+(() => { const w = window.__dao.world, h = (x, z) => +w.hAt(x, z).toFixed(3), out = {};
+  const pts = {"bridgeW": [-3.45, 0.55], "bridgeE": [-1.35, 0.55], "bridgeMid": [-2.4, 0.55], "bridgeWn": [-3.45, 0.13], "bridgeWs": [-3.45, 0.97], "bridgeEn": [-1.35, 0.13], "bridgeEs": [-1.35, 0.97], "dbank": [5.2, 5.0], "sa": [5.3876, 4.9305], "dockEnd": [3.85, 5.5], "ex": [3.5874, 5.5972], "ex2": [2.7434, 5.9098], "pondMid": [3.6, 6.2], "rack": [4.0, 4.2], "stool": [5.65, 6.22], "frog": [6.3, 6.4], "boathouse": [2.0, 7.4], "mill": [7.1, 7.6], "coop": [5.8, 3.6], "fire": [3.2, -0.35], "seat": [2.1, -0.1], "tent": [4.4, -0.35], "crate": [5.0, 0.6], "tw0": [7.015, 4.799], "tw1": [-7.685, 3.633], "tw2": [0.744, -8.468], "bh-0.7-0.6": [2.019, 8.322], "bh-0.7+0.6": [2.914, 7.522], "bh+0.7-0.6": [1.086, 7.278], "bh+0.7+0.6": [1.981, 6.478], "millFront": [6.317, 8.222], "millCart": [6.302, 8.718], "millStake": [8.227, 10.79], "millBack": [7.648, 7.165], "tentN": [4.4, -1.15], "tentS": [4.4, 0.45], "tentW": [3.7, -0.35], "tentE": [5.1, -0.35]};
+  for (const k in pts) out[k] = h(pts[k][0], pts[k][1]);
+  out.water = {}; for (const k of ['boathouse', 'dockEnd', 'pondMid']) out.water[k] = +w.samp(w.GW, pts[k][0], pts[k][1]).toFixed(3);
+  out.tomori = (() => { const b = new (window.__dao.P.root ? Object : Object)(); return null; })();
+  return JSON.stringify(out); })()

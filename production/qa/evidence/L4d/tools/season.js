@@ -1,0 +1,1 @@
+(()=>{const D=window.__dao;D.W.seaWant=2;D.W.wxWant='clear';return 1})()
