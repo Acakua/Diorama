@@ -102,10 +102,28 @@ class Small(Builder):
                 local = inverse[:3, :3] @ store["p"][i] + inverse[:3, 3]
                 store["p"][i] = self.matrix[:3, :3] @ np.asarray(fn(local), dtype=float) + self.matrix[:3, 3]
 
+    def own(self, seed):
+        """A random stream of its own for a detail added later, so that what was built before it keeps its numbers.
+        The stream does not depend on the level of detail: draw what shapes the detail before any branch on b.lod."""
+        return _OwnStream(self, seed)
+
     def both(self, pts, uvs, tint, back=0.72):
         """A thin sheet seen from both sides."""
         self.poly(pts, uvs, tint)
         self.poly(pts[::-1], uvs[::-1], np.asarray(tint, dtype=float) * back)
+
+
+class _OwnStream:
+    def __init__(self, b, seed):
+        self.b, self.seed = b, seed
+
+    def __enter__(self):
+        self.saved = self.b.rng
+        self.b.rng = random.Random(self.seed)
+        return self.b
+
+    def __exit__(self, *exc):
+        self.b.rng = self.saved
 
 
 # ------------------------------------------------------------------------------------------------ shared shapes
@@ -172,12 +190,13 @@ def rope(b, a, c, sag=0.06, radius=0.009, tint=None, segs=None, strip="paint"):
     return pts
 
 
-def gable_roof(b, x0, x1, ridge_y, run, rise, rows, sag=0.0, moss_seed=1, thick=0.028, boards=True, soffit=True, kick=0.0, scale=1.0):
+def gable_roof(b, x0, x1, ridge_y, run, rise, rows, sag=0.0, moss_seed=1, thick=0.028, boards=True, soffit=True, kick=0.0, scale=1.0, far_segs=1):
     """A shingled roof with its ridge along x from x0 to x1: both slopes, a dark underside, barge boards and a ridge roll.
-    The ridge sags by `sag` in the middle; `kick` lifts the eaves; `scale` below 1 makes the shingles that much smaller."""
+    The ridge sags by `sag` in the middle; `kick` lifts the eaves; `scale` below 1 makes the shingles that much smaller.
+    far_segs cuts the far level along the ridge, so that a roof with a deep sag keeps it from far away (and in its shadow)."""
     if scale != 1.0:
         b.push(s=scale)
-        gable_roof(b, x0 / scale, x1 / scale, ridge_y / scale, run / scale, rise / scale, rows, sag / scale, moss_seed, thick / scale, boards, soffit, kick / scale)
+        gable_roof(b, x0 / scale, x1 / scale, ridge_y / scale, run / scale, rise / scale, rows, sag / scale, moss_seed, thick / scale, boards, soffit, kick / scale, far_segs=far_segs)
         b.pop()
         return
     lod = b.lod
@@ -195,7 +214,7 @@ def gable_roof(b, x0, x1, ridge_y, run, rise, rows, sag=0.0, moss_seed=1, thick=
         t = abs(z) / run
         return ridge_y - rise * t + kick * max(0.0, t - 0.6) ** 2 / 0.16
 
-    segs = max(1, int(round((x1 - x0) / (0.22 if lod == 0 else 0.5 if lod == 1 else 9))))
+    segs = max(1, int(round((x1 - x0) / (0.22 if lod == 0 else 0.5 if lod == 1 else 9)))) if lod < 2 else far_segs
     for sd in (1, -1):
         roof_rows(b, sd, (x0, x1), 0.0, run, rows if lod < 2 else max(1, rows // 2), y_at, thick=thick, segs=segs, moss=(lambda x, z: min(1.0, moss(x, z))) if lod < 2 else None)
         if soffit:  # boards under the shingles, cut where the shingles are cut so that they sag with them
@@ -211,10 +230,13 @@ def gable_roof(b, x0, x1, ridge_y, run, rise, rows, sag=0.0, moss_seed=1, thick=
         for x in (x0 - 0.012, x1 + 0.012):
             for sd in (1, -1):
                 b.beam((x, ridge_y + 0.012, 0.0), (x, y_at(run + 0.02) + 0.012, sd * (run + 0.02)), 0.03, 0.075, dark_wood * b.jit(0.06), up=(1, 0, 0), chamfer=0.008)
-    if lod < 2:  # the ridge roll: a split log
-        tube(b, [(x0 - 0.03, ridge_y + 0.028, 0.0), ((x0 + x1) / 2, ridge_y + 0.028, 0.0), (x1 + 0.03, ridge_y + 0.028, 0.0)], 0.034, "timber", tone("timber", "#5a3a2a", 1.15), segs=6, moss=0.5)
+    if lod < 2:  # the ridge roll: a split log, in enough lengths to follow a deep sag
+        lengths = 2 if sag < 0.06 else 8 if lod == 0 else 4
+        roll = [(x0 - 0.03 + (x1 - x0 + 0.06) * k / lengths, ridge_y + 0.028, 0.0) for k in range(lengths + 1)]
+        tube(b, roll, 0.034, "timber", tone("timber", "#5a3a2a", 1.15), segs=6, moss=0.5)
     else:
-        b.beam((x0, ridge_y + 0.02, 0.0), (x1, ridge_y + 0.02, 0.0), 0.05, 0.04, dark_wood, chamfer=0)
+        for k in range(far_segs):
+            b.beam((x0 + (x1 - x0) * k / far_segs, ridge_y + 0.02, 0.0), (x0 + (x1 - x0) * (k + 1) / far_segs, ridge_y + 0.02, 0.0), 0.05, 0.04, dark_wood, chamfer=0, caps=k in (0, far_segs - 1))
     if sag:
         mid, half = (x0 + x1) / 2, (x1 - x0) / 2
 
@@ -255,68 +277,223 @@ def lantern(b, at, size=0.055, hang=None, roof="iron"):
         b.box((x, y + h + 0.01, z), (2 * s + 0.03, 0.02, 2 * s + 0.03), 1.0, strip="iron", chamfer=0)
 
 
-def vine(b, foot, top, turns=1.2, radius=0.07, blossoms=("#d98aa6", "#f0e6d0"), count=None):
-    """Leaves and a few blossoms winding up a post."""
+def soft_leaf(b, base, out, length, colour, droop=0.5, fold=0.3):
+    """A heart-shaped leaf: it leaves the stem going out and a little up, then falls by its own weight, folded along its
+    midrib (two halves, two normals) and paler towards the tip; both sides are drawn. At the middle level it is one flat heart."""
+    base = np.asarray(base, dtype=float)
+    flat = np.array([out[0], 0.0, out[2]], dtype=float)
+    flat /= max(np.linalg.norm(flat), 1e-9)
+    side = np.array([-flat[2], 0.0, flat[0]])
+    up = np.array([0.0, 1.0, 0.0])
+
+    def rib(t):
+        return base + flat * length * t * (1 - 0.3 * droop * t) + up * length * (0.2 * t - 0.75 * droop * t * t)
+
+    colour = np.asarray(colour, dtype=float) * b.jit(0.1)
+    v = b.vmap("paint", 0, 0.5)
+    uvs = [(0.3, v), (0.31, v), (0.32, v), (0.31, v)]
+    heel, tip = rib(0.1), rib(1.0)
+    if b.lod == 0:
+        lift = up * length * fold * 0.4
+        halves = []
+        for sd in (1, -1):  # a round lobe behind the stalk, the widest part a third of the way out, a blunt shoulder, a short point
+            lobe = rib(0.02) + side * sd * length * 0.3 + lift * 0.7
+            belly = rib(0.36) + side * sd * length * 0.44 + lift
+            shoulder = rib(0.74) + side * sd * length * 0.3 + lift * 0.55
+            halves.append(([heel, lobe, belly, shoulder, tip], [0.78, 0.9, 1.0, 1.06, 1.14]))
+    else:
+        halves = [([heel, rib(0.3) + side * length * 0.42, tip, rib(0.3) - side * length * 0.42], [0.84, 1.0, 1.12, 1.0])]
+    for pts, shade in halves:
+        if np.cross(pts[1] - pts[0], pts[-1] - pts[0])[1] < 0:
+            pts, shade = pts[::-1], shade[::-1]
+        tints = np.array([colour * s for s in shade])
+        uvs = [(0.3 + 0.01 * k, v) for k in range(len(pts))]
+        b.poly(pts, uvs, tints)
+        b.poly(pts[::-1], uvs, tints[::-1] * 0.7)
+
+
+def vine(b, foot, top, turns=1.2, radius=0.07, blossoms=("#d98aa6", "#f0e6d0"), count=None, trail=0.0, trail_to=None):
+    """A climber winding up a post: a thin stem that wanders as it goes and thins towards its tip, heart-shaped leaves hanging
+    outwards from it (small and pale where it is still growing, now and then a large old one), a few blossoms, and with
+    `trail` a loose end that has let go of the post and hangs free towards trail_to (x, z)."""
     lod = b.lod
     if lod == 2:
         return
     foot, top = np.asarray(foot, dtype=float), np.asarray(top, dtype=float)
-    count = count or (14 if lod == 0 else 7)
-    start = b.rand(0, 6.28)
-    at = lambda t, r: foot + (top - foot) * t + np.array([math.cos(start + turns * 2 * math.pi * t), 0.0, math.sin(start + turns * 2 * math.pi * t)]) * r
-    tube(b, [at(k / 8, radius * 0.78) for k in range(9)] if lod == 0 else [at(k / 4, radius * 0.78) for k in range(5)], 0.007, "paint", paint("#476a2e") * 0.8, segs=3, caps=False)
+    count = count or (16 if lod == 0 else 8)
+    start, wander_a, wander_r = b.rand(0, 6.28), b.rand(0, 6.28), b.rand(0, 6.28)
+
+    def angle(t):
+        return start + turns * 2 * math.pi * t + 0.35 * math.sin(5.0 * t + wander_a)
+
+    def at(t, r):
+        a = angle(t)
+        return foot + (top - foot) * t + np.array([math.cos(a), 0.0, math.sin(a)]) * r * (1 + 0.12 * math.sin(9.0 * t + wander_r))
+
+    steps = 14 if lod == 0 else 6
+    stem = paint("#476a2e") * 0.8
+    tube(b, [at(k / steps, radius * 0.76) for k in range(steps + 1)], [0.009 - 0.004 * k / steps for k in range(steps + 1)], "paint", stem, segs=4 if lod == 0 else 3, caps=False)
     for i in range(count):
-        t = (i + 0.5) / count
-        ang = start + turns * 2 * math.pi * t
-        p = at(t, radius * 0.8)
-        leaf(b, tuple(p), ang + b.rand(-0.9, 0.9), b.rand(0.05, 0.08), paint(b.rng.choice(LEAVES)), droop=b.rand(0.3, 0.9))
+        t = (i + 0.5 + b.rand(-0.3, 0.3)) / count
+        a = angle(t) + b.rand(-0.8, 0.8)
+        young = max(0.0, (t - 0.78) / 0.22)
+        size = b.rand(0.075, 0.115) * (1 - 0.5 * young) * (1.3 if i % 5 == 2 else 1.0)
+        colour = paint(b.rng.choice(LEAVES)) * (1 + 0.35 * young)
+        soft_leaf(b, at(t, radius * 0.82), (math.cos(a), 0.0, math.sin(a)), size, colour, droop=b.rand(0.5, 1.1))
         if i % 4 == 1:
-            flower(b, tuple(at(t, radius * 1.05) + np.array([0.0, 0.02, 0.0])), b.rand(0.028, 0.038), paint(b.rng.choice(blossoms)))
+            flower(b, tuple(at(t, radius * 1.08) + np.array([0.0, 0.02, 0.0])), b.rand(0.028, 0.038), paint(b.rng.choice(blossoms)))
+    if trail > 0:
+        head = at(1.0, radius * 0.76)
+        if trail_to is None:
+            trail_to = (math.cos(angle(1.0)), math.sin(angle(1.0)))
+        away = np.array([trail_to[0], 0.0, trail_to[1]], dtype=float)
+        away /= max(np.linalg.norm(away), 1e-9)
+        side = np.array([-away[2], 0.0, away[0]])
+
+        def loose(s):  # out in an arc, then straight down, swinging a little
+            return head + away * trail * 0.34 * math.sin(min(1.0, s * 1.5) * math.pi / 2) + side * trail * 0.06 * math.sin(s * 5.0 + wander_a) \
+                + np.array([0.0, trail * (0.1 * math.sin(math.pi * min(1.0, s * 2.2)) - 0.95 * s ** 1.6), 0.0])
+
+        steps = 7 if lod == 0 else 3
+        tube(b, [loose(k / steps) for k in range(steps + 1)], [0.005 - 0.003 * k / steps for k in range(steps + 1)], "paint", stem, segs=3, caps=False)
+        hung = 5 if lod == 0 else 3
+        for i in range(hung):
+            s = (i + 0.7) / hung
+            a = b.rand(0, 6.28)
+            size = b.rand(0.07, 0.1) * (1 - 0.45 * s)
+            soft_leaf(b, loose(s), (math.cos(a), 0.0, math.sin(a)), size, paint(b.rng.choice(LEAVES)) * (1 + 0.3 * s), droop=b.rand(1.0, 1.4))
+        if lod == 0:
+            flower(b, tuple(loose(1.0)), 0.03, paint(blossoms[0]))
 
 
-def sack(b, at, radius=0.1, height=0.25, hex_colour="#d9cba6", label=None):
-    """A tied sack of flour or grain: a slumped, four-cornered pillow of cloth, its neck pinched by a cord under a tuft."""
+def sack(b, at, radius=0.1, height=0.25, hex_colour="#d9cba6", label=None, lying=False):
+    """A sack of grain or flour sewn from one length of cloth: a slumped pillow, flatter than it is wide and squarer than it
+    is round, heaviest low down, with a seam down one narrow side; the mouth is gathered in pleats under a cord and the spare
+    cloth stands above it in a short, lopsided ruff. `label` is the way the stamped face looks; `lying` lays the sack on its
+    back with the mouth towards `label`."""
     x, y, z = at
     lod = b.lod
-    segs = 8 if lod < 2 else 4
     tint = tone("canvas", hex_colour) * b.jit(0.05)
-    start = b.mark()
-    body = height * 0.8
-    profile = [(radius * 0.8, y), (radius * 1.1, y + body * 0.14), (radius * 1.16, y + body * 0.42), (radius * 1.0, y + body * 0.72), (radius * 0.5, y + body * 0.95), (radius * 0.26, y + body)]
-    b.lathe(x, z, profile if lod < 2 else [profile[0], profile[2], profile[4], profile[5]], "canvas", tint, segs=segs)
     lean_x, lean_z, turn = b.rand(-0.1, 0.1), b.rand(-0.1, 0.1), b.rand(0, 1.57)
-    ct, st = math.cos(turn), math.sin(turn)
+    with b.own(int(abs(x * 977 + z * 131 + y * 61) * 1000) + 5):
+        slouch, ruff_turn = b.rand(-0.25, 0.25), b.rand(0, 6.28)
+    facing = turn if label is None else label
+    if lying:
+        b.push(x, y + radius * 0.5, z, ry=math.pi / 2 - facing, rx=math.pi / 2 - 0.1)
+        x = y = z = 0.0
+        facing, lean_x, lean_z = -math.pi / 2, 0.0, 0.0
+    ex = np.array([math.sin(facing), 0.0, -math.cos(facing)])   # along the width
+    ez = np.array([math.cos(facing), 0.0, math.sin(facing)])    # out of the stamped face
+    wide, deep, body = radius * 1.14, radius * 0.84, height * 0.8
+    neck = radius * 0.3
+    # (height, half width, half depth, squareness, depth of the pleats)
+    rings = [(0.0, wide * 0.8, deep * 0.8, 3.2, 0.0), (0.08, wide, deep, 3.4, 0.0), (0.26, wide * 1.07, deep * 1.08, 3.0, 0.0), (0.52, wide * 0.98, deep, 2.8, 0.0),
+             (0.74, wide * 0.9, deep * 0.94, 2.5, 0.04), (0.88, wide * 0.56, deep * 0.66, 2.1, 0.13), (1.0, neck, neck, 2.0, 0.05)]
+    if lying:  # no weight low down, and the back it lies on is flat
+        rings[1], rings[2] = (0.08, wide * 0.96, deep * 0.96, 3.2, 0.0), (0.26, wide * 1.03, deep * 1.03, 3.0, 0.0)
+    if lod == 1:
+        rings = [rings[k] for k in (0, 1, 2, 4, 5, 6)]
+    elif lod == 2:
+        rings = [rings[k] for k in (0, 2, 4, 6)]
+    segs = 12 if lod == 0 else 8 if lod == 1 else 4
+    pleats = segs // 2
+    centre = np.array([x, y, z], dtype=float)
+    lean = np.array([lean_x, 0.0, lean_z])
 
-    def slump(p):
-        # towards a square with soft corners (turned by `turn`), a little flat, leaning
-        dx, dz = p[0] - x, p[2] - z
-        u, w = dx * ct + dz * st, -dx * st + dz * ct
-        r = math.hypot(u, w)
-        if r > 1e-6:
-            k = (abs(u / r) ** 4 + abs(w / r) ** 4) ** -0.25 * 0.88
-            u, w = u * k, w * k * 0.86
-        dx, dz = u * ct - w * st, u * st + w * ct
-        return (x + dx + (p[1] - y) * lean_x, p[1], z + dz + (p[1] - y) * lean_z)
+    def point(j, i):
+        h, a, c, power, pleat = rings[j]
+        ang = 2 * math.pi * (i + (0.5 if lod == 2 else 0.0)) / segs
+        ca, sa = math.cos(ang), math.sin(ang)
+        k = (abs(ca) ** power + abs(sa) ** power) ** (-1.0 / power) * (1 + pleat * math.cos(pleats * ang))
+        slump = slouch * 0.12 * radius * math.sin(math.pi * h)                  # the load has settled to one side
+        back = 0.55 if lying and sa < 0 else 1.0
+        return centre + ex * (a * k * ca + slump) + ez * c * k * sa * back + np.array([0.0, body * h, 0.0]) + lean * body * h
 
-    b.warp(start, slump)
-    top = np.array([x + body * lean_x, y + body, z + body * lean_z])
+    grid = [[point(j, i) for i in range(segs)] for j in range(len(rings))]
+    arc = [0.0]
+    for j in range(1, len(rings)):
+        arc.append(arc[-1] + np.linalg.norm(grid[j][0] - grid[j - 1][0]))
+    s_lo, s_hi, s_n = b.layout["canvas"]
+    strip_height = (s_hi - s_lo) / max(1, int(s_n)) * UNITS
+    girth = 2 * math.pi * (wide + deep) / 2
+
+    def normal(j, i):
+        across = grid[j][(i + 1) % segs] - grid[j][(i - 1) % segs]
+        along = grid[min(j + 1, len(rings) - 1)][i] - grid[max(j - 1, 0)][i]
+        n = np.cross(along, across)
+        n /= max(np.linalg.norm(n), 1e-9)
+        return n if np.dot(n, grid[j][i] - (centre + np.array([0.0, body * rings[j][0], 0.0]))) > 0 else -n
+
+    def shade(j, i):
+        h, _, _, _, pleat = rings[j]
+        crease = 1.0 - 2.2 * pleat * max(0.0, -math.cos(pleats * 2 * math.pi * i / segs))  # dark in the pleats under the cord
+        return tint * crease * (0.86 + 0.14 * min(1.0, h / 0.3))                             # and grubby where it stands
+
+    def v_at(j):
+        t = arc[j] / strip_height
+        return b.vmap("canvas", 0, 1 - abs((t % 2) - 1))
+
+    u0 = b.rand()
+    for j in range(len(rings) - 1):
+        for i in range(segs):
+            n = i + 1
+            corners = [(j, i), (j, n), (j + 1, n), (j + 1, i)]
+            pts = [grid[a][c % segs] for a, c in corners]
+            uvs = [(u0 + girth * c / segs / UNITS, v_at(a)) for a, c in corners]
+            b.poly(pts[::-1], uvs[::-1], np.array([shade(a, c % segs) for a, c in corners][::-1]), [normal(a, c % segs) for a, c in corners][::-1])
+    if lying:  # the sewn end it shows
+        end = [grid[0][i] for i in range(segs)]
+        b.poly(end, [(u0 + 0.02 * i, v_at(0)) for i in range(segs)], tint * 0.8)
+    top = centre + np.array([0.0, body, 0.0]) + lean * body
     if lod < 2:
-        b.lathe(top[0], top[2], [(radius * 0.25, top[1] - 0.012), (radius * 0.29, top[1]), (radius * 0.25, top[1] + 0.012)], "paint", tone("paint", "#6b5a3a"), segs=6)
+        cord = tone("paint", "#6b5a3a")
+        b.lathe(top[0], top[2], [(neck * 0.92, top[1] - 0.012), (neck * 1.08, top[1]), (neck * 0.92, top[1] + 0.012)], "paint", cord, segs=6)
+        # the ruff: the mouth of the sack, opening out above the cord and flopping over to one side
+        folds = 8 if lod == 0 else 5
         v = b.vmap("canvas", 0, 0.5)
-        for k in range(5 if lod == 0 else 3):  # the tuft of cloth above the cord
-            ang = 2 * math.pi * k / (5 if lod == 0 else 3) + turn
+        flop = np.array([math.cos(ruff_turn), 0.0, math.sin(ruff_turn)])
+        rim = []
+        for k in range(folds):
+            ang = 2 * math.pi * k / folds
             out = np.array([math.cos(ang), 0.0, math.sin(ang)])
-            side = np.array([-math.sin(ang), 0.0, math.cos(ang)]) * radius * 0.2
-            b.both([tuple(top - side), tuple(top + side), tuple(top + out * radius * 0.42 + np.array([0.0, height * 0.22, 0.0]))], [(0.3, v), (0.32, v), (0.31, v)], tint * 0.95, back=0.8)
-        if label is not None:
-            ca, sa = math.cos(label), math.sin(label)
-            r = radius * 1.03
-            mid = np.array([x + ca * r + body * 0.42 * lean_x, y + body * 0.42, z + sa * r + body * 0.42 * lean_z])
-            side = np.array([-sa, 0.0, ca]) * radius * 0.38
-            up = np.array([0.0, body * 0.14, 0.0])
-            b.quad([tuple(mid + side - up), tuple(mid - side - up), tuple(mid - side + up), tuple(mid + side + up)], "paint", paint("#b8734a"), ulen=0.04, v0=0.4, v1=0.6)
+            reach = radius * (0.62 if k % 2 == 0 else 0.4) * (1 + 0.35 * float(np.dot(out, flop)))
+            rise = height * (0.15 if k % 2 == 0 else 0.2) * (1 - 0.6 * max(0.0, float(np.dot(out, flop))))
+            rim.append((top + out * neck * 0.9 + np.array([0.0, 0.008, 0.0]), top + out * reach + np.array([0.0, rise, 0.0])))
+        for k in range(folds):
+            (a0, a1), (c0, c1) = rim[k], rim[(k + 1) % folds]
+            b.both([a0, a1, c1, c0], [(0.3, v), (0.3, b.vmap("canvas", 0, 0.8)), (0.33, b.vmap("canvas", 0, 0.8)), (0.33, v)], np.array([tint * 0.74, tint, tint, tint * 0.74]), back=0.8)
+        if lod == 0:  # the seam down one narrow side
+            seam = tint * 0.66
+            for j in range(1, len(rings) - 3):
+                a, c = grid[j][0], grid[j + 1][0]
+                na, nc = normal(j, 0), normal(j + 1, 0)
+                half = np.cross(na, c - a)
+                half = half / max(np.linalg.norm(half), 1e-9) * 0.007
+                b.poly([a + na * 0.004 - half, a + na * 0.004 + half, c + nc * 0.004 + half, c + nc * 0.004 - half], [(0.3, v), (0.31, v), (0.31, v), (0.3, v)], seam, [na, na, nc, nc])
+        if label is not None:  # the miller's stamp: a rust diamond in a ring of the same paint
+            rows_ = [j for j in range(len(rings)) if 0.2 < rings[j][0] < 0.6]
+            mid_h = 0.4
+            face = centre + ez * deep * 1.06 + np.array([0.0, body * mid_h, 0.0]) + lean * body * mid_h + ez * 0.006
+            tilt = np.array([0.0, 1.0, 0.0]) + ez * (-0.1 if not lying else 0.0)
+            tilt /= np.linalg.norm(tilt)
+            rust = paint("#b8734a")
+            w, h = wide * 0.4, body * 0.16
+            vp = b.vmap("paint", 0, 0.5)
+            diamond = [face - ex * w, face - tilt * h, face + ex * w, face + tilt * h]
+            if np.dot(np.cross(diamond[1] - diamond[0], diamond[3] - diamond[0]), ez) < 0:
+                diamond = diamond[::-1]
+            b.poly(diamond, [(0.3, vp), (0.31, vp), (0.32, vp), (0.31, vp)], rust, [ez] * 4)
+            if lod == 0:
+                for sd in (1, -1):
+                    bar = face + tilt * sd * h * 1.6
+                    strip = [bar - ex * w * 0.9 - tilt * 0.006, bar + ex * w * 0.9 - tilt * 0.006, bar + ex * w * 0.9 + tilt * 0.006, bar - ex * w * 0.9 + tilt * 0.006]
+                    if np.dot(np.cross(strip[1] - strip[0], strip[3] - strip[0]), ez) < 0:
+                        strip = strip[::-1]
+                    b.poly(strip, [(0.3, vp), (0.31, vp), (0.32, vp), (0.31, vp)], rust * 0.9, [ez] * 4)
     else:
-        b.disc(top[0], top[1], top[2], radius * 0.26, "canvas", tint * 0.8, segs=4)
+        b.disc(top[0], top[1], top[2], neck * 0.9, "canvas", tint * 0.8, segs=4)
+    if lying:
+        b.pop()
 
 
 # ------------------------------------------------------------------------------------------------ the bridge
@@ -518,14 +695,16 @@ def build_bridge(b):
                 b.beam((x, plate + 0.04, sd * 0.34), (x, plate + 0.3, sd * 0.03), 0.05, 0.055, dark_wood(), up=(1, 0, 0), chamfer=0.01, caps=False)
     for sd in (1, -1):
         b.beam((-1.22, plate + 0.05, sd * 0.42), (1.22, plate + 0.05, sd * 0.42), 0.1, 0.09, dark_wood(), chamfer=0.016)
-    gable_roof(b, -1.3, 1.3, plate + 0.5, 0.68, 0.5, 4, sag=0.05, moss_seed=7, kick=0.03)
+    gable_roof(b, -1.3, 1.3, plate + 0.5, 0.68, 0.5, 4, sag=0.1, moss_seed=7, kick=0.04, far_segs=4)
     for x in (-SPAN, SPAN):
         for sd in (1, -1):
             if lod < 2:
                 b.beam((x, 1.14, sd * 0.47), (x, 1.14, sd * 0.61), 0.016, 0.016, 1.0, strip="iron", chamfer=0, caps=False)
             if lod < 2 or sd > 0:
                 lantern(b, (x, 0.92, sd * 0.6), 0.05, hang=(x, 1.14, sd * 0.6))
-            vine(b, (x, 0.12, sd * 0.42), (x, 1.2, sd * 0.42), radius=0.075)
+            near = (x < 0) == (sd > 0)  # two of the four have climbed to the plate and hang a loose end over the bank; the other two are younger
+            vine(b, (x, 0.12, sd * 0.42), (x, 1.22 if near else 0.98, sd * 0.42), turns=1.3 if near else 0.9, radius=0.075, count=None if near else (12 if lod == 0 else 6),
+                 trail=0.36 if near else 0.2, trail_to=(1.0 if x > 0 else -1.0, -0.35 * sd))
 
 
 # ------------------------------------------------------------------------------------------------ the dock and the boathouse
@@ -675,11 +854,86 @@ def build_dock(b):
     boathouse(b)
 
 
+def rough_stone(b, centre, radius, height, sides=6, tint=1.0, tint_low=None, turn=0.0, lean=(0.0, 0.0), squash=1.0, sub=0, taper=0.72):
+    """A field stone, roughly split: an uneven ring of flat faces that swells a little above its foot and closes to a
+    smaller, tilted top. Its numbers come from the builder's stream (use b.own for a stone added later)."""
+    cx, cy, cz = centre
+    tint = np.asarray(tint, dtype=float) * np.ones(3)
+    low = tint if tint_low is None else np.asarray(tint_low, dtype=float) * np.ones(3)
+    out = [b.rand(0.82, 1.12) for _ in range(sides)]
+    swell = [b.rand(1.02, 1.14) for _ in range(sides)]
+    crown = [b.rand(0.85, 1.1) for _ in range(sides)]
+    u0 = b.rand()
+    if b.lod == 2:
+        out, swell, crown = [1.0] * sides, [1.0] * sides, [1.0] * sides
+    levels = [(0.0, [o for o in out], low), (0.45, [o * s for o, s in zip(out, swell)], (low + tint) / 2), (1.0, [o * taper * c for o, c in zip(out, crown)], tint)]
+    if b.lod > 0:
+        levels = [levels[0], levels[2]]
+    rings = []
+    for h, radii, colour in levels:
+        ring = []
+        for k in range(sides):
+            ang = turn + 2 * math.pi * k / sides
+            dx, dz = math.cos(ang) * radii[k] * radius, math.sin(ang) * radii[k] * radius * squash
+            ring.append(np.array([cx + dx, cy + height * h * (1 + lean[0] * dx / radius + lean[1] * dz / radius), cz + dz]))
+        rings.append((ring, colour))
+    span = 2 * math.pi * radius / sides
+    for (ring_a, col_a), (ring_c, col_c) in zip(rings[:-1], rings[1:]):
+        for k in range(sides):
+            n = (k + 1) % sides
+            b.quad([ring_a[n], ring_a[k], ring_c[k], ring_c[n]], "course", np.array([col_a, col_a, col_c, col_c]) * (0.93 + 0.14 * ((k * 7) % 5) / 4), sub, ulen=span, u0=u0 + k * span / UNITS)
+    top = rings[-1][0][::-1]
+    b.poly(top, [(0.5 + (p[0] - cx) / UNITS, b.vmap("course", sub, 0.5 + 0.45 * (p[2] - cz) / (radius * 1.2))) for p in top], tint * 1.1)
+
+
+def footing(b, x, z, ground, water=None, seed=1):
+    """What a post stands on. In the pond: a pier of two field stones, the lower one broad and green with weed under
+    the water, the upper one dry and pale on top, a third stone wedged beside them, moss where the post meets the stone
+    and weed at the water line. On the bank: one pad stone sunk in the turf with moss on its shoulders."""
+    lod = b.lod
+    with b.own(seed):
+        turn_low, turn_high, turn_wedge = b.rand(0, 6.28), b.rand(0, 6.28), b.rand(0, 6.28)
+        off = (b.rand(-0.03, 0.03), b.rand(-0.03, 0.03))
+        grey = [tone("course", c) * b.jit(0.05) for c in (b.rng.choice(["#8f8880", "#7d766e"]), b.rng.choice(["#9b8f80", "#8f8880", "#857a6e"]), "#7d766e")]
+        moss_at = [(b.rand(0, 6.28), b.rand(0.05, 0.075)) for _ in range(3)]
+        subs = [b.rng.randrange(3) for _ in range(3)]
+        tilt = (b.rand(-0.12, 0.12), b.rand(-0.12, 0.12))
+        moss = paint("#5f6c34")
+        weed = np.array([0.62, 0.8, 0.52])
+        if water is not None:
+            dry = water + 0.14
+            with b.own(seed + 1):
+                rough_stone(b, (x + off[0], ground - 0.06, z + off[1]), 0.25, water - 0.03 - ground + 0.06, 6 if lod < 2 else 5, grey[0] * weed, grey[0] * weed * 0.7, turn_low, sub=subs[0], taper=0.8)
+            if lod == 2:
+                with b.own(seed + 2):
+                    rough_stone(b, (x, water - 0.06, z), 0.17, dry - water + 0.06, 5, grey[1], grey[1] * weed, turn_high, sub=subs[1])
+                return
+            with b.own(seed + 2):
+                rough_stone(b, (x, water - 0.07, z), 0.175, dry - water + 0.07, 6, grey[1] * 1.05, grey[1] * weed, turn_high, tilt, sub=subs[1], taper=0.74)
+            if lod == 0:
+                with b.own(seed + 3):
+                    rough_stone(b, (x + math.cos(turn_wedge) * 0.24, water - 0.1, z + math.sin(turn_wedge) * 0.24), 0.1, 0.17, 5, grey[2], grey[2] * weed, turn_wedge, sub=subs[2], taper=0.6)
+            for k, (ang, r) in enumerate(moss_at[:3 if lod == 0 else 1]):
+                if k == 0:   # a cushion on top, against the post
+                    b.blob((x + math.cos(ang) * 0.085, dry + 0.005, z + math.sin(ang) * 0.085), r, moss, (1.3, 0.4, 1.1))
+                else:        # and weed over the edge at the water line
+                    b.blob((x + math.cos(ang) * 0.17, water + 0.015, z + math.sin(ang) * 0.17), r * 0.9, moss * np.array([0.8, 0.95, 0.8]), (1.1, 0.6, 1.1))
+            return
+        with b.own(seed + 2):
+            rough_stone(b, (x + off[0] * 0.5, ground - 0.07, z + off[1] * 0.5), 0.18, 0.18, 6 if lod < 2 else 5, grey[1] * 1.04, grey[1] * DAMP_TINT, turn_high, tilt, sub=subs[1], taper=0.76)
+        if lod < 2:
+            for ang, r in moss_at[:2 if lod == 0 else 1]:
+                b.blob((x + math.cos(ang) * 0.11, ground + 0.1, z + math.sin(ang) * 0.11), r, moss, (1.3, 0.4, 1.1))
+
+
 def boathouse(b):
     lod = b.lod
     dark_wood = lambda: tone("timber", b.rng.choice(["#4d3221", "#563925", "#432c1d"])) * b.jit(0.06)
     hx, hz, plate, back_ground = 0.7, 0.6, 1.2, 0.26
     cream = tone("plaster", "#e4d8bf")
+    # on the page the pond lies 0.03 above this frame's origin and its bed 0.2 below; the bank under the back posts is 0.25 (left) and 0.3 (right) up
+    for k, (x, z, ground, water) in enumerate(((-hx, hz, -0.2, 0.03), (hx, hz, -0.2, 0.03), (-hx, -hz, 0.25, None), (hx, -hz, 0.3, None))):
+        footing(b, x, z, ground, water, seed=4100 + k)
     for x in (-hx, hx):
         for z in (-hz, hz):
             b.beam((x, -0.45 if z > 0 else 0.1, z), (x, plate, z), 0.1, 0.1, dark_wood(), up=(1, 0, 0), chamfer=0.018, caps=False)
@@ -958,7 +1212,7 @@ def build_coop(b):
     b.pop()
     sack(b, (1.9, 0.0, -0.62), 0.105, 0.26, "#c2a877", label=1.9)
     if lod < 2:
-        sack(b, (2.08, 0.0, -0.66), 0.09, 0.2, "#cdb98c")
+        sack(b, (2.12, 0.0, -0.67), 0.09, 0.27, "#cdb98c", label=0.12, lying=True)
     if lod == 0:
         for _ in range(16):
             b.blob((b.rand(1.75, 2.45), 0.012, b.rand(-0.1, 0.4)), 0.012, paint("#e0c070"), (1.0, 0.5, 1.0))
@@ -1233,6 +1487,7 @@ def build_sails(b):
 CAMP_BANDS = ["0-1"]
 CAMP_PIECES = ["campTent", "campFire", "campSeat", "campCrate"]
 CANVAS = "#c9b48a"
+CANVAS_GAIN = np.array([0.93, 0.83, 0.79])  # set from the page: what brings the sunlit slope to CANVAS on screen at noon
 FIRE_FROM_SEAT = (0.975, -0.222)  # the unit vector from the seat to the fire on the page (x, z)
 
 
@@ -1241,40 +1496,85 @@ def build_camp(b):
     dark_wood = lambda: tone("timber", b.rng.choice(["#4d3221", "#563925", "#432c1d"])) * b.jit(0.06)
     b.at("0-1", 0)
     half, base, ridge = 0.71, 0.56, 1.04
-    cols, rows = (10, 5) if lod == 0 else (6, 3) if lod == 1 else (2, 1)
-    cloth = tone("canvas", CANVAS)
+    cols, rows = (18, 7) if lod == 0 else (12, 4) if lod == 1 else (6, 2)
+    cloth = tone("canvas", CANVAS) * CANVAS_GAIN
+    pegs = (-1.0, -1 / 3, 1 / 3, 1.0)
+    out_y, out_z = base / math.hypot(base, ridge), ridge / math.hypot(base, ridge)  # the way out of a slope, before it sags
+
+    def taut(u):
+        """1 on the lines along which a peg pulls the cloth tight down the slope, 0 in the slack between them."""
+        return max(math.exp(-((u - peg) / 0.1) ** 2) for peg in pegs)
+
+    def drape(u, t, sd):
+        """How far the cloth stands proud of its slope (+) or hangs into the tent (-): a taut crease from every peg up to
+        the ridge, a swag hanging between each pair of pegs, and across the swags long diagonal folds of slack, deepest half
+        way down and different on the two slopes."""
+        pull = taut(u)
+        loose = 0.5 - 0.5 * math.cos(u * math.pi * 3)
+        hang = math.sin(math.pi * min(1.0, t * 1.1)) ** 0.7
+        slack = 0.62 * math.sin(u * 6.4 + t * 3.1 * sd + 0.9 * sd) + 0.38 * math.sin(u * 10.3 - t * 4.6 + 2.1 * sd)
+        return 0.055 * pull * t ** 0.9 - 0.05 * loose * t ** 1.4 + 0.03 * slack * hang * (1 - 0.7 * pull)
 
     def surface(u, t, sd):
-        """u in -1..1 along the ridge, t from the ridge (0) to the hem (1): the cloth sags between the frames and bellies in."""
+        """u in -1..1 along the ridge, t from the ridge (0) to the hem (1): the cloth sags between the frames, bellies in,
+        and is scalloped along the hem where the pegs hold it down."""
         ridge_y = ridge - 0.085 * (1 - u * u)
-        pegs = 0.5 - 0.5 * math.cos(u * math.pi * 3)          # 0 at the four pegs, 1 between them
-        hem_y = 0.02 + 0.045 * pegs
-        belly = 0.055 * math.sin(math.pi * t) * (1 - 0.45 * u * u)
-        fold = 0.014 * math.sin(u * 8.5 + sd * 1.3) * t * (1 - 0.5 * t)
-        y = ridge_y + (hem_y - ridge_y) * t - belly * 0.55
-        z = sd * (base * t - belly * 0.85 + fold - 0.02 * pegs * t * t)
+        loose = 0.5 - 0.5 * math.cos(u * math.pi * 3)          # 0 at the four pegs, 1 between them
+        hem_y = 0.02 + 0.06 * loose
+        belly = 0.058 * math.sin(math.pi * t) * (1 - 0.45 * u * u)
+        off = drape(u, t, sd) - belly
+        y = ridge_y + (hem_y - ridge_y) * t + off * out_y
+        z = sd * (base * t + off * out_z - 0.028 * loose * t * t)
         return np.array([u * half, y, z])
 
     def normal(u, t, sd):
-        e = 0.01
+        e = 0.012
         du = surface(min(1, u + e), t, sd) - surface(max(-1, u - e), t, sd)
         dt = surface(u, min(1, t + e), sd) - surface(u, max(0, t - e), sd)
         n = np.cross(dt, du) * sd
         return n / np.linalg.norm(n)
 
+    def weather(u, t, sd):
+        """The colour of the cloth at a point: paler along the taut lines and the ridge where sun and rain have bleached
+        it, deeper in the folds, grubby along the hem."""
+        fold = drape(u, t, sd)
+        e = 0.03
+        lee = (drape(min(1.0, u + e), t, sd) - drape(max(-1.0, u - e), t, sd)) / (2 * e * half)   # the slope of the fold along the ridge
+        # painted as if the light came along the ridge: one flank of every fold bright, the other in its shade, the hollows deeper still.
+        # On the page the sun stands square to a slope at noon and its own shading of these folds is too even to read.
+        k = 1.0 - 0.46 * lee * sd + 3.0 * min(0.0, fold) + 1.2 * max(0.0, fold) - 0.14 * t ** 2.5 + 0.05 * (1 - t) ** 2
+        warm = np.array([1.0, 1.0 - 0.03 * t * t, 1.0 - 0.1 * t * t])   # the hem goes ochre with mud
+        return cloth * max(0.58, min(1.22, k)) * warm
+
+    # two patches, each a few squares of the same grid lifted off the cloth, so that they lie on its folds at every level;
+    # the larger is on the side the island is usually seen from. (side, column, row) -> dye
+    patches = {}
+    if lod < 2:
+        for sd, (i0, i1, j0, j1), colour in ((1, (10, 12, 2, 4) if lod == 0 else (7, 8, 1, 2), "#a8834f"), (-1, (4, 6, 2, 3) if lod == 0 else (2, 3, 1, 2), "#8f7f9a")):
+            for i in range(i0, i1):
+                for j in range(j0, j1):
+                    patches[(sd, i, j)] = (tone("canvas", colour) * CANVAS_GAIN, (i - i0) / (i1 - i0), (i + 1 - i0) / (i1 - i0), (j - j0) / (j1 - j0), (j + 1 - j0) / (j1 - j0))
     for sd in (1, -1):
         for i in range(cols):
             ua, ub = -1 + 2 * i / cols, -1 + 2 * (i + 1) / cols
-            shade = 1.0 + 0.03 * math.sin(i * 1.9 + sd)
             for j in range(rows):
                 ta, tb = j / rows, (j + 1) / rows
                 corners = [(ua, tb), (ub, tb), (ub, ta), (ua, ta)] if sd > 0 else [(ub, tb), (ua, tb), (ua, ta), (ub, ta)]
                 pts = [surface(u, t, sd) for u, t in corners]
                 normals = [normal(u, t, sd) for u, t in corners]
+                if (sd, i, j) in patches:
+                    dye, fa, fb, ga, gb = patches[(sd, i, j)]
+                    b.ao = 0.15
+                    b.poly([p + n * 0.008 for p, n in zip(pts, normals)],
+                           [(0.7 + 0.04 * (fa if u == ua else fb), b.vmap("canvas", 0, 0.1 + 0.8 * (ga if t == ta else gb))) for u, t in corners],
+                           np.array([dye * weather(u, t, sd) / cloth for u, t in corners]), normals)
+                    b.ao = 1.0
                 va, vb = (0.3, 0.7) if j % 2 == 0 else (0.7, 0.3)
                 uvs = [(0.5 + u * half / UNITS, b.vmap("canvas", 0, vb if t == tb else va)) for u, t in corners]
-                tints = np.array([cloth * shade * (1 - 0.2 * t * t) for u, t in corners])
+                tints = np.array([weather(u, t, sd) for u, t in corners])
+                b.ao = 0.15  # the folds are shaded by weather(); sixteen rays over a hollow sheet only speckle it
                 b.poly(pts, uvs, tints, normals)
+                b.ao = 1.0
                 b.poly(pts[::-1], uvs[::-1], tints[::-1] * 0.62, [-n for n in normals[::-1]])
     v_mid = b.vmap("canvas", 0, 0.5)
     # the back is closed; the front flaps are rolled and tied back
@@ -1312,13 +1612,6 @@ def build_camp(b):
             for u in (-1.0, -1 / 3, 1 / 3, 1.0):
                 foot = surface(u, 1.0, sd)
                 b.beam((foot[0], -0.04, foot[2] + sd * 0.01), (foot[0], 0.07, foot[2] + sd * 0.045), 0.022, 0.022, dark_wood(), chamfer=0, caps=False)
-        # a patch, sewn on the side the island is usually seen from
-        corners = [(0.12, 0.62), (0.36, 0.6), (0.38, 0.34), (0.1, 0.36)]
-        pts = [surface(u, t, 1) + normal(u, t, 1) * 0.007 for u, t in corners]
-        b.poly(pts, [(0.7, b.vmap("canvas", 0, 0.1)), (0.74, b.vmap("canvas", 0, 0.1)), (0.74, b.vmap("canvas", 0, 0.9)), (0.7, b.vmap("canvas", 0, 0.9))], tone("canvas", "#a8834f"), [normal(u, t, 1) for u, t in corners])
-        corners = [(-0.5, 0.42), (-0.36, 0.44), (-0.37, 0.27), (-0.52, 0.25)]
-        pts = [surface(u, t, -1) + normal(u, t, -1) * 0.007 for u, t in corners][::-1]
-        b.poly(pts, [(0.7, b.vmap("canvas", 0, 0.1)), (0.74, b.vmap("canvas", 0, 0.1)), (0.74, b.vmap("canvas", 0, 0.9)), (0.7, b.vmap("canvas", 0, 0.9))], tone("canvas", "#8f7f9a"), [normal(u, t, -1) for u, t in corners][::-1])
     # the bed inside: a straw mat, a blanket and a pillow
     b.box((0.02, 0.035, 0.0), (0.96, 0.06, 0.44), tone("canvas", "#b6a585"), strip="canvas", chamfer=0.015)
     b.box((-0.12, 0.075, 0.0), (0.56, 0.035, 0.42), tone("paint", "#7a5ea8") * 0.9, strip="paint", chamfer=0.012)
@@ -1389,14 +1682,20 @@ def build_camp(b):
 # ------------------------------------------------------------------------------------------------ the ward pillars
 # pillar: y = 0 on the ground. crystal, rune ring and cap: about their own centres, which the page floats at 1.95, 1.78 and 2.25.
 PILLAR_BANDS = ["1+"]
-GLYPHS = [
-    [((0.0, -0.08), (0.0, 0.08)), ((0.0, 0.08), (0.045, 0.03)), ((0.0, 0.015), (0.045, -0.035))],
-    [((-0.04, -0.08), (-0.04, 0.08)), ((-0.04, 0.08), (0.04, 0.0)), ((0.04, 0.0), (-0.04, -0.08))],
-    [((-0.04, 0.08), (0.04, -0.08)), ((0.04, 0.08), (-0.04, -0.08)), ((-0.045, 0.0), (0.045, 0.0))],
-    [((0.0, -0.08), (0.0, 0.08)), ((-0.045, 0.03), (0.0, 0.08)), ((0.045, 0.03), (0.0, 0.08)), ((-0.03, -0.04), (0.03, -0.04))],
-    [((-0.04, -0.08), (-0.04, 0.08)), ((0.04, -0.08), (0.04, 0.08)), ((-0.04, 0.04), (0.04, -0.04))],
-    [((0.0, 0.08), (0.045, 0.0)), ((0.045, 0.0), (0.0, -0.08)), ((0.0, -0.08), (-0.045, 0.0)), ((-0.045, 0.0), (0.0, 0.08))],
-]
+# three inscriptions, one to each carved face, read from the top drum down. Strokes of a sign: ((x, y), (x, y)) in a box 0.09 by 0.16.
+# No sign is a closed triangle: cut to a few quads, far away, that would read as a road sign and not as writing.
+GLYPHS = {
+    "elk": [((0.0, -0.08), (0.0, 0.08)), ((0.0, 0.005), (-0.045, 0.07)), ((0.0, 0.005), (0.045, 0.07))],                                   # ward
+    "hail": [((-0.04, -0.08), (-0.04, 0.08)), ((0.04, -0.08), (0.04, 0.08)), ((-0.04, 0.035), (0.04, -0.035))],
+    "spear": [((0.0, -0.08), (0.0, 0.08)), ((0.0, 0.08), (-0.045, 0.03)), ((0.0, 0.08), (0.045, 0.03))],
+    "herd": [((-0.03, -0.08), (-0.03, 0.08)), ((-0.03, -0.01), (0.04, 0.035)), ((-0.03, 0.035), (0.04, 0.08))],                            # hearth
+    "yew": [((0.0, -0.08), (0.0, 0.08)), ((0.0, 0.08), (0.042, 0.035)), ((0.0, -0.08), (-0.042, -0.035))],
+    "home": [((0.0, 0.08), (0.04, 0.02)), ((0.04, 0.02), (-0.04, -0.08)), ((0.0, 0.08), (-0.04, 0.02)), ((-0.04, 0.02), (0.04, -0.08))],
+    "folk": [((-0.04, -0.08), (-0.04, 0.08)), ((0.04, -0.08), (0.04, 0.08)), ((-0.04, 0.08), (0.04, 0.0)), ((0.04, 0.08), (-0.04, 0.0))],   # sky
+    "need": [((0.0, -0.08), (0.0, 0.08)), ((-0.042, 0.04), (0.042, -0.02))],
+    "sun": [((0.032, 0.08), (-0.032, 0.03)), ((-0.032, 0.03), (0.032, -0.03)), ((0.032, -0.03), (-0.032, -0.08))],
+}
+INSCRIPTIONS = {0: ("elk", "hail", "spear"), 2: ("herd", "home", "yew"), 4: ("folk", "sun", "need")}  # face -> signs, top drum first
 
 
 def hex_drum(b, r0, r1, y0, y1, turn, tint, sub, shift=(0.0, 0.0), tint_low=None, sides=6, top=False, strip="course"):
@@ -1431,25 +1730,37 @@ def build_pillar(b):
         tint = stone()
         hex_drum(b, r0 + 0.004, r1 + 0.004, y0, y1 - (0.006 if lod < 2 else 0), turn, tint, k % 3, shift, tint_low=tint * (0.8 if k else 1.0) * (DAMP_TINT if k == 0 else 1.0), top=(k == drums - 1))
         faces.append((y0, y1, (r0 + r1) / 2 + 0.004, turn, shift))
-    # the runes: cut into three faces of the middle drums; the glass strip is the only part the pillar's glow reaches
-    if lod < 2:
-        slots = [(1, 0), (2, 0), (3, 0), (1, 2), (2, 2), (2, 4), (3, 4), (1, 4)] if lod == 0 else [(2, 0), (2, 2), (2, 4), (1, 0)]
-        for n, (drum, face) in enumerate(slots):
-            y0, y1, r, turn, shift = faces[drum]
-            ang = turn + 2 * math.pi * (face + 0.5) / 6
-            apothem = r * math.cos(math.pi / 6) + 0.004
-            b.push(shift[0] + math.cos(ang) * apothem, (y0 + y1) / 2, shift[1] + math.sin(ang) * apothem, ry=-ang + math.pi / 2, rx=-0.06)
-            for (ax, ay), (cx, cy) in GLYPHS[n % len(GLYPHS)]:
-                along = np.array([cx - ax, cy - ay])
-                length = np.linalg.norm(along)
-                along = along / length
-                side = np.array([-along[1], along[0]]) * 0.009
-                a, c = np.array([ax, ay]) - along * 0.006, np.array([cx, cy]) + along * 0.006
-                pts = [(a[0] - side[0], a[1] - side[1], 0.0), (c[0] - side[0], c[1] - side[1], 0.0), (c[0] + side[0], c[1] + side[1], 0.0), (a[0] + side[0], a[1] + side[1], 0.0)]
+    # the runes: a different inscription cut into each of three faces (so a pillar turned by a third of a turn shows another one).
+    # The glass strip is the only part the pillar's glow reaches. The near level has three signs to a face, each in a dark cut;
+    # the middle level keeps the upper two, the far level the top one: the same signs in the same places, never a stand-in shape.
+    def sign(name, face, y_mid, r, turn, shift, cut):
+        ang = turn + 2 * math.pi * (face + 0.5) / 6
+        apothem = r * math.cos(math.pi / 6) + 0.004
+        b.push(shift[0] + math.cos(ang) * apothem, y_mid, shift[1] + math.sin(ang) * apothem, ry=-ang + math.pi / 2, rx=-0.06)
+        for (ax, ay), (cx, cy) in GLYPHS[name]:
+            along = np.array([cx - ax, cy - ay])
+            along = along / np.linalg.norm(along)
+            across = np.array([-along[1], along[0]])
+            for half, more, lift, strip in (((0.016, 0.011, 0.0, "course"),) if cut else ()) + ((0.009, 0.006, 0.003 if cut else 0.0, "glass"),):
+                a, c = np.array([ax, ay]) - along * more, np.array([cx, cy]) + along * more
+                side = across * half
+                pts = [(a[0] - side[0], a[1] - side[1], lift), (c[0] - side[0], c[1] - side[1], lift), (c[0] + side[0], c[1] + side[1], lift), (a[0] + side[0], a[1] + side[1], lift)]
                 if np.cross(np.array(pts[1]) - np.array(pts[0]), np.array(pts[3]) - np.array(pts[0]))[2] < 0:
                     pts = pts[::-1]
-                b.quad(pts, "glass", 1.0, u0=0.3, ulen=0.02, v0=0.45, v1=0.55)
-            b.pop()
+                if strip == "glass":
+                    b.quad(pts, "glass", 1.0, u0=0.3, ulen=0.02, v0=0.45, v1=0.55)
+                else:
+                    b.quad(pts, "course", 0.34, 0, u0=0.3, ulen=0.02, v0=0.45, v1=0.55)
+        b.pop()
+
+    for face, signs in INSCRIPTIONS.items():
+        if lod < 2:
+            for k, name in enumerate(signs[:3 if lod == 0 else 2]):
+                y0, y1, r, turn, shift = faces[3 - k]
+                sign(name, face, (y0 + y1) / 2, r, turn, shift, cut=lod == 0)
+        else:  # where the top sign stands on the near level's fourth drum
+            y_mid = y_base + (y_top - y_base) * 0.7
+            sign(signs[0], face, y_mid, 0.275 - 0.075 * 0.7 + 0.004, 0.2, (0.0, 0.0), cut=False)
     # the cradle: a flared collar and four stone fingers round the place where the crystal hangs
     hex_drum(b, 0.205, 0.26, y_top, y_top + 0.07, 0.2, stone() * 1.04, 0, top=True)
     for k in range(4):
@@ -1461,11 +1772,15 @@ def build_pillar(b):
         for ang, y, r in ((0.5, 0.1, 0.1), (2.4, 0.1, 0.08), (4.3, 0.18, 0.07), (1.4, 0.69, 0.05), (3.6, 0.95, 0.045), (5.5, 0.44, 0.05), (0.2, 1.5, 0.05)):
             rr = 0.37 if y < 0.15 else 0.31 if y < 0.2 else 0.275 - 0.075 * (y - 0.17) / 1.27 - 0.01
             b.blob((math.cos(ang) * rr, y, math.sin(ang) * rr), r, paint("#5f6c34"), (1.2, 0.45, 1.2))
-        for k in range(9 if lod == 0 else 5):
-            y = 0.2 + 0.1 * k
-            ang = 4.9 + 0.25 * math.sin(k * 1.3)
-            rr = 0.275 - 0.075 * (y - 0.17) / 1.27 + 0.01
-            leaf(b, (math.cos(ang) * rr, y, math.sin(ang) * rr), ang + b.rand(-1.0, 1.0), b.rand(0.07, 0.1), paint(b.rng.choice(LEAVES)), droop=0.9)
+        # the ivy climbs a plain face, not across an inscription: a stem pressed to the stone, leaves hanging off it
+        ivy = lambda y: 5.95 + 0.2 * math.sin((y - 0.2) * 13.0)
+        hug = lambda y, out: (math.cos(ivy(y)) * (0.275 - 0.075 * (y - 0.17) / 1.27 + out), y, math.sin(ivy(y)) * (0.275 - 0.075 * (y - 0.17) / 1.27 + out))
+        reach = 10 if lod == 0 else 5
+        tube(b, [hug(0.12 + 0.98 * k / reach, 0.0) for k in range(reach + 1)], [0.008 - 0.005 * k / reach for k in range(reach + 1)], "paint", paint("#476a2e") * 0.8, segs=3, caps=False)
+        for k in range(11 if lod == 0 else 6):
+            y = 0.2 + (0.085 if lod == 0 else 0.16) * k
+            ang = ivy(y) + b.rand(-1.1, 1.1)
+            soft_leaf(b, hug(y, 0.0), (math.cos(ang), 0.0, math.sin(ang)), b.rand(0.07, 0.105) * (1 - 0.35 * (y - 0.2)), paint(b.rng.choice(LEAVES)) * (1 + 0.25 * (y - 0.2)), droop=b.rand(0.7, 1.1))
 
 
 def gem(b, centre, radius, up, down, turn=0.0, squash=0.88):
@@ -1642,6 +1957,28 @@ def assemble(levels, bands):
     }
 
 
+def weld(arrays, with_uv=True):
+    """Vertices that are the same once packed (position, normal, uv, colour, piece) become one vertex. Every polygon is
+    written with corners of its own, so a smooth surface repeats each point four or six times; the page's format does not
+    change (it is indexed already), the index only points at fewer vertices. They stay in the order they were first used.
+    Returns the packed arrays p, n, uv, c, k and the new index."""
+    packed = {
+        "p": np.clip(np.round(arrays["P"] * 2048), -32767, 32767).astype("<i2"),
+        "n": np.clip(np.round(arrays["N"] * 127), -127, 127).astype("i1"),
+        "uv": np.clip(np.round(arrays["UV"] * 32768), 0, 65535).astype("<u2"),
+        "c": np.clip(np.round(arrays["C"] * 170), 0, 255).astype("u1"),
+        "k": arrays["K"].astype("u1"),
+    }
+    columns = [packed[key].reshape(len(packed["p"]), -1).astype(np.int64) for key in (("p", "n", "uv", "c", "k") if with_uv else ("p", "n", "c", "k"))]
+    _, first, inverse = np.unique(np.hstack(columns), axis=0, return_index=True, return_inverse=True)
+    order = np.argsort(first)
+    rank = np.empty(len(order), dtype=np.int64)
+    rank[order] = np.arange(len(order))
+    keep = first[order]
+    packed = {key: value[keep] for key, value in packed.items()}
+    return packed, rank[inverse.reshape(-1)][arrays["I"]].astype("<u4")
+
+
 def pack(meshes, out_dir):
     """small.bin + small.json: Int16 positions (1/2048), Int8 normals, Uint16 uv (1/32768), Uint8 colour (1/170), Uint8 piece, Uint32 index."""
     blob = bytearray()
@@ -1657,14 +1994,10 @@ def pack(meshes, out_dir):
     for name, (arrays, bands, piece_names, parent) in meshes.items():
         assert np.abs(arrays["P"]).max() < 15.9, name
         assert arrays["UV"].min() >= 0 and arrays["UV"].max() < 1.999, (name, arrays["UV"].min(), arrays["UV"].max())
+        packed, index = weld(arrays)
         header["meshes"][name] = {
-            "bands": bands, "pieces": piece_names, "parent": parent, "verts": int(len(arrays["P"])), "tris": int(len(arrays["I"])), "ranges": arrays["ranges"],
-            "p": push(np.clip(np.round(arrays["P"] * 2048), -32767, 32767).astype("<i2")),
-            "n": push(np.clip(np.round(arrays["N"] * 127), -127, 127).astype("i1")),
-            "uv": push(np.clip(np.round(arrays["UV"] * 32768), 0, 65535).astype("<u2")),
-            "c": push(np.clip(np.round(arrays["C"] * 170), 0, 255).astype("u1")),
-            "k": push(arrays["K"].astype("u1")),
-            "i": push(arrays["I"].astype("<u4")),
+            "bands": bands, "pieces": piece_names, "parent": parent, "verts": int(len(packed["p"])), "tris": int(len(index)), "ranges": arrays["ranges"],
+            "p": push(packed["p"]), "n": push(packed["n"]), "uv": push(packed["uv"]), "c": push(packed["c"]), "k": push(packed["k"]), "i": push(index),
         }
     with open(os.path.join(out_dir, "small.bin"), "wb") as handle:
         handle.write(blob)

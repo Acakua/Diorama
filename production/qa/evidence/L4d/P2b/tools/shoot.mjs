@@ -1,0 +1,46 @@
+#!/usr/bin/env node
+// P2b capture driver (same as P2a's): talks to the playtest browser that "playtest.mjs start" opened on PT_PORT (9390).
+//   node shoot.mjs <plan.json>
+// plan: [{go: url} | {eval: js} | {file: path} | {shot: path, quality?} | {wait: ms}]; every result is printed as one JSON line.
+import { readFileSync, writeFileSync } from 'node:fs';
+const PORT = +(process.env.PT_PORT || 9390);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const list = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json();
+const tab = list.find(t => t.type === 'page');
+const ws = new WebSocket(tab.webSocketDebuggerUrl);
+await new Promise((ok, bad) => { ws.onopen = ok; ws.onerror = () => bad(new Error('cdp connect failed')); });
+let id = 0; const wait = new Map();
+ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id && wait.has(m.id)) { const w = wait.get(m.id); wait.delete(m.id); m.error ? w.bad(new Error(m.error.message)) : w.ok(m.result); } };
+const send = (method, params = {}) => new Promise((ok, bad) => { const i = ++id; wait.set(i, { ok, bad }); ws.send(JSON.stringify({ id: i, method, params })); });
+const evaluate = async expr => {
+  const r = await send('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: true });
+  if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
+  return r.result.value;
+};
+const READY = '!!(window.__dao&&window.__dao.V&&window.__dao.V.vrm&&window.__dao.anim&&window.__dao.anim.smallArt&&window.__dao.anim.propArt)';
+const plan = JSON.parse(readFileSync(process.argv[2], 'utf8'));
+for (const step of plan) {
+  try {
+    if (step.go) {
+      await send('Page.enable');
+      await send('Network.enable');
+      await send('Network.setCacheDisabled', { cacheDisabled: true }); // python's http.server sends no Cache-Control: an asset packed hours ago would come from the cache
+      await send('Page.navigate', { url: step.go });
+      let ok = false;
+      for (let i = 0; i < 240 && !ok; i++) { await sleep(500); try { ok = await evaluate(step.ready || READY); } catch {} }
+      await sleep(2500);
+      console.log(JSON.stringify({ go: step.go, ready: ok }));
+    } else if (step.eval || step.file) {
+      const value = await evaluate(step.eval || readFileSync(step.file, 'utf8'));
+      if (!step.quiet) console.log(JSON.stringify({ eval: (step.label || step.file || step.eval).slice(0, 60), value }));
+    } else if (step.wait) {
+      await sleep(step.wait);
+    } else if (step.shot) {
+      const r = await send('Page.captureScreenshot', { format: 'jpeg', quality: step.quality || 88 });
+      writeFileSync(step.shot, Buffer.from(r.data, 'base64'));
+      console.log(JSON.stringify({ shot: step.shot }));
+    }
+  } catch (e) { console.log(JSON.stringify({ error: String(e.message).slice(0, 400), step: JSON.stringify(step).slice(0, 120) })); }
+}
+ws.close();
+process.exit(0);

@@ -1,0 +1,1457 @@
+{
+ "before": [
+  {
+   "draw-low": {
+    "level": "low",
+    "draws": 181,
+    "tris": 324596,
+    "cast": 41,
+    "castTris": 149522,
+    "frame": {
+     "calls": 232,
+     "tris": 424087
+    },
+    "owners": {
+     "loadProps": {
+      "draws": 24,
+      "tris": 11807,
+      "cast": 7,
+      "castTris": 3230
+     },
+     "loadCritters": {
+      "draws": 11,
+      "tris": 23868,
+      "cast": 0,
+      "castTris": 0
+     },
+     "loadSmall": {
+      "draws": 10,
+      "tris": 3810,
+      "cast": 7,
+      "castTris": 2784
+     }
+    },
+    "lod": "small 2222222222 props 222222222222222222"
+   },
+   "draw-high": {
+    "level": "high",
+    "draws": 183,
+    "tris": 681332,
+    "cast": 112,
+    "castTris": 293844,
+    "frame": {
+     "calls": 322,
+     "tris": 956014
+    },
+    "owners": {
+     "loadProps": {
+      "draws": 24,
+      "tris": 28267,
+      "cast": 16,
+      "castTris": 19445
+     },
+     "loadCritters": {
+      "draws": 11,
+      "tris": 26460,
+      "cast": 5,
+      "castTris": 15432
+     },
+     "loadSmall": {
+      "draws": 10,
+      "tris": 11165,
+      "cast": 7,
+      "castTris": 9689
+     }
+    },
+    "lod": "small 1111121111 props 111221112111111111"
+   },
+   "perf": {
+    "low": {
+     "benchMs": 7.7,
+     "calls": 232,
+     "tris": 424087,
+     "gpuFrame": 0.83,
+     "cpuFrame": 2.333
+    },
+    "high": {
+     "benchMs": 8.94,
+     "calls": 322,
+     "tris": 956014,
+     "gpuFrame": 3.913,
+     "cpuFrame": 4.004
+    }
+   },
+   "console": "[]"
+  },
+  {
+   "draw-low": {
+    "level": "low",
+    "draws": 182,
+    "tris": 324678,
+    "cast": 41,
+    "castTris": 149522,
+    "frame": {
+     "calls": 233,
+     "tris": 424169
+    },
+    "owners": {
+     "loadProps": {
+      "draws": 24,
+      "tris": 11807,
+      "cast": 7,
+      "castTris": 3230
+     },
+     "loadCritters": {
+      "draws": 12,
+      "tris": 23908,
+      "cast": 0,
+      "castTris": 0
+     },
+     "loadSmall": {
+      "draws": 10,
+      "tris": 3810,
+      "cast": 7,
+      "castTris": 2784
+     }
+    },
+    "lod": "small 2222222222 props 222222222222222222"
+   },
+   "draw-high": {
+    "level": "high",
+    "draws": 183,
+    "tris": 681389,
+    "cast": 112,
+    "castTris": 293844,
+    "frame": {
+     "calls": 207,
+     "tris": 714290
+    },
+    "owners": {
+     "loadProps": {
+      "draws": 24,
+      "tris": 28267,
+      "cast": 16,
+      "castTris": 19445
+     },
+     "loadCritters": {
+      "draws": 11,
+      "tris": 26460,
+      "cast": 5,
+      "castTris": 15432
+     },
+     "loadSmall": {
+      "draws": 10,
+      "tris": 11165,
+      "cast": 7,
+      "castTris": 9689
+     }
+    },
+    "lod": "small 1111121111 props 111221112111111111"
+   },
+   "perf": {
+    "low": {
+     "benchMs": 6.83,
+     "calls": 232,
+     "tris": 424129,
+     "gpuFrame": 0.788,
+     "cpuFrame": 1.958
+    },
+    "high": {
+     "benchMs": 7.6,
+     "calls": 323,
+     "tris": 956111,
+     "gpuFrame": 3.277,
+     "cpuFrame": 3.649
+    }
+   },
+   "console": "[]"
+  }
+ ],
+ "after": [
+  {
+   "draw-low": {
+    "level": "low",
+    "draws": 181,
+    "tris": 325675,
+    "cast": 41,
+    "castTris": 149672,
+    "frame": {
+     "calls": 188,
+     "tris": 358560
+    },
+    "owners": {
+     "loadProps": {
+      "draws": 24,
+      "tris": 11759,
+      "cast": 7,
+      "castTris": 3182
+     },
+     "loadCritters": {
+      "draws": 11,
+      "tris": 24650,
+      "cast": 0,
+      "castTris": 0
+     },
+     "loadSmall": {
+      "draws": 10,
+      "tris": 4008,
+      "cast": 7,
+      "castTris": 2982
+     }
+    },
+    "lod": "small 2222222222 props 222222222222222222"
+   },
+   "draw-high": {
+    "level": "high",
+    "draws": 183,
+    "tris": 682831,
+    "cast": 112,
+    "castTris": 295196,
+    "frame": {
+     "calls": 322,
+     "tris": 958445
+    },
+    "owners": {
+     "loadProps": {
+      "draws": 24,
+      "tris": 28219,
+      "cast": 16,
+      "castTris": 19397
+     },
+     "loadCritters": {
+      "draws": 11,
+      "tris": 27242,
+      "cast": 5,
+      "castTris": 16214
+     },
+     "loadSmall": {
+      "draws": 10,
+      "tris": 11783,
+      "cast": 7,
+      "castTris": 10307
+     }
+    },
+    "lod": "small 1111121111 props 111221112111111111"
+   },
+   "perf": {
+    "low": {
+     "benchMs": 7.17,
+     "calls": 232,
+     "tris": 425316,
+     "gpuFrame": 0.878,
+     "cpuFrame": 2.096
+    },
+    "high": {
+     "benchMs": 10.02,
+     "calls": 322,
+     "tris": 958445,
+     "gpuFrame": 3.001,
+     "cpuFrame": 6.01
+    }
+   },
+   "console": "[]"
+  },
+  {
+   "draw-low": {
+    "level": "low",
+    "draws": 181,
+    "tris": 325444,
+    "cast": 41,
+    "castTris": 149672,
+    "frame": {
+     "calls": 188,
+     "tris": 358329
+    },
+    "owners": {
+     "loadProps": {
+      "draws": 24,
+      "tris": 11759,
+      "cast": 7,
+      "castTris": 3182
+     },
+     "loadCritters": {
+      "draws": 11,
+      "tris": 24650,
+      "cast": 0,
+      "castTris": 0
+     },
+     "loadSmall": {
+      "draws": 10,
+      "tris": 4008,
+      "cast": 7,
+      "castTris": 2982
+     }
+    },
+    "lod": "small 2222222222 props 222222222222222222"
+   },
+   "draw-high": {
+    "level": "high",
+    "draws": 184,
+    "tris": 682640,
+    "cast": 112,
+    "castTris": 295196,
+    "frame": {
+     "calls": 323,
+     "tris": 958254
+    },
+    "owners": {
+     "loadProps": {
+      "draws": 24,
+      "tris": 28219,
+      "cast": 16,
+      "castTris": 19397
+     },
+     "loadCritters": {
+      "draws": 12,
+      "tris": 27282,
+      "cast": 5,
+      "castTris": 16214
+     },
+     "loadSmall": {
+      "draws": 10,
+      "tris": 11783,
+      "cast": 7,
+      "castTris": 10307
+     }
+    },
+    "lod": "small 1111121111 props 111221112111111111"
+   },
+   "perf": {
+    "low": {
+     "benchMs": 7.28,
+     "calls": 232,
+     "tris": 425085,
+     "gpuFrame": 0.819,
+     "cpuFrame": 2.348
+    },
+    "high": {
+     "benchMs": 10.14,
+     "calls": 322,
+     "tris": 958214,
+     "gpuFrame": 4.18,
+     "cpuFrame": 3.557
+    }
+   },
+   "console": "[]"
+  }
+ ],
+ "bench_extra": {
+  "before": [
+   {
+    "low": {
+     "benchMs": 6.02,
+     "calls": 232,
+     "tris": 424157,
+     "gpuFrame": 0.707,
+     "cpuFrame": 1.868
+    },
+    "high": {
+     "benchMs": 7.22,
+     "calls": 322,
+     "tris": 956084,
+     "gpuFrame": 3.093,
+     "cpuFrame": 3.353
+    }
+   },
+   {
+    "low": {
+     "benchMs": 5.89,
+     "calls": 233,
+     "tris": 426769,
+     "gpuFrame": 0.694,
+     "cpuFrame": 1.903
+    },
+    "high": {
+     "benchMs": 7.32,
+     "calls": 322,
+     "tris": 956084,
+     "gpuFrame": 2.732,
+     "cpuFrame": 3.307
+    }
+   },
+   {
+    "low": {
+     "benchMs": 6.74,
+     "calls": 233,
+     "tris": 424197,
+     "gpuFrame": 1.236,
+     "cpuFrame": 2.523
+    },
+    "high": {
+     "benchMs": 10.56,
+     "calls": 323,
+     "tris": 956124,
+     "gpuFrame": 6.931,
+     "cpuFrame": 11.439
+    }
+   },
+   {
+    "low": {
+     "benchMs": 6.42,
+     "calls": 232,
+     "tris": 424031,
+     "gpuFrame": 1.103,
+     "cpuFrame": 1.994
+    },
+    "high": {
+     "benchMs": 8.12,
+     "calls": 323,
+     "tris": 955998,
+     "gpuFrame": 3.527,
+     "cpuFrame": 3.5
+    }
+   },
+   {
+    "low": {
+     "benchMs": 6.28,
+     "calls": 233,
+     "tris": 426643,
+     "gpuFrame": 0.692,
+     "cpuFrame": 1.915
+    },
+    "high": {
+     "benchMs": 8.56,
+     "calls": 323,
+     "tris": 955998,
+     "gpuFrame": 3.361,
+     "cpuFrame": 4.557
+    }
+   },
+   {
+    "low": {
+     "benchMs": 6.32,
+     "calls": 232,
+     "tris": 424031,
+     "gpuFrame": 1.269,
+     "cpuFrame": 2.497
+    },
+    "high": {
+     "benchMs": 6.76,
+     "calls": 322,
+     "tris": 955958,
+     "gpuFrame": 6.658,
+     "cpuFrame": 6.667
+    }
+   },
+   {
+    "low": {
+     "benchMs": 6.18,
+     "calls": 232,
+     "tris": 424220,
+     "gpuFrame": 0.873,
+     "cpuFrame": 1.974
+    },
+    "high": {
+     "benchMs": 8.67,
+     "calls": 322,
+     "tris": 956147,
+     "gpuFrame": 3.468,
+     "cpuFrame": 3.607
+    }
+   },
+   {
+    "low": {
+     "benchMs": 6.42,
+     "calls": 234,
+     "tris": 426872,
+     "gpuFrame": 0.792,
+     "cpuFrame": 2.047
+    },
+    "high": {
+     "benchMs": 8.59,
+     "calls": 323,
+     "tris": 956187,
+     "gpuFrame": 3.124,
+     "cpuFrame": 4.048
+    }
+   },
+   {
+    "low": {
+     "benchMs": 6.35,
+     "calls": 233,
+     "tris": 424260,
+     "gpuFrame": 1.279,
+     "cpuFrame": 2.525
+    },
+    "high": {
+     "benchMs": 7.72,
+     "calls": 323,
+     "tris": 956187,
+     "gpuFrame": 7.114,
+     "cpuFrame": 7.804
+    }
+   },
+   {
+    "low": {
+     "benchMs": 6.27,
+     "calls": 232,
+     "tris": 424262,
+     "gpuFrame": 0.769,
+     "cpuFrame": 1.933
+    },
+    "high": {
+     "benchMs": 8.47,
+     "calls": 322,
+     "tris": 956189,
+     "gpuFrame": 3.405,
+     "cpuFrame": 4.321
+    }
+   },
+   {
+    "low": {
+     "benchMs": 6.49,
+     "calls": 232,
+     "tris": 424262,
+     "gpuFrame": 0.687,
+     "cpuFrame": 2.098
+    },
+    "high": {
+     "benchMs": 7.58,
+     "calls": 322,
+     "tris": 956189,
+     "gpuFrame": 3.102,
+     "cpuFrame": 3.634
+    }
+   },
+   {
+    "low": {
+     "benchMs": 6.2,
+     "calls": 233,
+     "tris": 424302,
+     "gpuFrame": 1.645,
+     "cpuFrame": 2.398
+    },
+    "high": {
+     "benchMs": 7.69,
+     "calls": 322,
+     "tris": 956189,
+     "gpuFrame": 7.319,
+     "cpuFrame": 7.894
+    }
+   }
+  ],
+  "after": [
+   {
+    "low": {
+     "benchMs": 7.52,
+     "calls": 233,
+     "tris": 425244,
+     "gpuFrame": 0.891,
+     "cpuFrame": 2.389
+    },
+    "high": {
+     "benchMs": 10.05,
+     "calls": 322,
+     "tris": 958333,
+     "gpuFrame": 3.767,
+     "cpuFrame": 4.715
+    }
+   },
+   {
+    "low": {
+     "benchMs": 8.7,
+     "calls": 234,
+     "tris": 427856,
+     "gpuFrame": 0.925,
+     "cpuFrame": 2.659
+    },
+    "high": {
+     "benchMs": 10.14,
+     "calls": 322,
+     "tris": 958333,
+     "gpuFrame": 3.962,
+     "cpuFrame": 4.912
+    }
+   },
+   {
+    "low": {
+     "benchMs": 8.38,
+     "calls": 233,
+     "tris": 425244,
+     "gpuFrame": 1.588,
+     "cpuFrame": 3.129
+    },
+    "high": {
+     "benchMs": 9.99,
+     "calls": 322,
+     "tris": 958333,
+     "gpuFrame": 9.56,
+     "cpuFrame": 10.372
+    }
+   },
+   {
+    "low": {
+     "benchMs": 6.59,
+     "calls": 233,
+     "tris": 425181,
+     "gpuFrame": 0.799,
+     "cpuFrame": 2.156
+    },
+    "high": {
+     "benchMs": 7.36,
+     "calls": 322,
+     "tris": 958285,
+     "gpuFrame": 2.597,
+     "cpuFrame": 3.326
+    }
+   },
+   {
+    "low": {
+     "benchMs": 14.82,
+     "calls": 233,
+     "tris": 427753,
+     "gpuFrame": 0.717,
+     "cpuFrame": 3.755
+    },
+    "high": {
+     "benchMs": 7.94,
+     "calls": 323,
+     "tris": 958325,
+     "gpuFrame": 4.26,
+     "cpuFrame": 3.752
+    }
+   },
+   {
+    "low": {
+     "benchMs": 6.19,
+     "calls": 232,
+     "tris": 425141,
+     "gpuFrame": 1.279,
+     "cpuFrame": 2.35
+    },
+    "high": {
+     "benchMs": 8.79,
+     "calls": 323,
+     "tris": 958325,
+     "gpuFrame": 7.061,
+     "cpuFrame": 7.395
+    }
+   },
+   {
+    "low": {
+     "benchMs": 8.03,
+     "calls": 232,
+     "tris": 425043,
+     "gpuFrame": 0.832,
+     "cpuFrame": 2.663
+    },
+    "high": {
+     "benchMs": 8.14,
+     "calls": 322,
+     "tris": 958172,
+     "gpuFrame": 3.315,
+     "cpuFrame": 3.884
+    }
+   },
+   {
+    "low": {
+     "benchMs": 6.31,
+     "calls": 233,
+     "tris": 427655,
+     "gpuFrame": 0.678,
+     "cpuFrame": 1.926
+    },
+    "high": {
+     "benchMs": 8.37,
+     "calls": 323,
+     "tris": 958212,
+     "gpuFrame": 3.193,
+     "cpuFrame": 4.037
+    }
+   },
+   {
+    "low": {
+     "benchMs": 7.92,
+     "calls": 233,
+     "tris": 425083,
+     "gpuFrame": 1.59,
+     "cpuFrame": 3.005
+    },
+    "high": {
+     "benchMs": 7.51,
+     "calls": 322,
+     "tris": 958172,
+     "gpuFrame": 6.958,
+     "cpuFrame": 8.026
+    }
+   },
+   {
+    "low": {
+     "benchMs": 5.49,
+     "calls": 233,
+     "tris": 425104,
+     "gpuFrame": 0.663,
+     "cpuFrame": 1.846
+    },
+    "high": {
+     "benchMs": 6.66,
+     "calls": 322,
+     "tris": 958193,
+     "gpuFrame": 2.494,
+     "cpuFrame": 3.152
+    }
+   },
+   {
+    "low": {
+     "benchMs": 5.49,
+     "calls": 233,
+     "tris": 427676,
+     "gpuFrame": 0.721,
+     "cpuFrame": 1.638
+    },
+    "high": {
+     "benchMs": 7.74,
+     "calls": 323,
+     "tris": 958233,
+     "gpuFrame": 2.832,
+     "cpuFrame": 3.357
+    }
+   },
+   {
+    "low": {
+     "benchMs": 5.5,
+     "calls": 232,
+     "tris": 425064,
+     "gpuFrame": 1.205,
+     "cpuFrame": 2.064
+    },
+    "high": {
+     "benchMs": 7.55,
+     "calls": 323,
+     "tris": 958233,
+     "gpuFrame": 7.468,
+     "cpuFrame": 7.449
+    }
+   }
+  ]
+ },
+ "bench_summary": {
+  "before": {
+   "low": {
+    "n": 12,
+    "median": 6.300000000000001,
+    "min": 5.89,
+    "max": 6.74,
+    "gpuMedian": 0.8325
+   },
+   "high": {
+    "n": 12,
+    "median": 7.92,
+    "min": 6.76,
+    "max": 10.56,
+    "gpuMedian": 3.4364999999999997
+   }
+  },
+  "after": {
+   "low": {
+    "n": 12,
+    "median": 7.055,
+    "min": 5.49,
+    "max": 14.82,
+    "gpuMedian": 0.8614999999999999
+   },
+   "high": {
+    "n": 12,
+    "median": 8.040000000000001,
+    "min": 6.66,
+    "max": 10.14,
+    "gpuMedian": 3.8645
+   }
+  }
+ },
+ "format": {
+  "small": {
+   "top_keys_same": true,
+   "scalars_same": true,
+   "mesh_names_same": true,
+   "mesh_count": 10,
+   "per_mesh_key_diff": {},
+   "max_verts": 16179,
+   "verts_old": 81404,
+   "verts_new": 63918,
+   "bin_old": 1566496,
+   "bin_new": 1308252,
+   "sample": {
+    "parent": "island",
+    "verts": 16179,
+    "tris": 11029,
+    "p": 0,
+    "n": 97076,
+    "uv": 145616,
+    "c": 210332,
+    "i16": 1,
+    "i": 258872
+   }
+  },
+  "props": {
+   "top_keys_same": true,
+   "scalars_same": true,
+   "mesh_names_same": true,
+   "mesh_count": 24,
+   "per_mesh_key_diff": {},
+   "max_verts": 22044,
+   "verts_old": 125204,
+   "verts_new": 100786,
+   "bin_old": 2354540,
+   "bin_new": 1968332,
+   "sample": {
+    "pieces": null,
+    "parent": "wheel",
+    "verts": 2989,
+    "tris": 2328,
+    "p": 0,
+    "n": 17936,
+    "uv": 26904,
+    "c": 38860,
+    "i16": 1,
+    "i": 47828
+   }
+  },
+  "critters": {
+   "top_keys_same": true,
+   "species_same": true,
+   "bin_old": 544308,
+   "bin_new": 543896,
+   "diff": {
+    "mossling": {
+     "verts": [
+      2465,
+      2813
+     ],
+     "lods": [
+      [
+       {
+        "start": 0,
+        "count": 5709,
+        "tris": 1903
+       },
+       {
+        "start": 5709,
+        "count": 2763,
+        "tris": 921
+       }
+      ],
+      [
+       {
+        "start": 0,
+        "count": 7455,
+        "tris": 2485
+       },
+       {
+        "start": 7455,
+        "count": 3186,
+        "tris": 1062
+       }
+      ]
+     ]
+    },
+    "mandrake": {},
+    "cat": {
+     "verts": [
+      2285,
+      2309
+     ],
+     "lods": [
+      [
+       {
+        "start": 0,
+        "count": 5919,
+        "tris": 1973,
+        "extra": {
+         "charm0": [
+          5919,
+          168
+         ],
+         "charm1": [
+          6087,
+          168
+         ],
+         "charm2": [
+          6255,
+          168
+         ]
+        }
+       },
+       {
+        "start": 6423,
+        "count": 3477,
+        "tris": 1159,
+        "extra": {
+         "charm0": [
+          9900,
+          168
+         ],
+         "charm1": [
+          10068,
+          168
+         ],
+         "charm2": [
+          10236,
+          168
+         ]
+        }
+       }
+      ],
+      [
+       {
+        "start": 0,
+        "count": 5919,
+        "tris": 1973,
+        "extra": {
+         "charm0": [
+          5919,
+          168
+         ],
+         "charm1": [
+          6087,
+          168
+         ],
+         "charm2": [
+          6255,
+          168
+         ]
+        }
+       },
+       {
+        "start": 6423,
+        "count": 3501,
+        "tris": 1167,
+        "extra": {
+         "charm0": [
+          9924,
+          168
+         ],
+         "charm1": [
+          10092,
+          168
+         ],
+         "charm2": [
+          10260,
+          168
+         ]
+        }
+       }
+      ]
+     ]
+    },
+    "owl": {
+     "verts": [
+      3181,
+      2689
+     ],
+     "lods": [
+      [
+       {
+        "start": 0,
+        "count": 8337,
+        "tris": 2779
+       },
+       {
+        "start": 8337,
+        "count": 3147,
+        "tris": 1049
+       }
+      ],
+      [
+       {
+        "start": 0,
+        "count": 6771,
+        "tris": 2257
+       },
+       {
+        "start": 6771,
+        "count": 2931,
+        "tris": 977
+       }
+      ]
+     ]
+    },
+    "sheep": {},
+    "dragon": {},
+    "salamander": {}
+   }
+  }
+ },
+ "tri_table": {
+  "small": {
+   "bridge": {
+    "verts": [
+     18785,
+     16179
+    ],
+    "tris": [
+     [
+      9469
+     ],
+     [
+      11029
+     ]
+    ]
+   },
+   "dock": {
+    "verts": [
+     15308,
+     12913
+    ],
+    "tris": [
+     [
+      7640
+     ],
+     [
+      8528
+     ]
+    ]
+   },
+   "coop": {
+    "verts": [
+     12269,
+     10180
+    ],
+    "tris": [
+     [
+      5891
+     ],
+     [
+      6131
+     ]
+    ]
+   },
+   "mill": {
+    "verts": [
+     17662,
+     13207
+    ],
+    "tris": [
+     [
+      8648
+     ],
+     [
+      9194
+     ]
+    ]
+   },
+   "sails": {
+    "verts": [
+     2148,
+     2006
+    ],
+    "tris": [
+     [
+      1100
+     ],
+     [
+      1100
+     ]
+    ]
+   },
+   "camp": {
+    "verts": [
+     9490,
+     6027
+    ],
+    "tris": [
+     [
+      4542
+     ],
+     [
+      5584
+     ]
+    ]
+   },
+   "pillar": {
+    "verts": [
+     2232,
+     2039
+    ],
+    "tris": [
+     [
+      1060
+     ],
+     [
+      1344
+     ]
+    ]
+   },
+   "crystal": {
+    "verts": [
+     540,
+     258
+    ],
+    "tris": [
+     [
+      216
+     ],
+     [
+      216
+     ]
+    ]
+   },
+   "rune": {
+    "verts": [
+     1440,
+     480
+    ],
+    "tris": [
+     [
+      576
+     ],
+     [
+      576
+     ]
+    ]
+   },
+   "cap": {
+    "verts": [
+     1530,
+     629
+    ],
+    "tris": [
+     [
+      726
+     ],
+     [
+      726
+     ]
+    ]
+   }
+  },
+  "props": {
+   "wheel": {
+    "verts": [
+     4668,
+     2989
+    ],
+    "tris": [
+     [
+      2328
+     ],
+     [
+      2328
+     ]
+    ]
+   },
+   "works": {
+    "verts": [
+     2912,
+     2393
+    ],
+    "tris": [
+     [
+      1484
+     ],
+     [
+      1484
+     ]
+    ]
+   },
+   "stream": {
+    "verts": [
+     8754,
+     5331
+    ],
+    "tris": [
+     [
+      3996
+     ],
+     [
+      3996
+     ]
+    ]
+   },
+   "garden": {
+    "verts": [
+     24584,
+     20725
+    ],
+    "tris": [
+     [
+      11578
+     ],
+     [
+      12092
+     ]
+    ]
+   },
+   "crops": {
+    "verts": [
+     28880,
+     22044
+    ],
+    "tris": [
+     [
+      11532
+     ],
+     [
+      11532
+     ]
+    ]
+   },
+   "moon": {
+    "verts": [
+     8024,
+     7465
+    ],
+    "tris": [
+     [
+      2838
+     ],
+     [
+      2838
+     ]
+    ]
+   },
+   "circle": {
+    "verts": [
+     12477,
+     16077
+    ],
+    "tris": [
+     [
+      4415
+     ],
+     [
+      5615
+     ]
+    ]
+   },
+   "deck": {
+    "verts": [
+     2934,
+     2530
+    ],
+    "tris": [
+     [
+      1534
+     ],
+     [
+      1534
+     ]
+    ]
+   },
+   "wood": {
+    "verts": [
+     11662,
+     7113
+    ],
+    "tris": [
+     [
+      5150
+     ],
+     [
+      4486
+     ]
+    ]
+   },
+   "porch": {
+    "verts": [
+     4482,
+     3042
+    ],
+    "tris": [
+     [
+      2044
+     ],
+     [
+      2044
+     ]
+    ]
+   },
+   "yard": {
+    "verts": [
+     4240,
+     2750
+    ],
+    "tris": [
+     [
+      2038
+     ],
+     [
+      2038
+     ]
+    ]
+   },
+   "meadow": {
+    "verts": [
+     2330,
+     1314
+    ],
+    "tris": [
+     [
+      1134
+     ],
+     [
+      1134
+     ]
+    ]
+   },
+   "swing": {
+    "verts": [
+     256,
+     153
+    ],
+    "tris": [
+     [
+      132
+     ],
+     [
+      132
+     ]
+    ]
+   },
+   "boulder0": {
+    "verts": [
+     750,
+     750
+    ],
+    "tris": [
+     [
+      250
+     ],
+     [
+      250
+     ]
+    ]
+   },
+   "boulder1": {
+    "verts": [
+     741,
+     741
+    ],
+    "tris": [
+     [
+      247
+     ],
+     [
+      247
+     ]
+    ]
+   },
+   "boulder2": {
+    "verts": [
+     750,
+     750
+    ],
+    "tris": [
+     [
+      250
+     ],
+     [
+      250
+     ]
+    ]
+   },
+   "boulder3": {
+    "verts": [
+     756,
+     756
+    ],
+    "tris": [
+     [
+      252
+     ],
+     [
+      252
+     ]
+    ]
+   },
+   "pebble": {
+    "verts": [
+     360,
+     360
+    ],
+    "tris": [
+     [
+      120
+     ],
+     [
+      120
+     ]
+    ]
+   },
+   "mushroom": {
+    "verts": [
+     600,
+     370
+    ],
+    "tris": [
+     [
+      280
+     ],
+     [
+      280
+     ]
+    ]
+   },
+   "lamp": {
+    "verts": [
+     2072,
+     1411
+    ],
+    "tris": [
+     [
+      942
+     ],
+     [
+      942
+     ]
+    ]
+   },
+   "moonflower": {
+    "verts": [
+     880,
+     874
+    ],
+    "tris": [
+     [
+      440
+     ],
+     [
+      440
+     ]
+    ]
+   },
+   "bell": {
+    "verts": [
+     1336,
+     523
+    ],
+    "tris": [
+     [
+      640
+     ],
+     [
+      640
+     ]
+    ]
+   },
+   "jaw": {
+    "verts": [
+     400,
+     205
+    ],
+    "tris": [
+     [
+      168
+     ],
+     [
+      168
+     ]
+    ]
+   },
+   "trapstalk": {
+    "verts": [
+     356,
+     120
+    ],
+    "tris": [
+     [
+      150
+     ],
+     [
+      150
+     ]
+    ]
+   }
+  }
+ }
+}

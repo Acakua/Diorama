@@ -383,6 +383,64 @@ def join(parts):
     return parts
 
 
+def facing(direction):
+    """A rotation that turns +y to the direction."""
+    y = np.asarray(direction, dtype=float)
+    y = y / np.linalg.norm(y)
+    helper = np.array([0.0, 0.0, 1.0]) if abs(y[2]) < 0.9 else np.array([1.0, 0.0, 0.0])
+    x = np.cross(helper, y)
+    x /= np.linalg.norm(x)
+    return np.stack([x, y, np.cross(x, y)], axis=1)
+
+
+def dome(root, direction, radius, height, around=8, sunk=0.25, wobble=None):
+    """A soft mound on a surface: it leaves the surface at a shallow angle (its skirt is sunk below it), swells and
+    rounds over; wobble = (amount, phase) pulls the outline off a regular polygon. part.height runs 0 at the skirt to 1 on the crown."""
+    profile = [(radius, -height * sunk), (radius * 0.8, height * 0.3), (radius * 0.46, height * 0.8), (0.0, height)]
+    part = lathe(profile, around)
+    part.height = np.clip(part.v[:, 1] / height, 0.0, 1.0)
+    if wobble:
+        angle = np.arctan2(part.v[:, 2], part.v[:, 0])
+        swell = 1.0 + wobble[0] * (0.6 * np.sin(angle * 2 + wobble[1]) + 0.4 * np.sin(angle * 3 + wobble[1] * 2.3))
+        part.v[:, 0] *= swell
+        part.v[:, 2] *= swell
+    part.rotate(facing(direction))
+    part.move(np.asarray(root, dtype=float))
+    return part
+
+
+def fleck(centre, radii, direction, width, length, top, tip, lift=0.0014, lean=0.0):
+    """A feather mark lying on an ellipsoid at the point its unit direction reaches: a rounded top and a point hanging
+    down, bent to the surface, paler above and darker at the point. Six triangles, one side."""
+    centre, radii = np.asarray(centre, dtype=float), np.asarray(radii, dtype=float)
+    direction = np.asarray(direction, dtype=float)
+    direction = direction / np.linalg.norm(direction)
+    spot = centre + direction * radii
+    normal = direction / radii
+    normal /= np.linalg.norm(normal)
+    down = np.array([0.0, -1.0, 0.0]) - normal * -normal[1]
+    down /= np.linalg.norm(down) + 1e-12
+    side = np.cross(normal, down)
+    if lean:
+        down, side = down * math.cos(lean) + side * math.sin(lean), side * math.cos(lean) - down * math.sin(lean)
+    outline = [(0.0, 0.12), (-1.0, 0.0), (-0.72, -0.62), (0.0, -0.9), (0.72, -0.62), (1.0, 0.0), (0.0, 1.0)]  # the middle, then round the top to the point
+    points, shade = [], []
+    for k, (across, along) in enumerate(outline):
+        flat = spot + side * across * width + down * along * (length if along > 0 else width)
+        unit = (flat - centre) / radii
+        unit /= np.linalg.norm(unit)
+        out = unit / radii
+        out /= np.linalg.norm(out)
+        points.append(centre + unit * radii + out * (lift * (1.6 if k == 0 else 1.0)))
+        shade.append(max(0.0, along))
+    part = fan(points + [points[1]])
+    if np.dot(np.cross(part.v[1] - part.v[0], part.v[2] - part.v[0]), normal) < 0:
+        part.f = part.f[:, ::-1]
+    part.paint(mix(np.asarray(top, dtype=float), np.asarray(tip, dtype=float), np.array(shade + [shade[1]])))
+    part.ao = 0.0
+    return part
+
+
 # ----------------------------------------------------------------------------------------------------------------
 # normals, occlusion, packing
 # ----------------------------------------------------------------------------------------------------------------
@@ -812,18 +870,31 @@ def mossling(q):
     body.paint(moss)
     parts.append(body)
     rng = np.random.default_rng(11)
-    # cushions of moss: many, small and low, so the outline stays a soft ball
-    for k in range(seg(44, q, 14)):
+    # cushions of moss: low domes that follow the body and are sunk into it, a few large and many small, each round in outline,
+    # dark where it meets the body and pale on its crown, so that the fellow reads as one soft tussock and not as a ball with blocks on it
+    want = seg(30, q, 15)
+    placed = []
+    for attempt in range(600):
+        if len(placed) == want:
+            break
         angle = rng.uniform(0, 2 * math.pi)
-        lift = rng.uniform(-0.25, 1.4)
+        lift = rng.uniform(-0.12, 1.45)
         direction = np.array([math.cos(angle) * math.cos(lift), math.sin(lift), math.sin(angle) * math.cos(lift)])
-        if direction[2] > 0.45 and -0.1 < direction[1] < 0.8:
+        radius = 0.013 + 0.017 * rng.uniform(0.0, 1.0) ** 2.2
+        if direction[2] > 0.35 and -0.4 < direction[1] < 0.82 and abs(direction[0]) < 0.66 + radius * 9:
+            continue  # the face stays clear, chin and all
+        if any(np.linalg.norm(direction - other) * 0.08 < 0.62 * (radius + size) for other, size in placed):
             continue
-        size = rng.uniform(0.75, 1.25)
-        root = np.array([0.0, 0.075, 0.0]) + direction * np.array([0.08, 0.075, 0.075])
-        tuft = ellipsoid(root, (0.0135 * size, 0.0105 * size, 0.0135 * size), 6, 3)
-        tuft.paint(mix(deep * 1.1, light, rng.uniform(0.2, 0.95)))
-        tuft.ao = 0.4
+        placed.append((direction, radius))
+        root = np.array([0.0, 0.075, 0.0]) + direction * np.array([0.085, 0.08, 0.08]) * (1.0 + (float(fbm(direction[None, :], 2.6, 15, 3)[0]) - 0.5) * 0.24)
+        if root[1] < 0.035:
+            root[1] = 0.035
+        out = direction / np.array([0.085, 0.08, 0.08])
+        tuft = dome(root, out, radius * 1.12, radius * rng.uniform(0.5, 0.68), 9 if q > 0.7 else 7, wobble=(0.16, rng.uniform(0, 6.28)))
+        crown = mix(mid, light, rng.uniform(0.3, 0.95)) * (0.92 + 0.2 * max(0.0, direction[1]))
+        height = tuft.height
+        tuft.paint(lambda v: mix(moss(v), crown, smooth(0.12, 0.9, height)))   # the skirt takes the colour of the moss it grows out of
+        tuft.ao = 0.2
         parts.append(tuft)
     for side in (-1, 1):
         centre = (side * 0.03, 0.095, 0.071)
@@ -989,12 +1060,12 @@ def cat(q):
         slit.paint((0.02, 0.015, 0.03))
         slit.ao = 0.0
         pieces += [cheek, ear, inner, eye, slit]
-        if q > 0.7:
-            for lift in (-0.006, 0.01):
-                whisker = fan([head_origin + (side * 0.028, -0.02, 0.07), head_origin + (side * 0.105, -0.016 + lift * 2.2, 0.052), head_origin + (side * 0.028, -0.0165, 0.07)]).both_sides()
-                whisker.paint(hexc("#cfc8dc"))
-                whisker.ao = 0.0
-                pieces.append(whisker)
+        # whiskers: two a side at both levels (a hair thicker at the root on the middle one, which is seen from further off)
+        for lift, thick in ((-0.006, 0.0035 if q > 0.7 else 0.0045), (0.01, 0.0035 if q > 0.7 else 0.0045)):
+            whisker = fan([head_origin + (side * 0.028, -0.0182 - thick / 2, 0.07), head_origin + (side * 0.105, -0.016 + lift * 2.2, 0.052), head_origin + (side * 0.028, -0.0182 + thick / 2, 0.07)]).both_sides()
+            whisker.paint(hexc("#cfc8dc"))
+            whisker.ao = 0.0
+            pieces.append(whisker)
     nose = ellipsoid(head_origin + (0, -0.012, 0.081), (0.0085, 0.006, 0.0055), 6, 4)
     nose.paint(hexc("#c98a8f"))
     nose.ao = 0.0
@@ -1106,25 +1177,27 @@ def owl(q):
 
     body.paint(plumage)
     parts.append(body.bone(0))
-    # flecks: brown on the pale chest, pale on the back, as the old owl was speckled all over
-    rows = ((-0.5, 4), (-0.22, 5), (0.06, 4), (0.32, 3)) if q > 0.7 else ((-0.36, 3), (0.1, 3))
+    # flecks: brown on the pale chest, pale on the back, as the old owl was speckled all over. Each is a feather mark
+    # (round above, a point hanging down) lying on the plumage, larger and further apart low on the belly, a little askew
+    spots = np.random.default_rng(23)
+    belly, girth = np.array([0.0, 0.1, 0.0]), np.array([0.077, 0.102, 0.07])
+    rows = ((-0.52, 4), (-0.24, 5), (0.04, 4), (0.3, 3), (0.52, 2)) if q > 0.7 else ((-0.5, 3), (-0.2, 4), (0.1, 3), (0.38, 2))
     for row, (lift, count) in enumerate(rows):
         for k in range(count):
-            turn = (k - (count - 1) / 2) * 0.36 + (0.09 if row % 2 else -0.05)
-            direction = np.array([math.sin(turn) * math.cos(lift), math.sin(lift), math.cos(turn) * math.cos(lift)])
-            fleck = ellipsoid(np.array([0, 0.1, 0]) + direction * (0.077, 0.102, 0.07), (0.0068, 0.0105, 0.0045), 6, 3)
-            fleck.paint(hexc("#a3805a"))
-            fleck.ao = 0.0
-            parts.append(fleck.bone(0))
+            turn = (k - (count - 1) / 2) * (0.36 if q > 0.7 else 0.42) + (0.09 if row % 2 else -0.05) + spots.uniform(-0.04, 0.04)
+            rise = lift + spots.uniform(-0.035, 0.035)
+            direction = np.array([math.sin(turn) * math.cos(rise), math.sin(rise), math.cos(turn) * math.cos(rise)])
+            size = (1.2 - 0.45 * (row / (len(rows) - 1))) * spots.uniform(0.85, 1.15) * (1.0 if q > 0.7 else 1.2)
+            mark = fleck(belly, girth, direction, 0.0068 * size, 0.0125 * size, hexc("#b08a60"), hexc("#7a5636"), lean=spots.uniform(-0.25, 0.25) + turn * 0.5)
+            parts.append(mark.bone(0))
     if q > 0.7:
         for k in range(9):
             turn = math.pi + (k % 3 - 1) * 0.55 + (0.2 if k // 3 == 1 else 0.0)
             lift = -0.3 + 0.42 * (k // 3)
             direction = np.array([math.sin(turn) * math.cos(lift), math.sin(lift), math.cos(turn) * math.cos(lift)])
-            fleck = ellipsoid(np.array([0, 0.1, 0]) + direction * (0.077, 0.102, 0.07), (0.0075, 0.0095, 0.0045), 5, 3)
-            fleck.paint(pale * 0.86)
-            fleck.ao = 0.15
-            parts.append(fleck.bone(0))
+            mark = fleck(belly, girth, direction, 0.0075, 0.012, pale * 0.9, pale * 0.7, lean=spots.uniform(-0.3, 0.3))
+            mark.ao = 0.15
+            parts.append(mark.bone(0))
     for k in range(3):
         feather = leaf(0.075, 0.02, seg(3, q, 2), fold=0.15).both_sides()
         feather.place((0, 0.04, -0.05), euler(0, math.pi + (k - 1) * 0.3, 0) @ rot_x(0.75))
@@ -1182,10 +1255,9 @@ def owl(q):
         if q > 0.7:
             for across, down in ((-0.45, 0.45), (0.1, 0.5), (0.6, 0.3), (-0.3, 0.0), (0.3, -0.05), (-0.05, -0.45)):
                 out = math.sqrt(max(0.0, 1.0 - across * across - down * down))
-                fleck = ellipsoid(origin + (side * 0.008, -0.055, -0.01) + (side * 0.03 * out, 0.082 * down, 0.064 * across), (0.004, 0.0095, 0.0075), 4, 3)
-                fleck.paint(pale * 0.8)
-                fleck.ao = 0.15
-                parts.append(fleck.bone(4 + number))
+                mark = fleck(origin + (side * 0.008, -0.055, -0.01), (0.03, 0.082, 0.064), (side * out, down, across), 0.0068, 0.0115, pale * 0.9, pale * 0.68, lean=spots.uniform(-0.3, 0.3))
+                mark.ao = 0.15
+                parts.append(mark.bone(4 + number))
         for k in range(3):
             feather = leaf(0.07 - 0.01 * k, 0.017, seg(3, q, 2), fold=0.12).both_sides()
             feather.place(origin + (side * 0.016, -0.095, -0.018 + 0.016 * k), euler(0, math.pi, 0) @ rot_x(1.25 - 0.18 * k))

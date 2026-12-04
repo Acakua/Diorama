@@ -27,7 +27,7 @@ SMALL = runpy.run_path(os.path.join(HERE, "small.py"))
 Small, tube, rope, gable_roof, stone_block, pebble, lantern, vine, sack, tone = (
     SMALL[k] for k in ("Small", "tube", "rope", "gable_roof", "stone_block", "pebble", "lantern", "vine", "sack", "tone")
 )
-finish, assemble, span, to_object, STRIP_BASE = (SMALL[k] for k in ("finish", "assemble", "span", "to_object", "STRIP_BASE"))
+finish, assemble, span, to_object, STRIP_BASE, weld = (SMALL[k] for k in ("finish", "assemble", "span", "to_object", "STRIP_BASE", "weld"))
 paint, lin, flower, leaf, UNITS = (SMALL[k] for k in ("paint", "lin", "flower", "leaf", "UNITS"))
 MOSS_TINT, DAMP_TINT, FLOWERS, LEAVES, TINT_MAX = (SMALL[k] for k in ("MOSS_TINT", "DAMP_TINT", "FLOWERS", "LEAVES", "TINT_MAX"))
 
@@ -1002,9 +1002,53 @@ def menhir(b, seed, half_w, height, half_d, lean):
 
 
 def fallen(b, seed, half_w, height, half_d):
-    """The same stone lying where it fell, half sunk and greened over."""
-    rock(b, (0, 0, 0), (height * 0.5, half_d * 1.15, half_w * 1.05), seed + 40, colours=("#7d827e", "#7d766e"), cuts=4, lumps=0.16, sink=0.16,
-         floor=-0.5, moss=1.0, damp=0.8, frequency=3 if b.lod == 0 else 2 if b.lod == 1 else 1, top_flat=0.82)
+    """The same stone where it fell: a long dressed block, not a slab. It keeps the standing stones' grey and their
+    slanted head, tapers to that head, lies with its foot sunk in the turf and its head propped a hand's breadth up on a
+    chock stone, and is mossed only along its upper side. Two of the five broke in the fall: the head lies flat beside the shaft.
+    The block lies along x, within the 0.6 the page clears of grass."""
+    lod = b.lod
+    r = random.Random(seed * 13 + 5)
+    tilt, roll, yaw = r.uniform(0.13, 0.2), r.uniform(-0.16, 0.16), r.uniform(-0.12, 0.12)
+    broken = seed % 3 == 0
+    side = r.choice([-1, 1])
+    head_slant = [(1.0, r.uniform(0.1, 0.3), side * r.uniform(0.9, 1.3)), (1.0, r.uniform(-0.2, 0.2), -side * r.uniform(0.25, 0.5))]   # the two cuts of a standing stone's slanted head
+    half_len = min(0.78, height * 0.5)
+    half_t, half_b = half_d * 1.3, half_w * 0.92          # thicker than the standing stone is deep: at this size a true section reads as a plank
+    frequency = 3 if lod == 0 else 2 if lod == 1 else 1
+    colours = ("#8c8a86", "#7d766e")
+
+    def block(x0, x1, at, turn, slant, lean, seed_, freq, moss):
+        """A length of the stone from x0 to x1 (along its own axis), set down at `at` and turned (yaw, tilt, roll)."""
+        half = (x1 - x0) / 2
+        b.push(at[0], at[1], at[2], ry=turn[0], rz=turn[1], rx=turn[2])
+        start = b.mark()
+        faces = [((0, 1, 0.05), 0.62), ((0, -1, 0), 0.62), ((0.04, 0, 1), 0.68), ((0, 0.06, -1), 0.68), ((-1, lean[0], lean[1]), 0.82)] + [(s, 0.8) for s in slant]
+        rock(b, (0, 0, 0), (half / 0.8, half_t / 0.62, half_b / 0.68), seed_, colours=colours, cuts=2, lumps=0.07, centred=True, floor=-0.99, faces=faces,
+             moss=moss, damp=0.75, moss_from=0.5, frequency=freq, base_y=-half_t - 0.05, strata=0.14, cut_depth=(0.78, 0.92))
+        thin = lambda p: (p[0], p[1] * (1 - lean[2] * 0.6 * (p[0] / half + 1) / 2), p[2] * (1 - lean[2] * (p[0] / half + 1) / 2))   # narrower towards the head
+        b.warp(start, thin)
+        b.pop()
+
+    foot_sunk = 0.1
+    lift = half_t * math.cos(tilt) + half_len * math.sin(tilt) - foot_sunk
+    if not broken:
+        block(-half_len, half_len, (0.0, lift, 0.0), (yaw, tilt, roll), head_slant, (0.1, -0.12, 0.34), seed + 40, frequency, 0.85)
+        chock_x = half_len * 0.55
+    else:
+        cut = half_len * r.uniform(0.08, 0.3)           # where it snapped; the shaft keeps its tilt, the head has dropped flat and slid aside
+        shaft = (cut + half_len) / 2
+        lift = half_t * math.cos(tilt) + shaft * math.sin(tilt) - foot_sunk
+        block(-shaft, shaft, (-(half_len - shaft), lift, 0.0), (yaw, tilt, roll), [(1.0, r.uniform(-0.5, 0.5), r.uniform(-0.6, 0.6))], (0.1, -0.12, 0.16), seed + 40, frequency, 0.85)
+        head = (half_len - cut) / 2
+        block(-head, head, (cut + head + 0.07, half_t * 0.62, r.uniform(-0.12, 0.12)), (yaw + r.uniform(-0.45, 0.45), r.uniform(-0.05, 0.05), roll + r.uniform(-0.3, 0.3)),
+              head_slant, (r.uniform(-0.5, 0.5), r.uniform(-0.6, 0.6), 0.3), seed + 41, max(1, frequency - 1), 0.9)
+        chock_x = cut - 0.14
+    if lod < 2:  # the stone it came to rest on, and one or two it knocked loose
+        rock(b, (chock_x, 0.0, r.uniform(-0.08, 0.08)), (0.13, 0.11, 0.12), seed + 42, colours=("#857a6e", "#7d766e"), cuts=4, lumps=0.2, sink=0.2, moss=0.5, damp=0.8, frequency=1 if lod else 2)
+        for k in range(2 if lod == 0 else 1):
+            ang = r.uniform(0, 6.28)
+            rock(b, (-half_len - 0.08 + 0.2 * math.cos(ang), 0.0, (half_b + 0.1) * (1 if k else -1) * 0.9), (r.uniform(0.07, 0.1), r.uniform(0.05, 0.07), r.uniform(0.06, 0.09)), seed + 43 + k,
+                 colours=colours, cuts=3, lumps=0.2, sink=0.22, moss=0.6, damp=0.9, frequency=1)
 
 
 def build_circle(b):
@@ -1033,7 +1077,8 @@ def build_deck(b):
     b.at("2+")
     for i in range(10):
         x = -0.855 + i * 0.19
-        b.box((x, -0.022, 0.0), (0.18, 0.045, 1.45), warm_wood(b, b.rng.choice(["#8d6743", "#96704a", "#a0704c"])), strip="plank", chamfer=0.006 if lod == 0 else 0, sub=i % 3)
+        # weathered boards of the same dark timber as the rails and posts (one step lighter, where feet have worn them), not the yellow of new planks
+        b.box((x, -0.022, 0.0), (0.18, 0.045, 1.45), warm_wood(b, b.rng.choice(["#6a4a33", "#725038", "#7b573c"])), strip="plank", chamfer=0.006 if lod == 0 else 0, sub=i % 3)
     for (sx, sz), drop in DECK_DROP.items():
         x, z = sx * 0.8, sz * 0.62
         b.beam((x, -drop - 0.2, z), (x, 0.66, z), 0.09, 0.09, dark_wood(b, 1.2), up=(1, 0, 0), chamfer=0.012 if lod == 0 else 0)
@@ -1048,8 +1093,8 @@ def build_deck(b):
         # braces down the tall side
         b.beam((-0.8, -0.1, -0.62), (-0.8, -0.85, 0.62), 0.04, 0.06, dark_wood(b, 1.1), chamfer=0, caps=False)
     stool_segs = 10 if lod == 0 else 6
-    b.lathe(0.4, 0.2, [(0.0, 0.3), (0.16, 0.3), (0.16, 0.34), (0.0, 0.34)][1:3], "plank", warm_wood(b), segs=stool_segs)
-    b.disc(0.4, 0.34, 0.2, 0.16, "plank", warm_wood(b, "#a0704c", 1.1), segs=stool_segs)
+    b.lathe(0.4, 0.2, [(0.0, 0.3), (0.16, 0.3), (0.16, 0.34), (0.0, 0.34)][1:3], "plank", warm_wood(b, "#8a6440"), segs=stool_segs)
+    b.disc(0.4, 0.34, 0.2, 0.16, "plank", warm_wood(b, "#96704a"), segs=stool_segs)
     for k in range(3):
         ang = 2.094 * k
         b.beam((0.4 + math.cos(ang) * 0.11, 0.0, 0.2 + math.sin(ang) * 0.11), (0.4 + math.cos(ang) * 0.07, 0.31, 0.2 + math.sin(ang) * 0.07), 0.03, 0.03, dark_wood(b, 1.2), chamfer=0, caps=False)
@@ -1325,22 +1370,25 @@ def build_wood(b):
     for sx in (-0.68, 0.57):
         b.beam((sx, -0.05, 0.0), (sx + (0.02 if sx > 0 else -0.02), 0.62, 0.0), 0.05, 0.05, dark_wood(b, 1.2), up=(1, 0, 0), chamfer=0)
 
-    # ---- tier 2: the lean-to: four posts, a shingled slope, two racks of split logs under it
+    # ---- tier 2: the lean-to: four posts, a shingled slope, a second rack of split logs under it.
+    # The page stacks the logs Tomori chops in a pile of its own from x = 1.16 on: the lean-to ends before it (right post 1.02,
+    # eaves 1.14), so that pile stands in the open beside the store and is never under the roof or through a post.
     b.at("2+", WOOD_PIECES.index("pile"))
     rx = 0.35
-    for sx in (rx - 1.0, rx + 1.0):
+    left, right = rx - 1.0, 1.02
+    for sx in (left, right):
         for sz, top in ((-0.44, 1.5), (0.44, 1.12)):
             b.beam((sx, -0.06, sz), (sx, top, sz), 0.085, 0.085, dark_wood(b, 1.2), up=(1, 0, 0), chamfer=0.012 if lod == 0 else 0)
         b.beam((sx, 1.5, -0.5), (sx, 1.1, 0.52), 0.06, 0.08, dark_wood(b, 1.15), chamfer=0)
         if lod < 2:
             b.beam((sx, 0.55, -0.44), (sx, 0.55, 0.44), 0.04, 0.06, dark_wood(b, 1.2), chamfer=0, caps=False)
     for sz, y in ((-0.44, 1.5), (0.44, 1.12)):
-        b.beam((rx - 1.06, y, sz), (rx + 1.06, y, sz), 0.07, 0.07, dark_wood(b, 1.15), chamfer=0.01 if lod == 0 else 0)
-    mono_roof(b, rx - 1.14, rx + 1.14, 1.62, -0.6, 0.66, 1.14, 5, 77)
-    for sd in (-1, 1):  # a second rack beside the first pile, and more on top of it
+        b.beam((left - 0.06, y, sz), (right + 0.06, y, sz), 0.07, 0.07, dark_wood(b, 1.15), chamfer=0.01 if lod == 0 else 0)
+    mono_roof(b, left - 0.14, right + 0.12, 1.62, -0.6, 0.66, 1.14, 5, 77)
+    for sd in (-1, 1):  # a second rack between the first pile and the right posts, and more on top of the first
         for row in range(3):
-            for i in range(4):
-                x, y = rx + 0.25 + i * 0.19, 0.085 + row * 0.165
+            for i in range(2):
+                x, y = 0.665 + i * 0.172 + (0.03 if row == 1 else 0.0), 0.085 + row * 0.165
                 if lod == 2 and (i + row) % 2:
                     continue
                 log(b, (x, y, sd * 0.23 - 0.25), (x, y, sd * 0.23 + 0.25), 0.083 if lod < 2 else 0.1)
@@ -1649,15 +1697,18 @@ def pack(meshes, out_dir):
     for name, (arrays, bands, piece_names, parent) in meshes.items():
         assert np.abs(arrays["P"]).max() < 15.9, name
         assert arrays["UV"].min() >= 0 and arrays["UV"].max() < 1.999, (name, arrays["UV"].min(), arrays["UV"].max())
+        # natural rock keeps a vertex to every corner: the page lays its uv flat on each face by the way that face looks (faceUV),
+        # which needs corners no other face shares. Everything else is welded; a "plain" mesh is drawn without uv, so its uv does not keep vertices apart.
+        if parent == "rock":
+            packed = {"p": np.clip(np.round(arrays["P"] * 2048), -32767, 32767).astype("<i2"), "n": np.clip(np.round(arrays["N"] * 127), -127, 127).astype("i1"),
+                      "uv": np.clip(np.round(arrays["UV"] * 32768), 0, 65535).astype("<u2"), "c": np.clip(np.round(arrays["C"] * 170), 0, 255).astype("u1"), "k": arrays["K"].astype("u1")}
+            index = arrays["I"].astype("<u4")
+        else:
+            packed, index = weld(arrays, with_uv=parent != "plain")
         header["meshes"][name] = {
-            "bands": bands, "pieces": piece_names, "parent": parent, "meta": arrays.get("meta"), "verts": int(len(arrays["P"])), "tris": int(len(arrays["I"])),
+            "bands": bands, "pieces": piece_names, "parent": parent, "meta": arrays.get("meta"), "verts": int(len(packed["p"])), "tris": int(len(index)),
             "ranges": arrays["ranges"],
-            "p": push(np.clip(np.round(arrays["P"] * 2048), -32767, 32767).astype("<i2")),
-            "n": push(np.clip(np.round(arrays["N"] * 127), -127, 127).astype("i1")),
-            "uv": push(np.clip(np.round(arrays["UV"] * 32768), 0, 65535).astype("<u2")),
-            "c": push(np.clip(np.round(arrays["C"] * 170), 0, 255).astype("u1")),
-            "k": push(arrays["K"].astype("u1")),
-            "i": push(arrays["I"].astype("<u4")),
+            "p": push(packed["p"]), "n": push(packed["n"]), "uv": push(packed["uv"]), "c": push(packed["c"]), "k": push(packed["k"]), "i": push(index),
         }
     with open(os.path.join(out_dir, "props.bin"), "wb") as handle:
         handle.write(blob)
