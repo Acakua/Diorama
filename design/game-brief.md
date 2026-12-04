@@ -87,3 +87,6 @@ mới vào xem thôi, nó sẽ giống như những tựa game nông trại". Nh
 - **Thay cho mục 6 ("tóm tắt tối đa 1 ngày đảo"):** hàng dồn theo giờ thật tới khi giỏ đầy; lịch đảo mỗi lần ghé tiến một ngày.
 - Vẫn giữ: không thua, không hạn chót, không điều khiển nhân vật, không mini-game, đêm tự đánh.
 - Kế hoạch, số liệu và các mốc: `production/plans/I-ghe-tham.md`.
+
+## Hướng chính (người dùng chốt 2026-12-04)
+Gameplay định hướng theo kiểu game nông trại.

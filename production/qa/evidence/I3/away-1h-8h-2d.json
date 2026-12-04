@@ -1,0 +1,101 @@
+{
+ "1": {
+  "day": 3,
+  "guest": {
+   "here": "boat",
+   "leftMin": 96,
+   "nextMin": 0,
+   "n": 1,
+   "want": {
+    "k": "wood",
+    "n": 8,
+    "pay": 2
+   },
+   "item": "compass",
+   "need": null,
+   "box": null
+  },
+  "away": [
+   "Bạn vắng 1 giờ. Đảo đã sang ngày 3.",
+   "Đang chờ thu: 11 khúc củi, 2 chai thuốc.",
+   "Đêm qua yên: sương chưa kịp tụ lại sau đêm trước.",
+   "Lái buôn thuyền mây đang neo ở mép đảo, ở lại thêm 1 giờ 36 phút.",
+   "Hạc giấy mang tới 1 lời đặt hàng mới.",
+   "Bấm vào dấu ở từng chỗ trên đảo để thu về kho."
+  ],
+  "journal": [
+   "Tomori đang hái nấm và thảo dược trong lùm cây; mấy bé rêu tò mò kéo đến xem.",
+   "Hôm nay thuyền chợ mua 2 chai thuốc giá cao, tới 18:00.",
+   "Nao mở sổ ghi: bạn vắng 1 giờ, Tomori vẫn giữ lửa trại ấm.",
+   "Hạc giấy mang tới lời đặt hàng. Mở Sổ của Nao để chọn."
+  ],
+  "mark": [
+   "Lái buôn thuyền mây: ở lại thêm 1 giờ 36 phút"
+  ]
+ },
+ "8": {
+  "day": 4,
+  "guest": {
+   "here": "crane",
+   "leftMin": 169,
+   "nextMin": 0,
+   "n": 3,
+   "want": null,
+   "item": "feather",
+   "need": {
+    "wood": 8
+   },
+   "box": null
+  },
+  "away": [
+   "Bạn vắng 8 giờ. Đảo đã sang ngày 4.",
+   "Đang chờ thu: 11 khúc củi, 2 chai thuốc.",
+   "Hạc đưa thư đang đợi ở mép đảo thêm 2 giờ 49 phút.",
+   "Hạc giấy mang tới 1 lời đặt hàng mới.",
+   "Bấm vào dấu ở từng chỗ trên đảo để thu về kho."
+  ],
+  "journal": [
+   "Tomori đang ngồi trên khúc gỗ ăn cháo nóng, bát ăn đặt trên đầu gối.",
+   "Hôm nay thuyền chợ mua 3 khúc củi giá cao, tới 18:00.",
+   "Nao mở sổ ghi: bạn vắng 8 giờ, Tomori vẫn giữ lửa trại ấm.",
+   "Lúc Nao vắng, một chiếc thuyền mây đã ghé mép đảo rồi đi."
+  ],
+  "mark": [
+   "Hạc đưa thư đường xa: ở lại thêm 2 giờ 49 phút"
+  ]
+ },
+ "48": {
+  "day": 5,
+  "guest": {
+   "here": "boat",
+   "leftMin": 151,
+   "nextMin": 0,
+   "n": 12,
+   "want": {
+    "k": "wood",
+    "n": 8,
+    "pay": 2
+   },
+   "item": "compass",
+   "need": null,
+   "box": null
+  },
+  "away": [
+   "Bạn vắng 48 giờ. Đảo đã sang ngày 5.",
+   "Đang chờ thu: 11 khúc củi, 2 chai thuốc.",
+   "Lái buôn thuyền mây đang neo ở mép đảo, ở lại thêm 2 giờ 31 phút.",
+   "Hạc giấy mang tới 1 lời đặt hàng mới.",
+   "Đảo lên cấp 3: mở 3 chỗ làm mới.",
+   "Bấm vào dấu ở từng chỗ trên đảo để thu về kho."
+  ],
+  "journal": [
+   "Bướm hình thái trăng dọn về đảo. Nấu thuốc được thêm 10%.",
+   "Tomori đang hái nấm và thảo dược trong lùm cây; mấy bé rêu tò mò kéo đến xem.",
+   "Hôm nay thuyền chợ mua 3 khúc củi giá cao, tới 18:00.",
+   "Nao mở sổ ghi: bạn vắng 48 giờ, Tomori vẫn giữ lửa trại ấm."
+  ],
+  "mark": [
+   "Lái buôn thuyền mây: ở lại thêm 2 giờ 31 phút"
+  ]
+ }
+}

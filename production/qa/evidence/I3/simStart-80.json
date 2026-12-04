@@ -1,0 +1,1663 @@
+[
+ {
+  "visit": 1,
+  "coins": 26,
+  "got": {
+   "wood": 8,
+   "potions": 2
+  },
+  "built": [],
+  "level": 1,
+  "projects": 0,
+  "sent": 0,
+  "guest": {},
+  "shelf": 0
+ },
+ {
+  "visit": 2,
+  "coins": 13,
+  "got": {
+   "wood": 6,
+   "potions": 2,
+   "cry": 8
+  },
+  "built": [
+   "Dựng kho củi",
+   "Dựng vườn",
+   "Cắt cỏ, trồng cây non",
+   "Kê đá lối đi"
+  ],
+  "level": 3,
+  "projects": 4,
+  "sent": 2,
+  "guest": {},
+  "shelf": 0
+ },
+ {
+  "visit": 3,
+  "coins": 13,
+  "got": {
+   "wood": 16,
+   "potions": 2,
+   "stock": 4,
+   "cry": 8
+  },
+  "built": [
+   "Dựng nhà gỗ",
+   "Dựng cối nước",
+   "Đánh thức tinh thể"
+  ],
+  "level": 4,
+  "projects": 7,
+  "sent": 4,
+  "guest": {},
+  "shelf": 0
+ },
+ {
+  "visit": 4,
+  "coins": 25,
+  "got": {
+   "wood": 18,
+   "potions": 2,
+   "stock": 5,
+   "cry": 12
+  },
+  "built": [
+   "Dựng chuồng gà",
+   "Dây phơi, chậu thảo mộc",
+   "Dựng đá"
+  ],
+  "level": 5,
+  "projects": 10,
+  "sent": 7,
+  "guest": {},
+  "shelf": 0
+ },
+ {
+  "visit": 5,
+  "coins": 35,
+  "got": {
+   "wood": 16,
+   "potions": 2,
+   "eggs": 4,
+   "stock": 5,
+   "cry": 3
+  },
+  "built": [
+   "Dựng cầu tàu",
+   "Bắc cầu ván",
+   "Tim đá"
+  ],
+  "level": 6,
+  "projects": 13,
+  "sent": 9,
+  "guest": {},
+  "shelf": 0
+ },
+ {
+  "visit": 6,
+  "coins": 63,
+  "got": {
+   "wood": 19,
+   "potions": 3,
+   "eggs": 4,
+   "fish": 4,
+   "stock": 5,
+   "cry": 12
+  },
+  "built": [
+   "Giá củi thứ hai",
+   "Mái hiên"
+  ],
+  "level": 6,
+  "projects": 15,
+  "sent": 12,
+  "guest": {
+   "guest": "drift",
+   "found": "cry"
+  },
+  "shelf": 0
+ },
+ {
+  "visit": 7,
+  "coins": 34,
+  "got": {
+   "wood": 19,
+   "potions": 3,
+   "eggs": 4,
+   "fish": 5,
+   "stock": 6,
+   "cry": 3
+  },
+  "built": [
+   "Phân bón phép"
+  ],
+  "level": 7,
+  "projects": 16,
+  "sent": 14,
+  "guest": {},
+  "shelf": 0
+ },
+ {
+  "visit": 8,
+  "coins": 97,
+  "got": {
+   "wood": 12,
+   "potions": 2,
+   "eggs": 4,
+   "fish": 5,
+   "stock": 6,
+   "cry": 16
+  },
+  "built": [
+   "Ổ rơm êm",
+   "Dựng cối xay gió"
+  ],
+  "level": 7,
+  "projects": 18,
+  "sent": 17,
+  "guest": {},
+  "shelf": 0
+ },
+ {
+  "visit": 9,
+  "coins": 104,
+  "got": {
+   "wood": 20,
+   "potions": 3,
+   "eggs": 4,
+   "fish": 5,
+   "stock": 7,
+   "cry": 4
+  },
+  "built": [
+   "Cần câu bạc",
+   "Xích đu",
+   "Gầm đảo nở"
+  ],
+  "level": 8,
+  "projects": 21,
+  "sent": 20,
+  "guest": {
+   "guest": "boat",
+   "sold": 56
+  },
+  "shelf": 0
+ },
+ {
+  "visit": 10,
+  "coins": 93,
+  "got": {
+   "wood": 18,
+   "potions": 2,
+   "eggs": 5,
+   "fish": 6,
+   "stock": 7,
+   "cry": 16
+  },
+  "built": [
+   "Đường đá cuội",
+   "Máng dẫn nước"
+  ],
+  "level": 8,
+  "projects": 23,
+  "sent": 23,
+  "guest": {
+   "guest": "crane",
+   "swapped": "feather"
+  },
+  "shelf": 1
+ },
+ {
+  "visit": 11,
+  "coins": 52,
+  "got": {
+   "wood": 20,
+   "potions": 3,
+   "eggs": 5,
+   "fish": 6,
+   "stock": 8,
+   "cry": 4
+  },
+  "built": [
+   "Vườn trăng",
+   "Ấm trà, chuông gió"
+  ],
+  "level": 8,
+  "projects": 25,
+  "sent": 26,
+  "guest": {
+   "guest": "crane",
+   "swapped": "ribbon"
+  },
+  "shelf": 2
+ },
+ {
+  "visit": 12,
+  "coins": 81,
+  "got": {
+   "wood": 18,
+   "potions": 4,
+   "eggs": 5,
+   "fish": 6,
+   "stock": 8,
+   "cry": 20
+  },
+  "built": [
+   "Tháp tầng hai"
+  ],
+  "level": 9,
+  "projects": 26,
+  "sent": 29,
+  "guest": {
+   "guest": "crane",
+   "swapped": "stamp"
+  },
+  "shelf": 3
+ },
+ {
+  "visit": 13,
+  "coins": 134,
+  "got": {
+   "wood": 20,
+   "potions": 5,
+   "eggs": 5,
+   "fish": 6,
+   "stock": 8,
+   "cry": 5
+  },
+  "built": [
+   "Tay vịn sơn đỏ",
+   "Đủ bảy đá, sàn đài"
+  ],
+  "level": 9,
+  "projects": 28,
+  "sent": 32,
+  "guest": {},
+  "shelf": 3
+ },
+ {
+  "visit": 14,
+  "coins": 124,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 5,
+   "fish": 7,
+   "stock": 8,
+   "cry": 24
+  },
+  "built": [
+   "Xe cút kít, rìu phép",
+   "Bàn trà"
+  ],
+  "level": 9,
+  "projects": 30,
+  "sent": 35,
+  "guest": {
+   "guest": "crane",
+   "swapped": "inkpot"
+  },
+  "shelf": 4
+ },
+ {
+  "visit": 15,
+  "coins": 45,
+  "got": {
+   "wood": 18,
+   "potions": 6,
+   "eggs": 5,
+   "fish": 6,
+   "stock": 8,
+   "cry": 21
+  },
+  "built": [
+   "Xay bột",
+   "Ghế câu, koi vàng"
+  ],
+  "level": 10,
+  "projects": 32,
+  "sent": 38,
+  "guest": {
+   "guest": "boat",
+   "sold": 80,
+   "chests": 1
+  },
+  "shelf": 4
+ },
+ {
+  "visit": 16,
+  "coins": 97,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 5,
+   "fish": 6,
+   "stock": 8,
+   "cry": 21
+  },
+  "built": [
+   "Sân gà"
+  ],
+  "level": 10,
+  "projects": 33,
+  "sent": 41,
+  "guest": {},
+  "shelf": 4
+ },
+ {
+  "visit": 17,
+  "coins": 95,
+  "got": {
+   "wood": 24,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 6,
+   "stock": 8,
+   "cry": 7
+  },
+  "built": [
+   "Chái thảo dược"
+  ],
+  "level": 10,
+  "projects": 34,
+  "sent": 44,
+  "guest": {
+   "guest": "crane",
+   "swapped": "cry"
+  },
+  "shelf": 4
+ },
+ {
+  "visit": 18,
+  "coins": 126,
+  "got": {
+   "wood": 24,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 6,
+   "stock": 8,
+   "cry": 7
+  },
+  "built": [
+   "Kè đá, đèn suối"
+  ],
+  "level": 10,
+  "projects": 35,
+  "sent": 47,
+  "guest": {
+   "guest": "crane",
+   "swapped": "cry"
+  },
+  "shelf": 4
+ },
+ {
+  "visit": 19,
+  "coins": 58,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 7
+  },
+  "built": [
+   "Lối khắp đảo",
+   "Cây lớn, picnic"
+  ],
+  "level": 10,
+  "projects": 37,
+  "sent": 50,
+  "guest": {
+   "guest": "crane",
+   "swapped": "cry"
+  },
+  "shelf": 4
+ },
+ {
+  "visit": 20,
+  "coins": 59,
+  "got": {
+   "wood": 18,
+   "potions": 6,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 32
+  },
+  "built": [
+   "Kính viễn vọng"
+  ],
+  "level": 10,
+  "projects": 38,
+  "sent": 52,
+  "guest": {},
+  "shelf": 4
+ },
+ {
+  "visit": 21,
+  "coins": 182,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 24
+  },
+  "built": [
+   "Cầu có mái"
+  ],
+  "level": 10,
+  "projects": 39,
+  "sent": 55,
+  "guest": {
+   "guest": "boat",
+   "sold": 56
+  },
+  "shelf": 4
+ },
+ {
+  "visit": 22,
+  "coins": 244,
+  "got": {
+   "wood": 19,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 27
+  },
+  "built": [
+   "Cổng vòm hoa"
+  ],
+  "level": 10,
+  "projects": 40,
+  "sent": 58,
+  "guest": {},
+  "shelf": 4
+ },
+ {
+  "visit": 23,
+  "coins": 351,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 6,
+   "stock": 8,
+   "cry": 27
+  },
+  "built": [
+   "Cờ và hoa"
+  ],
+  "level": 10,
+  "projects": 41,
+  "sent": 61,
+  "guest": {
+   "guest": "drift",
+   "found": "coins"
+  },
+  "shelf": 4
+ },
+ {
+  "visit": 24,
+  "coins": 195,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 9
+  },
+  "built": [
+   "Nhà thuyền",
+   "Viền hoa, giỏ hoa"
+  ],
+  "level": 10,
+  "projects": 43,
+  "sent": 64,
+  "guest": {},
+  "shelf": 4
+ },
+ {
+  "visit": 25,
+  "coins": 257,
+  "got": {
+   "wood": 25,
+   "potions": 6,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 10
+  },
+  "built": [
+   "Guồng thứ hai"
+  ],
+  "level": 10,
+  "projects": 44,
+  "sent": 68,
+  "guest": {
+   "guest": "drift",
+   "found": "coins"
+  },
+  "shelf": 4
+ },
+ {
+  "visit": 26,
+  "coins": 228,
+  "got": {
+   "wood": 28,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 36
+  },
+  "built": [
+   "Nhà phù thủy"
+  ],
+  "level": 10,
+  "projects": 45,
+  "sent": 72,
+  "guest": {},
+  "shelf": 4
+ },
+ {
+  "visit": 27,
+  "coins": 482,
+  "got": {
+   "wood": 27,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 36
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 76,
+  "guest": {
+   "guest": "crane",
+   "swapped": "cry"
+  },
+  "shelf": 4
+ },
+ {
+  "visit": 28,
+  "coins": 462,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 6,
+   "stock": 8,
+   "cry": 12
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 80,
+  "guest": {
+   "guest": "boat",
+   "sold": 128,
+   "bought": "compass",
+   "chests": 2
+  },
+  "shelf": 5
+ },
+ {
+  "visit": 29,
+  "coins": 354,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 52
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 84,
+  "guest": {
+   "guest": "boat",
+   "sold": 56,
+   "bought": "chime",
+   "chests": 2
+  },
+  "shelf": 6
+ },
+ {
+  "visit": 30,
+  "coins": 596,
+  "got": {
+   "wood": 18,
+   "potions": 6,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 42
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 88,
+  "guest": {},
+  "shelf": 6
+ },
+ {
+  "visit": 31,
+  "coins": 834,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 14
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 92,
+  "guest": {
+   "guest": "crane",
+   "swapped": "cry"
+  },
+  "shelf": 6
+ },
+ {
+  "visit": 32,
+  "coins": 1090,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 45
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 96,
+  "guest": {},
+  "shelf": 6
+ },
+ {
+  "visit": 33,
+  "coins": 921,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 6,
+   "stock": 8,
+   "cry": 32
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 99,
+  "guest": {
+   "guest": "boat",
+   "sold": 128,
+   "bought": "almanac",
+   "chests": 2
+  },
+  "shelf": 7
+ },
+ {
+  "visit": 34,
+  "coins": 1171,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 9,
+   "cry": 16
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 103,
+  "guest": {},
+  "shelf": 7
+ },
+ {
+  "visit": 35,
+  "coins": 882,
+  "got": {
+   "wood": 18,
+   "potions": 6,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 48
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 107,
+  "guest": {
+   "guest": "boat",
+   "sold": 16,
+   "bought": "hook",
+   "chests": 2
+  },
+  "shelf": 8
+ },
+ {
+  "visit": 36,
+  "coins": 1115,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 16
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 111,
+  "guest": {},
+  "shelf": 8
+ },
+ {
+  "visit": 37,
+  "coins": 1325,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 64
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 114,
+  "guest": {},
+  "shelf": 8
+ },
+ {
+  "visit": 38,
+  "coins": 963,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 64
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 118,
+  "guest": {
+   "guest": "boat",
+   "sold": 16,
+   "bought": "scale",
+   "chests": 2
+  },
+  "shelf": 9
+ },
+ {
+  "visit": 39,
+  "coins": 1213,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 9,
+   "cry": 16
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 122,
+  "guest": {},
+  "shelf": 9
+ },
+ {
+  "visit": 40,
+  "coins": 1492,
+  "got": {
+   "wood": 18,
+   "potions": 6,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 16
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 126,
+  "guest": {},
+  "shelf": 9
+ },
+ {
+  "visit": 41,
+  "coins": 1678,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 32
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 129,
+  "guest": {},
+  "shelf": 9
+ },
+ {
+  "visit": 42,
+  "coins": 1290,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 16
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 133,
+  "guest": {
+   "guest": "boat",
+   "sold": 128,
+   "bought": "bellows",
+   "chests": 2
+  },
+  "shelf": 10
+ },
+ {
+  "visit": 43,
+  "coins": 1540,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 16
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 137,
+  "guest": {
+   "guest": "crane",
+   "swapped": "cry"
+  },
+  "shelf": 10
+ },
+ {
+  "visit": 44,
+  "coins": 970,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 9,
+   "cry": 16
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 141,
+  "guest": {
+   "guest": "boat",
+   "sold": 16,
+   "bought": "lens",
+   "chests": 2
+  },
+  "shelf": 11
+ },
+ {
+  "visit": 45,
+  "coins": 1229,
+  "got": {
+   "wood": 18,
+   "potions": 6,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 48
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 145,
+  "guest": {},
+  "shelf": 11
+ },
+ {
+  "visit": 46,
+  "coins": 1446,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 48
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 149,
+  "guest": {
+   "guest": "crane",
+   "swapped": "cry"
+  },
+  "shelf": 11
+ },
+ {
+  "visit": 47,
+  "coins": 1657,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 32
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 152,
+  "guest": {},
+  "shelf": 11
+ },
+ {
+  "visit": 48,
+  "coins": 1919,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 32
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 156,
+  "guest": {
+   "guest": "crane",
+   "swapped": "cry"
+  },
+  "shelf": 11
+ },
+ {
+  "visit": 49,
+  "coins": 1325,
+  "got": {
+   "wood": 21,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 9,
+   "cry": 48
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 160,
+  "guest": {
+   "guest": "boat",
+   "sold": 112,
+   "bought": "whet",
+   "chests": 2
+  },
+  "shelf": 12
+ },
+ {
+  "visit": 50,
+  "coins": 1587,
+  "got": {
+   "wood": 18,
+   "potions": 6,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 16
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 164,
+  "guest": {},
+  "shelf": 12
+ },
+ {
+  "visit": 51,
+  "coins": 799,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 16
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 168,
+  "guest": {
+   "guest": "boat",
+   "sold": 56,
+   "bought": "axe",
+   "chests": 2
+  },
+  "shelf": 13
+ },
+ {
+  "visit": 52,
+  "coins": 1051,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 16
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 172,
+  "guest": {},
+  "shelf": 13
+ },
+ {
+  "visit": 53,
+  "coins": 1298,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 48
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 176,
+  "guest": {},
+  "shelf": 13
+ },
+ {
+  "visit": 54,
+  "coins": 1542,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 9,
+   "cry": 16
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 180,
+  "guest": {
+   "guest": "crane",
+   "swapped": "cry"
+  },
+  "shelf": 13
+ },
+ {
+  "visit": 55,
+  "coins": 1784,
+  "got": {
+   "wood": 18,
+   "potions": 6,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 48
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 184,
+  "guest": {},
+  "shelf": 13
+ },
+ {
+  "visit": 56,
+  "coins": 2015,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 48
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 188,
+  "guest": {},
+  "shelf": 13
+ },
+ {
+  "visit": 57,
+  "coins": 2267,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 16
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 192,
+  "guest": {
+   "guest": "crane",
+   "swapped": "cry"
+  },
+  "shelf": 13
+ },
+ {
+  "visit": 58,
+  "coins": 1402,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 16
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 196,
+  "guest": {
+   "guest": "boat",
+   "sold": 96,
+   "bought": "glass",
+   "chests": 2
+  },
+  "shelf": 14
+ },
+ {
+  "visit": 59,
+  "coins": 1681,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 9,
+   "cry": 64
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 200,
+  "guest": {},
+  "shelf": 14
+ },
+ {
+  "visit": 60,
+  "coins": 1935,
+  "got": {
+   "wood": 18,
+   "potions": 6,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 16
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 204,
+  "guest": {
+   "guest": "drift",
+   "found": "cry"
+  },
+  "shelf": 14
+ },
+ {
+  "visit": 61,
+  "coins": 970,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 48
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 208,
+  "guest": {
+   "guest": "boat",
+   "sold": 128,
+   "bought": "banner",
+   "chests": 2
+  },
+  "shelf": 15
+ },
+ {
+  "visit": 62,
+  "coins": 1211,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 48
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 212,
+  "guest": {},
+  "shelf": 15
+ },
+ {
+  "visit": 63,
+  "coins": 1431,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 16
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 215,
+  "guest": {},
+  "shelf": 15
+ },
+ {
+  "visit": 64,
+  "coins": 1688,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 9,
+   "cry": 32
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 219,
+  "guest": {
+   "guest": "drift",
+   "found": "cry"
+  },
+  "shelf": 15
+ },
+ {
+  "visit": 65,
+  "coins": 1917,
+  "got": {
+   "wood": 18,
+   "potions": 6,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 32
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 223,
+  "guest": {
+   "guest": "crane",
+   "swapped": "cry"
+  },
+  "shelf": 15
+ },
+ {
+  "visit": 66,
+  "coins": 837,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 32
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 227,
+  "guest": {
+   "guest": "boat",
+   "sold": 96,
+   "bought": "keystone",
+   "chests": 2
+  },
+  "shelf": 16
+ },
+ {
+  "visit": 67,
+  "coins": 729,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 32
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 230,
+  "guest": {
+   "guest": "boat",
+   "sold": 56,
+   "chests": 4
+  },
+  "shelf": 16
+ },
+ {
+  "visit": 68,
+  "coins": 657,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 16
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 234,
+  "guest": {
+   "guest": "boat",
+   "sold": 128,
+   "chests": 4
+  },
+  "shelf": 16
+ },
+ {
+  "visit": 69,
+  "coins": 907,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 9,
+   "cry": 16
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 238,
+  "guest": {},
+  "shelf": 16
+ },
+ {
+  "visit": 70,
+  "coins": 1137,
+  "got": {
+   "wood": 18,
+   "potions": 6,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 16
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 242,
+  "guest": {
+   "guest": "crane",
+   "swapped": "cry"
+  },
+  "shelf": 16
+ },
+ {
+  "visit": 71,
+  "coins": 1334,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 48
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 245,
+  "guest": {},
+  "shelf": 16
+ },
+ {
+  "visit": 72,
+  "coins": 1572,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 16
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 249,
+  "guest": {
+   "guest": "crane",
+   "swapped": "cry"
+  },
+  "shelf": 16
+ },
+ {
+  "visit": 73,
+  "coins": 1824,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 16
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 253,
+  "guest": {
+   "guest": "drift",
+   "found": "cry"
+  },
+  "shelf": 16
+ },
+ {
+  "visit": 74,
+  "coins": 2042,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 9,
+   "cry": 16
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 256,
+  "guest": {},
+  "shelf": 16
+ },
+ {
+  "visit": 75,
+  "coins": 2021,
+  "got": {
+   "wood": 18,
+   "potions": 6,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 16
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 260,
+  "guest": {
+   "guest": "boat",
+   "sold": 128,
+   "chests": 4
+  },
+  "shelf": 16
+ },
+ {
+  "visit": 76,
+  "coins": 2256,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 48
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 264,
+  "guest": {},
+  "shelf": 16
+ },
+ {
+  "visit": 77,
+  "coins": 2138,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 48
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 268,
+  "guest": {
+   "guest": "boat",
+   "sold": 56,
+   "chests": 4
+  },
+  "shelf": 16
+ },
+ {
+  "visit": 78,
+  "coins": 2377,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 16
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 272,
+  "guest": {},
+  "shelf": 16
+ },
+ {
+  "visit": 79,
+  "coins": 2287,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 9,
+   "cry": 64
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 276,
+  "guest": {
+   "guest": "boat",
+   "sold": 16,
+   "chests": 4
+  },
+  "shelf": 16
+ },
+ {
+  "visit": 80,
+  "coins": 2204,
+  "got": {
+   "wood": 18,
+   "potions": 6,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 48
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 280,
+  "guest": {
+   "guest": "boat",
+   "sold": 56,
+   "chests": 4
+  },
+  "shelf": 16
+ }
+]

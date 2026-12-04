@@ -2,7 +2,7 @@
 //   node tools/orchestra/smoke-summary.mjs FILE [notePrefixRegex]
 // The eval output is a JSON string, sometimes printed with escaped quotes; this unwraps it. Observations only.
 import { readFileSync } from 'node:fs';
-const [file, pat = '^(box|run30|crane|quality)'] = process.argv.slice(2);
+const [file, pat = '^(box|dawn|guest|run30|crane|quality)'] = process.argv.slice(2);
 let t = readFileSync(file, 'utf8').trim(); t = t.slice(t.indexOf('{') - (t[t.indexOf('{') - 1] === '"' ? 1 : 0));
 let j; try { j = JSON.parse(t) } catch { j = JSON.parse(t.replace(/\\"/g, '"').replace(/^"|"$/g, '')) }
 if (typeof j === 'string') j = JSON.parse(j);

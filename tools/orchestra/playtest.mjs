@@ -229,10 +229,12 @@ try {
     } else if (cmd === 'eval-file') { // orchestrator only
       console.log(JSON.stringify(await c.evaluate(readFileSync(resolve(a[0]), 'utf8')), null, 1));
     } else if (cmd === 'away') { // orchestrator only: the page closes (it saves as it goes); on a blank page of the same origin the save and its
-      // basket and kitchen clocks are moved back h hours; then the game loads again and finds that much time gone
+      // basket, kitchen, night-mist and guest clocks are moved back h hours; then the game loads again and finds that much time gone
       const h = Math.max(0, +a[0] || 1);
       await navigate(c, `http://localhost:${WEB}/`);
       const moved = await c.evaluate(`(() => { try { const q = JSON.parse(localStorage.getItem('dao-world')), d = ${h} * 36e5; q.at -= d; for (const k in q.box || {}) q.box[k].at -= d; if (q.cookAt) q.cookAt -= d;
+        if (q.dawn && q.dawn.at) q.dawn.at -= d; // I2: the mist gathers by the wall clock too
+        if (q.guest) for (const f of ['from', 'till', 'next']) if (q.guest[f]) q.guest[f] -= d; // I3: guests come and go by it as well
         localStorage.setItem('dao-world', JSON.stringify(q)); return true } catch (e) { return String(e) } })()`);
       await navigate(c, PAGE + '?pt=' + Date.now());
       console.log(`came back after ${h} h away (save moved: ${moved}); Tomori loaded: ${await waitGame(c)}`);
