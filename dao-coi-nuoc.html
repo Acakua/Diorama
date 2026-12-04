@@ -123,6 +123,27 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--glass-on);outli
 @keyframes popUp{from{opacity:1;transform:translate(-50%,-110%)}to{opacity:0;transform:translate(-50%,-230%)}}
 @media (prefers-reduced-motion:reduce){.pop.on{animation:popFade .9s linear}}@keyframes popFade{from{opacity:1;transform:translate(-50%,-110%)}to{opacity:0;transform:translate(-50%,-110%)}}
 body.viewMode #pins{display:none}
+/* I2: the morning note after a night, a small card over the island that is read and closed; it never blocks the island */
+#dawn{position:fixed;left:max(16px,env(safe-area-inset-left,0px));top:calc(var(--toolbar-h,110px) + 8px);width:min(310px,calc(100vw - 32px));background:#14201fd9;border:1px solid var(--ink-faint);border-radius:3px;padding:10px 12px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:dawnIn .15s cubic-bezier(.2,.8,.2,1)}
+#dawn[hidden]{display:none}
+#dawn h3{font:500 var(--fs-label)/1 var(--ui);letter-spacing:.05em;text-transform:uppercase;color:var(--glass-on);margin:0 0 6px}#dawn h3 span{margin-left:8px;letter-spacing:0;text-transform:none;color:var(--ink-dim)}
+#dawn p{font:400 14px/1.45 var(--display);margin:0 0 6px;color:var(--ink)}#dawn button{margin-top:2px}
+@keyframes dawnIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#dawn{animation:none}}
+/* on a narrow screen the ledger is a sheet over the same place: the note waits until the sheet is closed */
+@media (max-width:700px){body:has(#ledger:not([hidden])) #dawn,body:has(#journal:not([hidden])) #dawn{display:none}}
+body.viewMode #dawn{display:none}
+/* I3: the card of a guest at the landing; the same glass card as a workplace's, with one row for each thing the guest buys, sells or swaps */
+#guest{position:fixed;width:min(300px,calc(100vw - 32px));background:#14201fd9;border:1px solid var(--ink-faint);border-radius:3px;padding:12px 14px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#guest[hidden]{display:none}
+#guest h3{font:italic 400 18px/1.2 var(--display);margin:0 32px 6px 0}#guest p{font:400 13.5px/1.4 var(--display);margin:0 0 4px;color:var(--ink)}#guest p.pNote{font:400 var(--fs-read)/1.45 var(--ui);color:var(--ink-dim);margin:8px 0 0}#guest p.pNote:empty{display:none}
+#gClose{position:absolute;right:8px;top:8px;padding:3px 8px;font-size:15px;line-height:1}
+#gRows{list-style:none;margin:0;padding:0}
+#gRows li{display:grid;grid-template-columns:1fr auto;grid-template-areas:"name meta" "info info" "why acts";column-gap:8px;row-gap:2px;padding:8px 0;border-top:1px solid var(--ink-faint)}
+#gRows .name{grid-area:name;min-width:0;font:500 14px/1.35 var(--display)}#gRows .meta{grid-area:meta;font:400 var(--fs-read)/1.35 var(--ui);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+#gRows .info{grid-area:info;font:400 var(--fs-read)/1.35 var(--ui);color:var(--ink-dim)}#gRows .why{grid-area:why;font:400 var(--fs-read)/1.35 var(--ui);color:var(--ink-dim);align-self:end}
+#gRows .acts{grid-area:acts;display:flex;gap:6px;justify-content:flex-end;white-space:nowrap;align-self:end}#gRows .acts button{padding:5px 9px;line-height:1}#gRows .acts button:disabled{opacity:.45;cursor:default}
+#ledger #lShelf p{font:400 var(--fs-read)/1.45 var(--ui);margin:0 0 4px}#ledger #lShelf b{font-weight:500}
 #pLive{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;margin:0;font:400 var(--fs-label)/1.35 var(--ui);font-variant-numeric:tabular-nums}#pLive dt{color:var(--ink-dim)}#pLive dd{margin:0;min-width:0}#pLive .pSub{grid-column:1/-1;margin-top:6px;color:var(--glass-on)}
 .pBar{display:inline-block;height:6px;background:var(--glass-on);border-radius:1px;margin-right:6px;vertical-align:middle;max-width:60%}
 #pRun{margin-top:8px}#pRun:disabled{opacity:.7;cursor:progress}#pRes table{width:100%;border-collapse:collapse;margin-top:10px;font:400 var(--fs-read)/1.35 var(--ui);font-variant-numeric:tabular-nums}#pRes th,#pRes td{text-align:right;padding:3px 0 3px 8px;border-bottom:1px solid var(--ink-faint)}#pRes th:first-child,#pRes td:first-child{text-align:left;padding-left:0}#pRes th{color:var(--ink-dim);font-weight:500}
@@ -345,7 +366,7 @@ body.revealing #ledger{transform:translateX(calc(100% + 24px));opacity:0;pointer
     <p>Củi, thuốc, trứng, cá, bí dồn lại ở từng chỗ làm. Bấm vào dấu trên đảo để thu về kho; chỗ nào đầy thì dừng tới khi bạn thu.</p>
     <p>Gửi hàng theo đơn hạc giấy để lấy xu, rồi dùng xu và củi dựng thêm chỗ mới trên đảo.</p>
     <p>Trước khi đi, chọn chỗ Tomori ưu tiên và giống bí hợp với lúc bạn quay lại.</p>
-    <p>Đêm xuống ma sương leo lên mép đảo; vòm và tháp tự giữ đảo. Thua cũng không mất gì.</p>
+    <p>Đêm xuống ma sương leo lên mép đảo; vòm và tháp tự giữ đảo. Thua cũng không mất gì. Sáng ra tinh thể rơi ở mép đảo, bấm để nhặt.</p>
     <button id="lGuideOk" class="cta">Đã hiểu</button>
   </section>
   <section id="lAway" hidden><h3>Trong lúc bạn vắng…</h3><div id="lAwayLines"></div><button id="lAwayOk" class="cta">Nao biết rồi</button></section>
@@ -372,6 +393,9 @@ body.revealing #ledger{transform:translateX(calc(100% + 24px));opacity:0;pointer
     <section id="lMktSec" aria-label="Thuyền chợ"><h3>Thuyền chợ</h3><p class="pNote" id="lMktRoom"></p><ul id="lMkt"></ul>
       <details class="how"><summary>Cách tính</summary><p>Thuyền chợ ghé mỗi ngày, mua rẻ hàng dư. Đơn hạc giấy vẫn trả hời hơn.</p></details>
     </section>
+    <section id="lGuestSec" aria-label="Khách ghé đảo"><h3>Khách ghé đảo</h3><p class="pNote" id="lGuestNow"></p>
+      <details class="how"><summary id="lShelfSum">Kệ đồ lạ</summary><div id="lShelf"></div></details>
+    </section>
   </div>
   <div id="lPanel-kitchen" role="tabpanel" aria-labelledby="lTab-kitchen" hidden>
     <h3>Chạn</h3><div id="lDish"></div>
@@ -388,9 +412,13 @@ body.revealing #ledger{transform:translateX(calc(100% + 24px));opacity:0;pointer
   </div>
   <div id="lPanel-def" role="tabpanel" aria-labelledby="lTab-def" hidden>
     <h3>Phòng thủ</h3><div id="lDef"></div>
+    <p class="pNote" id="lDawnNote"></p>
+    <details class="how"><summary>Cách tính</summary><p>Sau mỗi đêm có ma sương, sương cần 2 giờ thật mới tụ lại; các đêm trên đảo trong lúc đó đều yên. Sáng ra tinh thể rơi ở mép đảo, vòm còn càng nguyên thì càng nhiều mảnh: 2 tới 4 mảnh, vòm vỡ thì 1 mảnh. Mép đảo chứa nhiều nhất 6 mảnh. Đêm vòm bị đánh mạnh có thể làm sứt một tháp hoặc nứt vòm; chưa sửa thì chỗ đó chỉ yếu đi một phần.</p></details>
   </div>
 </aside>
 <div id="spot" hidden role="dialog" aria-labelledby="sName"><button id="sClose" aria-label="Đóng">×</button><h3 id="sName"></h3><p id="sInfo"></p><button id="sGo"></button><div class="crops" id="sCrop" role="group" aria-label="Giống gieo trong vườn" hidden></div><button id="sFocus" aria-pressed="false"></button><p class="pNote" id="sNote"></p></div>
+<section id="dawn" hidden aria-labelledby="dawnH"><h3 id="dawnH">Bản tin sáng<span id="dawnDay"></span></h3><div id="dawnLines"></div><button id="dawnOk">Đã đọc</button></section>
+<div id="guest" hidden role="dialog" aria-labelledby="gName"><button id="gClose" aria-label="Đóng">×</button><h3 id="gName"></h3><p id="gInfo"></p><ul id="gRows"></ul><p class="pNote" id="gNote"></p></div>
 <aside id="wxp" hidden aria-label="Mùa và thời tiết"><button id="wClose" aria-label="Đóng bảng mùa và thời tiết">×</button><h2>Mùa và thời tiết</h2>
   <h3>Mùa</h3><div class="seg" id="wSea" role="group" aria-label="Mùa"></div><p class="pNote" id="wSeaNote"></p>
   <h3>Thời tiết</h3><div class="seg" id="wWx" role="group" aria-label="Thời tiết"></div><p class="pNote" id="wWxNote"></p>
@@ -3809,6 +3837,7 @@ const Grow={
   sum(){if(!this.dirty&&this.cache)return this.cache;const s=Object.create(null);
     for(const z in GROW.zones){const zz=GROW.zones[z],t=this.tier(z);for(let i=0;i<t&&i<zz.tiers.length;i++)for(const k in zz.tiers[i].fx)s[k]=(s[k]||0)+zz.tiers[i].fx[k]}
     for(const p of GROW.pals)if(p.lv<=W.grow.pal)for(const k in p.fx)s[k]=(s[k]||0)+p.fx[k];
+    Guest.fx(s);   // I3: the rare things on Nao's shelf
     this.cache=s;this.dirty=false;return s},
   /** Total of effect key k over every built tier and every pal that has arrived; O(1) after the cache. */
   fx(k){return this.sum()[k]||0},
@@ -4586,7 +4615,7 @@ const Box={dsig:null,
     if(Crit.eggs)Crit.eggs.forEach((m,i)=>{m.visible=this.has('eggs')&&i<e});
     if(Life.pump){anim.pumpScale=CROP[W.crop].s;furn.pumpkins.forEach((q,i)=>{q.g=g.p>=1?1:g.p*(.82+.06*(i%4))});updGarden()}},
   /** Test hook: lets h real hours pass for the baskets and the kitchen by moving their clocks back. */
-  skip(h){const d=h*36e5;for(const k in BASKETS)W.box[k].at-=d;if(W.cookAt)W.cookAt-=d;this.step();Kitchen.step();this.draw();Pins.sync();Mun.render(true);return this.state()},
+  skip(h){const d=h*36e5;for(const k in BASKETS)W.box[k].at-=d;if(W.cookAt)W.cookAt-=d;Dawn.skip(h);Guest.skip(h);this.step();Kitchen.step();this.draw();Pins.sync();Mun.render(true);return this.state()},
   state(){const o={focus:W.focus,crop:W.crop};for(const k in BASKETS)o[k]={has:this.has(k),n:+W.box[k].n.toFixed(3),p:+W.box[k].p.toFixed(4),avail:this.avail(k),cap:+this.cap(k).toFixed(2),hours:this.hours(k)};return o}
 };
 /* ---------- Nao's ledger: what waits, and the two standing requests ---------- */
@@ -4716,7 +4745,7 @@ const Upg={sig:'',fold:false,
         cur.textContent=t?zz.tiers[t-1].name:'Chưa dựng';view.className='link';view.textContent='Xem';view.setAttribute('aria-label','Xem '+zz.name);view.onclick=()=>G.view(z);
         row.append(nm,pips,cur,view);album.append(row)}}}};
 const Away={
-  sum:null,nightRes:null,lv0:1,lv1:1,hidAt:0,seen:0,
+  sum:null,nightRes:null,quiet:0,lv0:1,lv1:1,hidAt:0,seen:0,
   init(){
     this.lv0=W.grow.lv;
     addEventListener('pagehide',()=>saveW());
@@ -4743,7 +4772,7 @@ const Away={
     if(long){days=1;nights=1;hour=8}
     else{const e=h0+real*24/DAY_S,cross=t=>Math.floor((e-t)/24)-Math.floor((h0-t)/24);hour=e%24;days=cross(24);nights=cross(4.5)}
     for(let i=0;i<days;i++){W.day++;Orders.newDay()}
-    this.nightRes=null;if(!W.def.calm)for(let i=0;i<nights;i++)this.nightRes=Def.simNight();
+    this.nightRes=null;this.quiet=0;if(!W.def.calm)for(let i=0;i<nights;i++){if(Dawn.due(W.day-1))this.nightRes=Def.simNight();else this.quiet=1}
     const cooked={},wait={};for(const k in W.dish){const n=Math.floor(W.dish[k])-Math.floor(d0[k]||0);if(n>0)cooked[k]=n}for(const k in BASKETS)wait[k]=Box.avail(k);
     this.sum={real,long,days,wait,cooked,offers:days?W.offers.length:0};this.lv1=Grow.level();saveW();
   },
@@ -4757,7 +4786,8 @@ const Away={
     line(wait.length?'Đang chờ thu: '+wait.join(', ')+'.':'Chưa có gì để thu.');
     const done=Object.keys(s.cooked).map(k=>s.cooked[k]+' '+DISHU[k]);
     if(done.length)line('Bếp nấu xong '+done.join(', ')+'.');
-    if(this.nightRes){const r=this.nightRes;line(r.held?'Đêm qua vòm giữ vững: '+r.kills+' ma sương tan, +'+r.cry+' tinh thể.':'Đêm qua vòm vỡ: '+r.kills+' ma sương tan, không có tiền thưởng.');if(r.pot)line('Tomori đã ném một chai thuốc vào vòm giữa đêm.')}
+    if(this.quiet&&!this.nightRes)line('Đêm qua yên: sương chưa kịp tụ lại sau đêm trước.');
+    {const g=Guest.note();if(g)line(g)}
     if(s.offers)line('Hạc giấy mang tới '+s.offers+' lời đặt hàng mới.');
     if(this.lv1>this.lv0){let k=0;for(let n=this.lv0+1;n<=this.lv1;n++)k+=Grow.opensAt(n).length;
       line('Đảo lên cấp '+this.lv1+': mở '+k+' chỗ làm mới.')}
@@ -4783,7 +4813,7 @@ const Def={
     else{this.buff=W.meal&&Object.hasOwn(RECIPE,W.meal)&&Math.floor(W.dish[W.meal])>=1?W.meal:null;
       if(this.buff){d.ate=W.day;d.ateK=this.buff;W.dish[this.buff]--;if(this.fxOn)note('Tomori ăn '+RECIPE[this.buff].name+' trước khi lên vòm.')}
       else{d.ate=0;d.ateK=''}}
-    this.ward.max=(100+35*(d.ward-1))*(this.buff=='omelet'?1.2:1)*(1+Grow.fx('ward.hp'));this.ward.hp=this.ward.max;this.time=0;this.wave=0;this.pending=0;this.pendN=0;this.spawnAcc=0;this.kills=0;this.cryGain=0;this.coreGain=0;this.pot=false;this.lost=false;this.active=true;this.charmT=0;this.towerT=[0,0,0];this.seq=0;this.state.length=0;for(const w of this.pool)w.alive=false;for(const f of this.fx)f.type='';if(h!==undefined){this.time=((h-21+24)%24)*40;while(this.wave<6&&this.time>=this.waveAt(this.wave))this.wave++}},
+    this.ward.max=(100+35*(d.ward-1))*(this.buff=='omelet'?1.2:1)*(1+Grow.fx('ward.hp'))*Dawn.dome();this.ward.hp=this.ward.max;this.time=0;this.wave=0;this.pending=0;this.pendN=0;this.spawnAcc=0;this.kills=0;this.cryGain=0;this.coreGain=0;this.pot=false;this.lost=false;this.active=true;this.charmT=0;this.towerT=[0,0,0];this.seq=0;this.state.length=0;for(const w of this.pool)w.alive=false;for(const f of this.fx)f.type='';if(h!==undefined){this.time=((h-21+24)%24)*40;while(this.wave<6&&this.time>=this.waveAt(this.wave))this.wave++}},
   take(){for(let i=0;i<this.pool.length;i++){const w=this.pool[i];if(!w.alive){w.alive=true;return w}}return null},
   spawn(){const w=this.take();if(!w)return;w.a=Math.random()*6.283185307179586;w.p=0;w.max=18*(1+.08*this.L);w.hp=w.max;w.slow=0;w.id=++this.seq;this.state.push(w)},
   emit(type,fx,fz,tx,tz){if(!this.fxOn)return;const f=this.fx[this.fxI++%64];f.type=type;f.from[0]=fx;f.from[1]=fz;f.to[0]=tx;f.to[1]=tz;f.t=+this.time.toFixed(2)},
@@ -4794,7 +4824,7 @@ const Def={
     while(this.wave<6&&this.time>=this.waveAt(this.wave)){this.pendN=3+this.wave+Math.floor(this.L*.4);this.pending+=this.pendN;this.wave++}
     if(this.pending>0){this.spawnAcc+=dt*this.pendN/8;while(this.spawnAcc>=1&&this.pending>0&&this.state.length<40){this.spawnAcc--;this.pending--;this.spawn()}}
     for(let i=this.state.length-1;i>=0;i--){const w=this.state[i];w.p+=dt/14*(w.slow>0?.5:1)*(this.buff=='tea'?.85:1)*(1-Grow.fx('wraith.slow'));w.slow=Math.max(0,w.slow-dt)}
-    for(let i=0;i<3;i++){const t=W.def.tw[i];if(!t)continue;this.towerT[i]-=dt;if(this.towerT[i]>0)continue;const q=this.TW[i],w=this.towerTarget(q);if(!w)continue;this.towerT[i]=1;this.emit('shot',q[0],q[1],this.RAD*Math.cos(w.a),this.RAD*Math.sin(w.a));this.hurt(w,(5+4*(t-1))*(this.buff=='soup'?1.2:1)*(1+Grow.fx('tower.dmg')),q[0],q[1],false)}
+    for(let i=0;i<3;i++){const t=W.def.tw[i];if(!t)continue;this.towerT[i]-=dt;if(this.towerT[i]>0)continue;const q=this.TW[i],w=this.towerTarget(q);if(!w)continue;this.towerT[i]=1;this.emit('shot',q[0],q[1],this.RAD*Math.cos(w.a),this.RAD*Math.sin(w.a));this.hurt(w,(5+4*(t-1))*(this.buff=='soup'?1.2:1)*(1+Grow.fx('tower.dmg'))*Dawn.tw(i),q[0],q[1],false)}
     const ch=W.def.charm,sx=HOUSE.tower[0],sz=HOUSE.tower[1];this.charmT-=dt;
     if(this.charmT<=0){if(ch=='bolt'){this.charmT=3/(1+Grow.fx('charm.rate'))*(this.buff=='pie'?.75:1);const w=this.target();if(w)this.hurt(w,22,sx,sz,ch)}
       else if(ch=='star'){this.charmT=6/(1+Grow.fx('charm.rate'))*(this.buff=='pie'?.75:1);const lead=this.target();if(lead)for(let i=this.state.length-1;i>=0;i--){const w=this.state[i],da=Math.atan2(Math.sin(w.a-lead.a),Math.cos(w.a-lead.a));if(Math.abs(da)*this.RAD<=4)this.hurt(w,12,sx,sz,ch)}}
@@ -4804,16 +4834,16 @@ const Def={
     if(!this.pot&&W.potions>=1&&this.ward.hp<this.ward.max*.35){this.pot=true;W.potions--;this.ward.hp=Math.min(this.ward.max,this.ward.hp+this.ward.max*.4);if(this.fxOn)note('Tomori ném một chai thuốc vào vòm, vòm sáng rực trở lại.')}
     if(this.ward.hp<=0){this.ward.hp=0;this.lost=true;this.state.length=0;for(const w of this.pool)w.alive=false;if(this.fxOn)note('Vòm cổ ngữ vỡ, ma sương tràn qua mép đảo rồi tan khi trời sáng. Kho vẫn nguyên.')}
   },
-  resolve(){if(!this.active)return;this.active=false;const d=W.def,held=this.ward.hp>0;let cry=this.cryGain,core=0,bonus=0;
-    if(held){d.nights++;d.lvl=Math.min(1e6,d.lvl+1);bonus=Math.round((5+2*Math.min(d.nights,20))*(1+Grow.fx('night.cry')));cry+=bonus;d.cry+=bonus;if(Math.random()<.15){core=1;d.core++}}
+  resolve(){if(!this.active)return;this.active=false;const d=W.def,held=this.ward.hp>0;let cry=this.cryGain,core=0;
+    if(held){d.nights++;d.lvl=Math.min(1e6,d.lvl+1);if(Math.random()<.15){core=1;d.core++}}
     else d.lvl=Math.max(0,d.lvl-1);
-    this.last={held,kills:this.kills,cry,core};this.state.length=0;for(const w of this.pool)w.alive=false;GrowArt.apply('marks');
-    if(this.fxOn){if(held)logJ('Đêm '+d.nights+': vòm cổ ngữ giữ vững, Nao nhặt được '+bonus+' tinh thể.');else logJ('Đêm qua vòm cổ ngữ vỡ, ma sương tan dần trước bình minh. Nao vẫn nhặt được '+this.kills+' tinh thể.');
-      Toast.show(held?'Bình minh: vòm giữ vững · '+this.kills+' ma sương tan · +'+cry+' tinh thể':'Bình minh: vòm vỡ, kho vẫn nguyên · '+this.kills+' ma sương tan','violet',8)}
+    // I2: the night's bonus is not paid here any more. It falls as shards at the rim for Nao to pick up, and the morning note tells the night (Dawn.night)
+    const fell=Dawn.night(this,held,core);
+    this.last={held,kills:this.kills,cry,core,fell};this.state.length=0;for(const w of this.pool)w.alive=false;GrowArt.apply('marks');
     if(this.sleepFrom!==null){if(speed===30){speed=this.sleepFrom;for(const b of document.querySelectorAll('.speed button'))setPressed(b,+b.dataset.s===speed)}this.sleepFrom=null}
     Toast.release()
   },
-  step(dt,h){const fight=this.nightAt(h)&&!W.def.calm;if(this.sleepFrom!==null&&speed!==30)this.sleepFrom=null;if(fight&&!this.active)this.begin(h);else if(!fight&&this.active)this.resolve();if(!fight&&this.on)Toast.release();if(!fight&&this.sleepFrom!==null){if(speed===30){speed=this.sleepFrom;for(const b of document.querySelectorAll('.speed button'))setPressed(b,+b.dataset.s===speed)}this.sleepFrom=null}this.on=fight;
+  step(dt,h){const fight=this.nightAt(h)&&!W.def.calm&&Dawn.due(h>=21?W.day:W.day-1,h);if(this.sleepFrom!==null&&speed!==30)this.sleepFrom=null;if(fight&&!this.active)this.begin(h);else if(!fight&&this.active)this.resolve();if(!fight&&this.on)Toast.release();if(!fight&&this.sleepFrom!==null){if(speed===30){speed=this.sleepFrom;for(const b of document.querySelectorAll('.speed button'))setPressed(b,+b.dataset.s===speed)}this.sleepFrom=null}this.on=fight;
     if(dt>0&&this.active&&!this.lost){let left=Math.min(dt,3);while(left>0){const d=Math.min(.1,left);this.sim(d);left-=d}}this.hud()},
   draw(dt){const D=Place.def;if(!D)return;const t=U.time.value,tm=Def.time||0,WS=1.9;
     if(tm<D.lastTime){D.seenT.fill(-9);D.seenType.fill('');D.flashT=0}
@@ -4855,7 +4885,7 @@ const Def={
     D.beam.count=seg;D.beam.instanceMatrix.needsUpdate=true;if(D.beam.instanceColor)D.beam.instanceColor.needsUpdate=true;
     for(let i=0;i<40;i++){const w=Def.state[i],pv=D.prev[i];if(w){pv.id=w.id;pv.a=w.a;pv.p=Math.min(w.p,1);pv.on=1}else pv.on=0}},
   simNight(){this.fxOn=false;this.begin();for(let t=0;t<300;t+=.25)this.sim(.25);this.resolve();this.fxOn=true;const r=this.last;return{held:r.held,kills:r.kills,cry:r.cry,core:r.core,pot:this.pot}},
-  startNight(){hour=21.45;plan(schedule(hour,rainy()),true);applyTime(hour,-1);W.def.calm=0;if(this.active)this.resolve();this.begin();this.on=true;this.hud();saveW()},
+  startNight(){hour=21.45;plan(schedule(hour,rainy()),true);applyTime(hour,-1);W.def.calm=0;if(this.active)this.resolve();Dawn.s.id=W.day;Dawn.s.at=Date.now();this.begin();this.on=true;this.hud();saveW()},
   hud(){const el=$('nightHud');if(!el)return;if(this.hudSleep){const want=!(this.on&&speed<30);if(this.hudSleep.hidden!==want)this.hudSleep.hidden=want}if(!this.on){el.hidden=true;return}if(!this.hudTop)this.build();if(!this.hudTop)return;const now=performance.now();if(now-this.hudAt<250)return;this.hudAt=now;
     const pct=this.ward.max?Math.max(0,Math.min(100,this.ward.hp/this.ward.max*100)):100;
     el.hidden=false;this.hudTop.textContent='Đêm '+(W.def.nights+1)+' · Sóng '+this.wave+'/6';this.hudBar.style.width=pct.toFixed(1)+'%';this.hudBar.classList.toggle('low',pct<35);this.hudGain.textContent='Tan '+this.kills+' · +'+this.cryGain+' tinh thể'},
@@ -4906,6 +4936,334 @@ const Def={
     calm.className='dCard';top.className='dTop';b.textContent='Đêm yên';desc.className='lv';desc.textContent=d.calm?'không có ma sương':'ma sương vẫn lên';btn.textContent=d.calm?'Tắt':'Bật';btn.setAttribute('aria-pressed',d.calm?'true':'false');btn.onclick=()=>this.buy('calm');
     top.append(b,desc);calm.append(top,btn);el.append(calm);
   }
+};
+/* ---------- marks beyond the workplaces (I2, I3) ---------- */
+// Things on the island that one click picks up, mends or opens: shards at the rim, a chipped tower, a guest. They are buttons of the same kind as the
+// workplace marks and live in the same layer; where two would cover one another, the one further down the screen moves lower, below the workplace marks too.
+const Marks={list:[],live:[],syncT:0,
+  /** Every frame, once the camera and the workplace marks are set: what moves in the scene, the state a few times a second, then the marks. */
+  frame(dt){Dawn.frame(dt);Guest.frame(dt);this.syncT-=dt;if(this.syncT<=0){this.syncT=.2;Dawn.sync();Guest.sync()}this.place()},
+  HAMMER:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5 13 11M11.5 5.5l7 7M14 3l7 7-2.5 2.5-7-7z"/></svg>',
+  /** A new mark at island point p; icon is an SVG element or markup, click what a press does. Hidden until show() turns it on. */
+  add(p,icon,click){const b=document.createElement('button'),n=document.createElement('b'),f=document.createElement('span');b.className='pin full';b.hidden=true;
+    if(typeof icon=='string')b.innerHTML=icon;else if(icon)b.append(icon.cloneNode(true));f.className='pf';b.append(n,f);b.onclick=click;$('pins').append(b);
+    const m={p,b,n,f,x:0,y:0};this.list.push(m);return m},
+  /** Turns mark m on or off and sets its number, its short tag and what a screen reader and the tooltip say. */
+  show(m,on,num='',tag='',label=''){if(m.b.hidden===on)m.b.hidden=!on;if(!on)return;const t=String(num);
+    if(m.n.textContent!==t)m.n.textContent=t;if(m.f.textContent!==tag)m.f.textContent=tag;if(m.b.getAttribute('aria-label')!==label){m.b.setAttribute('aria-label',label);m.b.title=label}},
+  /** Each shown mark follows its point on the screen. */
+  place(){const L=this.live;L.length=0;
+    for(const m of this.list){if(m.b.hidden)continue;pickA.copy(m.p);pickA.y+=island.position.y;pickA.project(camera);
+      const off=pickA.z>1||Math.abs(pickA.x)>1.1||Math.abs(pickA.y)>1.1,vis=off?'hidden':'';if(m.b.style.visibility!==vis)m.b.style.visibility=vis;if(off)continue;
+      m.x=clamp((pickA.x*.5+.5)*innerWidth,84,innerWidth-84);m.y=(-pickA.y*.5+.5)*innerHeight;L.push(m)}   // a mark near the side of the screen stays whole
+    if(!L.length)return;L.sort((a,b)=>a.y-b.y);
+    for(let i=0;i<L.length;i++){const m=L[i];
+      for(let pass=0;pass<2;pass++){for(const o of Pins.live)if(Math.abs(m.x-o.x)<96&&Math.abs(m.y-o.y)<38)m.y=o.y+38;
+        for(let j=0;j<i;j++){const o=L[j];if(Math.abs(m.x-o.x)<96&&Math.abs(m.y-o.y)<38)m.y=o.y+38}}
+      m.b.style.transform='translate('+m.x.toFixed(1)+'px,'+m.y.toFixed(1)+'px) translate(-50%,-100%)'}},
+  /** The answer to a press, shown where the thing is on the screen: the text rises and fades (the same three labels the workplace marks use). */
+  pop(p,text){const el=Pins.pops[Pins.popI++%Pins.pops.length];if(!el)return;pickA.copy(p);pickA.y+=island.position.y;pickA.project(camera);if(pickA.z>1)return;
+    el.textContent=text;el.style.left=((pickA.x*.5+.5)*innerWidth).toFixed(1)+'px';el.style.top=((-pickA.y*.5+.5)*innerHeight).toFixed(1)+'px';el.classList.remove('on');void el.offsetWidth;el.classList.add('on')}};
+/* ---------- the morning after a night (I2) ---------- */
+// Wraiths gather by the wall clock: after a night that was fought the mist needs NIGHT_GAP real hours before it climbs again, and the island nights in
+// between are quiet. So a page left open, at any speed, earns no more nights than a player who drops by a few times a day.
+// A fought night leaves three things for the next visit: shards of crystal lying at the rim (the night's reward; a click picks one up), at most one
+// chipped tower or cracked dome (mended for a little firewood or one potion; unmended it is only slightly weaker, and nothing is ever lost), and Nao's
+// morning note, which tells how the night went. The state lives in the save under `dawn` (kept through W._extra, checked in clean()).
+const NIGHT_GAP=2,SHARD_MAX=6;
+// where shards come to lie: degrees round the rim on the side the home view faces, clear of trees, paths and the pond
+const SHARD_DEG=[45,72,86,130,148,163];
+// what mending costs and how much weaker the chipped place is until then
+const CHIP={tw:{k:'wood',n:4,weak:.2},ward:{k:'potions',n:1,weak:.1}};
+const Dawn={cur:null,ready:false,slots:null,mesh:null,marks:[],chipMark:null,chipP:new V3(),v:new V3(),dim:null,glintT:1,sparkT:1,msig:null,shown:null,nsig:'',
+  /** The save's `dawn` entry with only values of the right kind, inside their range; a save without one starts with the mist gathered and nothing lying. */
+  clean(q){q=q&&typeof q=='object'?q:{};const now=Date.now(),int=(v,lo,hi,d=lo)=>Number.isFinite(+v)&&v!==null&&v!==''?Math.min(hi,Math.max(lo,Math.round(+v))):d,
+      s={at:Number.isFinite(+q.at)&&q.at!==null?Math.min(now,Math.max(0,+q.at)):0,id:int(q.id,0,1e6),shards:[],chip:null,news:null},used=new Set();
+    if(Array.isArray(q.shards))for(const h of q.shards){if(!h||!Number.isInteger(h.i)||h.i<0||h.i>=SHARD_MAX||used.has(h.i))continue;used.add(h.i);s.shards.push({i:h.i,n:int(h.n,1,999,1)})}
+    const chip=c=>c&&typeof c=='object'?(c.k==='ward'?{k:'ward'}:c.k==='tw'&&[0,1,2].includes(c.i)?{k:'tw',i:c.i}:null):null;s.chip=chip(q.chip);
+    const n=q.news;if(n&&typeof n=='object')s.news={d:int(n.d,1,1e6,1),held:n.held?1:0,pct:int(n.pct,0,100),at:Number.isFinite(+n.at)?Math.min(24,Math.max(0,+n.at)):0,kills:int(n.kills,0,1e4),fell:int(n.fell,0,4),v:int(n.v,1,999,1),cap:n.cap?1:0,
+      chip:chip(n.chip),old:n.old?1:0,ate:Object.hasOwn(RECIPE,n.ate)?n.ate:'',pot:n.pot?1:0,charm:Def.NAME.includes(n.charm)?n.charm:'bolt',core:n.core?1:0,seen:n.seen?1:0};
+    return s},
+  get s(){const e=W._extra||(W._extra={});if(!this.cur||e.dawn!==this.cur)this.cur=e.dawn=this.clean(e.dawn);return this.cur},
+  /** Milliseconds until the mist has gathered again; 0 when the next island night brings wraiths. */
+  left(){return Math.max(0,this.s.at+NIGHT_GAP*36e5-Date.now())},
+  /** Whether island night `id` (the day it began on) is fought. A night begins only in its first half hour (h, when the page is watching it) and only
+   *  with the mist gathered; once begun it stays begun, through a reload too. */
+  due(id,h){const s=this.s;if(s.id===id)return true;if(h!==undefined&&!(h>=21&&h<21.5))return false;if(this.left()>0)return false;s.id=id;s.at=Date.now();return true},
+  /** What the status line says while the nights are quiet, or 0 when wraiths come at the next nightfall. */
+  quiet(){const ms=this.left();return ms>0?' · đêm yên thêm '+span(ms):0},
+  /** The share of its strength a chipped tower or a cracked dome keeps. */
+  tw(i){const c=this.s.chip;return c&&c.k==='tw'&&c.i===i?1-CHIP.tw.weak:1},
+  dome(){const c=this.s.chip;return c&&c.k==='ward'?1-CHIP.ward.weak:1},
+  /** Crystals in one shard: a quarter of the bonus a held night used to pay at once, so four shards are that bonus. */
+  worth(){const d=W.def;return Math.max(1,Math.round((5+2*Math.min(Math.max(1,d.nights),20))*(1+Grow.fx('night.cry'))/4))},
+  /** A night has ended (fought on screen or while away): shards fall, a hard night may chip one place, and the morning note is written. Returns how
+   *  many shards fell. The sounder the dome at dawn, the more fall: four, three or two when it held, one when it broke; a full rim takes no more. */
+  night(def,held,core){const s=this.s,d=W.def,pct=held?Math.round(clamp(def.ward.hp/(def.ward.max||1))*100):0,want=held?(pct>=67?4:pct>=34?3:2):1,fell=Math.min(want,SHARD_MAX-s.shards.length),v=this.worth();
+    for(let n=0;n<fell;n++){const open=[];for(let i=0;i<SHARD_MAX;i++)if(!s.shards.some(q=>q.i===i))open.push(i);s.shards.push({i:open[Math.floor(Math.random()*open.length)],n:v})}
+    // a hard night (the dome broke, fell under half, or needed a potion) chips one place from the third night on, never a second while the first waits
+    let chip=null;const old=s.chip?1:0,hard=!held||def.pot||pct<50,nightNo=d.nights+(held?0:1);
+    if(!old&&hard&&nightNo>=3&&Math.random()<.5){const up=[0,1,2].filter(i=>d.tw[i]>0);chip=!held||!up.length?{k:'ward'}:{k:'tw',i:up[Math.floor(Math.random()*up.length)]};s.chip=chip}
+    const at=+((21+def.time/40)%24).toFixed(2);
+    s.news={d:W.day,held:held?1:0,pct,at:held?0:at,kills:def.kills,fell,v,cap:fell<want?1:0,chip:chip?{...chip}:null,old,ate:def.buff||'',pot:def.pot?1:0,charm:d.charm,core:core?1:0,seen:0};
+    logJ((held?'Đêm '+d.nights+': vòm giữ trọn đêm, '+def.kills+' ma sương tan':'Đêm qua vòm vỡ lúc '+fmt(at)+', ma sương tan dần trước bình minh')+(fell?', '+fell+' mảnh tinh thể rơi ở mép đảo.':'.')+(chip?' '+this.chipName(chip,true)+(chip.k==='tw'?' sứt một góc.':' nứt một đường.'):''));
+    return fell},
+  chipName(c,cap){const t=c.k==='tw'?'tháp '+(c.i+1):'vòm';return cap?t[0].toUpperCase()+t.slice(1):t},
+  /** The morning note as three to five lines: the dome, what fell, what chipped, what Tomori did. Every number is the night's own. */
+  lines(n){const L=[],cn={bolt:'Cầu lửa',star:'Mưa sao',frost:'Sương giá'}[n.charm],c=n.chip,dish=n.ate?RECIPE[n.ate].name[0].toLowerCase()+RECIPE[n.ate].name.slice(1):'';
+    L.push(n.held?'Vòm giữ trọn đêm, lúc bình minh còn '+n.pct+'%. '+n.kills+' ma sương tan.':'Vòm giữ tới '+fmt(n.at)+' thì vỡ, '+n.kills+' ma sương tan trước đó. Trời sáng là ma sương tan hết, đảo không mất gì.');
+    L.push((n.fell?n.fell+' mảnh tinh thể rơi ở mép đảo, mỗi mảnh '+n.v+' tinh thể: bấm vào dấu để nhặt.'+(n.cap?' Mép đảo chỉ chứa '+SHARD_MAX+' mảnh nên phần còn lại không rơi.':''):'Mép đảo đã đủ '+SHARD_MAX+' mảnh tinh thể nằm chờ, đêm qua không rơi thêm.')+(n.core?' Nao còn nhặt được 1 lõi sương.':''));
+    L.push(c&&!this.s.chip?(c.k==='tw'?'Tháp '+(c.i+1)+' sứt một góc; Nao đã sửa xong.':'Vòm nứt một đường; Nao đã sửa xong.')
+      :c?(c.k==='tw'?'Tháp '+(c.i+1)+' sứt một góc, bắn yếu đi '+CHIP.tw.weak*100+'%. Sửa tốn '+CHIP.tw.n+' khúc củi.':'Vòm nứt một đường, mỏng đi '+CHIP.ward.weak*100+'%. Sửa tốn '+CHIP.ward.n+' chai thuốc.'):n.old?'Chỗ sứt từ đêm trước vẫn chờ sửa.':'Tháp và vòm không sứt mẻ gì.');
+    L.push(n.ate&&n.pot?'Tomori ăn '+dish+' trước khi lên vòm, bắn '+cn+' suốt đêm và ném một chai thuốc lúc vòm yếu.':n.ate?'Tomori ăn '+dish+' trước khi lên vòm rồi bắn '+cn+' suốt đêm.':n.pot?'Tomori bắn '+cn+' suốt đêm và ném một chai thuốc lúc vòm yếu.':'Tomori thức canh vòm, bắn '+cn+' suốt đêm.');
+    return L},
+  /** Takes the shard in slot i into the crystal store and returns what it held (0 when none lies there). The rule only; pick() adds the answer on screen. */
+  take(i){const s=this.s,j=s.shards.findIndex(q=>q.i===i);if(j<0)return 0;const n=s.shards[j].n;s.shards.splice(j,1);W.def.cry+=n;return n},
+  /** Mends the chipped place and returns '' or why not. The rule only; mend() adds the answer on screen. */
+  fix(){const c=this.s.chip;if(!c)return'';const q=CHIP[c.k],have=Math.floor(W[q.k]||0);if(have<q.n)return'Sửa '+this.chipName(c)+' cần '+q.n+' '+INGU[q.k]+', kho mới có '+have+'.';W[q.k]-=q.n;this.s.chip=null;return''},
+  /** Nao picks up a shard: the crystals go to the store, and the rim and the HUD answer at once. */
+  pick(i){const n=this.take(i);if(!n)return 0;const p=this.slots[i];Marks.pop(p,'+'+n+' tinh thể');tmpV.copy(p);tmpV.y+=island.position.y-.5;burst(tmpV,Magic.C.violet,18,.7);Sound.chime(1.2);
+    Status.tick();this.sync();saveW();Mun.render(true);return n},
+  /** Nao mends the chipped place, or says what the mending still needs. */
+  mend(){const c=this.s.chip;if(!c)return false;const q=CHIP[c.k],why=this.fix();if(why){Toast.show(why,'info',5);return false}
+    this.chipAt(c);Marks.pop(this.chipP,'−'+q.n+' '+ING[q.k]);tmpV.copy(this.chipP);tmpV.y+=island.position.y-.5;burst(tmpV,Magic.C.gold,22,.8);Sound.chime(.8);
+    logJ('Nao sửa '+this.chipName(c)+', tốn '+q.n+' '+INGU[q.k]+'.');updStore();Status.tick();this.sync();saveW();Mun.render(true);return true},
+  /** Where the chipped place's mark floats: over the tower's crystal, or high over the middle of the island for the dome. */
+  chipAt(c){if(c.k==='tw'){const q=Def.TW[c.i];this.chipP.set(q[0],hAt(q[0],q[1])+2.75,q[1])}else this.chipP.set(0,7.4,0);return this.chipP},
+  build(){const D=Place.def,ic=document.querySelector('.chip[data-k="cry"] svg');
+    this.slots=SHARD_DEG.map(a=>{const r=a*Math.PI/180,x=11.4*Math.cos(r),z=11.4*Math.sin(r);return new V3(x,hAt(x,z)+.8,z)});
+    // the shards themselves: two crystals of the towers' kind per slot, one draw while any lie there
+    this.mesh=new THREE.InstancedMesh(D.crystal.geometry,D.crystal.material,SHARD_MAX*2);this.mesh.count=0;this.mesh.visible=false;this.mesh.frustumCulled=false;this.mesh.castShadow=false;island.add(this.mesh);
+    this.marks=this.slots.map((p,i)=>Marks.add(p,ic,()=>this.pick(i)));
+    this.chipMark=Marks.add(this.chipP,Marks.HAMMER,()=>this.mend());
+    this.dim=Magic.C.ember.clone().multiplyScalar(.55);
+    $('dawnOk').onclick=()=>{const n=this.s.news;if(n){n.seen=1;saveW()}this.sync()};
+    addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('dawn').hidden)$('dawnOk').click()});
+    this.ready=true;this.sync()},
+  /** A few times a second and after every change: the marks, the shards on the ground, the morning note and the line in the defence tab follow the state. */
+  sync(){if(!this.ready)return;const s=this.s,c=s.chip;
+    for(let i=0;i<SHARD_MAX;i++){const q=s.shards.find(h=>h.i===i);Marks.show(this.marks[i],!!q,q?q.n:'','',q?'Nhặt mảnh tinh thể: +'+q.n+' tinh thể':'')}
+    if(c){const q=CHIP[c.k];this.chipAt(c);Marks.show(this.chipMark,true,'Sửa',q.n+' '+ING[q.k],'Sửa '+this.chipName(c)+': tốn '+q.n+' '+INGU[q.k])}else Marks.show(this.chipMark,false);
+    const msig=s.shards.map(q=>q.i).join();
+    if(msig!==this.msig){this.msig=msig;let n=0;for(const q of s.shards){const p=this.slots[q.i],y=p.y-.8;
+        o3.position.set(p.x,y+.34,p.z);o3.rotation.set(.5,q.i*1.3,.35);o3.scale.setScalar(1);o3.updateMatrix();this.mesh.setMatrixAt(n++,o3.matrix);
+        o3.position.set(p.x+.24*Math.cos(q.i*2.1),y+.2,p.z+.24*Math.sin(q.i*2.1));o3.rotation.set(1.2,q.i*.7,.2);o3.scale.setScalar(.55);o3.updateMatrix();this.mesh.setMatrixAt(n++,o3.matrix)}
+      this.mesh.count=n;this.mesh.visible=n>0;this.mesh.instanceMatrix.needsUpdate=true}
+    const n=s.news,nsig=n&&!n.seen?[n.d,n.held,n.pct,n.at,n.kills,n.fell,n.v,n.cap,n.chip?n.chip.k+(n.chip.i??''):'',n.old,n.ate,n.pot,n.charm,n.core,c?1:0].join():'';
+    if(nsig!==this.nsig){this.nsig=nsig;const el=$('dawn');if(!nsig)el.hidden=true;else{$('dawnDay').textContent='ngày '+n.d;const box=$('dawnLines');box.textContent='';for(const t of this.lines(n)){const p=document.createElement('p');p.textContent=t;box.append(p)}el.hidden=false}}
+    const note=$('lDawnNote');if(note&&!$('ledger').hidden&&!$('lPanel-def').hidden){const ms=this.left(),t=(W.def.calm?'':ms>0?'Sương đang tụ lại: các đêm đều yên thêm '+span(ms)+'. ':'Sương đã tụ: đêm tới ma sương sẽ lên. ')+(s.shards.length?s.shards.length+' mảnh tinh thể đang nằm ở mép đảo. ':'')+(c?this.chipName(c,true)+(c.k==='tw'?' đang sứt, bắn yếu đi '+CHIP.tw.weak*100+'%.':' đang nứt, mỏng đi '+CHIP.ward.weak*100+'%.'):'');
+      if(note.textContent!==t)note.textContent=t}},
+  /** Every frame: a glint over a shard now and then, sparks from the chipped place. Both are particles of the shared pool. */
+  frame(dt){const s=this.cur;if(!this.ready||!s)return;
+    // the chipped tower shows it: its crystal has dropped onto the crown and lies on its side, dull and still (Def.draw has just set it upright and turning)
+    if(s.chip&&s.chip.k==='tw'&&W.def.tw[s.chip.i]>0){const D=Place.def,i=s.chip.i,q=Def.TW[i];o3.position.set(q[0]+.1,hAt(q[0],q[1])+1.66,q[1]+.05);o3.rotation.set(1.25,.4,.5);o3.scale.setScalar(.85);o3.updateMatrix();
+      D.crystal.setMatrixAt(i,o3.matrix);D.crystal.setColorAt(i,D.col.setScalar(.3));D.crystal.instanceMatrix.needsUpdate=true;if(D.crystal.instanceColor)D.crystal.instanceColor.needsUpdate=true}
+    if(s.shards.length){this.glintT-=dt;if(this.glintT<=0){this.glintT=rand(.25,.6);const p=this.slots[s.shards[Math.floor(Math.random()*s.shards.length)].i];
+        tmpV.set(p.x+rand(-.2,.2),p.y+island.position.y-.62,p.z+rand(-.2,.2));Magic.emit(tmpV,this.v.set(0,rand(.25,.5),0),Magic.C.violet,rand(.8,1.3),.05,0,.985)}}
+    if(s.chip){this.sparkT-=dt;if(this.sparkT<=0){this.sparkT=rand(.5,1.3);const p=this.chipAt(s.chip);
+        for(let i=0;i<3;i++){tmpV.set(p.x,p.y+island.position.y-.8,p.z);Magic.emit(tmpV,this.v.set(rand(-.5,.5),rand(.3,1),rand(-.5,.5)),this.dim,rand(.5,.9),.05,2.6,.98)}}}},
+  /** Test hook: lets h real hours pass for the mist. */
+  skip(h){this.s.at-=h*36e5},
+  state(){const s=this.s;return{left:this.left(),id:s.id,shards:s.shards.map(q=>({...q})),chip:s.chip?{...s.chip}:null,news:s.news?{...s.news,lines:this.lines(s.news)}:null}}
+};
+/* ---------- guests and drifting things (I3) ---------- */
+// Now and then someone or something turns up at the landing on the rim, stays a few real hours and goes: a merchant on a cloud boat (buys the good the
+// island has most of at twice the market boat's price, sells one rare thing and chests of crystals), a far-travelled letter crane (asks for goods and
+// leaves a rare thing in return) or a chest adrift (one click opens it). Arrivals follow the wall clock, page open or closed; with a stay of about three
+// hours and a gap of about two, a visit finds a guest a little more than half the time. The rare things are the coin sink of the late game: each stays
+// on Nao's shelf for good and gives the island one small effect of the kinds the projects give. State: the save's `guest` entry (kept through W._extra).
+const GUEST_STAY=[2.5,3.5],GUEST_GAP=[1.5,3];   // real hours
+// by: who brings it; cost in coins (the merchant, cheapest first), need in goods (the crane); fx: effect keys of GROW.keys
+const CURIO={
+  compass:{name:'La bàn mây',by:'boat',cost:150,fx:{'market.room':3}},
+  chime:{name:'Chuông gió bạc',by:'boat',cost:200,fx:{'night.cry':.05}},
+  almanac:{name:'Lịch gieo hạt xứ dưới',by:'boat',cost:280,fx:{'stock.rate':.05}},
+  hook:{name:'Lưỡi câu sao băng',by:'boat',cost:360,fx:{'fish.rate':.05}},
+  scale:{name:'Cân đồng tiểu thương',by:'boat',cost:450,fx:{'order.pay':.05}},
+  bellows:{name:'Ống bễ lò rèn',by:'boat',cost:550,fx:{'cook.speed':.1}},
+  lens:{name:'Kính ngắm sao',by:'boat',cost:650,fx:{'tower.range':1}},
+  whet:{name:'Đá mài cổ ngữ',by:'boat',cost:760,fx:{'tower.dmg':.05}},
+  axe:{name:'Lưỡi rìu thợ rừng',by:'boat',cost:880,fx:{'wood.batch':1}},
+  glass:{name:'Đồng hồ cát sương',by:'boat',cost:1000,fx:{'wraith.slow':.03}},
+  banner:{name:'Cờ hiệu bến mây',by:'boat',cost:1100,fx:{'market.room':5}},
+  keystone:{name:'Viên đá đỉnh vòm',by:'boat',cost:1200,fx:{'ward.hp':.05}},
+  feather:{name:'Lông vũ xanh',by:'crane',need:{wood:8},fx:{'charm.rate':.05}},
+  ribbon:{name:'Dải lụa gió',by:'crane',need:{stock:6},fx:{'price.stock':1}},
+  stamp:{name:'Tem thư cổ',by:'crane',need:{fish:4,eggs:3},fx:{'order.pay':.05}},
+  inkpot:{name:'Lọ mực đêm',by:'crane',need:{potions:3},fx:{'night.cry':.05}},
+  seal:{name:'Con dấu sáp đỏ',by:'crane',need:{soup:2},fx:{'price.dish':1}},
+  shell:{name:'Vỏ ốc gọi gió',by:'drift',fx:{'wood.rate':.05}},
+  bottle:{name:'Chai thư không địa chỉ',by:'drift',fx:{'potion.rate':.1}},
+  pebble:{name:'Hòn sỏi biết hát',by:'drift',fx:{'fish.rate':.05}}
+};
+const CHEST={cost:90,cry:25};
+// who: the full name; short: on the mark; came, gone, missed: journal lines
+const KIND={
+  boat:{who:'Lái buôn thuyền mây',short:'Lái buôn',came:'Một chiếc thuyền mây vừa neo ở mép đảo: lái buôn ghé mua hàng và bày vài món lạ.',gone:'Lái buôn nhổ neo, thuyền mây rời mép đảo.',missed:'Lúc Nao vắng, một chiếc thuyền mây đã ghé mép đảo rồi đi.',
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14.5h18l-2.5 5h-13z"/><path d="M11.5 14.5V4l6.5 7.5h-6.5"/></svg>'},
+  crane:{who:'Hạc đưa thư đường xa',short:'Hạc thư',came:'Một con hạc giấy lớn đậu xuống mép đảo, trong mỏ ngậm một lá thư.',gone:'Hạc đưa thư vỗ cánh bay khỏi mép đảo.',missed:'Lúc Nao vắng, một con hạc đưa thư đã đậu ở mép đảo rồi bay đi.',
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12.5 21 4l-5.5 16-4-6.5z"/><path d="M11.5 13.5 21 4"/></svg>'},
+  drift:{who:'Rương lạ trôi tới',short:'Rương lạ',came:'Một chiếc rương cưỡi mây trôi tới, mắc vào mép đảo.',gone:'Chiếc rương lạ theo gió trôi khỏi mép đảo.',missed:'Lúc Nao vắng, một chiếc rương lạ đã trôi ngang mép đảo.',
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="10" width="17" height="9.5" rx="1"/><path d="M3.5 13.5h17M5 10a7 7 0 0 1 14 0M12 12.5v3"/></svg>'}
+};
+const Guest={cur:null,ready:false,shownOnce:false,mute:false,marks:{},obj:{},mat:null,p:new V3(),near:{},far:{},yaw:0,vis:{k:'',t:0},t:0,sig:'',lsig:'',open:false,lost:'',
+  hrs(r){return(r[0]+Math.random()*(r[1]-r[0]))*36e5},
+  /** The save's `guest` entry with only values of the right kind; anything doubtful about the guest at the landing sends that guest away. */
+  clean(q){q=q&&typeof q=='object'?q:{};const now=Date.now(),int=(v,lo,hi,d=lo)=>Number.isFinite(+v)&&v!==null&&v!==''?Math.min(hi,Math.max(lo,Math.round(+v))):d,
+      time=v=>Number.isFinite(+v)&&v!==null?Math.max(0,Math.min(now+48*36e5,+v)):0,
+      s={k:Object.hasOwn(KIND,q.k)?q.k:'',from:time(q.from),till:time(q.till),next:time(q.next),n:int(q.n,0,1e6),seen:q.seen?1:0,own:[],want:null,item:'',chests:0,need:null,cry:0,who:0,box:null,done:0};
+    if(Array.isArray(q.own))for(const id of q.own)if(typeof id=='string'&&Object.hasOwn(CURIO,id)&&!s.own.includes(id))s.own.push(id);
+    const free=(id,by)=>typeof id=='string'&&Object.hasOwn(CURIO,id)&&CURIO[id].by===by&&!s.own.includes(id)?id:'';
+    if(s.k=='boat'){const w=q.want;if(w&&typeof w=='object'&&Orders.K.includes(w.k))s.want={k:w.k,n:int(w.n,0,20),pay:int(w.pay,1,200,1)};s.item=free(q.item,'boat');s.chests=int(q.chests,0,4);if(!s.want)s.k=''}
+    else if(s.k=='crane'){const nd=q.need&&typeof q.need=='object'&&!Array.isArray(q.need)?q.need:{},need={};for(const k of Orders.K)if(Number.isInteger(nd[k])&&nd[k]>=1&&nd[k]<=20)need[k]=nd[k];
+      s.item=free(q.item,'crane');s.cry=int(q.cry,0,200);s.who=int(q.who,0,Orders.ORDER_T.length-1);s.done=q.done?1:0;if(Object.keys(need).length&&(s.item||s.cry))s.need=need;else s.k=''}
+    else if(s.k=='drift'){const b=q.box&&typeof q.box=='object'?q.box:{};s.box=free(b.item,'drift')?{item:b.item}:b.cry?{cry:int(b.cry,1,200,1)}:b.coins?{coins:int(b.coins,1,500,1)}:null;if(!s.box)s.k=''}
+    if(s.k&&!(s.till>s.from))s.k='';if(!s.k){s.from=0;s.till=0;s.want=null;s.item='';s.chests=0;s.need=null;s.cry=0;s.box=null;s.done=0}
+    return s},
+  get s(){const e=W._extra||(W._extra={});if(!this.cur||e.guest!==this.cur)this.cur=e.guest=this.clean(e.guest);return this.cur},
+  /** Guests begin once the island has sent three paper-crane orders: a new player meets the morning note and the shards first, then the guests. */
+  begun(){return(W.sent||0)>=3},
+  /** The kind of guest at the landing now, or ''. */
+  here(){const s=this.s;return s.k&&Date.now()<s.till?s.k:''},
+  /** The rare things on Nao's shelf add their effects to the island's (Grow.sum). */
+  fx(sum){const g=W._extra&&W._extra.guest,own=g&&g.own;if(!Array.isArray(own))return;for(const id of own){if(!Object.hasOwn(CURIO,id))continue;const f=CURIO[id].fx;for(const k in f)sum[k]=(sum[k]||0)+f[k]}},
+  line(id){const f=CURIO[id].fx,k=Object.keys(f)[0];return GROW.keys[k].t(f[k])},
+  /** Brings the comings and goings up to the present by the wall clock; a long absence runs through the guests that came and went meanwhile. */
+  step(now=Date.now()){const s=this.s;if(!this.begun())return;
+    if(!s.k&&!s.next)s.next=now+(20+Math.random()*20)*6e4;   // the first guest: twenty to forty minutes after the third order
+    for(let i=0;i<400;i++){if(s.k){if(now<s.till)return this.told();this.leave(s.till)}else{if(now<s.next)return this.told();this.arrive(s.next)}}
+    s.k='';s.from=0;s.till=0;s.next=now+this.hrs(GUEST_GAP);this.told()},
+  /** After catching up: one journal line for a guest that came and went unseen, however many did. */
+  told(){if(this.lost){logJ(KIND[this.lost].missed);this.lost=''}},
+  /** A guest arrives at moment `at` and lays out what it brought. The first three are the chest, the merchant and the crane, in that order. */
+  arrive(at,kind){const s=this.s,r=Math.random(),k=kind||(s.n==0?'drift':s.n==1?'boat':s.n==2?'crane':r<.5?'boat':r<.8?'crane':'drift'),left=by=>Object.keys(CURIO).filter(id=>CURIO[id].by===by&&!s.own.includes(id)),
+      makes=g=>Orders.cooked(g)&&!needWhy(g);
+    s.k=k;s.from=at;s.till=at+this.hrs(GUEST_STAY);s.n++;s.seen=0;s.want=null;s.item='';s.chests=0;s.need=null;s.cry=0;s.box=null;s.done=0;
+    if(k=='boat'){const held={};for(const o of W.orders)for(const g in o.need)held[g]=(held[g]||0)+o.need[g];
+      let best='',spare=0;for(const g of Orders.K){if(!makes(g))continue;const v=(Orders.have(g)-(held[g]||0))*Market.P[g];if(v>spare){spare=v;best=g}}   // the good whose spare stock is worth most
+      if(!best){const pool=['wood','potions','eggs','fish','stock'].filter(makes);best=pool[Math.floor(Math.random()*pool.length)]||'wood'}
+      const dish=Object.hasOwn(RECIPE,best);s.want={k:best,n:dish?3:best=='potions'?4:8,pay:2*(Market.P[best]+Grow.fx('price.'+best)+(dish?Grow.fx('price.dish'):0))};
+      s.item=left('boat')[0]||'';s.chests=s.item?2:4}
+    else if(k=='crane'){const can=left('crane').filter(id=>Object.keys(CURIO[id].need).every(makes));{const kinds=Grow.fx('order.kinds'),pool=Orders.ORDER_T.map((t,i)=>i).filter(i=>!Orders.ORDER_T[i].kinds||kinds>=1);s.who=pool[Math.floor(Math.random()*pool.length)]}   // a sender this island already trades with
+      if(can.length){s.item=can[0];s.need={...CURIO[can[0]].need}}else{s.cry=20;s.need=Math.random()<.5&&makes('potions')?{potions:2}:{wood:6}}}
+    else{const d=left('drift');s.box=d.length&&r<.15?{item:d[Math.floor(Math.random()*d.length)]}:Math.random()<.45?{cry:8+2*Math.min(W.def.nights,20)}:{coins:15+5*Grow.level()}}
+    if(s.till>Date.now()&&!this.mute){logJ(KIND[k].came);if(!document.hidden&&this.shownOnce)Toast.hold(KIND[k].came+' Ở lại '+span(s.till-Date.now())+'.','gold',7)}},
+  /** The guest goes at moment `at`; the next one comes after a gap. */
+  leave(at){const s=this.s,k=s.k;if(!k)return;if(!this.mute){if(s.seen){if(!(k=='drift'&&s.done))logJ(KIND[k].gone);if(!document.hidden&&!s.done)Toast.hold(KIND[k].gone,'info',5)}else if(!s.done)this.lost=k}
+    s.k='';s.from=0;s.till=0;s.want=null;s.item='';s.chests=0;s.need=null;s.cry=0;s.box=null;s.done=0;s.seen=0;s.next=at+this.hrs(GUEST_GAP)},
+  /* the rules of trading with a guest: each returns '' when done, or why not */
+  /** Sells n of the good the merchant asked for, at his price. */
+  sell(n){const s=this.s,w=s.want;if(this.here()!='boat'||!w)return'Lái buôn đã đi.';if(!(n>=1)||w.n<n)return'Lái buôn chỉ cần thêm '+w.n+' '+Orders.UNIT[w.k]+'.';if(Orders.have(w.k)<n)return'Kho chỉ có '+Orders.have(w.k)+' '+Orders.UNIT[w.k]+'.';
+    Orders.spend(w.k,n);W.coins+=n*w.pay;w.n-=n;return''},
+  /** Buys the rare thing the merchant brought. */
+  buy(){const s=this.s,id=s.item;if(this.here()!='boat'||!id)return'Lái buôn không còn món lạ nào.';const c=CURIO[id].cost;if(Math.floor(W.coins)<c)return'Còn thiếu '+(c-Math.floor(W.coins))+' xu.';
+    W.coins-=c;s.own.push(id);s.item='';Grow.dirty=true;return''},
+  /** Buys one chest of crystals. */
+  chest(){const s=this.s;if(this.here()!='boat'||s.chests<1)return'Lái buôn đã hết rương tinh thể.';if(Math.floor(W.coins)<CHEST.cost)return'Còn thiếu '+(CHEST.cost-Math.floor(W.coins))+' xu.';
+    W.coins-=CHEST.cost;W.def.cry+=CHEST.cry;s.chests--;return''},
+  /** Hands the crane what the letter asks for; the crane leaves its gift and flies off within a minute and a half. */
+  trade(){const s=this.s;if(this.here()!='crane'||!s.need||s.done)return'Hạc đã nhận hàng rồi.';const miss=[];for(const k in s.need){const n=s.need[k]-Orders.have(k);if(n>0)miss.push(n+' '+Orders.UNIT[k])}if(miss.length)return'Còn thiếu '+miss.join(', ')+'.';
+    for(const k in s.need)Orders.spend(k,s.need[k]);if(s.item){s.own.push(s.item);Grow.dirty=true}else W.def.cry+=s.cry;s.done=1;s.till=Math.min(s.till,Date.now()+9e4);return''},
+  /** Opens the chest adrift: what is inside goes to the stores and the empty chest drifts off. Returns what it held. */
+  unpack(){const s=this.s,b=s.box;if(this.here()!='drift'||!b)return null;if(b.item){s.own.push(b.item);Grow.dirty=true}else if(b.cry)W.def.cry+=b.cry;else W.coins+=b.coins;s.box=null;s.done=1;s.till=Date.now();return b},
+  needText(need){return Object.keys(need).map(k=>need[k]+' '+Orders.UNIT[k]).join(', ')},
+  /** What Nao's summaries say about the guest at the landing, or ''. */
+  note(){this.step();const k=this.here(),s=this.s;if(!k)return'';const t=span(s.till-Date.now());
+    return k=='boat'?'Lái buôn thuyền mây đang neo ở mép đảo, ở lại thêm '+t+'.':k=='crane'?(s.done?'Hạc đưa thư đã nhận hàng, sắp bay.':'Hạc đưa thư đang đợi ở mép đảo thêm '+t+'.'):'Một chiếc rương lạ mắc ở mép đảo, '+t+' nữa sẽ trôi đi.'},
+  /* what happens on screen */
+  /** After a trade: the answer rises from the guest, the HUD and the stores follow, the journal keeps a line. */
+  done(text,log,gold){Marks.pop(this.p,text);tmpV.copy(this.p);tmpV.y+=island.position.y-.6;burst(tmpV,gold?Magic.C.gold:Magic.C.violet,20,.8);Sound.chime(gold?1:1.2);
+    logJ(log);updStore();Status.tick();saveW();this.sync();Mun.render(true)},
+  got(id,how){note('Kệ đồ lạ có thêm '+CURIO[id].name+': '+this.line(id).toLowerCase()+'.',7,false);return how+' '+CURIO[id].name+'. '+this.line(id)+'.'},
+  doSell(n){const w=this.s.want,k=w&&w.k,pay=w&&w.pay;if(this.sell(n))return;this.done('+'+n*pay+' xu','Nao bán '+n+' '+Orders.UNIT[k]+' cho lái buôn thuyền mây, được '+n*pay+' xu.',true)},
+  doBuy(){const id=this.s.item;if(!id||this.buy())return;this.done('−'+CURIO[id].cost+' xu',this.got(id,'Nao trả lái buôn '+CURIO[id].cost+' xu, mang về'),true)},
+  doChest(){if(this.chest())return;this.done('+'+CHEST.cry+' tinh thể','Nao mua của lái buôn một rương '+CHEST.cry+' tinh thể, trả '+CHEST.cost+' xu.',false)},
+  doTrade(){const s=this.s,id=s.item,need=s.need&&this.needText(s.need),from=Orders.ORDER_T[s.who].from,cry=s.cry;if(this.trade())return;
+    this.done(id?'+ '+CURIO[id].name:'+'+cry+' tinh thể',id?this.got(id,'Nao gửi hạc '+need+' cho '+from+'; hạc để lại'):'Nao gửi hạc '+need+' cho '+from+'; hạc để lại '+cry+' tinh thể.',!id);this.hide()},
+  doOpen(){const b=this.unpack();if(!b)return;const what=b.item?CURIO[b.item].name:b.cry?b.cry+' tinh thể':b.coins+' xu';
+    this.done(b.item?'+ '+CURIO[b.item].name:'+'+what,b.item?this.got(b.item,'Nao mở rương lạ ở mép đảo: bên trong là'):'Nao mở rương lạ ở mép đảo: bên trong có '+what+'.',!b.cry);
+    if(!b.item)note('Trong rương lạ có '+what+'.',5,false)},
+  /** The landing: one point on the rim, on the side the home view faces. The boat rides just off it, the crane stands on it, the chest hangs beside it. */
+  build(){const a=186*Math.PI/180,c=Math.cos(a),sn=Math.sin(a),at=(r,y)=>new V3(r*c,y,r*sn),gy=hAt(12.2*c,12.2*sn);
+    this.near={boat:at(15.6,gy+.2),crane:at(12.1,gy),drift:at(14.3,gy+.05)};this.far={boat:at(38,gy+7),crane:at(34,gy+11),drift:at(30,gy-5)};this.yaw=Math.atan2(-c,-sn);
+    for(const k in KIND)this.marks[k]=Marks.add(this.p,KIND[k].icon,()=>this.press(k));
+    $('gClose').onclick=()=>this.hide();
+    addEventListener('pointerdown',e=>{if(this.open&&!$('guest').contains(e.target)&&!e.target.closest('.pin'))this.hide()},{passive:true});
+    addEventListener('keydown',e=>{if(e.key=='Escape')this.hide()});
+    this.ready=true;this.step();const k=this.here();if(k){this.vis.k=k;this.vis.t=1}this.sync();this.shownOnce=true},
+  /** The guest itself, made the first time that kind arrives: the boat and the chest are small shapes built here (one draw each); the crane is the
+   *  island's own paper crane, larger and tinted. */
+  make(k){if(!this.mat)this.mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.85});
+    const tint=(g,hex,m)=>{if(m)g.applyMatrix4(m);g=g.index?g.toNonIndexed():g;const cc=col(hex),n=g.attributes.position.count,a=new Float32Array(n*3);for(let i=0;i<n;i++){a[i*3]=cc.r;a[i*3+1]=cc.g;a[i*3+2]=cc.b}g.setAttribute('color',new THREE.BufferAttribute(a,3));return g},
+      M=(x,y,z,sx=1,sy=sx,sz=sx,rx=0,ry=0,rz=0)=>new THREE.Matrix4().compose(new V3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,ry,rz)),new V3(sx,sy,sz)),
+      puff=(x,y,z,r)=>tint(new THREE.IcosahedronGeometry(r,2),'#f1f4f6',M(x,y,z,1,.72,1)),g=new THREE.Group();let parts=null;
+    if(k=='boat')parts=[tint(new THREE.SphereGeometry(1,14,8,0,6.2832,Math.PI/2,Math.PI/2),'#7a5236',M(0,.62,0,1.05,.5,.44)),tint(new THREE.CylinderGeometry(1,1,.05,14),'#a67c52',M(0,.62,0,1.02,1,.42)),
+        tint(new THREE.CylinderGeometry(.03,.045,1.5,6),'#5d3f2a',M(-.1,1.37,0)),tint(new THREE.CylinderGeometry(.001,.6,1.1,3),'#f2e6c8',M(.2,1.45,0,1,1,.07,0,Math.PI/6,0)),
+        tint(new THREE.BoxGeometry(.24,.12,.02),'#d98a58',M(.03,2.06,0)),tint(new THREE.BoxGeometry(.3,.24,.26),'#b0864f',M(-.55,.77,0)),tint(new THREE.BoxGeometry(.22,.18,.22),'#8a6ab0',M(.62,.74,.02,1,1,1,0,.4,0)),
+        tint(new THREE.SphereGeometry(.07,8,6),'#ffd27a',M(-.1,1.0,.12)),puff(-.75,.2,.1,.55),puff(0,.1,-.12,.66),puff(.72,.2,.12,.52),puff(.15,.16,.42,.44),puff(-.3,.14,-.4,.4)];
+    else if(k=='drift')parts=[tint(new THREE.BoxGeometry(.62,.34,.4),'#7a5236',M(0,.6,0)),tint(new THREE.CylinderGeometry(.2,.2,.62,10,1,false,0,Math.PI),'#8c6240',M(0,.77,0,1,1,1,0,0,Math.PI/2)),
+        tint(new THREE.BoxGeometry(.07,.37,.42),'#c9a24a',M(-.18,.61,0)),tint(new THREE.BoxGeometry(.07,.37,.42),'#c9a24a',M(.18,.61,0)),tint(new THREE.BoxGeometry(.1,.12,.03),'#e6c66a',M(0,.66,.21)),
+        puff(-.3,.22,.05,.42),puff(.28,.2,-.05,.46),puff(0,.16,.28,.36)];
+    if(parts){const m=new THREE.Mesh(mergeGeometries(parts),this.mat);m.castShadow=false;m.receiveShadow=false;m.name='guest '+k;m.scale.setScalar(k=='boat'?1.5:1.4);g.add(m);for(const q of parts)q.dispose()}
+    else{const cr=Crit.mail.g.clone();cr.visible=true;cr.position.set(0,.75,0);cr.rotation.set(0,0,0);cr.scale.setScalar(3.4);cr.traverse(o=>{if(o.isMesh&&o.material&&!Array.isArray(o.material)){o.material=o.material.clone();o.material.color.set('#cfe6ff')}});g.add(cr);g.userData.l=cr.children[1];g.userData.r=cr.children[2];g.userData.src=Crit.mail.g.children[0].geometry}
+    g.visible=false;g.userData.owner='Guest.make';island.add(g);return this.obj[k]=g},
+  press(k){if(k=='drift'){this.doOpen();return}this.open?this.hide():this.show()},
+  show(){const el=$('guest'),m=this.marks[this.here()];if(!m)return;Card.hide();this.open=true;this.sig='';this.fill();el.hidden=false;
+    const w=el.offsetWidth,h=el.offsetHeight,r=m.b.getBoundingClientRect();el.style.left=Math.round(clamp(r.right+10,16,innerWidth-w-16))+'px';el.style.top=Math.round(clamp(r.top-8,16,innerHeight-h-16))+'px'},
+  hide(){if(!this.open)return;this.open=false;$('guest').hidden=true},
+  /** The guest's card: who it is, how long it stays, and one row for each thing it buys, sells or swaps. Redrawn only when something on it changed. */
+  fill(){const k=this.here(),s=this.s;if(!k||k=='drift'){this.hide();return}
+    const coins=Math.floor(W.coins),w=s.want,have=w?Orders.have(w.k):0,left=span(s.till-Date.now()),
+      sig=[k,left,coins,w?w.k+w.n+':'+have:'',s.item,s.chests,s.done,s.need?Object.keys(s.need).map(g=>Orders.have(g)).join():''].join('|');
+    if(sig===this.sig)return;this.sig=sig;
+    const rows=$('gRows'),text=(id,t)=>{const el=$(id);if(el.textContent!==t)el.textContent=t};rows.textContent='';let cta=false;
+    const row=(name,meta,info,why,btns)=>{const li=document.createElement('li'),n=document.createElement('span'),m=document.createElement('span'),i=document.createElement('span'),y=document.createElement('span'),a=document.createElement('div');
+      n.className='name';n.textContent=name;m.className='meta';m.textContent=meta;i.className='info';i.textContent=info;y.className='why';y.textContent=why;a.className='acts';
+      for(const[label,off,fn,main]of btns){const b=document.createElement('button');b.textContent=label;b.disabled=!!off;if(off)b.title=off;if(main&&!off&&!cta){b.classList.add('cta');cta=true}b.onclick=fn;a.append(b)}li.append(n,m,i,y,a);rows.append(li)};
+    text('gName',KIND[k].who);
+    if(k=='boat'){text('gInfo','Thuyền mây neo ở mép đảo thêm '+left+'.');
+      if(s.item){const c=CURIO[s.item],why=coins<c.cost?'Còn thiếu '+(c.cost-coins)+' xu.':'';row(c.name,c.cost+' xu',this.line(s.item)+', giữ mãi trên kệ đồ lạ.',why,[['Mua',why,()=>this.doBuy(),true]])}
+      {const n=Math.min(w.n,have),why=w.n<1?'Lái buôn đã mua đủ.':have<1?'Kho chưa có '+Orders.UNIT[w.k]+' nào.':'';
+        row('Bán '+Orders.UNIT[w.k],w.pay+' xu / món','Gấp đôi giá thường của thuyền chợ. Lái buôn cần thêm '+w.n+', kho có '+have+'.',why,n>=2?[['Bán 1',why,()=>this.doSell(1)],['Bán '+n,why,()=>this.doSell(Math.min(this.s.want.n,Orders.have(this.s.want.k))),true]]:[['Bán 1',why,()=>this.doSell(1),true]])}
+      {const why=s.chests<1?'Lái buôn đã hết rương.':coins<CHEST.cost?'Còn thiếu '+(CHEST.cost-coins)+' xu.':'';row('Rương tinh thể',CHEST.cost+' xu',CHEST.cry+' tinh thể mỗi rương, còn '+s.chests+' rương.',why,[['Mua',why,()=>this.doChest(),!s.item]])}
+      text('gNote',s.item?'':Object.keys(CURIO).some(id=>CURIO[id].by=='boat'&&!s.own.includes(id))?'':'Kệ đồ lạ đã đủ mọi món lái buôn có.')}
+    else{const from=Orders.ORDER_T[s.who].from,miss=[];for(const g in s.need){const n=s.need[g]-Orders.have(g);if(n>0)miss.push(n+' '+Orders.UNIT[g])}
+      const why=s.done?'Hạc đã nhận hàng.':miss.length?'Còn thiếu '+miss.join(', ')+'.':'';
+      text('gInfo',s.done?'Hạc đã nhận hàng và sắp bay về với '+from+'.':'Hạc mang thư của '+from+' và đợi thêm '+left+'.');
+      row(s.item?'Đổi lấy '+CURIO[s.item].name:'Đổi lấy '+s.cry+' tinh thể','gửi '+this.needText(s.need),s.item?this.line(s.item)+', giữ mãi trên kệ đồ lạ.':'Thư xin một ít hàng, gửi lại tinh thể.',why,[['Đổi',why,()=>this.doTrade(),true]]);text('gNote','')}},
+  /** A few times a second and after every change: time moves the guests, and the mark, the card and the ledger's lines follow. */
+  sync(){if(!this.ready)return;this.step();const s=this.s,k=this.here();
+    if(k&&!s.seen&&!document.hidden){s.seen=1}
+    for(const q in KIND){const m=this.marks[q],on=q===k&&!(q=='crane'&&s.done);if(!on){Marks.show(m,false);continue}const ms=s.till-Date.now(),mins=Math.max(1,Math.round(ms/6e4)),tag='còn '+(mins<60?mins+' phút':Math.floor(mins/60)+' giờ');
+      Marks.show(m,true,KIND[q].short,tag,q=='drift'?'Mở rương lạ ở mép đảo, '+span(ms)+' nữa rương trôi đi':KIND[q].who+': ở lại thêm '+span(ms))}
+    if(this.open){if(k&&k!='drift')this.fill();else this.hide()}
+    if(k&&!this.obj[k])this.make(k);
+    const cr=this.obj.crane;if(cr&&cr.userData.src!==Crit.mail.g.children[0].geometry){island.remove(cr);delete this.obj.crane}   // the crane's Blender shape arrived after ours was copied: copy it again
+    const led=$('ledger');if(led&&!led.hidden&&!$('lPanel-trade').hidden){const own=s.own,lsig=k+'|'+(k?span(s.till-Date.now()):'')+'|'+s.done+'|'+own.length+'|'+(W.sent||0);
+      if(lsig!==this.lsig){this.lsig=lsig;$('lGuestNow').textContent=k?this.note()+(k=='drift'?' Bấm vào dấu của nó trên đảo để mở.':s.done?'':k=='boat'?' Bấm vào dấu của ông trên đảo để xem hàng.':' Bấm vào dấu của hạc trên đảo để đọc thư.'):this.begun()?'Mép đảo đang vắng khách. Khách ghé vài giờ rồi đi, khi thì lái buôn, khi thì hạc đưa thư, khi thì một chiếc rương trôi tới.':'Khách sẽ ghé mép đảo khi đảo đã gửi ba đơn hạc giấy; mới gửi '+(W.sent||0)+'.';
+        $('lShelfSum').textContent='Kệ đồ lạ · '+own.length+'/'+Object.keys(CURIO).length;const box=$('lShelf');box.textContent='';
+        for(const id of own){const p=document.createElement('p'),b=document.createElement('b');b.textContent=CURIO[id].name;p.append(b,' · '+this.line(id));box.append(p)}
+        const p=document.createElement('p');p.className='pNote';p.textContent=own.length?own.length<Object.keys(CURIO).length?'Còn '+(Object.keys(CURIO).length-own.length)+' món chưa về tay Nao.':'Kệ đã đủ mọi món.':'Kệ còn trống. Món lạ đến từ khách ghé mép đảo.';box.append(p)}}},
+  /** Every frame: the guest glides in to the landing and out again, bobs a little, and its mark follows it. */
+  frame(dt){if(!this.ready)return;const V=this.vis,k=this.here();this.t+=dt;
+    if(k&&V.k!==k){if(V.k&&this.obj[V.k])this.obj[V.k].visible=false;V.k=k;V.t=0}
+    if(!V.k)return;const g=this.obj[V.k];if(!g)return;
+    V.t=clamp(V.t+(k===V.k?dt:-dt)/5);if(V.t<=0&&k!==V.k){g.visible=false;V.k='';return}
+    const e=V.t*V.t*(3-2*V.t),a=this.far[V.k],b=this.near[V.k],bob=Math.sin(this.t*.9)*.07;
+    g.position.set(lerp(a.x,b.x,e),lerp(a.y,b.y,e)+bob,lerp(a.z,b.z,e));g.rotation.y=this.yaw+(V.k=='boat'?Math.sin(this.t*.35)*.08:V.k=='crane'?Math.PI/2:this.t*.12);g.rotation.z=V.k=='boat'?Math.sin(this.t*.7)*.035:0;g.visible=true;
+    if(V.k=='crane'){const f=e<.98?Math.sin(this.t*7)*.6:.08+Math.sin(this.t*1.3)*.05;g.userData.l.rotation.z=f;g.userData.r.rotation.z=-f}
+    this.p.set(g.position.x,g.position.y+(V.k=='boat'?2.9:V.k=='crane'?2.1:1.7),g.position.z)},
+  /** One visit of the console simulation: with the chance a real visit has, a guest is at the landing; Nao sells what he asks for, swaps what she can and
+   *  buys what the purse allows. Returns what was done. */
+  simVisit(){const s=this.s,out={};if(!this.begun()||Math.random()>.57)return out;this.mute=true;this.arrive(Date.now());out.guest=s.k;
+    if(s.k=='boat'){const held={};for(const o of W.orders)for(const g in o.need)held[g]=(held[g]||0)+o.need[g];const n=Math.min(s.want.n,Math.max(0,Orders.have(s.want.k)-(held[s.want.k]||0)));if(n>0&&!this.sell(n))out.sold=n*s.want.pay;
+      if(s.item){const id=s.item;if(!this.buy())out.bought=id}while(s.chests>0&&!this.chest())out.chests=(out.chests||0)+1}
+    else if(s.k=='crane'){const id=s.item;if(!this.trade())out.swapped=id||'cry'}else{const b=this.unpack();out.found=b&&(b.item||(b.cry?'cry':'coins'))}
+    this.leave(Date.now());this.mute=false;return out},
+  /** Test hooks: let h real hours pass for the guests; put a guest of kind k at the landing now. */
+  skip(h){const s=this.s,d=h*36e5;if(s.from)s.from-=d;if(s.till)s.till-=d;if(s.next)s.next-=d},
+  call(k){const s=this.s;if(s.k)this.leave(Date.now());this.arrive(Date.now(),k);this.sync();return this.state()},
+  state(){const s=this.s;return{here:this.here(),left:s.k?s.till-Date.now():0,next:s.k?0:Math.max(0,s.next-Date.now()),n:s.n,own:s.own.slice(),want:s.want&&{...s.want},item:s.item,chests:s.chests,need:s.need&&{...s.need},cry:s.cry,box:s.box&&{...s.box},done:s.done}}
 };
 /* Tomori's kitchen: raw stores become dishes, which sell better and can be eaten before a night */
 // cook: real minutes on the fire
@@ -4975,7 +5333,7 @@ const Status={ready:false,vals:null,osig:-1,sendable:0,
     const c=Math.floor(W.coins||0),y=Math.floor(W.def.cry||0),wd=Math.floor(W.wood||0),wm=woodMax(),pk=Math.floor(W.stock||0),fi=Math.floor(W.fish||0),eg=Math.floor(W.eggs||0),po=Math.floor(W.potions||0);
     let osig=W.orders.length;
     for(const o of W.orders){osig=osig*31+o.id;for(const k in o.need)osig=osig*31+Orders.have(k)}
-    const night=Def.on?2:W.def.calm?1:0,left=Box.waiting(),hz=left?null:Box.horizon(),hzT=hz?BASKETS[hz.first.k].name+' đầy sau '+span(hz.first.ms)+' · ':'',p=this.vals,
+    const night=Def.on?2:W.def.calm?1:Dawn.quiet(),left=Box.waiting(),hz=left?null:Box.horizon(),hzT=hz?BASKETS[hz.first.k].name+' đầy sau '+span(hz.first.ms)+' · ':'',p=this.vals,
       lv=W.grow.lv,need=lv>=GROW.levels.length?-1:Math.max(0,GROW.levels[lv]-Grow.points());
     if(p&&p[0]===c&&p[1]===y&&p[2]===wd&&p[3]===wm&&p[4]===pk&&p[5]===fi&&p[6]===eg&&p[7]===po&&p[8]===osig&&p[9]===night&&p[10]===left&&p[11]===lv&&p[12]===need&&p[13]===hzT)return;
     if(p){if(c>p[0])this.gain('coins',c-p[0]);if(y>p[1])this.gain('cry',y-p[1])}
@@ -4994,7 +5352,7 @@ const Status={ready:false,vals:null,osig:-1,sendable:0,
     let next=(left?left+' chỗ chờ thu · ':hzT)+(this.sendable?this.sendable+' đơn gửi được':W.orders.length?W.orders.length+' đơn đang chờ':'Chưa có đơn nào');
     if(night===2)next+=' · đang đêm';
     else if(night===1)next+=' · đêm yên';
-    else next+=' · ma sương tới lúc 21:00';
+    else next+=night||' · ma sương tới lúc 21:00';
     if(n.stNext.textContent!==next)n.stNext.textContent=next;
     this.vals=[c,y,wd,wm,pk,fi,eg,po,osig,night,left,lv,need,hzT];
   }
@@ -5762,16 +6120,18 @@ function simStart(visits=10){
     for(let d=1;d<=Math.max(1,Math.floor(visits));d++){
       if(d>1){W.day=d;Orders.newDay();Def.simNight();for(const k in BASKETS)if(Box.has(k)){const b=W.box[k];b.n+=(1-b.p)*Box.cap(k);b.p=1}}
       const got={};for(const k in BASKETS){W.box[k].at=Box.now();const n=Box.take(k);if(n)got[k]=n}
+      for(const q of[...Dawn.s.shards])got.cry=(got.cry||0)+Dawn.take(q.i);Dawn.fix();
       while(W.offers.length&&W.orders.length<2+Grow.fx('order.slots'))Orders.accept(0);
       for(let i=W.orders.length-1;i>=0;i--)if(!Orders.can(W.orders[i]))Orders.send(i);
       for(const id of Goals.shown()){const[have,want]=Goals.defs[id].need();if(have>=want)Goals.claim(id)}
       const built=[];
       for(;;){const open=Grow.open().sort((a,b)=>a.t.lv-b.t.lv||cost(a.t)-cost(b.t)),pick=open.find(q=>!Grow.can(q.z));if(!pick)break;Grow.build(pick.z);built.push(pick.t.name)}
+      const guest=Guest.simVisit();
       // what no open order and no project in reach needs goes to the boat
       const hold={wood:12};for(const o of W.orders)for(const k in o.need)hold[k]=(hold[k]||0)+o.need[k];
       for(const k of['wood','eggs','fish','stock','potions']){const n=Math.min(Math.floor(W[k]||0)-(hold[k]||0),Market.room());if(n>0)Market.sell(k,n)}
       W.grow.lv=Grow.level();W.grow.pal=W.grow.lv;Grow.dirty=true;
-      rows.push({visit:d,coins:Math.floor(W.coins),got,built,level:Grow.level(),projects:W.grow.bought,sent:W.sent});
+      rows.push({visit:d,coins:Math.floor(W.coins),got,built,level:Grow.level(),projects:W.grow.bought,sent:W.sent,guest,shelf:Guest.s.own.length});
     }
   }finally{Math.random=rand;Grow.onBuild=ob;for(const k in W)delete W[k];Object.assign(W,keep);Grow.cache=null;Grow.dirty=true;Box.step();saveW()}
   return rows
@@ -6194,6 +6554,7 @@ function frame(now,manual){if(!manual){requestAnimationFrame(frame);if(Bench.on|
   stepCine(dt);
   if(camGoal){const k=1-Math.exp(-dt*3/camGoal.t);if(camGoal.offset){const off=camera.position.clone().sub(controls.target);off.lerp(camGoal.offset,k);camera.position.copy(controls.target).add(off)}else{camera.position.lerp(camGoal.pos,k);controls.target.lerp(camGoal.target,k)}camGoal.t-=dt*.25;if(camGoal.t<=.4)camGoal=null}
   applyAnchor();controls.update();Pins.place();
+  Marks.frame(dt);   // I2, I3: the shards, the chipped place and the guest, then their marks (after the camera and the workplace marks)
   controls.target.x=clamp(controls.target.x,-R,R);controls.target.z=clamp(controls.target.z,-R,R);controls.target.y=clamp(controls.target.y,-8,8);
   sky.position.copy(camera.position);
   // chirps
@@ -6276,6 +6637,7 @@ window.__dao.interiorCheck=(r=.12)=>{const B=anim.blk,SEATS={tableS:['chair1'],d
 // the loaders that finish later tag their own roots, and an object made during play takes the owner of the group it is put in
 const own=(name,fn)=>{const r=fn?fn():undefined;scene.traverse(o=>{if(o!==scene&&o!==island&&!o.userData.owner)o.userData.owner=name});return r};own('setup');
 own('buildTerrain',()=>buildTerrain(TX));own('buildBowl',buildBowl);own('buildDepths',buildDepths);own('buildWater',buildWater);own('buildTrees',buildTrees);own('buildGrass',buildGrass);own('buildHouse',buildHouse);own('buildCamp',buildCamp);own('buildYard',buildYard);own('buildZones',buildZones);own('buildAtmos',buildAtmos);own('buildPerson',buildPerson);own('buildMagic',buildMagic);own('loadW',loadW);own('Box.init',()=>Box.init());own('Away.init',()=>Away.init());own('makePlan',makePlan);own('buildLife',buildLife);own('buildHens',buildHens);own('buildCreatures',buildCreatures);own('buildPlaces',buildPlaces);own('buildDefence',buildDefence);own('buildCreatures2',buildCreatures2);own('buildLife2',buildLife2);own('buildSpots',buildSpots);own('Pins.build',()=>Pins.build());own('Card.build',()=>Card.build());own('Mun.build',()=>Mun.build());own('Orders.build',()=>Orders.build());own('Upg.build',()=>Upg.build());own('Def.build',()=>Def.build());own('Kitchen.build',()=>Kitchen.build());own('Market.build',()=>Market.build());own('Goals.build',()=>Goals.build());own('LedgerUI.build',()=>LedgerUI.build());own('Away.show',()=>Away.show());
+own('Dawn.build',()=>Dawn.build());own('Guest.build',()=>Guest.build());Object.assign(window.__dao,{dawn:Dawn,marks:Marks,guest:Guest,CURIO});   // I2, I3
 Cloud.boot();
 Object.assign(window.__dao,{mun:Mun,card:Card,spots:SPOTS,spotAt,SLOTS,cloud:{init:(db,u)=>Cloud.init(db,u),flush:(force)=>Cloud.flush(force),status:()=>Cloud.status(),reset:()=>resetGame()}});
 for(const u of[aoQ,prepQ]){u.material.uniforms.near.value=camera.near;u.material.uniforms.far.value=camera.far}

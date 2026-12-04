@@ -1,0 +1,147 @@
+{
+ "1": {
+  "day": 3,
+  "clock": "08:05",
+  "nights": 1,
+  "cry": 33,
+  "status": "2 chỗ chờ thu · 1 đơn gửi được · đêm yên thêm 59 phút",
+  "dawn": {
+   "leftMin": 59,
+   "shards": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "chip": null,
+   "news": {
+    "d": 2,
+    "seen": 0,
+    "lines": [
+     "Vòm giữ trọn đêm, lúc bình minh còn 99%. 33 ma sương tan.",
+     "4 mảnh tinh thể rơi ở mép đảo, mỗi mảnh 2 tinh thể: bấm vào dấu để nhặt.",
+     "Tháp và vòm không sứt mẻ gì.",
+     "Tomori thức canh vòm, bắn Cầu lửa suốt đêm."
+    ]
+   }
+  },
+  "card": true,
+  "away": [
+   "Bạn vắng 1 giờ. Đảo đã sang ngày 3.",
+   "Đang chờ thu: 11 khúc củi, 2 chai thuốc.",
+   "Hạc giấy mang tới 1 lời đặt hàng mới.",
+   "Bấm vào dấu ở từng chỗ trên đảo để thu về kho."
+  ],
+  "awayShown": true
+ },
+ "8": {
+  "day": 4,
+  "clock": "08:05",
+  "nights": 2,
+  "cry": 66,
+  "status": "2 chỗ chờ thu · 1 đơn gửi được · đêm yên thêm 2 giờ",
+  "dawn": {
+   "leftMin": 120,
+   "shards": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "chip": null,
+   "news": {
+    "d": 4,
+    "seen": 0,
+    "lines": [
+     "Vòm giữ trọn đêm, lúc bình minh còn 100%. 33 ma sương tan.",
+     "2 mảnh tinh thể rơi ở mép đảo, mỗi mảnh 2 tinh thể: bấm vào dấu để nhặt. Mép đảo chỉ chứa 6 mảnh nên phần còn lại không rơi.",
+     "Tháp và vòm không sứt mẻ gì.",
+     "Tomori thức canh vòm, bắn Cầu lửa suốt đêm."
+    ]
+   }
+  },
+  "card": true,
+  "away": [
+   "Bạn vắng 8 giờ. Đảo đã sang ngày 4.",
+   "Đang chờ thu: 11 khúc củi, 2 chai thuốc.",
+   "Hạc giấy mang tới 1 lời đặt hàng mới.",
+   "Bấm vào dấu ở từng chỗ trên đảo để thu về kho."
+  ],
+  "awayShown": true
+ },
+ "48": {
+  "day": 5,
+  "clock": "08:05",
+  "nights": 3,
+  "cry": 99,
+  "status": "2 chỗ chờ thu · 1 đơn gửi được · đêm yên thêm 2 giờ",
+  "dawn": {
+   "leftMin": 120,
+   "shards": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "chip": null,
+   "news": {
+    "d": 5,
+    "seen": 0,
+    "lines": [
+     "Vòm giữ trọn đêm, lúc bình minh còn 100%. 33 ma sương tan.",
+     "Mép đảo đã đủ 6 mảnh tinh thể nằm chờ, đêm qua không rơi thêm.",
+     "Tháp và vòm không sứt mẻ gì.",
+     "Tomori thức canh vòm, bắn Cầu lửa suốt đêm."
+    ]
+   }
+  },
+  "card": true,
+  "away": [
+   "Bạn vắng 48 giờ. Đảo đã sang ngày 5.",
+   "Đang chờ thu: 11 khúc củi, 2 chai thuốc.",
+   "Hạc giấy mang tới 1 lời đặt hàng mới.",
+   "Bấm vào dấu ở từng chỗ trên đảo để thu về kho."
+  ],
+  "awayShown": true
+ },
+ "1 (rerun with the quiet-night line)": {
+  "day": 3,
+  "clock": "08:05",
+  "nights": 1,
+  "cry": 33,
+  "status": "2 chỗ chờ thu · 1 đơn gửi được · đêm yên thêm 59 phút",
+  "dawn": {
+   "leftMin": 59,
+   "shards": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "chip": null,
+   "news": {
+    "d": 2,
+    "seen": 0,
+    "lines": [
+     "Vòm giữ trọn đêm, lúc bình minh còn 100%. 33 ma sương tan.",
+     "4 mảnh tinh thể rơi ở mép đảo, mỗi mảnh 2 tinh thể: bấm vào dấu để nhặt.",
+     "Tháp và vòm không sứt mẻ gì.",
+     "Tomori thức canh vòm, bắn Cầu lửa suốt đêm."
+    ]
+   }
+  },
+  "card": true,
+  "away": [
+   "Bạn vắng 1 giờ. Đảo đã sang ngày 3.",
+   "Đang chờ thu: 10 khúc củi, 2 chai thuốc.",
+   "Đêm qua yên: sương chưa kịp tụ lại sau đêm trước.",
+   "Hạc giấy mang tới 1 lời đặt hàng mới.",
+   "Bấm vào dấu ở từng chỗ trên đảo để thu về kho."
+  ],
+  "awayShown": true
+ }
+}

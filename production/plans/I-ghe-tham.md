@@ -90,8 +90,8 @@ Lối tắt sẽ dùng và phải khai trong báo cáo: `__dao.box.skip(giờ)` 
 | Mốc | Nội dung | Trạng thái |
 |---|---|---|
 | I1 | Giỏ theo giờ thật, thu trên đảo, ưu tiên và giống, bếp theo phút thật | xong; bằng chứng `production/qa/evidence/I1/` |
-| I2 | Bản tin sáng sau đêm: tinh thể rơi ở mép đảo để nhặt, tháp sứt để sửa | chưa |
-| I3 | Khách và đồ lạ chỉ ở lại vài giờ | chưa |
+| I2 | Bản tin sáng sau đêm: tinh thể rơi ở mép đảo để nhặt, tháp sứt để sửa | xong (nhánh `gameplay-i2`, chờ gộp); bằng chứng `production/qa/evidence/I2/` |
+| I3 | Khách và đồ lạ chỉ ở lại vài giờ | xong (nhánh `gameplay-i2`, chờ gộp); bằng chứng `production/qa/evidence/I3/` |
 | I4 | Xây có thời gian chờ (ngược luật cũ "bấm là xong", chỉ làm khi người dùng muốn) | chờ quyết |
 
 ## 7. Câu hỏi còn mở
@@ -115,3 +115,19 @@ Lối tắt sẽ dùng và phải khai trong báo cáo: `__dao.box.skip(giờ)` 
   có nhà vẫn đặt chỗ pha thuốc ở tháp. Đã sửa.
 - **Lời đặt hàng được lưu:** `saveW` trước đây không ghi `offers`, tải lại trang là mất. Đã sửa.
 - **Đơn đã nhận được tải đủ:** `loadW` trước đây chỉ giữ 2 đơn dù sổ có 3–4 chỗ. Đã nâng lên 6.
+
+## 9. I2 và I3 (2026-12-04, nhánh `gameplay-i2`): những điều đã quyết
+
+Chi tiết, số đo và ảnh: `production/qa/evidence/I2/notes.md`, `production/qa/evidence/I3/notes.md`.
+
+- **Đêm theo ngày đảo hay giờ thật (mục 7, câu 1): đã trả lời.** Đêm vẫn diễn ra theo ngày đảo, nhưng ma sương chỉ lên khi sương đã tụ đủ
+  2 giờ thật kể từ đêm đánh trước; các đêm ở giữa đều yên. Trang mở liên tục, kể cả ở 30×, không còn kiếm được nhiều đêm hơn người ghé thăm.
+- **Tiền thưởng của đêm nằm ở mép đảo.** Vòm còn càng nguyên lúc bình minh càng nhiều mảnh (4, 3, 2; vòm vỡ 1), mỗi mảnh bằng một phần tư
+  tiền thưởng cũ. Mép đảo chứa 6 mảnh, đầy thì dừng như giỏ. Tinh thể do ma sương tan vẫn vào kho ngay.
+- **Chỗ sứt:** đêm nặng có 50% làm sứt một tháp (−20% sức bắn, sửa 4 củi) hoặc nứt vòm (−10%, sửa 1 thuốc), từ đêm thứ ba, mỗi lúc chỉ một chỗ.
+- **Bản tin sáng:** thẻ 4 dòng ở góc trái, đọc xong bấm tắt, không chặn. Dòng về đêm trong "Trong lúc bạn vắng…" chuyển sang thẻ này.
+- **Khách:** rương lạ, lái buôn thuyền mây, hạc đưa thư; ở 2,5–3,5 giờ thật, cách nhau 1,5–3 giờ; bắt đầu sau ba đơn hạc giấy.
+- **Xu cuối game (mục 7, câu 4): đã có chỗ tiêu, có điểm dừng.** Kệ đồ lạ 20 món, 12 món mua bằng xu (tổng 7.580 xu) và rương tinh thể của lái buôn.
+  Mô phỏng 80 lần ghé: xu giữ quanh 500–2.300. Khi kệ đủ món thì xu lại dồn chậm; muốn tiêu mãi cần thêm nội dung ở vòng sau.
+- **Còn mở:** hình tháp sứt, vòm nứt, thuyền mây, rương và hạc dựng tạm bằng code, chờ vòng đồ họa; chưa có người chơi mắt mới;
+  Tomori vẫn tự ném thuốc khi vòm yếu (mục 7, câu 2) chưa đụng tới; cấp đảo lên nhanh hơn túi tiền (mục 7, câu 5) chưa đụng tới.

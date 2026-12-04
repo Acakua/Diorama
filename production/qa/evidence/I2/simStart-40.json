@@ -1,0 +1,701 @@
+[
+ {
+  "visit": 1,
+  "coins": 26,
+  "got": {
+   "wood": 8,
+   "potions": 2
+  },
+  "built": [],
+  "level": 1,
+  "projects": 0,
+  "sent": 0
+ },
+ {
+  "visit": 2,
+  "coins": 13,
+  "got": {
+   "wood": 6,
+   "potions": 2,
+   "cry": 8
+  },
+  "built": [
+   "Dựng kho củi",
+   "Dựng vườn",
+   "Cắt cỏ, trồng cây non",
+   "Kê đá lối đi"
+  ],
+  "level": 3,
+  "projects": 4,
+  "sent": 2
+ },
+ {
+  "visit": 3,
+  "coins": 31,
+  "got": {
+   "wood": 16,
+   "potions": 2,
+   "stock": 4,
+   "cry": 8
+  },
+  "built": [
+   "Dựng nhà gỗ",
+   "Đánh thức tinh thể"
+  ],
+  "level": 4,
+  "projects": 6,
+  "sent": 4
+ },
+ {
+  "visit": 4,
+  "coins": 15,
+  "got": {
+   "wood": 18,
+   "potions": 2,
+   "stock": 5,
+   "cry": 12
+  },
+  "built": [
+   "Dựng cối nước",
+   "Dựng chuồng gà",
+   "Dây phơi, chậu thảo mộc",
+   "Dựng đá"
+  ],
+  "level": 5,
+  "projects": 10,
+  "sent": 7
+ },
+ {
+  "visit": 5,
+  "coins": 33,
+  "got": {
+   "wood": 18,
+   "potions": 2,
+   "eggs": 4,
+   "stock": 5,
+   "cry": 3
+  },
+  "built": [
+   "Dựng cầu tàu",
+   "Bắc cầu ván",
+   "Tim đá"
+  ],
+  "level": 6,
+  "projects": 13,
+  "sent": 9
+ },
+ {
+  "visit": 6,
+  "coins": 50,
+  "got": {
+   "wood": 19,
+   "potions": 3,
+   "eggs": 4,
+   "fish": 4,
+   "stock": 5,
+   "cry": 12
+  },
+  "built": [
+   "Giá củi thứ hai",
+   "Xích đu"
+  ],
+  "level": 6,
+  "projects": 15,
+  "sent": 12
+ },
+ {
+  "visit": 7,
+  "coins": 63,
+  "got": {
+   "wood": 20,
+   "potions": 3,
+   "eggs": 4,
+   "fish": 5,
+   "stock": 6,
+   "cry": 3
+  },
+  "built": [
+   "Mái hiên",
+   "Phân bón phép"
+  ],
+  "level": 7,
+  "projects": 17,
+  "sent": 15
+ },
+ {
+  "visit": 8,
+  "coins": 28,
+  "got": {
+   "wood": 19,
+   "potions": 2,
+   "eggs": 4,
+   "fish": 5,
+   "stock": 7,
+   "cry": 16
+  },
+  "built": [
+   "Ổ rơm êm",
+   "Ấm trà, chuông gió"
+  ],
+  "level": 7,
+  "projects": 19,
+  "sent": 18
+ },
+ {
+  "visit": 9,
+  "coins": 108,
+  "got": {
+   "wood": 18,
+   "potions": 3,
+   "eggs": 4,
+   "fish": 5,
+   "stock": 7,
+   "cry": 4
+  },
+  "built": [
+   "Dựng cối xay gió",
+   "Gầm đảo nở"
+  ],
+  "level": 8,
+  "projects": 21,
+  "sent": 21
+ },
+ {
+  "visit": 10,
+  "coins": 73,
+  "got": {
+   "wood": 19,
+   "potions": 2,
+   "eggs": 5,
+   "fish": 5,
+   "stock": 8,
+   "cry": 16
+  },
+  "built": [
+   "Cần câu bạc",
+   "Đường đá cuội"
+  ],
+  "level": 8,
+  "projects": 23,
+  "sent": 24
+ },
+ {
+  "visit": 11,
+  "coins": 89,
+  "got": {
+   "wood": 18,
+   "potions": 3,
+   "eggs": 5,
+   "fish": 6,
+   "stock": 7,
+   "cry": 10
+  },
+  "built": [
+   "Máng dẫn nước",
+   "Tay vịn sơn đỏ"
+  ],
+  "level": 8,
+  "projects": 25,
+  "sent": 27
+ },
+ {
+  "visit": 12,
+  "coins": 78,
+  "got": {
+   "wood": 19,
+   "potions": 3,
+   "eggs": 5,
+   "fish": 6,
+   "stock": 8,
+   "cry": 5
+  },
+  "built": [
+   "Vườn trăng",
+   "Đủ bảy đá, sàn đài"
+  ],
+  "level": 9,
+  "projects": 27,
+  "sent": 30
+ },
+ {
+  "visit": 13,
+  "coins": 105,
+  "got": {
+   "wood": 18,
+   "potions": 4,
+   "eggs": 5,
+   "fish": 6,
+   "stock": 8,
+   "cry": 12
+  },
+  "built": [
+   "Tháp tầng hai"
+  ],
+  "level": 9,
+  "projects": 28,
+  "sent": 33
+ },
+ {
+  "visit": 14,
+  "coins": 51,
+  "got": {
+   "wood": 19,
+   "potions": 5,
+   "eggs": 5,
+   "fish": 6,
+   "stock": 8,
+   "cry": 12
+  },
+  "built": [
+   "Xe cút kít, rìu phép",
+   "Bàn trà"
+  ],
+  "level": 9,
+  "projects": 30,
+  "sent": 36
+ },
+ {
+  "visit": 15,
+  "coins": 61,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 5,
+   "fish": 6,
+   "stock": 8,
+   "cry": 6
+  },
+  "built": [
+   "Xay bột"
+  ],
+  "level": 10,
+  "projects": 31,
+  "sent": 39
+ },
+ {
+  "visit": 16,
+  "coins": 83,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 5,
+   "fish": 7,
+   "stock": 8,
+   "cry": 6
+  },
+  "built": [
+   "Ghế câu, koi vàng"
+  ],
+  "level": 10,
+  "projects": 32,
+  "sent": 42
+ },
+ {
+  "visit": 17,
+  "coins": 138,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 5,
+   "fish": 6,
+   "stock": 8,
+   "cry": 14
+  },
+  "built": [
+   "Sân gà"
+  ],
+  "level": 10,
+  "projects": 33,
+  "sent": 45
+ },
+ {
+  "visit": 18,
+  "coins": 212,
+  "got": {
+   "wood": 19,
+   "potions": 6,
+   "eggs": 6,
+   "fish": 6,
+   "stock": 8,
+   "cry": 7
+  },
+  "built": [
+   "Chái thảo dược"
+  ],
+  "level": 10,
+  "projects": 34,
+  "sent": 48
+ },
+ {
+  "visit": 19,
+  "coins": 115,
+  "got": {
+   "wood": 20,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 6,
+   "stock": 8,
+   "cry": 21
+  },
+  "built": [
+   "Kè đá, đèn suối",
+   "Lối khắp đảo"
+  ],
+  "level": 10,
+  "projects": 36,
+  "sent": 51
+ },
+ {
+  "visit": 20,
+  "coins": 143,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 7
+  },
+  "built": [
+   "Cổng vòm hoa"
+  ],
+  "level": 10,
+  "projects": 37,
+  "sent": 54
+ },
+ {
+  "visit": 21,
+  "coins": 87,
+  "got": {
+   "wood": 21,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 7
+  },
+  "built": [
+   "Cây lớn, picnic",
+   "Kính viễn vọng"
+  ],
+  "level": 10,
+  "projects": 39,
+  "sent": 57
+ },
+ {
+  "visit": 22,
+  "coins": 161,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 32
+  },
+  "built": [
+   "Cầu có mái"
+  ],
+  "level": 10,
+  "projects": 40,
+  "sent": 60
+ },
+ {
+  "visit": 23,
+  "coins": 192,
+  "got": {
+   "wood": 19,
+   "potions": 6,
+   "eggs": 6,
+   "fish": 6,
+   "stock": 8,
+   "cry": 36
+  },
+  "built": [
+   "Cờ và hoa"
+  ],
+  "level": 10,
+  "projects": 41,
+  "sent": 63
+ },
+ {
+  "visit": 24,
+  "coins": 169,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 36
+  },
+  "built": [
+   "Nhà thuyền"
+  ],
+  "level": 10,
+  "projects": 42,
+  "sent": 66
+ },
+ {
+  "visit": 25,
+  "coins": 219,
+  "got": {
+   "wood": 29,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 20
+  },
+  "built": [
+   "Viền hoa, giỏ hoa"
+  ],
+  "level": 10,
+  "projects": 43,
+  "sent": 70
+ },
+ {
+  "visit": 26,
+  "coins": 216,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 33
+  },
+  "built": [
+   "Guồng thứ hai"
+  ],
+  "level": 10,
+  "projects": 44,
+  "sent": 74
+ },
+ {
+  "visit": 27,
+  "coins": 155,
+  "got": {
+   "wood": 29,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 12
+  },
+  "built": [
+   "Nhà phù thủy"
+  ],
+  "level": 10,
+  "projects": 45,
+  "sent": 78
+ },
+ {
+  "visit": 28,
+  "coins": 358,
+  "got": {
+   "wood": 28,
+   "potions": 6,
+   "eggs": 6,
+   "fish": 6,
+   "stock": 8,
+   "cry": 26
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 81
+ },
+ {
+  "visit": 29,
+  "coins": 579,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 26
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 85
+ },
+ {
+  "visit": 30,
+  "coins": 804,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 13
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 89
+ },
+ {
+  "visit": 31,
+  "coins": 1034,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 13
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 93
+ },
+ {
+  "visit": 32,
+  "coins": 1262,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 13
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 97
+ },
+ {
+  "visit": 33,
+  "coins": 1483,
+  "got": {
+   "wood": 18,
+   "potions": 6,
+   "eggs": 6,
+   "fish": 6,
+   "stock": 8,
+   "cry": 28
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 100
+ },
+ {
+  "visit": 34,
+  "coins": 1706,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 60
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 104
+ },
+ {
+  "visit": 35,
+  "coins": 1911,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 45
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 108
+ },
+ {
+  "visit": 36,
+  "coins": 2139,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 15
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 112
+ },
+ {
+  "visit": 37,
+  "coins": 2348,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 45
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 116
+ },
+ {
+  "visit": 38,
+  "coins": 2597,
+  "got": {
+   "wood": 18,
+   "potions": 6,
+   "eggs": 6,
+   "fish": 6,
+   "stock": 8,
+   "cry": 15
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 120
+ },
+ {
+  "visit": 39,
+  "coins": 2846,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 30
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 124
+ },
+ {
+  "visit": 40,
+  "coins": 3036,
+  "got": {
+   "wood": 18,
+   "potions": 5,
+   "eggs": 6,
+   "fish": 7,
+   "stock": 8,
+   "cry": 15
+  },
+  "built": [],
+  "level": 10,
+  "projects": 45,
+  "sent": 127
+ }
+]
