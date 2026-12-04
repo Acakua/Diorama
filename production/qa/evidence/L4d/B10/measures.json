@@ -1,0 +1,266 @@
+{
+ "outline_on_off": {
+  "low": [
+   {
+    "d": 5,
+    "px": 0.247,
+    "noise": 1121,
+    "diff": 1039,
+    "calls_on": 88,
+    "calls_off": 77
+   },
+   {
+    "d": 8,
+    "px": 0.1544,
+    "noise": 812,
+    "diff": 698,
+    "calls_on": 89,
+    "calls_off": 78
+   },
+   {
+    "d": 11,
+    "px": 0.1123,
+    "noise": 261,
+    "diff": 322,
+    "calls_on": 93,
+    "calls_off": 82
+   },
+   {
+    "d": 14,
+    "px": 0.0882,
+    "noise": 201,
+    "diff": 199,
+    "calls_on": 98,
+    "calls_off": 87
+   },
+   {
+    "d": 18,
+    "px": 0.0686,
+    "noise": 141,
+    "diff": 174,
+    "calls_on": 99,
+    "calls_off": 88
+   },
+   {
+    "d": 22,
+    "px": 0.0561,
+    "noise": 93,
+    "diff": 100,
+    "calls_on": 103,
+    "calls_off": 92
+   },
+   {
+    "d": 26,
+    "px": 0.0475,
+    "noise": 104,
+    "diff": 99,
+    "calls_on": 103,
+    "calls_off": 92
+   },
+   {
+    "d": 30,
+    "px": 0.0412,
+    "noise": 64,
+    "diff": 70,
+    "calls_on": 106,
+    "calls_off": 95
+   }
+  ],
+  "high": [
+   {
+    "d": 5,
+    "px": 0.3297,
+    "noise": 1622,
+    "diff": 1796,
+    "calls_on": 161,
+    "calls_off": 150
+   },
+   {
+    "d": 8,
+    "px": 0.2061,
+    "noise": 2046,
+    "diff": 1306,
+    "calls_on": 162,
+    "calls_off": 151
+   },
+   {
+    "d": 11,
+    "px": 0.1499,
+    "noise": 286,
+    "diff": 389,
+    "calls_on": 165,
+    "calls_off": 154
+   },
+   {
+    "d": 14,
+    "px": 0.1178,
+    "noise": 185,
+    "diff": 253,
+    "calls_on": 170,
+    "calls_off": 159
+   },
+   {
+    "d": 18,
+    "px": 0.0916,
+    "noise": 143,
+    "diff": 158,
+    "calls_on": 174,
+    "calls_off": 163
+   },
+   {
+    "d": 22,
+    "px": 0.0749,
+    "noise": 116,
+    "diff": 101,
+    "calls_on": 178,
+    "calls_off": 164
+   },
+   {
+    "d": 26,
+    "px": 0.0634,
+    "noise": 85,
+    "diff": 77,
+    "calls_on": 175,
+    "calls_off": 164
+   },
+   {
+    "d": 30,
+    "px": 0.055,
+    "noise": 74,
+    "diff": 76,
+    "calls_on": 178,
+    "calls_off": 167
+   }
+  ]
+ },
+ "koi": {
+  "before": {
+   "sim": {
+    "frames": 5294,
+    "closest": 0.006,
+    "under018": "82.7%",
+    "under026": "98.3%",
+    "turnPerUnit": 1.39,
+    "sharpTurns": 4
+   },
+   "zig": {
+    "frames": 3535,
+    "flipsPerFishSecond": 0.01
+   }
+  },
+  "after": {
+   "sim": {
+    "frames": 4912,
+    "closest": 0.185,
+    "under018": "0%",
+    "under026": "23.1%",
+    "turnPerUnit": 2.91,
+    "sharpTurns": 0
+   },
+   "zig": {
+    "frames": 3464,
+    "flipsPerFishSecond": 0.57
+   }
+  }
+ },
+ "fold_cost_ms": {
+  "stepMs": 0.0743,
+  "scanMs": 0.218,
+  "bakeAllLiveMs": 27.5,
+  "fillAllLiveMs": 0.214,
+  "sources": 115,
+  "nodes": 174,
+  "liveBuckets": 8,
+  "verts": 243440,
+  "indexCapacity": 749724,
+  "shade130Ms": 0.0253
+ },
+ "calls_by_hour_pals_low": {
+  "before": {
+   "clear 6h": {
+    "calls": 204,
+    "tris": 412637,
+    "ms": 9.16
+   },
+   "clear 19h": {
+    "calls": 206,
+    "tris": 407453,
+    "ms": 7.8
+   },
+   "clear 22h": {
+    "calls": 189,
+    "tris": 406323,
+    "ms": 7.95
+   },
+   "rain 6h": {
+    "calls": 207,
+    "tris": 414757,
+    "ms": 7.2
+   },
+   "rain 19h": {
+    "calls": 209,
+    "tris": 414975,
+    "ms": 7.11
+   },
+   "rain 22h": {
+    "calls": 192,
+    "tris": 412003,
+    "ms": 6.92
+   }
+  },
+  "after": {
+   "clear 6h": {
+    "calls": 129,
+    "tris": 384004,
+    "ms": 8.8
+   },
+   "clear 19h": {
+    "calls": 133,
+    "tris": 377676,
+    "ms": 7.91
+   },
+   "clear 22h": {
+    "calls": 124,
+    "tris": 374542,
+    "ms": 7.59
+   },
+   "rain 6h": {
+    "calls": 129,
+    "tris": 379000,
+    "ms": 6.78
+   },
+   "rain 19h": {
+    "calls": 134,
+    "tris": 383188,
+    "ms": 6.89
+   },
+   "rain 22h": {
+    "calls": 126,
+    "tris": 380222,
+    "ms": 6.42
+   }
+  }
+ },
+ "lod_most_changes_in_one_half_unit_step": {
+  "before": {
+   "high": {
+    "out": 16,
+    "in": 15
+   },
+   "low": {
+    "out": 15,
+    "in": 15
+   }
+  },
+  "after": {
+   "high": {
+    "out": 5,
+    "in": 5
+   },
+   "low": {
+    "out": 5,
+    "in": 5
+   }
+  }
+ }
+}
