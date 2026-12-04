@@ -684,7 +684,6 @@ function buildTerrain(T){
   const g=terrainGeo(240,680);anim.terrainGeo={high:g};anim.ground=Ground;Ground.init(g);
   const mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.96,map:T.ground,bumpMap:T.ground,bumpScale:1.3});
   terrain=new THREE.Mesh(g,mat);terrain.receiveShadow=true;terrain.castShadow=false;island.add(terrain);
-  camera.layers.enable(1);
   const N=96,ext=R+.1,pp=[],pi=[];
   for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){const x=(i/N*2-1)*ext,z=(j/N*2-1)*ext;pp.push(x,hAt(x,z)-.03,z)}
   for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x0=(i/N*2-1)*ext,x1=((i+1)/N*2-1)*ext,z0=(j/N*2-1)*ext,z1=((j+1)/N*2-1)*ext;
@@ -811,7 +810,7 @@ function buildDepths(){const up=new V3(0,1,0),q=new THREE.Quaternion(),o=new THR
 }
 function stepDepths(dt,h){const t=U.time.value,night=clamp(1-sstep(5.2,6.6,h)+sstep(17.8,19,h)),beat=.5+.5*Math.sin(t*1.25);
   const glow=Deep.glow===undefined?1:Deep.glow;
-  Deep.cm[0].emissiveIntensity=(.55+.9*night+.25*Math.sin(t*.9))*glow;Deep.cm[1].emissiveIntensity=(.55+.9*night+.25*Math.sin(t*.9+2))*glow;
+  Deep.cm[0].emissiveIntensity=(.55+.9*night+.25*Math.sin(t*.9))*glow;Deep.cm[1].emissiveIntensity=(.55+.9*night+.25*Math.sin(t*.9+2))*glow;if(Deep.gemK)Deep.gemK.value.set(Deep.cm[0].emissiveIntensity,Deep.cm[1].emissiveIntensity);
   const hs=Deep.haloS||6.5;
   Deep.heart.material.emissiveIntensity=(1.1+1.2*night+.6*beat)*glow;Deep.halo.material.opacity=(.25+.35*night+.2*beat)*glow*(Deep.rock?.6:1);Deep.halo.scale.setScalar(hs*(1+beat*.12));Deep.veinM.uniforms.uI.value=(.3+1.15*night)*glow;
   if(Deep.rock)Deep.bowlMat.emissiveIntensity=(.12+1.25*night)*glow*(.9+.1*Math.sin(t*.7)); // the seams of crystal in the fissures
@@ -833,12 +832,12 @@ async function loadFar(){try{window.__daoFar=null;await loadScript('dao-far.js')
   Deep.farL=new THREE.Color(1,1,1);Deep.farLeaf=new THREE.Vector4(1,1,1,0);Deep.farShade=new THREE.Vector4(1,1,1,1);
   // the panes get a copy of the lantern material (same program), lit by the hour alone: the shared one follows Tomori's own house and bedtime, so on a young island the far windows never glowed
   Deep.paneMat=lanternMat.clone();Deep.paneMat.emissive.set('#ffb35c');Deep.paneMat.color.set('#a8703a'); // a dim pane, so the low sun does not bleach the amber
-  const mat=new THREE.ShaderMaterial({transparent:true,uniforms:{map:{value:map},mask:{value:mask},uHor:U.hor,uLight:{value:Deep.farL},uLeaf:{value:Deep.farLeaf},uShade:{value:Deep.farShade},uSnow:U.snow,uBloom:U.bloom,uTime:U.time},
-    vertexShader:`attribute vec4 aRect,aCard;varying vec2 vUv,vQ;varying float vHaze;
+  const mat=new THREE.ShaderMaterial({transparent:true,uniforms:{map:{value:map},mask:{value:mask},uHor:U.hor,uLight:{value:Deep.farL},uLeaf:{value:Deep.farLeaf},uShade:{value:Deep.farShade},uSnow:U.snow,uBloom:U.bloom,uTime:U.time,uNight:U.night},
+    vertexShader:`attribute vec4 aRect,aCard;varying vec2 vUv,vQ;varying float vHaze;varying vec4 vRect;
       void main(){vec3 c=(modelMatrix*instanceMatrix*vec4(0.,0.,0.,1.)).xyz,rt=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]),up=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]);
-        vUv=aRect.xy+uv*aRect.zw;vQ=uv;vHaze=aCard.w;gl_Position=projectionMatrix*viewMatrix*vec4(c+rt*(position.x*aCard.x+aCard.y)+up*(position.y*aCard.x+aCard.z),1.);}`,
+        vUv=aRect.xy+uv*aRect.zw;vQ=uv;vHaze=aCard.w;vRect=aRect;gl_Position=projectionMatrix*viewMatrix*vec4(c+rt*(position.x*aCard.x+aCard.y)+up*(position.y*aCard.x+aCard.z),1.);}`,
     // vUv is in the upper row (the isle in leaf); the winter picture is the same place half the atlas lower, the masks the same place in an atlas of one row
-    fragmentShader:`uniform sampler2D map,mask;uniform vec3 uHor,uLight;uniform vec4 uLeaf,uShade;uniform float uSnow,uBloom,uTime;varying vec2 vUv,vQ;varying float vHaze;
+    fragmentShader:`uniform sampler2D map,mask;uniform vec3 uHor,uLight;uniform vec4 uLeaf,uShade;uniform float uSnow,uBloom,uTime,uNight;varying vec2 vUv,vQ;varying float vHaze;varying vec4 vRect;
       void main(){vec4 t=texture2D(map,vUv),tw=texture2D(map,vUv-vec2(0.,.5)),m=texture2D(mask,vec2(vUv.x,vUv.y*2.-1.));float a=mix(t.a,tw.a,uSnow);if(a<.06)discard;
         vec3 c=t.rgb;float l=dot(c,vec3(.3,.55,.15));
         c=mix(c,l*uLeaf.rgb,m.g*uLeaf.a);c=mix(c,vec3(.905,.381,.539)*(.55+1.6*l),smoothstep(.25,.6,m.a)*uBloom);
@@ -847,7 +846,11 @@ async function loadFar(){try{window.__daoFar=null;await loadScript('dao-far.js')
         vec3 sun=vec3(1.+.55*(1.-uShade.r));float lit=smoothstep(.12,.6,m.r);c*=mix(uShade.rgb,sun,lit);vec3 cw=tw.rgb*mix(uShade.rgb,sun,max(lit,m.g));
         c=mix(c*t.a,cw*tw.a,uSnow)/max(a,.001);
         // the haze keeps some of the shade (as the clouds keep their dark undersides at dusk), so a low sun does not flatten the rock; at noon uShade is 1 and nothing changes
-        c*=uLight;c=mix(c,uHor*.92*mix(vec3(1.),uShade.rgb,.5*(1.-mix(lit,max(lit,m.g),uSnow))),vHaze);gl_FragColor=vec4(c,a);
+        c*=uLight;c=mix(c,uHor*.92*mix(vec3(1.),uShade.rgb,.5*(1.-mix(lit,max(lit,m.g),uSnow))),vHaze);
+        // by night the isle would sink into the sky it is hazed toward: its bulk stays a shade lighter than that sky, and the edge that faces up and to the moon's side takes a thin cool rim
+        // (the picture's own alpha a little way up and across tells where that edge is)
+        if(uNight>.01){float a2=texture2D(map,vRect.xy+clamp(vQ+vec2(-.009,.013),0.,1.)*vRect.zw).a;c+=uNight*(vec3(.04,.06,.105)*clamp((a-a2)*1.6,0.,1.)*(1.-.4*vHaze)+uHor*.3*a);}
+        gl_FragColor=vec4(c,a);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`});
@@ -945,8 +948,15 @@ async function loadUnder(){try{window.__daoUnder=null;await loadScript('dao-unde
   for(const c of F.anchors.clusters){const r=mulberry(c.seed);pp.fromArray(c.p);nn.fromArray(c.n);
     for(let k=0;k<c.count;k++){const L=(k?.35+.55*r():.95+.55*r())*c.s,w=(k?.08+.07*r():.16+.08*r())*c.s;ax.copy(nn).addScaledVector(jit(r),k?.62:.25).normalize();
       lists[c.kind].push(new THREE.Matrix4().compose(pp.clone().addScaledVector(jit(r),k?.2*c.s:0).addScaledVector(ax,-.12*c.s),q.setFromUnitVectors(up,ax).clone(),new V3(w,L,w)))}}
-  const crystals=cm.map((m,i)=>{const im=new THREE.InstancedMesh(gem,m,Math.max(1,lists[i].length));im.count=lists[i].length;lists[i].forEach((x,j)=>im.setMatrixAt(j,x));im.computeBoundingSphere();
-    im.castShadow=false;im.userData.under=1;im.userData.owner='loadUnder';im.name='underside crystals '+i;island.add(im);return im});
+  // both kinds are one instanced mesh: an instance carries its colour, its glow colour and its kind (aGem), and the two kinds keep their own pulse (uGemK, from the two materials above, which stepDepths still drives);
+  // the second kind comes last, so the tier that brings it only lengthens the count (the deep hook)
+  const gemK={value:new THREE.Vector2(.9,.9)},gemM=new THREE.MeshStandardMaterial({emissive:'#ffffff',roughness:.18,metalness:.05,flatShading:true});
+  gemM.onBeforeCompile=s=>{s.uniforms.uGemK=gemK;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 aGem;varying vec4 vGem;').replace('#include <begin_vertex>','#include <begin_vertex>\nvGem=aGem;');
+    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform vec2 uGemK;varying vec4 vGem;').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance=vGem.rgb*mix(uGemK.x,uGemK.y,vGem.a);')};gemM.customProgramCacheKey=()=>'gems';
+  const gemN=lists.map(a=>a.length),gems=new THREE.InstancedMesh(gem.clone(),gemM,Math.max(1,gemN[0]+gemN[1])),aGem=new Float32Array(Math.max(1,gemN[0]+gemN[1])*4);
+  {let j=0;lists.forEach((a,k)=>{for(const x of a){gems.setMatrixAt(j,x);gems.setColorAt(j,cm[k].color);aGem.set([cm[k].emissive.r,cm[k].emissive.g,cm[k].emissive.b,k],j*4);j++}})}
+  gems.geometry.setAttribute('aGem',new THREE.InstancedBufferAttribute(aGem,4));gems.count=gemN[0]+((GrowArt.shown.deep===undefined?Grow.tier('deep'):GrowArt.shown.deep)>=2?gemN[1]:0);gems.computeBoundingSphere();
+  gems.castShadow=false;gems.userData.under=1;gems.userData.owner='loadUnder';gems.name='underside crystals';island.add(gems);const crystals=[gems];
   // the heart stone: one long pale crystal pointing down out of the claw, seven lesser ones round it
   const hp=new V3().fromArray(F.anchors.heart),hr=mulberry(7),hb=new Batch(new THREE.MeshStandardMaterial({vertexColors:true,emissive:'#a57bff',emissiveIntensity:1.2,roughness:.14,flatShading:true}));
   hb.add(gem,'#e4d6ff',new THREE.Matrix4().compose(hp,q.setFromUnitVectors(up,new V3(0,-1,0)).clone(),new V3(1.3,2.9,1.3)));
@@ -956,8 +966,8 @@ async function loadUnder(){try{window.__daoUnder=null;await loadScript('dao-unde
   // out with the stand-ins; underCull measures the new pieces afresh
   if(Under.list)for(const u of Under.list)u.o.layers.mask=u.mask;Under.list=null;Under.lite=-1;
   for(const x of Deep.old){if(x.parent)x.parent.remove(x);x.traverse(c=>{if(c.geometry)c.geometry.dispose()})}
-  GrowArt.bands.deep=GrowArt.bands.deep.filter(b=>!Deep.old.includes(b.obj));Deep.old=null;GrowArt.add('deep',2,Infinity,crystals[1]);
-  Deep.bowl=o;Deep.bowlMat=mat;Deep.rock=A;Deep.crystals=crystals;Deep.cm=cm;Deep.crystalMats=lists;Deep.heart=heart;Deep.heartP.copy(hp);Deep.halo.position.copy(hp).add(new V3(0,-1.3,0));Deep.halo.material.color.setRGB(1.25,.95,2);Deep.haloS=4.2;Deep.spark=Magic.C.violet;
+  GrowArt.bands.deep=GrowArt.bands.deep.filter(b=>!Deep.old.includes(b.obj));Deep.old=null;
+  Deep.bowl=o;Deep.bowlMat=mat;Deep.rock=A;Deep.crystals=crystals;Deep.cm=cm;Deep.crystalMats=lists;Deep.gemK=gemK;Deep.gemN=gemN;Deep.heart=heart;Deep.heartP.copy(hp);Deep.halo.position.copy(hp).add(new V3(0,-1.3,0));Deep.halo.material.color.setRGB(1.25,.95,2);Deep.haloS=4.2;Deep.spark=Magic.C.violet;
   // the zone's hook now also sets the mesh's tier; a tier that is on show already (a preview too) is taken from GrowArt
   const old=GrowArt.hooks.deep;GrowArt.hooks.deep=t=>{old(t);A.show(Math.min(Math.max(t|0,0),3),Math.max(A.l,0))};GrowArt.apply('deep',GrowArt.shown.deep);
   underLod();island.updateMatrixWorld(true);shadowN=99}catch(e){console.warn('the Blender underside is unavailable',e)}}
@@ -1093,7 +1103,7 @@ function stepPlaces(dt,sdt,h){const t=U.time.value,night=clamp(1-sstep(5.2,6.6,h
   const ml=Place.mill;ml.hub.rotation.z-=sdt*(ml.stop>0?0:(.5+.35*wind)*ml.spin);ml.stop=Math.max(0,ml.stop-sdt);
   // lamps: on from dusk while she is up, a soft pulse; a faint glow after she goes to bed
   const awake=!(AG.cur=='sleep'&&!AG.walking),lampK=night*(awake?1:.18)*(Place.mood?Place.mood.lamp:1);Place.lampOn=damp(Place.lampOn||0,lampK,1.5,dt);const pulse=.88+.12*Math.sin(t*1.7);
-  Place.lampM.emissiveIntensity=Place.lampOn*3.2*pulse;for(const s of Place.lampGlow)s.material.opacity=Place.lampOn*.85*pulse;
+  Place.lampM.emissiveIntensity=Place.lampOn*3.2*pulse;for(const s of Place.lampGlow){s.material.opacity=Place.lampOn*.85*pulse;s.material.visible=s.material.opacity>.004}
   // moonflowers open under the moon; bellflowers ring when she walks by; the flytrap snaps at nothing
   const open=sstep(18.5,20,h)*(1-sstep(5,6.5,h))+((h<5)?1:0);for(const f of Place.moon){const s=lerp(.35,1.1,open);f.scale.set(s,lerp(.6,1,open),s)}Place.moonM.emissiveIntensity=open*2.6*(.85+.15*Math.sin(t*1.1));
   const G=Place.garden,dL=Math.hypot(AG.x-G.x,AG.z-G.z);for(const b of Place.bells){if(dL<1.6&&AG.walking&&b.ring<=0){b.ring=1.2;if(Sound.on&&Sound.ctx&&rng()<.5)Sound.chime&&Sound.chime(1.6)}b.ring-=dt;const k=Math.max(0,b.ring);b.st.rotation.z=Math.sin(t*1.3+b.ph)*.06*wind+Math.sin(t*14+b.ph)*.25*k;b.st.rotation.x=Math.sin(t*1.1+b.ph)*.04*wind}
@@ -2267,11 +2277,11 @@ async function loadPaths(){try{window.__daoPaths=null;await loadScript('dao-path
   anim.pathArt={l:-1,stones,solid,
     // the ribbon is one run of indices; a bridge without its deck has that part emptied instead, so the run stays whole
     apply(){const t=anim.pathTier===undefined?Grow.tier('paths'):anim.pathTier,br=(anim.bridgeTier===undefined?Grow.tier('bridge'):anim.bridgeTier)>=2,ix=geo.index;
-      geo.setDrawRange(0,t<2?0:t<3?marks[0]:marks[2]);if(br!==this.br){this.br=br;if(br)ix.array.set(deck,marks[1]);else ix.array.fill(0,marks[1],marks[2]);ix.needsUpdate=true}
+      geo.setDrawRange(0,t<2?0:t<3?marks[0]:marks[2]);ribbon.visible=t>=2;if(br!==this.br){this.br=br;if(br)ix.array.set(deck,marks[1]);else ix.array.fill(0,marks[1],marks[2]);ix.needsUpdate=true}
       flora.visible=t>=4;for(const m of stones)m.count=t<2?0:t<3?sm[0]:br?SL.length:sm[1]}};
   anim.pathArt.apply();pathLod()}catch(e){console.warn('the baked paths are unavailable',e)}}
 // loose stones: the near shape within 42 of the camera's distance to the island, the far shape to 85, none beyond; the low level starts one step down. The mushroom caps glow with the lanterns.
-function pathLod(){const A=anim.pathArt;if(!A)return;const d=camera.position.length(),k=A.l<0?0:2;let l=d<42+(A.w===0?k:-k)?0:d<85+(A.w<=1?k:-k)?1:2;A.w=l;l=Math.min(2,l+(Q.lite?1:0));
+function pathLod(){const A=anim.pathArt;if(!A)return;const d=camera.position.length(),k=A.l<0?0:4;let l=d<44+(A.w===0?k:-k)?0:d<87+(A.w<=1?k:-k)?1:2;A.w=l;l=Math.min(2,l+(Q.lite?1:0));
   if(l!==A.l){A.l=l;A.stones[0].visible=l===0;A.stones[1].visible=l===1}A.solid.emissiveIntensity=lanternMat.emissiveIntensity}
 // The house and tower built in Blender on the architecture trim sheet (blender/trim_sheet.py, blender/house.py, blender/pack_house.py -> dao-house.js) take the place of the procedural shell:
 // per level of detail one mesh for the walls and one for the roof (the roof still lifts), the tiers as contiguous index ranges in the order 1-2, 1-3, 1+, 2+, 3+, 4+, 5+,
@@ -2283,8 +2293,9 @@ async function loadHouse(){try{window.__daoHouse=null;await loadScript('dao-hous
   for(const t of[map,nrm]){t.wrapS=THREE.RepeatWrapping;t.anisotropy=8;t.repeat.setScalar(1/F.uvScale)}map.colorSpace=THREE.SRGBColorSpace;
   // vertex colour is tint x baked occlusion at 1/colScale; alpha 0 in the atlas is glass: smooth, a little metallic, and the only part the emissive reaches
   const trim=emissive=>{const mat=new THREE.MeshStandardMaterial({map,normalMap:nrm,vertexColors:true,roughness:.88,color:new THREE.Color().setScalar(255/F.colScale),emissive,emissiveIntensity:0});
-  mat.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nfloat hGlass=smoothstep(.5,.72,1.-sampledDiffuseColor.a);roughnessFactor=mix(roughnessFactor,.1,hGlass);')
-    .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor=mix(metalnessFactor,.3,hGlass);').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance*=hGlass;')};
+  // paper: glass whose vertex colour is warm (every pane's is a plain grey) is lantern paper. It is lit from within like glass, but by day it shows its own colour, matt, not the pane's dark blue
+  mat.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nfloat hGlass=smoothstep(.5,.72,1.-sampledDiffuseColor.a);roughnessFactor=mix(roughnessFactor,.1,hGlass);float hPaper=hGlass*smoothstep(.03,.1,vColor.r-vColor.b);diffuseColor.rgb=mix(diffuseColor.rgb,diffuse*vColor.rgb,hPaper);roughnessFactor=mix(roughnessFactor,.9,hPaper);')
+    .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor=mix(metalnessFactor,.3,hGlass*(1.-hPaper));').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance*=hGlass;')};
   mat.customProgramCacheKey=()=>'house';addSnow(mat);return mat},mat=trim('#ffb35c');anim.arch={trim,colScale:F.colScale,uvScale:F.uvScale}; // the same sheet and recipe serve loadSmall
   const g=anim.houseG,lift=anim.roof,geo=k=>{const m=F.meshes[k],q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.BufferAttribute(new Int16Array(buf,m.p,m.verts*3),3));
       q.setAttribute('normal',new THREE.BufferAttribute(new Int8Array(buf,m.n,m.verts*3),3,true));q.setAttribute('uv',new THREE.BufferAttribute(new Uint16Array(buf,m.uv,m.verts*2),2));
@@ -2299,8 +2310,8 @@ async function loadHouse(){try{window.__daoHouse=null;await loadScript('dao-hous
   for(const o of[...anim.houseShell,...anim.shellGlass]){if(o.parent)o.parent.remove(o);o.geometry.dispose()}anim.houseShell=anim.shellGlass=null;
   anim.roofMeshes=anim.roofMeshes.filter(o=>o.parent);anim.roofMeshes.push(A.shadow[1]);
   anim.houseArt=A;A.apply(anim.houseTier===undefined?Grow.tier('house'):anim.houseTier);houseLod();g.updateMatrixWorld(true);shadowN=99}catch(e){console.warn('the Blender house is unavailable',e)}}
-// nearest level within 34, the middle one to 75, the far one beyond (with a little slack so it does not flicker); the low level starts one step down. The glass follows the page's own window glow.
-function houseLod(){const A=anim.houseArt;if(!A)return;const d=camera.position.distanceTo(A.c),k=A.l<0?0:1.5;let l=d<34+(A.w===0?k:-k)?0:d<75+(A.w<=1?k:-k)?1:2;A.w=l;l=Math.min(2,l+(Q.lite?1:0));
+// nearest level within about 34, the middle one to about 75, the far one beyond (with LOD_SLACK either way, so a camera lingering near a distance does not flip it); the low level starts one step down. The glass follows the page's own window glow.
+function houseLod(){const A=anim.houseArt;if(!A)return;const d=camera.position.distanceTo(A.c),k=A.l<0?0:LOD_SLACK;let l=d<35.5+(A.w===0?k:-k)?0:d<76.5+(A.w<=1?k:-k)?1:2;A.w=l;l=Math.min(2,l+(Q.lite?1:0));
   if(l!==A.l){A.l=l;A.lods.forEach((q,i)=>{q.body.visible=q.roof.visible=i===l})}A.mat.emissiveIntensity=anim.glass.emissiveIntensity}
 // The small structures built in Blender on the house's trim sheet (blender/small.py, blender/pack_small.py -> dao-small.js) take the place of their procedural stand-ins:
 // the bridge, the dock with its boathouse, the hen coop, the windmill and its sails, the camp, and the ward pillars with their crystal, rune ring and cap.
@@ -2325,7 +2336,7 @@ async function loadSmall(){try{const K=anim.arch;if(!K)throw new Error('the trim
   const all=[],art=(k,o,zone,far)=>{const m=F.meshes[k],g=o.geometry,span=m.bands.map(b=>{const q=/^(\d)(?:-(\d)|\+)$/.exec(b);return[+q[1],q[2]?+q[2]:99]}),
       run=(t,l)=>{let a=-1,n=0;m.ranges[l].forEach((r,i)=>{if(t>=span[i][0]&&t<span[i][1]&&r[1]){if(a<0)a=r[0];n=r[0]+r[1]-a}});return[Math.max(a,0),n]};
     const A={k,o,zone,far,t:1,l:-1,w:-1,c:g.boundingSphere.center.clone(),run:[0,0],dark:[0,0],runOf:run,show(t,l){this.t=t;this.l=l;this.run=run(t,l);this.dark=run(t,2);g.setDrawRange(...this.run);if(!o.isInstancedMesh)o.visible=this.run[1]>0}};
-    o.userData.owner='loadSmall';o.onBeforeShadow=()=>g.setDrawRange(...A.dark);o.onAfterShadow=()=>g.setDrawRange(...A.run);all.push(A);return A},
+    A.u=(all.length*.618034)%1;o.userData.owner='loadSmall';o.userData.fold={run:r=>{r[0]=A.run[0];r[1]=A.run[1];r[2]=A.dark[0];r[3]=A.dark[1]}};o.onBeforeShadow=()=>g.setDrawRange(...A.dark);o.onAfterShadow=()=>g.setDrawRange(...A.run);all.push(A);return A},
     mesh=(k,parent,mat,zone)=>{const o=new THREE.Mesh(geo(k),mat);o.name='small '+k;o.castShadow=true;o.receiveShadow=true;parent.add(o);o.updateMatrix();o.matrixAutoUpdate=false;return art(k,o,zone)},
     swap=(k,im,mat,plain,shift)=>{const g=geo(k,plain);if(shift){g.translate(0,shift,0);g.computeBoundingSphere()}im.geometry.dispose();im.geometry=g;if(mat)im.material=mat;im.name='small '+k;return art(k,im,null,true)};
   const lamp=K.trim('#ffb15a'),rune=K.trim('#c9a8ff'),D=Place.def,drop=o=>{if(!o)return;if(o.isMesh){if(o.parent)o.parent.remove(o);o.geometry.dispose()}else for(const c of[...o.children])drop(c)};
@@ -2339,15 +2350,22 @@ async function loadSmall(){try{const K=anim.arch;if(!K)throw new Error('the trim
     roof.m.onBeforeCompile=(s,r)=>{base.call(roof.m,s,r);s.uniforms.uFade=roof.u;s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float uFade;')
       .replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nif(uFade<.999){if(fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))))>=uFade)discard;}')};roof.m.customProgramCacheKey=()=>'house-fade';
     for(let l=0;l<3;l++){const r=m.ranges[l],a=r[0][0],b=r[last][0];g.addGroup(a,b-a,0);g.addGroup(b,r[last][1],1)}A.o.material=[lamp,roof.m];
-    A.o.onBeforeShadow=()=>g.setDrawRange(...(roof.u.value<.5?A.runOf(Math.min(A.t,2),2):A.dark))}
+    A.o.onBeforeShadow=()=>g.setDrawRange(...(roof.u.value<.5?A.runOf(Math.min(A.t,2),2):A.dark));
+    // folded (Fold), the body is drawn with the sheet's other still things, and so is the roof while it is whole; the mesh itself then draws only a roof that is thinning out
+    const none=new THREE.MeshBasicMaterial({visible:false});A.o.userData.fold={mat:lamp,keep:on=>{A.o.material[0]=on?none:lamp;return on&&A.t>=3&&roof.u.value<.999},
+      run:r=>{const whole=roof.u.value>=.999,a=whole?A.run:A.runOf(Math.min(A.t,2),Math.max(A.l,0)),d=whole?A.dark:A.runOf(Math.min(A.t,2),2);r[0]=a[0];r[1]=a[1];r[2]=d[0];r[3]=d[1]}}}
   // each zone's hook now also sets its structures; a tier that is on show already (a preview too) is taken from GrowArt
   for(const z of['bridge','dock','coop','mill','house']){const old=GrowArt.hooks[z],mine=all.filter(A=>A.zone===z),set=t=>{for(const A of mine)A.show(t,Math.max(A.l,0))};
     GrowArt.hooks[z]=t=>{if(old)old(t);set(t)};set(GrowArt.shown[z]===undefined?Grow.tier(z):GrowArt.shown[z])}
   anim.smallArt={all,S,lamp,rune,roof,v:new V3()};smallLod();island.updateMatrixWorld(true);shadowN=99}catch(e){console.warn('the Blender structures are unavailable',e)}}
-// nearest level within 30 of the camera, the middle one to 72, the far one beyond (with a little slack so it does not flicker); the low level starts one step down.
+// nearest level within about 30 of the camera, the middle one to about 72, the far one beyond; the low level starts one step down.
+// A change of level is a small jump in the picture, so two things keep the jumps few and apart. Slack: a thing steps down LOD_SLACK beyond its distance and back up LOD_SLACK within it,
+// so a camera that lingers near a distance does not flip it. Spread: every thing has its own distances (u, 0 to 1: up to 5 farther for the near step, 9 for the far one), so a zoom
+// passes them one at a time where sixteen used to change in the same frame. Both only ever keep the finer level longer than before.
 // The bridge's roof is whole from 6.5 away and gone within 4.
+const LOD_NEAR=31.5,LOD_FAR=73.5,LOD_SLACK=3;
 function smallLod(){const Z=anim.smallArt;if(!Z)return;const lite=Q.lite?1:0,home=camera.position.distanceTo(island.position);
-  for(const A of Z.all){const d=A.far?home:camera.position.distanceTo(Z.v.copy(A.c).applyMatrix4(A.o.matrixWorld)),k=A.w<0?0:1.5;let l=d<30+(A.w===0?k:-k)?0:d<72+(A.w<=1?k:-k)?1:2;A.w=l;l=Math.min(2,l+lite);if(l!==A.l)A.show(A.t,l)}
+  for(const A of Z.all){const d=A.far?home:camera.position.distanceTo(Z.v.copy(A.c).applyMatrix4(A.o.matrixWorld)),k=A.w<0?0:LOD_SLACK;let l=d<LOD_NEAR+5*A.u+(A.w===0?k:-k)?0:d<LOD_FAR+9*A.u+(A.w<=1?k:-k)?1:2;A.w=l;l=Math.min(2,l+lite);if(l!==A.l)A.show(A.t,l)}
   Z.lamp.emissiveIntensity=Math.max(lanternMat.emissiveIntensity,anim.campEmberMat?anim.campEmberMat.emissiveIntensity*.85:0);Z.roof.m.emissiveIntensity=Z.lamp.emissiveIntensity;Z.roof.u.value=sstep(4,6.5,camera.position.distanceTo(Z.roof.c));const D=Place.def;if(D)Z.rune.emissiveIntensity=D.crystal.material.emissiveIntensity*2.2}
 // the props built in Blender (blender/props.py, dao-props.js) on the house's sheet: the waterwheel and its works, the kitchen garden and its crops, the moon garden, the wood store,
 // the porch and yard clutter, the stone circle, the meadow furniture, and four shapes the page draws many times (boulders, pebbles, mushrooms, path lamps). A prop is one mesh that holds
@@ -2374,9 +2392,9 @@ async function loadProps(){try{const K=anim.arch;if(!K)throw new Error('the trim
   const all=[],span=b=>{const q=/^(\d)(?:-(\d)|\+)$/.exec(b);return[+q[1],q[2]?+q[2]:99]},
     art=(k,o,zone,opt={})=>{const m=F.meshes[k],g=o.geometry,sp=m.bands.map(span),
         run=(t,l)=>{let a=-1,n=0;m.ranges[l].forEach((r,i)=>{if(t>=sp[i][0]&&t<sp[i][1]&&r[1]){if(a<0)a=r[0];n=r[0]+r[1]-a}});return[Math.max(a,0),n]};
-      const A={k,o,zone,far:!!opt.far,gate:opt.gate,t:0,l:-1,w:-1,c:g.boundingSphere.center.clone(),run:[0,0],dark:[0,0],
+      const A={k,o,zone,far:!!opt.far,gate:opt.gate,u:(all.length*.618034+.31)%1,t:0,l:-1,w:-1,c:g.boundingSphere.center.clone(),run:[0,0],dark:[0,0],
         show(t,l){this.t=t;this.l=l;this.run=run(t,l);this.dark=run(t,2);g.setDrawRange(...this.run);o.visible=this.run[1]>0&&(!this.gate||this.gate())}};
-      o.userData.owner='loadProps';o.userData.lowCast=!!opt.low;o.name='prop '+k;o.onBeforeShadow=()=>g.setDrawRange(...A.dark);o.onAfterShadow=()=>g.setDrawRange(...A.run);all.push(A);return A},
+      o.userData.owner='loadProps';o.userData.lowCast=!!opt.low;o.name='prop '+k;o.userData.fold={run:r=>{r[0]=A.run[0];r[1]=A.run[1];r[2]=A.dark[0];r[3]=A.dark[1]}};o.onBeforeShadow=()=>g.setDrawRange(...A.dark);o.onAfterShadow=()=>g.setDrawRange(...A.run);all.push(A);return A},
     mesh=(k,parent,zone,at,opt={})=>{const o=new THREE.Mesh(geo(k,at),opt.mat||lamp);o.castShadow=opt.cast!==false;o.receiveShadow=true;parent.add(o);o.updateMatrix();o.matrixAutoUpdate=false;return art(k,o,zone,opt)},
     many=(k,n,mat,zone,opt={})=>{const o=new THREE.InstancedMesh(geo(k),mat||lamp,n);o.castShadow=!!opt.cast;o.receiveShadow=true;o.frustumCulled=false;island.add(o);return art(k,o,zone,{far:true,...opt})};
   const P={},extra={},more=(z,f)=>{(extra[z]||(extra[z]=[])).push(f)};
@@ -2397,7 +2415,10 @@ async function loadProps(){try{const K=anim.arch;if(!K)throw new Error('the trim
   P.works=mesh('works',anim.houseG,'wheel',null,{low:true});
   {const at={},w=S.wheel2;S.lanterns.slice(0,4).forEach((p,i)=>{at['lantern'+i]=G(p[0],p[1],p[2],i*1.7)});S.lilies.slice(0,5).forEach((p,i)=>{at['lily'+i]=G(p[0],p[1],p[2],i*2.1)});
     if(w){at.wheel2=G(w[0],w[1],w[2]);const a=hl(-3.8,1.5);at.lantern4=G(a[0],hAt(a[0],a[1]),a[1],2.2);at.lantern5=G(w[0]-.8,hAt(w[0]-.8,w[2]+.3),w[2]+.3,.6)}
-    P.stream=mesh('stream',island,'wheel',at,{far:true})}
+    P.stream=mesh('stream',island,'wheel',at,{far:true});
+    // the lanterns' paper lies on the sheet's glass strip so that it can glow at night; by day that strip is a pane's dark blue. Its points take a warm paper colour (times the shade baked into them),
+    // which is also how the sheet's material tells paper from glass
+    {const s=src('stream'),names=s.m.pieces||[],c=P.stream.o.geometry.attributes.color,PAPER=[.8,.5,.22];if(s.pc)for(let i=0;i<s.n;i++)if((names[s.pc[i]]||'').startsWith('lantern')&&s.uv[i*2+1]>.95*F.uvScale)for(let j=0;j<3;j++)c.array[i*3+j]=Math.min(255,Math.round(c.array[i*3+j]*PAPER[j]));c.needsUpdate=true}}
 
   // ---- the kitchen garden; its crops are a mesh of their own whose "tier" is the season
   {const gm=G(GARDEN.x,hAt(GARDEN.x,GARDEN.z),GARDEN.z);P.garden=mesh('garden',island,'garden',gm,{low:true});P.crops=mesh('crops',island,'season',gm,{gate:()=>tier('garden')>=1});more('garden',()=>P.crops.show(P.crops.t,Math.max(P.crops.l,0)))}
@@ -2503,20 +2524,20 @@ async function loadProps(){try{const K=anim.arch;if(!K)throw new Error('the trim
   let shapeL=-1;anim.propArt={all,P,v:new V3(),step(){if(P.mushroom)P.mushroom.glow();if(ownLamp)ownLamp.emissiveIntensity=lanternMat.emissiveIntensity;const l=Q.lite?1:0;if(l!==shapeL){shapeL=l;for(const[g,r]of shapes)g.setDrawRange(...r[l][0])}}};
   for(const z of zones)GrowArt.hooks[z](tier(z));
   propLod();island.updateMatrixWorld(true);shadowN=99;casterSweep()}catch(e){console.warn('the Blender props are unavailable',e)}}
-// nearest level within 30 of the camera, the middle one to 72, the far one beyond (as the small structures); the low level starts one step down. The crops change with the season.
+// the levels change with distance as the small structures' do (LOD_NEAR, LOD_FAR, the slack and each prop's own spread); the low level starts one step down. The crops change with the season.
 function propLod(){const Z=anim.propArt;if(!Z)return;const lite=Q.lite?1:0,home=camera.position.distanceTo(island.position),si=Sea.cur>=0?Sea.cur:seasonNow();
-  for(const A of Z.all){const d=A.far?home:camera.position.distanceTo(Z.v.copy(A.c).applyMatrix4(A.o.matrixWorld)),k=A.w<0?0:1.5;let l=d<30+(A.w===0?k:-k)?0:d<72+(A.w<=1?k:-k)?1:2;A.w=l;l=Math.min(2,l+lite);
+  for(const A of Z.all){const d=A.far?home:camera.position.distanceTo(Z.v.copy(A.c).applyMatrix4(A.o.matrixWorld)),k=A.w<0?0:LOD_SLACK;let l=d<LOD_NEAR+5*A.u+(A.w===0?k:-k)?0:d<LOD_FAR+9*A.u+(A.w<=1?k:-k)?1:2;A.w=l;l=Math.min(2,l+lite);
     const t=A.zone==='season'?si:A.t;if(l!==A.l||t!==A.t)A.show(t,l)}
   Z.step()}
-// the pines built in Blender (blender/pines.py, dao-pines.js): three shapes, two trees of each; every shape is one instanced mesh that holds its three levels of detail one after the other, trunk included.
+// the pines built in Blender (blender/pines.py, dao-pines.js): three shapes, two trees of each, each shape holding its three levels of detail one after the other, trunk included; the page lays all six into one mesh, level by level.
 // Vertex colour is needle or bark colour with the occlusion baked in; uv.x is how far a point sways in the wind, uv.y how much snow it holds (the upper faces of the boughs).
 // Each tree is turned so that its short side faces the island's rim. The stacked cones and their trunks stay only if the file cannot be read.
 async function loadPines(){try{window.__daoPines=null;await loadScript('dao-pines.js');const F=window.__daoPines,S=anim.pineSrc;window.__daoPines=null;if(!F||!S)throw new Error('no pines in the file');
   const raw=Uint8Array.from(atob(F.bin),c=>c.charCodeAt(0)),buf=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   const mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.9});
   mat.onBeforeCompile=s=>{s.uniforms.uTime=U.time;s.uniforms.uWind=U.wind;s.uniforms.uSnow=U.snow;
-    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform float uTime,uWind;varying vec2 vPine;varying vec3 vPineAt,vPineOwn;')
-      .replace('#include <begin_vertex>',`#include <begin_vertex>\nvPine=uv;vPineOwn=position;vec3 pineAt=transformed;\n#ifdef USE_INSTANCING\npineAt=(instanceMatrix*vec4(transformed,1.)).xyz;\n#endif\nfloat pineWave=sin(uTime*1.3+pineAt.x*.8+pineAt.z*.6)+.6*sin(uTime*2.9+pineAt.y*2.1+pineAt.x*1.4);transformed.xz+=pineWave*uWind*.03*uv.x;transformed.y-=abs(pineWave)*uWind*.01*uv.x;vPineAt=pineAt;`);
+    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform float uTime,uWind;attribute vec3 aOwn,aSway;varying vec2 vPine;varying vec3 vPineAt,vPineOwn;')
+      .replace('#include <begin_vertex>',`#include <begin_vertex>\nvPine=uv;vPineOwn=aOwn;vec3 pineAt=transformed;float pineWave=sin(uTime*1.3+pineAt.x*.8+pineAt.z*.6)+.6*sin(uTime*2.9+pineAt.y*2.1+pineAt.x*1.4);transformed.xz+=pineWave*uWind*.03*uv.x*aSway.xz;transformed.y-=abs(pineWave)*uWind*.01*uv.x*aSway.y;vPineAt=pineAt;`);
     s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nuniform float uSnow;varying vec2 vPine;varying vec3 vPineAt,vPineOwn;
         float pineH(vec3 p){p=fract(p*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}float pineN(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(pineH(i),pineH(i+vec3(1,0,0)),f.x),mix(pineH(i+vec3(0,1,0)),pineH(i+vec3(1,1,0)),f.x),f.y),mix(mix(pineH(i+vec3(0,0,1)),pineH(i+vec3(1,0,1)),f.x),mix(pineH(i+vec3(0,1,1)),pineH(i+vec3(1,1,1)),f.x),f.y),f.z);}`)
       // a soft mottling, and fine streaks that run out from the trunk along the boughs like needles, so the boughs are not flat paint; winter: snow (#eef2f7) on the upper faces, its edge broken by the same mottling
@@ -2527,17 +2548,27 @@ async function loadPines(){try{window.__daoPines=null;await loadScript('dao-pine
       for(let i=0;i<pos.length;i++){pos[i]=P[i]/F.posScale;const c=C[i]/255;cc[i]=c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4)}for(let i=0;i<uv.length;i++)uv[i]=T[i]/255;
       q.setAttribute('position',new THREE.BufferAttribute(pos,3));q.setAttribute('normal',new THREE.BufferAttribute(new Int8Array(buf,m.n,m.verts*3),3,true));q.setAttribute('color',new THREE.BufferAttribute(cc,3));q.setAttribute('uv',new THREE.BufferAttribute(uv,2));
       q.setIndex(new THREE.BufferAttribute(new Uint16Array(buf,m.i,m.ranges.reduce((s,r)=>s+r[1],0)),1));q.userData.ranges=m.ranges;return q};
-  const keys=Object.keys(F.variants),sets=keys.map(()=>[]),o=new THREE.Object3D(),c=new THREE.Color();PINES.forEach((t,i)=>sets[i%keys.length].push([t,i]));
-  const A={l:-1,w:0,mat,meshes:keys.map((k,v)=>{const g=geo(k),inst=new THREE.InstancedMesh(g,mat,sets[v].length),far=g.userData.ranges[2];
-    sets[v].forEach(([t,i],j)=>{o.position.set(t.x,hAt(t.x,t.z)-.08,t.z);o.rotation.set(0,-Math.atan2(t.z,t.x)+(hash(i*7+3)-.5)*.7,0);o.scale.setScalar(t.h/F.height);o.updateMatrix();inst.setMatrixAt(j,o.matrix);inst.setColorAt(j,c.setScalar(.94+.12*hash(i*13+5)))});
-    inst.name='pines '+k;inst.userData.owner='loadPines';inst.castShadow=true;inst.receiveShadow=true;inst.frustumCulled=false;inst.userData.run=g.userData.ranges[0];
-    // the shadow is always cast by the far level
-    inst.onBeforeShadow=()=>g.setDrawRange(far[0],far[1]);inst.onAfterShadow=inst.onBeforeRender=()=>g.setDrawRange(inst.userData.run[0],inst.userData.run[1]);island.add(inst);return inst})};
+  // One mesh for all the trees. Every point is set down in its tree's place and carries what the shader used to take from the instance: where the point lies in its own tree
+  // (aOwn: the streaks run out along the boughs), how its tree sways (aSway: x and z as the tree is turned and sized, y its size) and, in its colour, the tree's tint.
+  const keys=Object.keys(F.variants),shapes=keys.map(geo),o=new THREE.Object3D(),nm=new THREE.Matrix3(),v=new V3(),nv=PINES.reduce((s,t,i)=>s+shapes[i%keys.length].attributes.position.count,0),
+    P=new Float32Array(nv*3),Nn=new Float32Array(nv*3),C=new Float32Array(nv*3),UV=new Float32Array(nv*2),OWN=new Float32Array(nv*3),SW=new Float32Array(nv*3),IX=[[],[],[]];let base=0;
+  PINES.forEach((t,i)=>{const g=shapes[i%keys.length],A=g.attributes,n=A.position.count,ix=g.index.array,tint=.94+.12*hash(i*13+5);
+    o.position.set(t.x,hAt(t.x,t.z)-.08,t.z);o.rotation.set(0,-Math.atan2(t.z,t.x)+(hash(i*7+3)-.5)*.7,0);o.scale.setScalar(t.h/F.height);o.updateMatrix();nm.getNormalMatrix(o.matrix);
+    const e=o.matrix.elements,sx=e[0]+e[8],sz=e[2]+e[10],sy=t.h/F.height; // the matrix's linear part applied to (1,0,1): the way this tree leans when the shader pushes x and z alike
+    for(let k=0;k<n;k++){const q=(base+k)*3;v.fromBufferAttribute(A.position,k);OWN[q]=v.x;OWN[q+1]=v.y;OWN[q+2]=v.z;v.applyMatrix4(o.matrix);P[q]=v.x;P[q+1]=v.y;P[q+2]=v.z;
+      v.fromBufferAttribute(A.normal,k).applyMatrix3(nm).normalize();Nn[q]=v.x;Nn[q+1]=v.y;Nn[q+2]=v.z;for(let j=0;j<3;j++)C[q+j]=A.color.array[k*3+j]*tint;SW[q]=sx;SW[q+1]=sy;SW[q+2]=sz;UV[(base+k)*2]=A.uv.array[k*2];UV[(base+k)*2+1]=A.uv.array[k*2+1]}
+    g.userData.ranges.forEach(([a,c],l)=>{for(let k=a;k<a+c;k++)IX[l].push(ix[k]+base)});base+=n});
+  const g=new THREE.BufferGeometry(),ranges=[];for(const[k,a,s]of[['position',P,3],['normal',Nn,3],['color',C,3],['uv',UV,2],['aOwn',OWN,3],['aSway',SW,3]])g.setAttribute(k,new THREE.BufferAttribute(a,s));
+  {let at=0;for(const L of IX){ranges.push([at,L.length]);at+=L.length}}g.setIndex(IX.flat());g.userData.ranges=ranges;for(const q of shapes)q.dispose();
+  const pines=new THREE.Mesh(g,mat),far=ranges[2];pines.name='pines';pines.userData.owner='loadPines';pines.castShadow=true;pines.receiveShadow=true;pines.frustumCulled=false;pines.userData.run=ranges[0];
+  // the shadow is always cast by the far level
+  pines.onBeforeShadow=()=>g.setDrawRange(far[0],far[1]);pines.onAfterShadow=pines.onBeforeRender=()=>g.setDrawRange(pines.userData.run[0],pines.userData.run[1]);island.add(pines);pines.updateMatrix();pines.matrixAutoUpdate=false;
+  const A={l:-1,w:0,mat,meshes:[pines]};
   const L=anim.leaves,at=L?L.all.indexOf(S.cones):-1;if(at>=0)L.all.splice(at,1);for(const q of[S.cones&&S.cones.inst,S.trunks]){if(!q)continue;if(q.parent)q.parent.remove(q);q.geometry.dispose()}if(S.cones)S.cones.inst.dispose();anim.pineSrc=null;
   anim.pineArt=A;pineLod();shadowN=99}catch(e){console.warn('the Blender pines are unavailable',e)}}
 // the full pines while the nearest one is within 70 of the camera, the skirted ones to 110, the far ones beyond (with a little slack so they do not flicker); the low level starts one step down
-function pineLod(){const A=anim.pineArt;if(!A)return;let d=1e9;for(const t of PINES)d=Math.min(d,Math.hypot(camera.position.x-t.x,camera.position.y-3,camera.position.z-t.z));const k=A.l<0?0:2;
-  let l=d<70+(A.w===0?k:-k)?0:d<110+(A.w<=1?k:-k)?1:2;A.w=l;l=Math.min(2,l+(Q.lite?1:0));if(l!==A.l){A.l=l;for(const m of A.meshes)m.userData.run=m.geometry.userData.ranges[l]}}
+function pineLod(){const A=anim.pineArt;if(!A)return;let d=1e9;for(const t of PINES)d=Math.min(d,Math.hypot(camera.position.x-t.x,camera.position.y-3,camera.position.z-t.z));const k=A.l<0?0:4;
+  let l=d<72+(A.w===0?k:-k)?0:d<112+(A.w<=1?k:-k)?1:2;A.w=l;l=Math.min(2,l+(Q.lite?1:0));if(l!==A.l){A.l=l;for(const m of A.meshes)m.userData.run=m.geometry.userData.ranges[l]}}
 // the three leafy crowns built in Blender (blender/crowns.py, dao-crowns.js) take the place of the procedural crownGeometry ones; if the file cannot be read the procedural ones stay
 async function loadCrowns(){try{window.__daoCrowns=null;await loadScript('dao-crowns.js');const b=atob(window.__daoCrowns),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);window.__daoCrowns=null;
   const{GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');const gltf=await new Promise((res,rej)=>new GLTFLoader().parse(u.buffer,'',res,rej)),geos=[],own=[],LEAVES=.75,GROW=1.09,rnd=x=>{const s=Math.sin(x*917.3+1.7)*43758.5453;return s-Math.floor(s)};
@@ -2889,8 +2920,18 @@ function puffTex(seed){const S=128,f=tileNoise(S,5,4);return canvasTex(S,(g)=>{c
 // The air: clouds, the garden's rain cloud, waterfall mist, smoke, falling leaves, sparks, the hearth's glow, fireflies, rain and snow are one mesh of camera-facing cards, drawn once.
 // A card has a place, a box (size, height against width, turn, kind), a colour and two extras (the height its foot is cut flat at, its picture). Rain and snow fall in the vertex shader;
 // the rest is written each frame from the small pools the page already animates. Colour is premultiplied, so cards that glow (alpha 0) and cards that veil blend in the same draw.
-// Kinds: 1 wisp (smoke, mist), 2 cotton (cloud), 3 dot, 4 leaf, 5 glow, 6 rain or snow.
-const Air={pos:null,box:null,col:null,ext:null,at:{},n:0,light:new THREE.Color(1,1,1),tmp:new THREE.Color(),
+// Kinds: 1 wisp (smoke, mist), 2 cotton (cloud), 3 dot, 4 leaf, 5 glow (5.25: a glow with the falloff of the page's glow sprites), 6 rain or snow.
+const Air={pos:null,box:null,col:null,ext:null,at:{},n:0,light:new THREE.Color(1,1,1),dark:new THREE.Color(1,1,1),tmp:new THREE.Color(),halos:[],hv:new V3(),
+  /** 1 if the house stands between a point (island frame) and the light: a ray toward the sun or moon against the hall with its porch (a box) and, from tier 3, the tower (an upright cylinder), in house units.
+      A leaf or a wood chip there is lit by the sky alone (Air.dark). Trees are not asked: under a crown the leaves fall through dappled light anyway. */
+  shaded(x,y,z){if(!houseOn)return 0;const S=sun.position,sl=S.length()||1,dy=S.y/sl;if(dy<.03)return 0;const px=((x-H.x)*H.c-(z-H.z)*H.s)/HS,pz=((x-H.x)*H.s+(z-H.z)*H.c)/HS,py=(y-H.y)/HS,dx=(S.x*H.c-S.z*H.s)/sl,dz=(S.x*H.s+S.z*H.c)/sl;
+    let t0=0,t1=(2.6-py)/dy;if(t1>0){const slab=(p,d,a,b)=>{if(Math.abs(d)<1e-6){if(p<a||p>b)t1=-1;return}const ta=(a-p)/d,tb=(b-p)/d;t0=Math.max(t0,Math.min(ta,tb));t1=Math.min(t1,Math.max(ta,tb))};
+      t0=Math.max(0,-py/dy);slab(px,dx,-HOUSE.hx,HOUSE.hx);slab(pz,dz,-HOUSE.hz,HOUSE.porch);if(t0<=t1)return 1}
+    if((anim.houseTier===undefined?Grow.tier('house'):anim.houseTier)>=3){const cx=px-HOUSE.tower[0],cz=pz-HOUSE.tower[1],r=HOUSE.tower[2],a=dx*dx+dz*dz,b=cx*dx+cz*dz,c=cx*cx+cz*cz-r*r,q=b*b-a*c;
+      if(c<=0)return py<6.2?1:0;if(a>1e-9&&q>0){const s=Math.sqrt(q),ta=(-b-s)/a,tb=(-b+s)/a;if(tb>0&&py+dy*Math.max(ta,0)<6.2&&py+dy*tb>0)return 1}}
+    return 0},
+  /** a glow sprite the page moves, shows and dims as before, but drawn as a card of the air (kind 5.25: the sprite's own soft disc) where it stands; the sprite itself leaves the camera's layers */
+  halo(s){if(this.halos.length<this.at.drop-this.at.halo){this.halos.push(s);s.layers.mask=0}return s},
   /** lay out the sections in the order they are drawn; returns the first card of each */
   plan(parts){for(const[k,n]of parts){this.at[k]=this.n;this.n+=n}const N=this.n;this.pos=new Float32Array(N*3);this.box=new Float32Array(N*4);this.col=new Float32Array(N*4);this.ext=new Float32Array(N*2)},
   put(i,x,y,z,size,tall,turn,kind,c,a,cut=-1e3,pic=0){const P=this.pos,B=this.box,C=this.col,E=this.ext;P[i*3]=x;P[i*3+1]=y;P[i*3+2]=z;B[i*4]=size;B[i*4+1]=tall;B[i*4+2]=turn;B[i*4+3]=kind;C[i*4]=c.r;C[i*4+1]=c.g;C[i*4+2]=c.b;C[i*4+3]=a;E[i*2]=cut;E[i*2+1]=pic},
@@ -2923,19 +2964,28 @@ const Air={pos:null,box:null,col:null,ext:null,at:{},n:0,light:new THREE.Color(1
             if(k>1.5){float h=smoothstep(-.02,.62,vK.w);c=mix(mix(c,uShade,.62),c*1.05,h)*mix(vec3(1.),t.rgb,.38)*mix(.95,1.03,smoothstep(.2,.85,vUv.y));a*=smoothstep(-.03,.14,vK.w);}}
           else if(k<3.5)a=smoothstep(.5,.34,length(d));
           else if(k<4.5){float t=d.y+.5,w=.37*pow(max(sin(3.14159*t),0.),1.2)*(1.2-.5*t);a=smoothstep(w,w-.06,abs(d.x));c*=1.-.26*smoothstep(.03,.0,abs(d.x))-.13*step(0.,d.x);} // a leaf: pointed, folded along its rib
-          else if(k<5.5){float r=clamp(1.-length(d)*2.,0.,1.);a=r*r;glow=1.;}
+          else if(k<5.5){float r=clamp(1.-length(d)*2.,0.,1.);a=k>5.1?(r>.75?2.*r-1.:r*.6667):r*r;glow=1.;}
           else if(k<6.5)a=(1.-abs(d.x)*2.)*smoothstep(.5,-.35,d.y)*smoothstep(-.5,-.44,d.y); // a streak of rain: bright at its head, thinning out behind
           else a=smoothstep(.5,.12,length(d));
           a*=vCol.a;c=mix(c,uFogC,vK.z);gl_FragColor=vec4(c*a,a*(1.-glow));}`});
     const o=new THREE.Mesh(g,m);o.frustumCulled=false;o.renderOrder=3;o.name='air';scene.add(o);this.mesh=o;return o},
   /** the instance buffers go to the card; n cards are drawn */
   flush(n){for(const a of[this.aPos,this.aBox,this.aCol,this.aExt]){a.clearUpdateRanges();a.addUpdateRange(0,this.at.drop*a.itemSize);a.needsUpdate=true}this.mesh.geometry.instanceCount=n}};
+// Seen from where the page opens, the tower's crescent should stand against the sky. A cloud that drifts across that line of sight (behind the spire, or a little in front of it)
+// rides up until its flat foot stands clear above the crescent on that camera's screen, and settles again once it is past. The rise follows the cloud's place smoothly, and a cloud
+// drifts a millimetre a frame, so it is never seen to move. Only while the tower stands (house tier 3 on).
+const Spire={c:null,f:new V3(),r:new V3(),u:new V3(),d:new V3(),tx:0,ty:0,tz:1,
+  init(){const[x,z]=hl(HOUSE.tower[0],HOUSE.tower[1]),tip=new V3(x,H.y+8.5*HS,z);this.c=HERO_DIR.clone().multiplyScalar(startDist);this.f.set(0,1,0).sub(this.c).normalize();this.r.crossVectors(this.f,new V3(0,1,0)).normalize();this.u.crossVectors(this.r,this.f);
+    const d=tip.sub(this.c);this.tz=d.dot(this.f);this.tx=d.dot(this.r)/this.tz;this.ty=d.dot(this.u)/this.tz},
+  /** how far a cloud of size sc at (x,y,z) rides up */
+  lift(x,y,z,sc){if(!this.c)this.init();if((anim.houseTier===undefined?Grow.tier('house'):anim.houseTier)<3)return 0;const d=this.d.set(x,y-.2*sc,z).sub(this.c),depth=d.dot(this.f),w=1.65*sc+1,lat=Math.abs(d.dot(this.r)/depth-this.tx)*this.tz;
+    if(lat>=w||depth<this.tz-6)return 0;const t=this.ty+.9/this.tz,need=(t*depth-d.dot(this.u))/(this.u.y-t*this.f.y);return Math.max(0,need)*(1-sstep(.7*w,w,lat))*sstep(this.tz-6,this.tz-4,depth)}};
 function buildAtmos(){
   // the two cloud colours of the hour (applyTime sets them): the lit crown and the shade
   pool.cloudM=[{color:new THREE.Color()},{color:new THREE.Color()}];
   anim.clouds=[];const defs=[[-4.9,13,-8.5,4.4],[2.3,11.6,-6,2.6],[8.8,13,-7.8,3.8],[14.3,10.9,-3.9,2.2],[-17.5,12.4,-6.5,2.8],[11,15.6,3.9,2]];
   for(const[x,y,z,sc]of defs){const g=new THREE.Object3D();g.position.set(x,y,z);const n=62,parts=[[],[]];for(let i=0;i<n;i++){const u=rand(6.28),rr=sc*Math.sqrt(rand()),hh=rand(0,1),top=hh>.28,k=(top?rand(.42,1.05):rand(.7,1.3))*sc*.62;parts[top?0:1].push([Math.cos(u)*rr*1.25,hh*sc*.62*(1-rr/sc*.6)-sc*.1,Math.sin(u)*rr*.6,k,i])}
-    anim.clouds.push({g,top:parts[0],bot:parts[1],foot:-sc*.2,base:new V3(x,y,z),a:Math.atan2(z,x),r:Math.hypot(x,z),sp:rand(.0015,.004)})}
+    anim.clouds.push({g,sc,top:parts[0],bot:parts[1],foot:-sc*.2,base:new V3(x,y,z),a:Math.atan2(z,x),r:Math.hypot(x,z),sp:rand(.0015,.004)})}
   // pools for smoke and mist: each puff is a plain record with the fields a sprite had (place, size, colour, opacity), which the air copies
   const sp=(n,color,opacity)=>Array.from({length:n},()=>({s:{position:new V3(),scale:new V3(1,1,1),visible:false,material:{color:new THREE.Color(color),opacity}},life:0,max:1,v:new V3(),gr:1}));
   pool.smoke=sp(40,'#c9c5bd',.4);pool.mist=sp(22,'#f0f6f5',.35);pool.fire=sp(1,'#ffffff',0)[0];pool.fire.s.material.color.setRGB(9,3.4,.8);
@@ -2948,7 +2998,7 @@ function buildAtmos(){
   // sparks: wood chips, water drops, seed
   pool.sparks={items:Array.from({length:60},()=>({life:0,p:new V3(),v:new V3(),g:6,c:new THREE.Color(1,1,1)}))};
   // rain and snow share one field of drops
-  const RN=2400,DN=2600;Air.plan([['cloud',defs.length*62],['wand',11],['mist',22],['smoke',40],['leaf',70],['spark',60],['fire',1],['fly',40],['drop',DN]]);
+  const RN=2400,DN=2600;Air.plan([['cloud',defs.length*62],['wand',11],['mist',22],['smoke',40],['leaf',70],['spark',60],['fire',1],['fly',40],['halo',16],['drop',DN]]);
   for(let i=0;i<RN;i++){const a=rand(6.28),r=20*Math.sqrt(rand()),x=Math.cos(a)*r,y=rand(30),z=Math.sin(a)*r;Air.put(Air.at.drop+i,x,y,z,1,Math.random(),0,6,Air.light,1)}
   for(let i=RN;i<DN;i++){const a=Math.random()*6.283,r=20*Math.sqrt(Math.random());Air.put(Air.at.drop+i,Math.cos(a)*r,Math.random()*30,Math.sin(a)*r,1,Math.random(),0,6,Air.light,1)}
   Air.build();
@@ -2990,9 +3040,12 @@ function airStep(dt){const A=Air,at=A.at,L=A.light,T=A.tmp,cam=camera.position,i
   pool.smoke.forEach((m,j)=>{const s=m.s;if(m.life>0&&s.visible){const age=m.max-m.life,w=.035*age,f=m.life/m.max;
     A.put(i,s.position.x+Math.sin(age*.9+j*1.7)*w,s.position.y,s.position.z+Math.cos(age*.7+j*2.3)*w,s.scale.x,1,j*2.4+age*(j%2?.34:-.27),1,s.material.color,m.op*Math.min(1,f*1.6)*Math.min(1,(1-f)*14),-1e3,j%2)}else A.off(i);i++}); // it shows from the pot's rim and thins out as it climbs
   // falling leaves and petals: a leaf tumbling shows now its face, now its edge
-  {const F=anim.fallLeaves,ci=F.mesh.instanceColor.array;F.items.forEach((l,j)=>{if(F.off||l.delay>0||l.y<-50)A.off(i);else A.put(i,l.x,l.y+iy,l.z,.15,.3+.7*Math.abs(Math.cos(l.rx)),l.rz,4,T.setRGB(ci[j*3]*L.r,ci[j*3+1]*L.g,ci[j*3+2]*L.b),1);i++})}
+  // (a card in the house's shadow loses the sun's part of its light; sh eases between the two so a leaf does not blink at the shadow's edge)
+  const Dk=A.dark,ease=Math.min(1,dt*8);
+  {const F=anim.fallLeaves,ci=F.mesh.instanceColor.array;F.items.forEach((l,j)=>{if(F.off||l.delay>0||l.y<-50){A.off(i);l.sh=undefined}else{const k=l.sh=l.sh===undefined?A.shaded(l.x,l.y,l.z):l.sh+(A.shaded(l.x,l.y,l.z)-l.sh)*ease;
+    A.put(i,l.x,l.y+iy,l.z,.15,.3+.7*Math.abs(Math.cos(l.rx)),l.rz,4,T.setRGB(ci[j*3]*(L.r+(Dk.r-L.r)*k),ci[j*3+1]*(L.g+(Dk.g-L.g)*k),ci[j*3+2]*(L.b+(Dk.b-L.b)*k)),1)}i++})}
   // wood chips, water drops, seed
-  for(const s of pool.sparks.items){if(s.life>0)A.put(i,s.p.x,s.p.y+iy,s.p.z,.028,1,0,3,T.copy(s.c).multiply(L),1);else A.off(i);i++}
+  for(const s of pool.sparks.items){if(s.life>0){const k=A.shaded(s.p.x,s.p.y,s.p.z);A.put(i,s.p.x,s.p.y+iy,s.p.z,.028,1,0,3,T.setRGB(s.c.r*(L.r+(Dk.r-L.r)*k),s.c.g*(L.g+(Dk.g-L.g)*k),s.c.b*(L.b+(Dk.b-L.b)*k)),1)}else A.off(i);i++}
   // the hearth's glow
   {const s=pool.fire.s,o=s.material.opacity;if(o>.004)A.put(i,s.position.x,s.position.y,s.position.z,s.scale.x*1.2,1,0,5,T.copy(s.material.color).multiplyScalar(o*1.9),1);else A.off(i);i++}
   // fireflies
@@ -3000,6 +3053,9 @@ function airStep(dt){const A=Air,at=A.at,L=A.light,T=A.tmp,cam=camera.position,i
     F.items.forEach((f,j)=>{if(fo<=.01){A.off(i++);return}const t=tt*f.sp+f.ph;let x=f.x+Math.sin(t)*.7,z=f.z+Math.cos(t*1.3)*.7,y=hAt(x,z)+.5+Math.sin(t*2.1)*.3;
       if(Seas.ff&&j%2==0){const a=t*1.7+j,r=.32+.22*Math.sin(t*.9+j),q=Seas.ffK,P=Seas.ffP;x=lerp(x,P.x+Math.cos(a)*r,q);z=lerp(z,P.z+Math.sin(a)*r,q);y=lerp(y,P.y+.22*Math.sin(t*2+j),q)}
       A.put(i++,x,y,z,Math.max(.16*tanF,2.4*px*Math.hypot(x-cam.x,y-cam.y,z-cam.z)),1,0,5,T.copy(F.glow).multiplyScalar(fo*(.8+.2*Math.sin(t*5.3+j))),1)})}
+  // the glows that are still sprites to the page (her wisp, the wand's tip, the candles, a reveal's flash): one card each, where the sprite stands now
+  {const H=A.halos,v=A.hv;for(let j=0;j<at.drop-at.halo;j++,i++){const s=H[j];let on=!!s&&s.material.opacity>.004;for(let p=s;p&&on;p=p.parent)on=p.visible!==false;if(!on){A.off(i);continue} // (three draws whatever is not hidden outright: a sprite whose flag was set to undefined shows, as it did)
+    s.getWorldPosition(v);const e=s.matrixWorld.elements;A.put(i,v.x,v.y,v.z,Math.hypot(e[0],e[1],e[2]),1,0,5.25,T.copy(s.material.color).multiplyScalar(s.material.opacity),1)}}
   // rain and snow
   const u=A.u,wet=rainK>.02||snowK>.02;u.uRain.value=rainK;u.uSnow.value=snowK;u.uPx.value=px;u.uUpY.value=camera.matrixWorld.elements[5];u.uFogC.value.copy(scene.fog.color);u.uFogN.value=scene.fog.near;u.uFogF.value=scene.fog.far;u.uShade.value.copy(c2);
   A.flush(wet?A.n:at.drop);
@@ -3033,6 +3089,9 @@ function envStale(){const E=envSeen,far=(a,b)=>Math.max(Math.abs(a.r-b.r),Math.a
 function refreshEnv(force){const t=performance.now()/1000;if(!force&&t-lastEnvT<1.2)return;lastEnvT=t;const E=envSeen;E.z.copy(U.zen.value);E.h.copy(U.hor.value);E.s.copy(U.sunC.value);E.d.copy(U.sunD.value);E.m.copy(U.moonD.value);E.n=U.night.value;anim.envN=(anim.envN||0)+1;
   const n=pmrem.fromScene(skyScene,0,1,1000);scene.environment=n.texture;envRT&&envRT.dispose();envRT=n}
 const sun=new THREE.DirectionalLight('#fff',3);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);const sc=sun.shadow.camera;sc.left=-18;sc.right=18;sc.top=18;sc.bottom=-18;sc.near=1;sc.far=120;sun.shadow.bias=-.00035;sun.shadow.normalBias=.03;sc.layers.enable(1);scene.add(sun,sun.target);
+// Layer 1 is the shadow map's alone: the stand-ins that cast for the ground, the bowl and the house. The shadow pass asks the scene's camera which layers it sees, so the camera takes layer 1 on
+// as that pass begins (the scene's own draw list is made before it) and frame() takes it off again after the render; the scene itself never draws a stand-in, not even with an empty range.
+{const um=sun.shadow.updateMatrices;sun.shadow.updateMatrices=function(l){camera.layers.enable(1);um.call(this,l)}}
 const bounce=new THREE.HemisphereLight('#ffffff','#6b5a3e',.35);scene.add(bounce);const fill=new THREE.DirectionalLight('#fff',.7);fill.position.set(-20,14,26);scene.add(fill);
 const inLight=new THREE.PointLight('#ffb066',0,9,1.6),porch=new THREE.PointLight('#ffb066',0,7,1.8);scene.add(inLight,porch);
 {const q=new V3(.1,1.9,0).applyAxisAngle(new V3(0,1,0),H.rot);inLight.position.set(H.x+q.x,H.y+q.y,H.z+q.z);const p=new V3(-.74*HS,1.44*HS,(HOUSE.hz+.3)*HS).applyAxisAngle(new V3(0,1,0),H.rot);porch.position.set(H.x+p.x,H.y+p.y,H.z+p.z)}
@@ -3060,7 +3119,7 @@ function applyTime(h,dt){
   U.wind.value=1+rainK*1.3+stormK*1.6+snowK*.3+.4*Math.sin(simT*.11)+(W.moodKind=='annoyed'?Math.max(0,-(W.mood??0)-.1)*2:0);
   pool.cloudM[0].color.copy(sky0.c1).multiplyScalar(1.15);pool.cloudM[1].color.copy(sky0.c2);
   if(anim.groundShadow)anim.groundShadow.material.opacity=.55*(.25+.75*clamp(si/3));
-  Air.light.copy(sky0.h).lerp(sky0.z,.4).multiplyScalar(envLvl*1.1).add(farSun.copy(sky0.s).multiplyScalar(si*.19)); // what lights a leaf or a wood chip in the air
+  Air.dark.copy(sky0.h).lerp(sky0.z,.4).multiplyScalar(envLvl*1.1);Air.light.copy(Air.dark).add(farSun.copy(sky0.s).multiplyScalar(si*.19)); // what lights a leaf or a wood chip in the air: the sky (alone, in the house's shadow) and the sun
   // the light the far-isle pictures are shown in: the sun or moon by its strength plus the sky's own light (about 1 at noon)
   if(Deep.farL){Deep.farL.copy(sky0.h).lerp(sky0.z,.4).multiplyScalar(envLvl*1.1).add(farSun.copy(sky0.s).multiplyScalar(si*.19));
     // low sun or moon: the unlit sides go darker and cooler (as the undersides of the clouds do), so the isles keep their form; the falls keep little of their white at night
@@ -3150,6 +3209,26 @@ function buildPerson(){
   const nap=(m,sh,k)=>{const u=m.userData.nap={c:{value:new THREE.Color(sh)},k:{value:k}};m.onBeforeCompile=s=>{s.uniforms.uNap=u.c;s.uniforms.uNapK=u.k;
     s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 uNap;uniform float uNapK;').replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n{float nv=1.-saturate(abs(dot(normal,normalize(vViewPosition))));diffuseColor.rgb=mix(diffuseColor.rgb,uNap,uNapK*nv*nv);}')};m.customProgramCacheKey=()=>'nap';return m};
   const fabric=(c,sh,r=.72,k=1)=>nap(new THREE.MeshStandardMaterial({color:new THREE.Color(c).lerp(new THREE.Color(sh),.08*k),roughness:r,bumpMap:weave,bumpScale:.5}),sh,.5*k);
+  // wearM: one material for the small rigid things she wears. Every point carries its own colour, its nap (colour and strength) and its surface (roughness, metalness),
+  // so felt, cloth, leather, cord and silver are one draw per group; only cloth keeps its uv, so only cloth takes the weave
+  const wearM=new THREE.MeshStandardMaterial({vertexColors:true,bumpMap:weave,bumpScale:.5,side:THREE.DoubleSide});
+  wearM.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 aNap;attribute vec3 aSurf;varying vec3 vNap;varying vec3 vSurf;').replace('#include <begin_vertex>','#include <begin_vertex>\nvNap=aNap;vSurf=aSurf;');
+    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vNap;varying vec3 vSurf;').replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=vSurf.x;')
+      .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor=vSurf.y;')
+      .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n{float nv=1.-saturate(abs(dot(normal,normalize(vViewPosition))));diffuseColor.rgb=mix(diffuseColor.rgb,vNap,vSurf.z*nv*nv);}')};wearM.customProgramCacheKey=()=>'wear';
+  // wearFold(G,skip,last): the plain and cloth meshes under group G (not those under a group in skip, which shows and hides on its own) become one mesh on G; the meshes under `last` go to the end of it
+  const wearFold=(G,skip,last)=>{const list=[],geos=[],runs=[];let n0=0,cast=false,tailAt=-1;
+    const walk=(o,m4,end)=>{for(const c of o.children){if(skip.includes(c)||(c===last&&!end))continue;c.updateMatrix();const m=m4.clone().multiply(c.matrix);
+      if(!c.isMesh)walk(c,m,end);else{const q=c.material;if(q.isMeshStandardMaterial&&!q.map&&!q.transparent&&!q.vertexColors&&(!q.emissive.getHex()||!q.emissiveIntensity))list.push([c,m])}}};
+    walk(G,new THREE.Matrix4(),false);const tail=list.length;if(last){last.updateMatrix();walk(last,last.matrix.clone(),true)}
+    list.forEach(([c,m],i)=>{const q=c.material,g=c.geometry.index?c.geometry.toNonIndexed():c.geometry.clone(),nap=q.userData.nap;for(const k of Object.keys(g.attributes))if(!['position','normal','uv'].includes(k))g.deleteAttribute(k);g.applyMatrix4(m);
+      const n=g.attributes.position.count,fill=(v,size)=>{const a=new Float32Array(n*size);for(let j=0;j<n;j++)a.set(v,j*size);return new THREE.BufferAttribute(a,size)},np=nap?nap.c.value:q.color;
+      if(!q.bumpMap||!g.attributes.uv)g.setAttribute('uv',fill([0,0],2));g.setAttribute('color',fill([q.color.r,q.color.g,q.color.b],3));g.setAttribute('aNap',fill([np.r,np.g,np.b],3));g.setAttribute('aSurf',fill([q.roughness,q.metalness,nap?nap.k.value:0],3));
+      geos.push(g);runs.push({mat:q,a:n0,n});if(i===tail)tailAt=n0;n0+=n;cast=cast||c.castShadow;c.parent.remove(c)});
+    const mesh=new THREE.Mesh(mergeGeometries(geos),wearM),g=mesh.geometry;mesh.userData.tailAt=tailAt<0?n0:tailAt;mesh.castShadow=cast;mesh.receiveShadow=true;mesh.userData.runs=runs;
+    // only the cloth at the head of the mesh (the felt of the hat, the bodice) goes into the shadow map, as before: the sprig, the cord and the clasp cast shadows of a texel or two
+    let castN=0,was=Infinity;for(const r of runs){if(!r.mat.userData.nap)break;castN=r.a+r.n}if(castN){mesh.onBeforeShadow=()=>{was=g.drawRange.count;g.setDrawRange(0,castN)};mesh.onAfterShadow=()=>g.setDrawRange(0,was)}
+    G.add(mesh);return mesh};
   const warm=m=>{m.onBeforeCompile=q=>{q.fragmentShader=q.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*vec3(.42,.3,.25);')};return m};const skin=warm(std('#f2cdb0',.52)),robe=fabric('#51456c','#88789d',.92),blouse=fabric('#ddcdb0','#bda985',.98),stock=fabric('#c8a56f','#dbc08e',.98);
   const brass=std('#9c7a45',.45,{metalness:.85}),silver=std('#d4d7dc',.28,{metalness:.95}),cord=std('#746047',.9),herbStem=std('#6b7d45',.8),lav=std('#9a7fcf',.7),apMat=nap(new THREE.MeshStandardMaterial({map:apronTex(),color:'#e8ddc8',roughness:.98,side:THREE.DoubleSide}),'#e8ddca',.09);
   const gold=brass,leather=std('#493021',.9),leatherL=std('#775039',.92),gem=std('#caa2ff',.1,{emissive:'#9a5cff',emissiveIntensity:3.2,metalness:.2});
@@ -3269,7 +3348,11 @@ function buildPerson(){
   {const wool=fabric('#713b50','#b78291',.98,.16),fur=std('#ded5c8',1);wool.side=THREE.DoubleSide;const c=new THREE.Mesh(new THREE.CylinderGeometry(.062,.132,.11,30,1,true),wool);c.position.y=.245;c.scale.set(1.15,1,.98);c.castShadow=true;cape.add(c);
    const hem=new THREE.Mesh(new THREE.TorusGeometry(.132,.009,6,36),fur);hem.position.y=.19;hem.rotation.x=Math.PI/2;hem.scale.set(1.15,.98,1);cape.add(hem)}
   scarf.visible=cape.visible=false;
-  Object.assign(P_,{robeMat:robe,scarf,cape,robeG,hairMesh,root,body,spine,neck,head,hat,hatPatch,hatRibbon,hatFeather,L,R:Rr,LL,RL,props:{rod,bowl,paddle,basket,needles,quill,cup,letter},wand,broom,line,bob,skirts,faceM,fOpen,fShut,guides,strands,hairG,hairReady:false,lastHead:new V3(),blink:2});
+  // the hat (felt, band, sprig; the patch last, so that leaving it off is a shorter draw) and what the bodice carries (cloth, cord, clasp, pouch, herbs) are one mesh each;
+  // the dress follows the season, so its run of points is recoloured when the dress is (Seas.season)
+  const hatWear=wearFold(hat,[hatRibbon,hatFeather],hatPatch),robeWear=wearFold(robeG,[scarf,cape,robeG.userData.apG]);
+  const dress=()=>{const g=robeWear.geometry,C=g.attributes.color,Np=g.attributes.aNap,c=robe.color,n=robe.userData.nap.c.value;for(const r of robeWear.userData.runs)if(r.mat===robe)for(let i=r.a;i<r.a+r.n;i++){C.setXYZ(i,c.r,c.g,c.b);Np.setXYZ(i,n.r,n.g,n.b)}C.needsUpdate=Np.needsUpdate=true};
+  Object.assign(P_,{robeMat:robe,dress,hatWear,scarf,cape,robeG,hairMesh,root,body,spine,neck,head,hat,hatRibbon,hatFeather,L,R:Rr,LL,RL,props:{rod,bowl,paddle,basket,needles,quill,cup,letter},wand,broom,line,bob,skirts,faceM,fOpen,fShut,guides,strands,hairG,hairReady:false,lastHead:new V3(),blink:2});
 }
 /* hair chains */
 const hv={a:new V3(),b:new V3(),c:new V3(),d:new V3(),e:new V3(),h:new V3(),ch:new V3(),hp:new V3(),th:new V3()};
@@ -3312,7 +3395,7 @@ function buildMagic(){
     const r=mulberry(4);for(let i=0;i<24;i++){g.save();g.rotate(i/24*6.283);g.translate(0,-182);g.lineWidth=3;g.beginPath();for(let k=0;k<4;k++){const x=(r()-.5)*24,y=(r()-.5)*28;k?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();g.restore()}},false,false);
   const rune=new THREE.Mesh(new THREE.PlaneGeometry(2.1,2.1),new THREE.MeshBasicMaterial({map:runeT,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,color:new THREE.Color(2.6,1.5,5.5),opacity:0}));rune.rotation.x=-Math.PI/2;rune.renderOrder=5;scene.add(rune);Magic.rune=rune;
   const glowT=canvasTex(128,(g,S)=>{const r=g.createRadialGradient(S/2,S/2,0,S/2,S/2,S/2);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.25,'rgba(255,255,255,.5)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,S,S)},true,false);
-  const glow=(c,sc)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:glowT,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,color:c}));s.scale.setScalar(sc);s.renderOrder=6;return s};
+  const glow=(c,sc)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:glowT,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,color:c}));s.scale.setScalar(sc);s.renderOrder=6;return Air.halo(s)};
   Magic.tipGlow=glow(new THREE.Color(3,1.6,6),.2);scene.add(Magic.tipGlow);
   // the wisp that keeps her company
   Magic.wisp=glow(new THREE.Color(1.5,2.1,3.6),.3);Magic.wispP=new V3(N.yard[0],2,N.yard[1]);Magic.wispL=new THREE.PointLight('#a8c0ff',0,6,1.7);scene.add(Magic.wisp,Magic.wispL);
@@ -3638,7 +3721,9 @@ function styleLinh(vrm){const tint=(m,c,sh)=>{if(m.color)m.color.set(c);if(m.sha
     else if(/Tops/.test(n)){m.map=null;if('shadeMultiplyTexture'in m)m.shadeMultiplyTexture=null;m.emissiveMap=null;m.normalMap=null;m.needsUpdate=true;tint(m,'#ddcdb0','#bda985')}
     else if(/Bottoms/.test(n))tint(m,'#51456c','#332b49');
     else if(/Shoes/.test(n))tint(m,'#65452f','#39271d')}})}
-function loadScript(src){return new Promise((res,rej)=>{const e=document.createElement('script');e.src=src;e.onload=res;e.onerror=rej;document.head.appendChild(e)})}
+// Every dao-*.js asset is asked for with one stamp, so a browser never pairs this page with an older copy of an asset from its cache. Change it whenever one of those files changes.
+const ASSET_V='b10';
+function loadScript(src){return new Promise((res,rej)=>{const e=document.createElement('script');e.src=/^dao-[\w-]+\.js$/.test(src)?src+'?v='+ASSET_V:src;e.onload=res;e.onerror=rej;document.head.appendChild(e)})}
 async function loadBundled(){modelMsg('Đang tải Tomori…');try{window.__daoM=[];await loadScript('dao-model-1.js');await loadScript('dao-model-2.js');await loadScript('dao-model-3.js');const t=window.__daoM.join('');window.__daoM=null;const bin=atob(t),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);await loadVRM(u.buffer,false,true)}catch(e){console.error(e);modelMsg('Chưa tải được mô hình Tomori, đang dùng bản dựng sẵn.')}}
 function modelMsg(t){$('modelMsg').textContent=t}
 function hideBuiltin(hide){const keep=new Set();for(const o of[P_.broom,P_.wand,P_.props.rod,P_.props.bowl,P_.hat,P_.robeG])o.traverse(q=>keep.add(q));
@@ -3656,13 +3741,17 @@ async function loadVRM(buf,remember,bundled){
   for(const n of['hips','spine','chest','neck','head','leftUpperArm','leftLowerArm','rightUpperArm','rightLowerArm','leftUpperLeg','leftLowerLeg','rightUpperLeg','rightLowerLeg','leftFoot','rightFoot'])V.b[n]=vrm.humanoid.getNormalizedBoneNode(n);
   V.raw.hand=vrm.humanoid.getRawBoneNode('rightHand');V.raw.head=vrm.humanoid.getRawBoneNode('head');V.raw.neck=vrm.humanoid.getRawBoneNode('neck')||V.raw.head;
   vrm.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false}});
-  // The outline hull is a second pass over the same triangles of a part. Drawn into the shadow map it only repeats that part's own shadow, so the shadow pass draws nothing for it (all levels).
-  vrm.scene.traverse(o=>{if(o.isMesh&&Array.isArray(o.material)&&o.material.some(m=>m.isOutline)){o.onBeforeShadow=(r,ob,c,sc,g,dm,grp)=>{if(grp&&o.material[grp.materialIndex]?.isOutline)g.setDrawRange(0,0)};o.onAfterShadow=()=>{o.geometry.setDrawRange(0,Infinity)}}});
+  // The outline hull is a second pass over the same triangles of a part. Drawn into the shadow map it only repeats that part's own shadow, so the shadow pass leaves it out (all levels):
+  // as a part's own material goes into the shadow map its hull is switched off, which the shadow pass then skips; the scene's list was made before that and still draws the hull,
+  // and vrmLod switches it back before the next frame. (A hull that comes before its part is drawn with an empty range, as before.)
+  V.outline=[];vrm.scene.traverse(o=>{if(o.isMesh&&Array.isArray(o.material)&&o.material.some(m=>m.isOutline)){const hull=o.material.filter(m=>m.isOutline);V.outline.push(...hull);
+    o.onBeforeShadow=(r,ob,c,sc,g,dm,grp)=>{for(const m of hull)m.visible=false;if(grp&&o.material[grp.materialIndex]?.isOutline)g.setDrawRange(0,0)};o.onAfterShadow=()=>{o.geometry.setDrawRange(0,Infinity)}}});
   // size the model so its hips sit where the seats and furniture expect them
   vrm.scene.updateMatrixWorld(true);const hipW=V.b.hips.getWorldPosition(new V3());const h0=Math.max(.1,hipW.y);V.s=.5/h0;
   const box=new THREE.Box3();vrm.scene.traverse(o=>{if(o.isMesh&&o.geometry.boundingBox===null)o.geometry.computeBoundingBox();if(o.isMesh)box.expandByPoint(new V3().copy(o.geometry.boundingBox.max).applyMatrix4(o.matrixWorld))});
   const headW=V.raw.head.getWorldPosition(new V3());
   V.group=new THREE.Group();V.group.userData.owner='loadVRM';V.group.scale.setScalar(V.s);V.group.add(vrm.scene);P_.root.add(V.group);
+  V.outW=0;V.outOn=true;for(const m of V.outline)V.outW=Math.max(V.outW,m.outlineWidthMode==='worldCoordinates'?m.outlineWidthFactor*V.s*HS:Infinity); // the hull's width in island units; a hull measured on the screen never thins
   // move held and worn things onto anchors that follow this skeleton
   V.handA=new THREE.Group();V.handA.scale.setScalar(HS);scene.add(V.handA);V.headA=new THREE.Group();V.headA.scale.setScalar(HS);scene.add(V.headA);
   for(const q of[P_.wand,...Object.values(P_.props)])V.handA.add(q);
@@ -3673,11 +3762,17 @@ async function loadVRM(buf,remember,bundled){
   $('bModel').textContent=bundled?'Nạp mô hình VRoid khác':'Về mô hình Tomori';modelMsg(bundled?'':'Đã nạp mô hình'+(vrm.meta?.name||vrm.meta?.title?': '+(vrm.meta.name||vrm.meta.title):'')+'.');
   if(remember)idbPut(buf);
 }
-function unloadVRM(forget){if(!V.vrm){if(forget)idbDel();return}
+function unloadVRM(forget){if(!V.vrm){if(forget)idbDel();return}V.outline=null;
   V.group.remove(V.vrm.scene);P_.root.remove(V.group);V.VRMUtils?.deepDispose?.(V.vrm.scene);
   for(const q of[P_.wand,...Object.values(P_.props)])P_.R.hand.add(q);P_.head.add(P_.hat);P_.hat.position.copy(P_.hat.userData.o);P_.hat.scale.setScalar(1);
   scene.remove(V.handA,V.headA);P_.robeG.visible=true;P_.robeG.scale.setScalar(1);P_.robeG.userData.apG.position.z=0;P_.robeG.userData.apG.scale.setScalar(1);V.vrm=null;V.group=null;V.b={};V.raw={};hideBuiltin(false);P_.hairReady=false;
   $('bHat').hidden=true;$('bModel').textContent='Nạp mô hình VRoid khác';modelMsg('');if(forget)idbDel()}
+// Tomori's outline is a hull a hair wider than she is (under a thousandth of a unit). From afar that is a small part of a pixel: it colours a stray pixel of her edge here and there and
+// costs a draw for each of her eleven outlined parts. Thinner than OUTLINE_PX[0] of a pixel it is left out, and it comes back above OUTLINE_PX[1]
+// (a frame 1080 pixels high: out beyond 32 units and back within 26; at the low level's three-quarter scale, 24 and 20).
+const OUTLINE_PX=[.07,.085];
+function vrmLod(){const L=V.outline;if(!V.vrm||!L||!L.length)return;const k=rtScene.height/(2*Math.tan(camera.fov*Math.PI/360)),d=Math.hypot(camera.position.x-AG.x,camera.position.y-AG.y-.8,camera.position.z-AG.z);
+  V.outPx=V.outW*k/Math.max(d,.01);V.outOn=V.outForce===undefined?V.outPx>OUTLINE_PX[V.outOn?0:1]:V.outForce;for(const m of L)m.visible=V.outOn}
 function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('dao-vrm',1);r.onupgradeneeded=()=>r.result.createObjectStore('m');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
 async function idbPut(b){try{const d=await idb();d.transaction('m','readwrite').objectStore('m').put(b,'model')}catch(e){}}
 async function idbDel(){try{const d=await idb();d.transaction('m','readwrite').objectStore('m').delete('model')}catch(e){}}
@@ -3912,7 +4007,7 @@ const Grow={
       this.rvPos=g.attributes.position.array;this.rvCols=g.attributes.color.array;
       const c=this.rvCols;for(let i=0;i<n;i++){const q=i%2?col('#b0743a'):col('#8a6a3a');c[i*4]=q.r;c[i*4+1]=q.g;c[i*4+2]=q.b;c[i*4+3]=0}}
     if(!this.rvGlow){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:Magic.tipGlow.material.map,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,color:new THREE.Color(2.2,1.25,4.6),opacity:0}));
-      s.renderOrder=6;s.visible=false;scene.add(s);this.rvGlow=s;
+      s.renderOrder=6;s.visible=false;scene.add(s);this.rvGlow=Air.halo(s);
       this.rvGlowCold=new THREE.Color(2.2,1.25,4.6);this.rvGlowWarm=new THREE.Color(5,2.6,.9)}
     if(!this.rvCrane){const g=Crit.mail.g.clone();g.visible=false;scene.add(g);this.rvCrane=g;this.rvCraneL=g.children[1];this.rvCraneR=g.children[2]}
     const gl=this.rvGlow;gl.position.set(x,y+.6,zc);gl.scale.setScalar(2.2*r.rad);gl.material.color.copy(this.rvGlowCold);gl.material.opacity=0;gl.visible=true;
@@ -4160,8 +4255,10 @@ GrowArt.hooks.stones=t=>{const n=[3,8,18,18][Math.min(Math.max(t|0,0),3)];if(ani
 const deepTmpM=new THREE.Matrix4(),deepTmpQ=new THREE.Quaternion(),deepTmpP=new V3(),deepTmpS=new V3();
 /** deep look: scale the crystal instances once per tier, and set the shared glow multiplier read by stepDepths */
 GrowArt.hooks.deep=t=>{const i=Math.min(Math.max(t|0,0),3);Deep.glow=[0,.3,.65,1][i];const f=[.35,.4,.7,1][i];
-  if(Deep.crystals&&Deep.crystalMats)for(let k=0;k<2;k++){const im=Deep.crystals[k],src=Deep.crystalMats[k];
-    for(let j=0;j<src.length;j++){deepTmpM.copy(src[j]).decompose(deepTmpP,deepTmpQ,deepTmpS);deepTmpS.multiplyScalar(f);deepTmpM.compose(deepTmpP,deepTmpQ,deepTmpS);im.setMatrixAt(j,deepTmpM)}im.instanceMatrix.needsUpdate=true}};
+  if(Deep.crystals&&Deep.crystalMats){const one=!!Deep.gemN;let at=0; // loadUnder's crystals are one mesh, the second kind after the first and there from the second tier
+    for(let k=0;k<2;k++){const im=Deep.crystals[one?0:k],src=Deep.crystalMats[k];
+      for(let j=0;j<src.length;j++){deepTmpM.copy(src[j]).decompose(deepTmpP,deepTmpQ,deepTmpS);deepTmpS.multiplyScalar(f);deepTmpM.compose(deepTmpP,deepTmpQ,deepTmpS);im.setMatrixAt(at+j,deepTmpM)}im.instanceMatrix.needsUpdate=true;if(one)at+=src.length}
+    if(one)Deep.crystals[0].count=Deep.gemN[0]+(t>=2?Deep.gemN[1]:0)}};
 /** island pals: a pal arrives with its level; the owl needs the house's second-storey cone as well */
 GrowArt.hooks.pals=t=>{const lv=Math.min(Math.max(t|0,0),10),has=n=>lv>=n;
   const birds=Crit2.birds;if(birds)for(const b of birds)b.g.visible=has(2);
@@ -4188,7 +4285,7 @@ GrowArt.hooks.marks=()=>{
   if(anim.towerBooks){let sd=0;for(const k in W.dishEver)sd+=W.dishEver[k]||0;
     anim.towerBooks.count=Math.min(anim.towerBooksMax||0,Math.floor(sd/2))}
   const wins=Deep.windows||[];for(let i=0;i<wins.length;i++)wins[i].count=Math.max(0,Math.min(4,Math.floor((W.sent||0)/5)-i*4));
-  if(P_.hatPatch)P_.hatPatch.visible=lv<=4;
+  if(P_.hatWear)P_.hatWear.geometry.setDrawRange(0,lv<=4?Infinity:P_.hatWear.userData.tailAt); // the patch is the tail of the hat's mesh
   if(P_.hatRibbon)P_.hatRibbon.visible=lv>=5;
   if(P_.hatFeather)P_.hatFeather.visible=lv>=9;
   const cs=(Life.cat&&Life.cat.charms)||[];for(let i=0;i<cs.length;i++)cs[i].visible=lv>=[3,6,9][i];
@@ -4838,7 +4935,7 @@ const Def={
       o.position.set(q.x,q.y+q.k*.5,q.z);o.rotation.set(0,0,0);o.scale.setScalar(1-q.k);o.updateMatrix();D.body.setMatrixAt(bc++,o.matrix)}
     D.body.count=bc;D.eyes.count=ec;D.body.instanceMatrix.needsUpdate=true;D.eyes.instanceMatrix.needsUpdate=true;
     for(let i=0;i<3;i++){const q=Def.TW[i],lvl=W.def.tw[i]||0,gy=hAt(q[0],q[1]);
-      o.position.set(q[0],gy+.8,q[1]);o.rotation.set(0,0,0);o.scale.setScalar(lvl?1:0);o.updateMatrix();D.pillar.setMatrixAt(i,o.matrix);
+      o.position.set(q[0],gy+.8,q[1]);o.rotation.set(0,i*2.0944,0);o.scale.setScalar(lvl?1:0);o.updateMatrix();D.pillar.setMatrixAt(i,o.matrix); // a third of a turn apart: each pillar shows another of the three sets of runes cut into its sides
       o.position.set(q[0],gy+1.95+Math.sin(t*1.2+i*1.7)*.06,q[1]);o.rotation.set(0,t*.55+i*2.1,0);o.scale.setScalar(lvl?1:0);o.updateMatrix();D.crystal.setMatrixAt(i,o.matrix);
       D.col.setScalar(lvl?1+.32*(lvl-1):0);if(Def.on)D.col.multiplyScalar(1.12);D.crystal.setColorAt(i,D.col)}
     D.pillar.instanceMatrix.needsUpdate=true;D.crystal.instanceMatrix.needsUpdate=true;if(D.crystal.instanceColor)D.crystal.instanceColor.needsUpdate=true;D.crystal.material.emissiveIntensity=Def.on?1.2+Math.sin(t*2*Math.PI/1.5)*.15:.6;
@@ -5346,8 +5443,14 @@ function buildCreatures(){const T=critTextures();Crit.T=T;
 
 function stepCreatures(dt,sdt,h){const t=U.time.value,night=clamp(1-sstep(5.2,6.6,h)+sstep(17.8,19,h)),dusk=sstep(17,18.6,h)*(1-sstep(19.6,20.4,h)),C=Magic.C;
   // koi: loops and figure-eights under the surface; now and then one noses up and leaves a spark
-  for(const k of Crit.koi){if(!k.g.visible)continue;k.th+=sdt*k.sp;const ca=k.a*Math.cos(k.th),sb=k.b*Math.sin(k.k*k.th+k.ph),x=k.c.x+k.A.x*ca+k.P.x*sb,z=k.c.z+k.A.z*ca+k.P.z*sb;
-    const up=sstep(.94,1,Math.sin(t*.11+k.ph*3));k.g.position.set(x,.385+.016*Math.sin(t*.8+k.ph)+up*.045,z);if(Math.hypot(x-k.px,z-k.pz)>1e-5)k.g.rotation.y=Math.atan2(x-k.px,z-k.pz);k.px=x;k.pz=z;
+  // Each koi keeps to its own loop (u along the pond, v across it). Where two loops cross, the fish give way: a push apart that grows as they close within a body's length and
+  // fades once they are past, so they slide round each other instead of swimming through; the push never takes a fish out of the pond.
+  {const K=Crit.koi,NEAR=.42,st=Math.min(sdt,.05);for(const k of K){if(!k.g.visible)continue;k.th+=sdt*k.sp;k.u=k.a*Math.cos(k.th)+(k.ou||0);k.v=k.b*Math.sin(k.k*k.th+k.ph)+(k.ov||0)}
+    for(let i=0;i<K.length;i++){const a=K[i];if(!a.g.visible)continue;for(let j=i+1;j<K.length;j++){const b=K[j];if(!b.g.visible)continue;let du=b.u-a.u,dv=b.v-a.v,d=Math.hypot(du,dv);if(d>=NEAR)continue;
+      if(d<1e-4){du=Math.cos(i*2.4+j);dv=Math.sin(i*2.4+j);d=1}const w=1-d/NEAR,f=w*(.6+2.6*w)*st/d;a.ou=(a.ou||0)-du*f;a.ov=(a.ov||0)-dv*f;b.ou=(b.ou||0)+du*f;b.ov=(b.ov||0)+dv*f}}
+    for(const k of K){const q=Math.exp(-st*.55),m=Math.hypot(k.ou||0,k.ov||0),s=m>.32?.32/m:1;k.ou=(k.ou||0)*q*s;k.ov=(k.ov||0)*q*s}}
+  for(const k of Crit.koi){if(!k.g.visible)continue;let ca=k.a*Math.cos(k.th)+(k.ou||0),sb=k.b*Math.sin(k.k*k.th+k.ph)+(k.ov||0);{const e=Math.hypot(ca/1.12,sb/.86);if(e>1){ca/=e;sb/=e}}const x=k.c.x+k.A.x*ca+k.P.x*sb,z=k.c.z+k.A.z*ca+k.P.z*sb;
+    const up=sstep(.94,1,Math.sin(t*.11+k.ph*3));k.g.position.set(x,.385+.016*Math.sin(t*.8+k.ph)+up*.045,z);if(Math.hypot(x-k.px,z-k.pz)>1e-5){const want=Math.atan2(x-k.px,z-k.pz),turn=Math.atan2(Math.sin(want-k.g.rotation.y),Math.cos(want-k.g.rotation.y));k.g.rotation.y+=turn*(1-Math.exp(-dt*3.5))}k.px=x;k.pz=z; // it comes round to its way unhurriedly, so giving way is a lean and not a twitch
     k.tp.rotation.y=Math.sin(t*5+k.ph)*.45;k.g.rotation.z=Math.sin(t*5+k.ph+1)*.06;if(up>.5&&rng()<dt*1.5)Magic.emit(tmpV.set(x,.45,z),new V3(0,.25,0),night>.5?C.aqua:C.white,1.1,.03,-.05,.97)}
   Crit.koiM[0].emissiveIntensity=.25+.9*night;Crit.koiM[1].emissiveIntensity=.4+1.1*night;
   // mosslings
@@ -5365,7 +5468,9 @@ function stepCreatures(dt,sdt,h){const t=U.time.value,night=clamp(1-sstep(5.2,6.
   // the salamander follows the fire: circling the logs when it burns, curled under the pot while she cooks, asleep on the embers otherwise
   if(Crit.salOn){const S=Crit.sal,fire=anim.hearthL.intensity>.4,cook=AG.cur=='cook'&&!AG.walking;S.R=damp(S.R,fire?.17:.045,2,sdt);S.y=damp(S.y,fire?.545:.385,2,sdt);S.cx=damp(S.cx??-2.1,fire?-2.28:-2.1,2,sdt);S.cz=damp(S.cz??-.42,fire?-.5:-.42,2,sdt);const sp=fire?(cook?.3:.55):0;S.th+=sdt*sp;S.ph+=sdt*(sp?7:1.2);
     const cx=S.cx,cz=S.cz;S.segs.forEach((s,i)=>{const a=S.th-i*.016/Math.max(.03,S.R),rr=S.R+(sp?.007*Math.sin(S.ph-i*.6):0);s.position.set(cx+Math.cos(a)*rr,S.y+(i==0?.004:0),cz+Math.sin(a)*rr);s.rotation.set(0,-a,0)});
-    for(const L of S.legs)L.l.rotation.x=sp?Math.sin(S.ph*1.3+L.i+L.sd)*.7:0;Crit.salM.emissiveIntensity=.35+(fire?1.6:.25)*(.85+.15*Math.sin(t*7))}
+    for(const L of S.legs)L.l.rotation.x=sp?Math.sin(S.ph*1.3+L.i+L.sd)*.7:0;Crit.salM.emissiveIntensity=.35+(fire?1.15:.25)*(.85+.15*Math.sin(t*7));
+    // by a full fire the lizard is a hand's breadth from the hearth's light, which alone bleaches it white: the brighter the fire, the less of that light its skin takes, and it shows by its own ember glow, spots and all
+    if(Crit.salSkin)Crit.salSkin.mat.color.setScalar(lerp(1,.1,clamp(anim.hearthL.intensity/5)))}
   // butterflies
   if(Crit.morphoOn){const B=Crit.bf,show=h>7.2&&h<19.8&&!rainy()&&Crit.morphoOn,o=tmpO;B.R.visible=B.L.visible=B.B.visible=show;Crit.wingM.emissiveIntensity=.35+1.4*dusk;
    if(show)B.items.forEach((f,i)=>{if(f.rest>0){f.rest-=sdt;f.vx*=.8;f.vz*=.8;f.vy*=.8}else{const dx=f.tgt[0]-f.x,dz=f.tgt[1]-f.z,d=Math.hypot(dx,dz);
@@ -5565,7 +5670,7 @@ async function loadCritters(){try{window.__daoCritters=null;await loadScript('da
   critSkin('owl',{rough:.9,cast:true,glow:()=>.9*Crit.owlEye.emissiveIntensity});
   critSkin('sheep',{rough:1,glow:()=>.5});
   critSkin('dragon',{rough:.6,cast:true,glow:()=>0});
-  critSkin('salamander',{rough:.5,cast:true,glow:()=>Crit.salM.emissiveIntensity});
+  Crit.salSkin=critSkin('salamander',{rough:.5,cast:true,glow:()=>Crit.salM.emissiveIntensity});
   // out with the stand-ins: a creature's old parts go, except the nodes that now serve as bones (those stay in the tree, undrawn)
   {const keep=new Set(),roots=[],gone=new Set();for(const K of Flock.skins){const R=Crit.rest[K.name];roots.push(R.root);for(const b of R.bones)keep.add(b);keep.add(K.sk)}
     for(const F of Flock.list)if(F.root)for(const it of F.items)roots.push(F.root(it));
@@ -5846,7 +5951,7 @@ let qWant='auto',qLevel='high',dyn=1,shadowN=99;const Q={...QUAL.high,shadowEver
 // At the low level only things that are large and stand on the island cast shadows: not what is smaller than half a unit, flat on the ground (paving, low fences) or below the rim (the rocks and roots under the island, which shade nothing that is seen).
 // Tomori keeps her body, hair and hat (parts of her from .7 across, measured corner to corner in her own frame so that her pose does not matter). Only shadows this function switched off are switched back on at the other levels. New things (her model, the house as it grows) are caught by the sweep that frame() runs every few seconds at that level.
 const casterBox=new THREE.Box3(),casterSize=new V3(),casterMid=new V3();
-function casterSweep(){const lite=!!Q.lite;scene.traverse(o=>{if(!o.isMesh)return;const u=o.userData;if(!lite){if(u.castLow){o.castShadow=true;u.castLow=0}return}if(!o.castShadow||!o.geometry)return;
+function casterSweep(){const lite=!!Q.lite;scene.traverse(o=>{if(!o.isMesh||o.userData.owner==='fold')return;const u=o.userData;if(!lite){if(u.castLow){o.castShadow=true;u.castLow=0}return}if(!o.castShadow||!o.geometry)return;
     if(u.owner==='loadCritters'){o.castShadow=false;u.castLow=1;return} // the creatures are all small: none of them casts on Low
     if(u.owner==='loadProps'||u.owner==='mergeSites'){if(!u.lowCast){o.castShadow=false;u.castLow=1}return} // of the props only the large ones do: the wheel, the fence, the lean-to, the stones
     const g=o.geometry;if(!g.boundingBox)g.computeBoundingBox();if(o.isInstancedMesh){g.boundingBox.getSize(casterSize);if(!o.boundingBox)o.computeBoundingBox();if(Math.max(casterSize.x,casterSize.y,casterSize.z)>=.9&&casterBox.copy(o.boundingBox).applyMatrix4(o.matrixWorld).max.y>=.3)return}
@@ -5971,10 +6076,85 @@ function healStaticSlice(){const n=frozenList.length;if(!n){healI=0;return}const
     if(same){healI++;continue}
     o.matrixAutoUpdate=true;healed.push(o.name||o.uuid);const last=frozenList.pop();if(healI<frozenList.length)frozenList[healI]=last;frozenCount=frozenList.length}
   if(healI>=frozenList.length)healI=0}
+window.__dao.perf.foldStatic=v=>{if(v!==undefined)Fold.on=!!v;return{on:Fold.on,bakes:Fold.bakes,fills:Fold.fills,sources:Fold.reg.size,nodes:Fold.nodes.size,buckets:[...Fold.buckets.values()].filter(B=>B.mesh).map(B=>({name:B.mesh.name,live:B.live,src:B.src.length,folded:B.src.filter(S=>S.folded).length,tris:B.nS/3,shadowTris:B.nD/3}))}};
 window.__dao.perf.staticCheck=()=>{const m=new THREE.Matrix4(),moved=[];
   for(const o of frozenList){m.compose(o.position,o.quaternion,o.scale);let same=true;const a=m.elements,b=o.matrix.elements;
     for(let i=0;i<16;i++)if(Math.abs(a[i]-b[i])>1e-6){same=false;break}if(!same)moved.push(o.name||o.uuid)}
   return{frozen:frozenList.length,moved,healed:healed.slice()}};
+
+/* ---------- fewer draw calls: still things that share a material are drawn as one mesh ---------- */
+// A source is a mesh on the island with one material and no hooks of its own (or one that says how it is drawn: userData.fold). Sources that share a material, the receive-shadow flag
+// and the layout of their attributes are copied, in the island's frame, into one mesh. Its index buffer holds what each source would draw now (its draw range: the tier and the level of
+// detail of a Blender prop), and after that what it would draw into the shadow map. A folded source leaves the camera's layers, so it is neither drawn nor tested, but it keeps its place
+// in the scene: whatever shows, hides, re-ranges or swaps it works as before and is seen here on the next frame. A source that moves (a band settling in a reveal, the roof lifting) or
+// whose points change is drawn by itself again until it rests. No material and no program is made.
+// userData.fold = {mat, run(r), keep(on)}: the material to fold by; r[0..3] = start and count for the scene, then for the shadow map; keep tells whether it still draws a part itself.
+const Fold={on:true,t:0,made:0,reg:new Map(),nodes:new Map(),buckets:new Map(),inv:new THREE.Matrix4(),m:new THREE.Matrix4(),nm:new THREE.Matrix3(),v:new V3(),r:[0,0,0,0],bakes:0,fills:0,
+  shape(g){const p=g&&g.attributes.position,n=g&&g.attributes.normal;if(!p||p.normalized||p.itemSize!==3||(n&&n.itemSize!==3)||Object.keys(g.morphAttributes).length)return null;let s='';
+    for(const k of Object.keys(g.attributes).sort()){const a=g.attributes[k];if(a.isInterleavedBufferAttribute||k==='tangent')return null;s+=k+a.itemSize+(k==='position'||k==='normal'?'':(a.normalized?'n':'')+a.array.constructor.name)+','}
+    return s},
+  key(o){const f=o.userData.fold,m=f&&f.mat||o.material;if(!m||Array.isArray(m))return null;const s=this.shape(o.geometry);return s===null?null:m.uuid+'|'+(o.receiveShadow?1:0)+'|'+s},
+  free(o){const P=THREE.Object3D.prototype;return o.isMesh&&!o.isInstancedMesh&&!o.isSkinnedMesh&&!o.renderOrder&&!o.customDepthMaterial&&!o.userData.noFold&&
+    (!!o.userData.fold||(o.onBeforeRender===P.onBeforeRender&&o.onAfterRender===P.onAfterRender&&o.onBeforeShadow===P.onBeforeShadow&&o.onAfterShadow===P.onAfterShadow))},
+  ver(g){let n=g.index?g.index.version:0;for(const k in g.attributes)n+=g.attributes[k].version;return n},
+  node(o){let N=this.nodes.get(o);if(!N){const p=o.position,q=o.quaternion,s=o.scale,r=[p.x,p.y,p.z,q.x,q.y,q.z,q.w,s.x,s.y,s.z];N={o,p:o.parent,r,l:r.slice(),still:0,ver:0,vis:true,same:true,ok:true};this.nodes.set(o,N)}return N},
+  bucket(key,o){const f=o.userData.fold;return{key,mat:f&&f.mat||o.material,recv:!!o.receiveShadow,shape:this.shape(o.geometry),src:[],mesh:null,n:0,baked:false,live:false,dirty:true,nS:0,nD:0,ix:null,attr:null}},
+  // the mesh of a bucket is made the first time two of its sources are to be drawn together
+  mesh(B){const mesh=B.mesh=new THREE.Mesh(new THREE.BufferGeometry(),B.mat);mesh.name='fold '+(++this.made);mesh.userData.owner='fold';mesh.userData.noFold=true;mesh.receiveShadow=B.recv;mesh.castShadow=false;mesh.matrixAutoUpdate=false;
+    mesh.onBeforeShadow=()=>mesh.geometry.setDrawRange(B.nS,B.nD);mesh.onAfterShadow=()=>mesh.geometry.setDrawRange(0,B.nS);island.add(mesh)},
+  drop(S){const o=S.o,f=o.userData.fold;if(S.folded){S.folded=false;o.layers.mask=S.mask;if(f&&f.keep)f.keep(false)}const B=S.b;B.src.splice(B.src.indexOf(S),1);B.baked=false;B.dirty=true;this.reg.delete(o)},
+  // take up what is new on the island and let go of what left its place or its bucket; the furniture inside the walls stays out (it is drawn only under a lifted roof)
+  scan(){for(const S of[...this.reg.values()]){let ok=this.free(S.o)&&this.key(S.o)===S.b.key;for(const N of S.chain)if(N.o.parent!==N.p)ok=false;if(!ok)this.drop(S);else S.vol=0}
+    const walk=(o,chain)=>{if(o===Inner.g||o.userData.noFold||o.userData.under)return;const here=o===island?chain:[...chain,o];
+      if(o.isMesh&&!this.reg.has(o)&&this.free(o)){const k=this.key(o);if(k!==null){let B=this.buckets.get(k);if(!B)this.buckets.set(k,B=this.bucket(k,o));
+        const S={o,b:B,chain:here.map(q=>this.node(q)),geos:new Map(),k:[0,0,0,0,0,0,0],mask:o.layers.mask,folded:false,keep:!!(o.userData.fold&&o.userData.fold.keep),vol:0,dead:false,pv:-1,flip:false};B.src.push(S);this.reg.set(o,S)}}
+      for(const c of o.children)walk(c,here)};
+    walk(island,[]);for(const[k,B]of this.buckets)if(!B.src.length){if(B.mesh){island.remove(B.mesh);B.mesh.geometry.dispose()}this.buckets.delete(k)}const used=new Set();for(const S of this.reg.values())for(const N of S.chain)used.add(N.o);for(const o of[...this.nodes.keys()])if(!used.has(o))this.nodes.delete(o)},
+  // every shape a source of the bucket has been seen with, set into the island's frame
+  bake(B){const v=this.v,m=this.m,nm=this.nm;let nv=0,ni=0,g0=null;if(!B.mesh)this.mesh(B);island.updateWorldMatrix(true,false);this.inv.copy(island.matrixWorld).invert();
+    for(const S of B.src)for(const[g,e]of S.geos){g0=g0||g;e.v0=nv;nv+=g.attributes.position.count;ni+=g.index?g.index.count:g.attributes.position.count}
+    const G=new THREE.BufferGeometry(),out={};for(const k in g0.attributes){const a=g0.attributes[k],f=k==='position'||k==='normal';out[k]=new THREE.BufferAttribute(new(f?Float32Array:a.array.constructor)(nv*a.itemSize),a.itemSize,f?false:a.normalized);G.setAttribute(k,out[k])}
+    const P=out.position.array,Q=out.normal?out.normal.array:null;
+    for(const S of B.src){const o=S.o;o.updateWorldMatrix(true,false);m.multiplyMatrices(this.inv,o.matrixWorld);nm.getNormalMatrix(m);S.flip=m.determinant()<0;S.pv=0;for(const N of S.chain)S.pv+=N.ver;const sc=m.getMaxScaleOnAxis();
+      const a=m.elements,b=nm.elements;
+      for(const[g,e]of S.geos){const A=g.attributes,n=A.position.count,p=A.position.array,q=Q&&A.normal.array; // the arrays themselves, not the accessors: a bucket can hold a quarter of a million points (a normal's length does not matter, it is set to 1)
+        for(let i=0,j=e.v0*3,k=0;i<n;i++,j+=3,k+=3){const x=p[k],y=p[k+1],z=p[k+2];P[j]=a[0]*x+a[4]*y+a[8]*z+a[12];P[j+1]=a[1]*x+a[5]*y+a[9]*z+a[13];P[j+2]=a[2]*x+a[6]*y+a[10]*z+a[14];
+          if(q){const u=q[k],w=q[k+1],t=q[k+2],nx=b[0]*u+b[3]*w+b[6]*t,ny=b[1]*u+b[4]*w+b[7]*t,nz=b[2]*u+b[5]*w+b[8]*t,l=1/(Math.hypot(nx,ny,nz)||1);Q[j]=nx*l;Q[j+1]=ny*l;Q[j+2]=nz*l}}
+        for(const k in A)if(k!=='position'&&k!=='normal')out[k].array.set(A[k].array.subarray(0,n*A[k].itemSize),e.v0*A[k].itemSize);
+        if(!g.boundingSphere)g.computeBoundingSphere();e.c=g.boundingSphere.center.clone().applyMatrix4(m);e.r=g.boundingSphere.radius*sc;e.ver=this.ver(g)}}
+    B.ix=new Uint32Array(Math.max(3,ni*2));B.attr=new THREE.BufferAttribute(B.ix,1);B.attr.setUsage(THREE.DynamicDrawUsage);G.setIndex(B.attr);G.boundingSphere=new THREE.Sphere();B.mesh.geometry.dispose();B.mesh.geometry=G;B.baked=true;this.bakes++},
+  // the indices of what is folded now: the scene's run of every source, then the shadow map's run of every source that casts; the sphere the mesh is culled and sorted by goes round those sources
+  fill(B){const I=B.ix,G=B.mesh.geometry,sp=G.boundingSphere,c=sp.center.set(0,0,0);let n=0,w=0;
+    const put=(S,a,cnt)=>{const g=S.o.geometry,v0=S.geos.get(g).v0,ix=g.index?g.index.array:null,f=S.flip?1:0;
+      if(ix)for(let i=a;i<a+cnt;i+=3){I[n]=ix[i]+v0;I[n+1]=ix[i+1+f]+v0;I[n+2]=ix[i+2-f]+v0;n+=3}else for(let i=a;i<a+cnt;i+=3){I[n]=i+v0;I[n+1]=i+1+f+v0;I[n+2]=i+2-f+v0;n+=3}};
+    for(const S of B.src)if(S.k[0]){put(S,S.k[2],S.k[3]);c.add(S.geos.get(S.o.geometry).c);w++}B.nS=n;
+    for(const S of B.src)if(S.k[0]&&S.k[6])put(S,S.k[4],S.k[5]);B.nD=n-B.nS;
+    c.multiplyScalar(1/Math.max(1,w));sp.radius=0;for(const S of B.src)if(S.k[0]){const e=S.geos.get(S.o.geometry);sp.radius=Math.max(sp.radius,c.distanceTo(e.c)+e.r)}
+    B.attr.clearUpdateRanges();B.attr.addUpdateRange(0,n);B.attr.needsUpdate=true;G.setDrawRange(0,B.nS);B.mesh.castShadow=B.nD>0;this.fills++},
+  step(){if(--this.t<=0){this.t=90;this.scan()}
+    for(const N of this.nodes.values()){const o=N.o,p=o.position,q=o.quaternion,s=o.scale,r=N.r,l=N.l;N.ok=o.parent===N.p;N.vis=o.visible!==false;
+      // at rest: within a hundredth of a millimetre of where it was set down (a damped move, such as the roof coming down, creeps toward its end for minutes)
+      const E=1e-5,ab=Math.abs;if(ab(p.x-r[0])<E&&ab(p.y-r[1])<E&&ab(p.z-r[2])<E&&ab(q.x-r[3])<E&&ab(q.y-r[4])<E&&ab(q.z-r[5])<E&&ab(q.w-r[6])<E&&ab(s.x-r[7])<E&&ab(s.y-r[8])<E&&ab(s.z-r[9])<E){N.same=true;N.still=0;continue}
+      N.same=false; // moved: it draws by itself; once it has stood quite still somewhere new for a while, that becomes its place
+      if(p.x===l[0]&&p.y===l[1]&&p.z===l[2]&&q.x===l[3]&&q.y===l[4]&&q.z===l[5]&&q.w===l[6]&&s.x===l[7]&&s.y===l[8]&&s.z===l[9]){if(++N.still>45){for(let i=0;i<10;i++)r[i]=l[i];N.ver++;N.same=true;N.still=0}}
+      else{N.still=0;l[0]=p.x;l[1]=p.y;l[2]=p.z;l[3]=q.x;l[4]=q.y;l[5]=q.z;l[6]=q.w;l[7]=s.x;l[8]=s.y;l[9]=s.z}}
+    const R=this.r;
+    for(const B of this.buckets.values()){let want=0,dirty=B.dirty;
+      for(const S of B.src){const o=S.o,g=o.geometry,f=o.userData.fold,k=S.k;let ok=this.on&&!S.dead&&(f&&f.mat||o.material)===B.mat&&!!o.receiveShadow===B.recv,e=null,pv=0;
+        if(ok)for(const N of S.chain){if(!N.vis||!N.same||!N.ok){ok=false;break}pv+=N.ver}
+        if(ok){e=S.geos.get(g);if(!e){if(this.shape(g)===B.shape){S.geos.set(g,e={v0:0,ver:-1,seen:-1,c:null,r:0});B.baked=false}else ok=false}}
+        R[0]=R[1]=R[2]=R[3]=0;
+        if(ok){const ver=this.ver(g);if(e.ver!==ver){B.baked=false;if(e.ver>=0&&e.seen!==ver){e.seen=ver;if(++S.vol>3){S.dead=true;ok=false}}} // points that change every frame (cloth in the wind) are not for folding
+          if(pv!==S.pv)B.baked=false}
+        if(ok){if(f&&f.run)f.run(R);else{const d=g.drawRange,tot=g.index?g.index.count:g.attributes.position.count,a=Math.min(d.start,tot);R[0]=R[2]=a;R[1]=R[3]=Math.min(d.count,tot-a)}
+          R[1]-=R[1]%3;R[3]-=R[3]%3;if(R[1]<3)ok=false}
+        const on=ok?1:0,gi=ok?g.id:0,cs=ok&&o.castShadow&&R[3]>0?1:0;
+        if(k[0]!==on||k[1]!==gi||k[2]!==R[0]||k[3]!==R[1]||k[4]!==R[2]||k[5]!==R[3]||k[6]!==cs){dirty=true;k[0]=on;k[1]=gi;k[2]=on?R[0]:0;k[3]=on?R[1]:0;k[4]=on?R[2]:0;k[5]=on?R[3]:0;k[6]=cs}
+        want+=on}
+      const live=want>1;B.dirty=false;
+      if(live&&(dirty||!B.baked||!B.live)){if(!B.baked)this.bake(B);this.fill(B)}
+      if(live!==B.live||dirty){B.live=live;if(B.mesh)B.mesh.visible=live;for(const S of B.src){const fo=live&&S.k[0]===1;if(fo!==S.folded){S.folded=fo;S.o.layers.mask=fo?0:S.mask}}}
+      for(const S of B.src)if(S.keep)S.o.layers.mask=S.o.userData.fold.keep(S.folded)||!S.folded?S.mask:0}}};
 
 /* ---------- seasons and weather ---------- */
 // A season lasts a week of island days, day 1 being autumn (the island's first colours). Each day draws one weather from the season's odds:
@@ -5985,19 +6165,20 @@ const SEAP={leaf:[['#9fd46b','#b5df79','#8ccb5b','#c8e98a','#a9d971'],['#4d8c39'
   grass:[[.8,1.16,.74],[.84,1.1,.78],[1,1,1],[.93,.95,1.02]],fire:[.5,1,.35,0],flowers:[1,1,.4,0],sun:[1,1.05,1,.9],petal:['#f7c6d6','#fbe1ea','#ffffff','#f0b8cc']};
 const seasonOf=d=>(Math.floor((d-1)/7)+2)%4,seasonNow=()=>W.seaWant>=0?W.seaWant:seasonOf(W.day),wxType=()=>W.wxWant||(W.wx&&W.wx.t)||'clear';
 U.snow={value:0};U.grassT={value:new THREE.Color(1,1,1)};U.houseOn={value:1};
-{const[tx,tz]=hl(HOUSE.tower[0],HOUSE.tower[1]);U.house={value:new THREE.Vector4(H.x,H.z,H.c,H.s)};U.houseE={value:new THREE.Vector4(HOUSE.hx*HS+.12,(HOUSE.hz+.6)*HS,H.y+1.75*HS,0)};U.tower={value:new THREE.Vector4(tx,tz,HOUSE.tower[2]*HS,0)}}
+{const[tx,tz]=hl(HOUSE.tower[0],HOUSE.tower[1]);U.house={value:new THREE.Vector4(H.x,H.z,H.c,H.s)};U.houseE={value:new THREE.Vector4(HOUSE.hx*HS+.12,(HOUSE.hz+.6)*HS,H.y+1.75*HS,0)};U.tower={value:new THREE.Vector4(tx,tz,HOUSE.tower[2]*HS,H.y+4.8*HS)}} // tower: its place, its radius and the height its cone starts at
 let ovK=0,snowK=0,fogK=0,stormK=0,flashK=0;
 const hash=i=>{let x=Math.imul(i^0x9e3779b9,0x85ebca6b);x^=x>>>13;x=Math.imul(x,0xc2b2ae35);return((x^x>>>16)>>>0)/4294967296},pickH=(a,h)=>a[Math.floor(h*a.length)%a.length];
 function rollWeather(){const o=WXO[seasonNow()];let r=Math.random(),t='clear';for(const k in o){if((r-=o[k])<0){t=k;break}}const a=8+Math.random()*7;
   W.wx={t,a:t=='fog'?0:a,b:t=='fog'?9.5+Math.random()*1.5:t=='cloudy'?24:a+2+Math.random()*3};W.rain=t=='rain'||t=='storm'||t=='snow'?[W.wx.a,W.wx.b]:null}
-// snow settles on whatever faces the sky, except under the house roof and inside the tower
+// snow settles on whatever faces the sky (and on the tower's steep cone), except under the house roof and inside the tower
 function addSnow(m,yard=false){if(!m||m.userData.snow)return;m.userData.snow=1;const prev=m.onBeforeCompile;
    m.onBeforeCompile=(s,r)=>{if(prev)prev.call(m,s,r);s.uniforms.uSnow=U.snow;s.uniforms.uHouse=U.house;s.uniforms.uHouseE=U.houseE;s.uniforms.uTower=U.tower;s.uniforms.uHouseOn=U.houseOn;
      s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vSnW;').replace('#include <worldpos_vertex>','#include <worldpos_vertex>\nvSnW=worldPosition.xyz;');
      s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float uSnow,uHouseOn;uniform vec4 uHouse,uHouseE,uTower;varying vec3 vSnW;')
        .replace('#include <lights_physical_fragment>',`if(uSnow>.001){vec3 wn=inverseTransformDirection(normal,viewMatrix);vec2 d=vSnW.xz-uHouse.xy,l=vec2(d.x*uHouse.z-d.y*uHouse.w,d.x*uHouse.w+d.y*uHouse.z);
          float under=clamp(step(abs(l.x),uHouseE.x)*step(abs(l.y),uHouseE.y)+step(length(vSnW.xz-uTower.xy),uTower.z),0.,1.)*step(vSnW.y,uHouseE.z)*uHouseOn;
-         float sn=uSnow*smoothstep(.5,.85,wn.y)*(1.-under)*(.8+.2*smoothstep(.12,.4,dot(diffuseColor.rgb,vec3(.3333))));    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.84,.88,.93),sn);roughnessFactor=mix(roughnessFactor,.78,sn);}
+         float cone=step(length(vSnW.xz-uTower.xy),uTower.z*1.45)*step(uTower.w,vSnW.y)*uHouseOn; // the tower's cone is steeper than any roof, and snow still holds on its shingles
+         float sn=uSnow*smoothstep(mix(.5,.2,cone),mix(.85,.5,cone),wn.y)*(1.-under)*(.8+.2*smoothstep(.12,.4,dot(diffuseColor.rgb,vec3(.3333))));    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.84,.88,.93),sn);roughnessFactor=mix(roughnessFactor,.78,sn);}
        #include <lights_physical_fragment>`);
      if(yard){const yc=`vec4 _sm=texture2D(map,vMapUv);vec2 _hd=vSnW.xz-uHouse.xy;float _lx=(_hd.x*uHouse.z-_hd.y*uHouse.w)/1.3;float _lz=(_hd.x*uHouse.w+_hd.y*uHouse.z)/1.3;float _yd=max(max(abs(_lx)-(2.6+0.15),_lz-(3.3+0.6)),-(1.9+0.3)-_lz);float _hsh=fract(sin(dot(vSnW.xz,vec2(12.9898,78.233)))*43758.5453);float _w=(1.0-smoothstep(0.0,0.5,_yd+(_hsh-0.5)*0.4))*0.75*uHouseOn;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.4314,0.3294,0.2235)*_sm.rgb,_w);`;
        s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+yc)}};
@@ -6030,7 +6211,7 @@ const Wx={next:6,thunder:-1,
       p.setXYZ(i*2,b.x-side.x*w,b.y,b.z-side.z*w);p.setXYZ(i*2+1,b.x+side.x*w,b.y,b.z+side.z*w)}p.needsUpdate=true;B.geometry.computeBoundingSphere()},
   label(){const t=wxType(),pre=rainy();if(pre)return t=='snow'?'tuyết rơi':t=='storm'?'giông':'mưa';if(t=='fog'&&fogK>.3)return'sương mù';
     if(t=='cloudy')return'nhiều mây';if((t=='rain'||t=='storm'||t=='snow')&&ovK>.25)return W.wx&&hour<W.wx.a&&!W.wxWant?'trời âm u':'nhiều mây';return hour>5.6&&hour<18.6?'nắng':'trời quang'}};
-function buildWeather(){window.__dao.dbg={U,renderer,Wx,Sea};scene.fog=new THREE.Fog(0x9aa4aa,1e4,2e4);
+function buildWeather(){window.__dao.dbg={U,renderer,Wx,Sea,Air,Fold};scene.fog=new THREE.Fog(0x9aa4aa,1e4,2e4);
   {const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(30*3),3));const ix=[];for(let i=0;i<14;i++)ix.push(i*2,i*2+1,i*2+2,i*2+1,i*2+3,i*2+2);g.setIndex(ix);
    anim.bolt=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:new THREE.Color(3.2,3.5,4.2),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,fog:false}));anim.bolt.frustumCulled=false;anim.bolt.visible=false;scene.add(anim.bolt)}
   if(terrain)addSnow(terrain.material,true);for(const m of[woodMat,stoneMat,plainMat,plasterMat,anim.barkMat,anim.crownMat,Deep.bowlMat])addSnow(m);
@@ -6079,7 +6260,7 @@ const Seas={chore:['sow','fireflies','rake','snowman'],last:'',done:{},ff:false,
      list.forEach(([lx,lz],i)=>{o.position.set(lx,hAt(lx,lz)+.014,lz);o.rotation.set(-Math.PI/2+(Math.random()-.5)*.4,0,Math.random()*6.28);o.scale.setScalar(.8+Math.random()*.5);o.updateMatrix();I.setMatrixAt(i,o.matrix);I.setColorAt(i,c.set(pal[i%pal.length]).multiplyScalar(.6+Math.random()*.3))});
      I.receiveShadow=true;I.frustumCulled=false;island.add(I);I.visible=false;this.litter=I}},
   // what she wears: the dress follows the season, and winter adds a scarf and a capelet
-  season(si){if(P_.robeMat){const m=P_.robeMat,n=m.userData.nap.c.value.set(['#aa99c0','#a5b5c8','#909bb4','#b78291'][si]);m.color.set(['#675681','#68809a','#536184','#713b50'][si]).lerp(n,.08)}
+  season(si){if(P_.robeMat){const m=P_.robeMat,n=m.userData.nap.c.value.set(['#aa99c0','#a5b5c8','#909bb4','#b78291'][si]);m.color.set(['#675681','#68809a','#536184','#713b50'][si]).lerp(n,.08);if(P_.dress)P_.dress()}
     if(P_.scarf)P_.scarf.visible=P_.cape.visible=si==3;if(this.litter)this.litter.visible=si==2;this.sproutK=-1;
     // a chore planned for another season gives way to an ordinary afternoon
     const p=W.plan;if(p){if(['sow','rake','snowman'].includes(p.b)&&p.b!=this.chore[si])p.b='fish';if(p.eve=='fireflies'&&si!=1)p.eve='night'}},
@@ -6149,7 +6330,7 @@ function frame(now,manual){if(!manual){requestAnimationFrame(frame);if(Bench.on|
   island.position.y=Math.sin(U.time.value*.31)*.06;
   const FC=anim.floatCull;FC.f.setFromProjectionMatrix(FC.m.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));for(const im of FC.all)im.visible=false;
   for(const f of anim.floaters){f.a+=dt*f.sp;f.rot+=dt*.04;FC.s.center.set(Math.cos(f.a)*f.r,f.y+Math.sin(U.time.value*.4+f.ph)*.25,Math.sin(f.a)*f.r);f.im.setMatrixAt(f.i,f.m.makeRotationY(f.rot).scale(f.sv).setPosition(FC.s.center));f.im.instanceMatrix.needsUpdate=true;if(FC.f.intersectsSphere(FC.s)&&underOpen(FC.s.center.x,FC.s.center.y,FC.s.center.z))f.im.visible=true}
-  for(const c of anim.clouds){c.a+=dt*c.sp*.5;c.g.position.set(Math.cos(c.a)*c.r,c.base.y+Math.sin(U.time.value*.1+c.a)*.2,Math.sin(c.a)*c.r)}
+  for(const c of anim.clouds){c.a+=dt*c.sp*.5;const x=Math.cos(c.a)*c.r,z=Math.sin(c.a)*c.r,y=c.base.y+Math.sin(U.time.value*.1+c.a)*.2;c.g.position.set(x,y+Spire.lift(x,y,z,c.sc),z)}
   // night-life lights
   const night=clamp(1-sstep(5.2,6.6,hour)+sstep(17.0,18.4,hour)),inhab=AG.inside&&AG.cur!='sleep',awake=hour>5.5&&hour<22.1;
   const fireOn=(hour>18.7&&hour<22.2)||(hour>5.6&&hour<7.6)||rainy()||(AG.cur=='bake'&&!AG.walking);
@@ -6160,7 +6341,7 @@ function frame(now,manual){if(!manual){requestAnimationFrame(frame);if(Bench.on|
   const pOn=awake?sstep(.3,.6,night):0;anim.lamp.material.emissiveIntensity=damp(anim.lamp.material.emissiveIntensity,pOn*7*(houseOn?1:0),3,dt);lanternMat.emissiveIntensity=anim.lamp.material.emissiveIntensity;porch.intensity=damp(porch.intensity,pOn*3.2*flick*(houseOn?1:0),3,dt);
   if(anim.campEmberMat)anim.campEmberMat.emissiveIntensity=houseOn?0:night*4.6*(.85+.15*flick);
   if(anim.campEmberMesh){const f=houseOn?1:flick*1.2;anim.campEmberMesh.scale.set(f,f,f)}
-  if(anim.runeM)anim.runeM.opacity=damp(anim.runeM.opacity,((AG.cur=='practice'||AG.cur=='wards')&&!AG.walking)?.95:.14*night,3,dt);if(anim.shroomM)anim.shroomM.emissiveIntensity=night*1.3;
+  if(anim.runeM)anim.runeM.opacity=damp(anim.runeM.opacity,((AG.cur=='practice'||AG.cur=='wards')&&!AG.walking)?.95:.14*night,3,dt);if(anim.runeM)anim.runeM.visible=anim.runeM.opacity>.004;if(anim.shroomM)anim.shroomM.emissiveIntensity=night*1.3;
   pool.fire.s.material.opacity=damp(pool.fire.s.material.opacity,fireOn&&houseOn?.9*flick:0,4,dt);pool.fire.s.scale.setScalar(.26+.05*Math.sin(U.time.value*13));
   // embers, candles, the lantern over the table, the cauldron and the potion shelf
   if(anim.ember){const k=fireOn?flick:0,cl=inhab&&night>.3?1:0,tt=U.time.value;anim.ember.material.emissiveIntensity=damp(anim.ember.material.emissiveIntensity,(.2+k*3)*(houseOn?1:0),3,dt);anim.hearthL.intensity=damp(anim.hearthL.intensity,k*(2.5+4*night)*(houseOn?1:0),3,dt);
@@ -6216,7 +6397,7 @@ function frame(now,manual){if(!manual){requestAnimationFrame(frame);if(Bench.on|
   // the shadow map is redrawn only every few frames on the lighter levels
   Q.shadowEvery=Q.shadowHz>0?Math.max(1,Math.round(Pace.fps()/Q.shadowHz)):1e9;
   const shd=++shadowN>=Q.shadowEvery||(manual&&!Bench.on);if(shd){shadowN=0;renderer.shadowMap.needsUpdate=true;if(Q.lite&&++casterT>=24){casterT=0;casterSweep()}}
-  underLod();underCull();groundLod();grassLod();softLod();houseLod();pathLod();pineLod();smallLod();propLod();critSync();Perf.begin(shd?'sceneS':'scene');renderer.setRenderTarget(rtScene);renderer.render(scene,camera);Perf.end();
+  underLod();underCull();groundLod();grassLod();softLod();houseLod();pathLod();pineLod();smallLod();propLod();vrmLod();Fold.step();critSync();Perf.begin(shd?'sceneS':'scene');renderer.setRenderTarget(rtScene);renderer.render(scene,camera);camera.layers.disable(1);Perf.end();
   if(useAO){Perf.begin('ao');renderer.setRenderTarget(rtAO);aoQ.render(renderer);Perf.end()}
   // with AO, depth of field and bloom all off there is nothing to composite: the shafts and the final pass read the scene target directly (set every frame, so it never depends on an earlier applyQ)
   const direct=!useAO&&!useDof&&!useBloom,postSrc=direct?rtScene.texture:rtDof.texture;finalQ.material.uniforms.t.value=postSrc;shQ.material.uniforms.t.value=postSrc;

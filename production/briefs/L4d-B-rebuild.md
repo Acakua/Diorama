@@ -255,3 +255,28 @@ Phạm vi (P2 trong các `self-review.md` cùng tên vòng):
 
 ## B9 kết quả (2026-12-04)
 Vòng LOD: mặt đất Cao chia 170 ô 3 bước, đồ vải LOD0/1/2 (`dao-soft.js` −60%). Cả khung Cao dựng hết 1,22M → 0,88M tam giác (−28%); Thấp gần như không đổi (198 lượt vẽ). Hình không đổi (cỏ xa Cao −0,2). Smoke PASS. Đề xuất ngân sách ≤150 lượt vẽ ở `L4d/B9/budget.md`.
+
+## Vòng B10: ép ngân sách ≤ 150 lượt vẽ + các P2 phải sửa code
+Chỉ một phiên làm vòng này (sửa `dao-coi-nuoc.html`). Playtest `PT_PORT=9380`. Không commit.
+**Phần 1, ngân sách** (theo `production/qa/evidence/L4d/B9/budget.md`): làm A, C, D, E, B, rồi I, J, rồi F (bản dè dặt). Không làm G.
+Không sửa `dao-model-*.js` (VRM): việc A và H chỉ bật/tắt mesh và vật liệu lúc chạy. Bỏ H nếu cận mặt Tomori lộ. Đích: mức
+Thấp, đảo dựng hết, góc mặc định, `perfReport(['low']).calls` ≤ 150 khung có vẽ bóng; save mới và "đủ bạn đảo" cũng ghi số.
+Mỗi việc: ảnh trước/sau (Cao + Thấp, góc mặc định và cận chỗ đổi), hoạt cảnh/bậc/sự kiện I1 liên quan vẫn chạy.
+**Phần 2, P2 phải sửa code** (gom từ các `self-review.md` và `code-notes.md`):
+1. Xoay ba trụ `i × 120°` (patch ở `L4d/P2b/code-notes.md` mục 1) để mỗi trụ một bộ rune.
+2. Thêm số phiên bản vào mọi `loadScript('dao-*.js')` (ví dụ `?v=` theo một hằng `ASSET_V`) để trình duyệt không dùng asset cũ.
+3. Nón tháp nhận tuyết mùa đông (B1).
+4. Mây không nằm sau chóp tháp ở góc mặc định (B1).
+5. Đảo xa không chìm vào trời đêm (L4c): sáng viền nhẹ hoặc đèn cửa sổ.
+6. Koi không bơi xuyên nhau (B6): tách đường bơi hoặc đẩy nhau.
+7. Salamander không cháy trắng khi lửa to (B6).
+8. Đèn lồng suối ban ngày không màu chàm (B7).
+9. Lá rơi và tia lửa tối đi trong bóng nhà (B8), nếu rẻ.
+10. Đổi LOD bớt "nhảy cấp" khi zoom: trễ (hysteresis) hoặc dither ngắn (B7, B9).
+Ảnh trước/sau từng mục; smoke qua. Ghi vào `production/qa/evidence/L4d/B10/` (perf.md + self-review.md), báo STATUS khi xong.
+
+### Kết quả B10 (2026-12-04)
+Thấp, dựng hết, góc mặc định: 197 → **122** lượt vẽ (đích ≤150). Save mới 125 → 77, đủ bạn đảo 199 → 126; các giờ và mưa 124–134.
+Mười P2 code đã sửa (trụ rune, cache-bust, tuyết nón tháp, mây sau chóp, đảo xa ban đêm, koi, salamander, đèn lồng suối, lá trong bóng, LOD hysteresis).
+Smoke qua, `check-page` 0 failed. Còn P2: `Fold` chép lại đỉnh tới 27 ms khi có nguồn mới; viền đêm đảo xa hơi cứng; tuyết nón phủ đều;
+LOD vẫn nhảy từng vật; 6 mesh nhỏ của nhà; một khung 157 lượt vẽ chưa rõ nguồn. Bằng chứng: `production/qa/evidence/L4d/B10/`.
