@@ -1,0 +1,77 @@
+[
+ {
+  "go": "http://localhost:8767/production/qa/evidence/L4d/B11/tools/README.md",
+  "ready": "true",
+  "settle": 200
+ },
+ {
+  "eval": "(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('dao')) localStorage.removeItem(k); return Object.keys(localStorage) })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { localStorage.setItem('dao.perf', JSON.stringify({ q: 'low', f: 'auto' })); return localStorage.getItem('dao.perf') })()",
+  "quiet": true
+ },
+ {
+  "go": "http://localhost:8767/dao-coi-nuoc.html?spike=after"
+ },
+ {
+  "wait": 8000
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/buildsave.js",
+  "args": {
+   "less": {}
+  },
+  "label": "buildsave",
+  "quiet": true
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "go": "http://localhost:8767/dao-coi-nuoc.html?spike2=after"
+ },
+ {
+  "wait": 6000
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.perf.setQ('low'); D.W.wxWant = null; return JSON.stringify({ level: D.perf.stats.level, tiers: D.W.grow.t, pal: D.W.grow.pal }) })()",
+  "label": "state"
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/spike.js",
+  "args": {
+   "start": true
+  },
+  "quiet": true
+ },
+ {
+  "eval": "(() => { const b = document.querySelector('.speed button[data-s=\"30\"]'); b.click(); return document.querySelector('.speed button[aria-pressed=\"true\"]').dataset.s })()",
+  "label": "speed"
+ },
+ {
+  "wait": 75000
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/spike.js",
+  "args": {
+   "read": true
+  },
+  "label": "spike 0"
+ },
+ {
+  "wait": 75000
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/spike.js",
+  "args": {
+   "read": true
+  },
+  "label": "spike 1"
+ },
+ {
+  "eval": "JSON.stringify(window.__log || [])",
+  "label": "log"
+ }
+]

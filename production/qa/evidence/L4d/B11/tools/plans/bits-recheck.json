@@ -1,0 +1,95 @@
+[
+ {
+  "go": "http://localhost:8767/production/qa/evidence/L4d/B11/tools/README.md",
+  "ready": "true",
+  "settle": 200
+ },
+ {
+  "eval": "(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('dao')) localStorage.removeItem(k); return Object.keys(localStorage) })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { localStorage.setItem('dao.perf', JSON.stringify({ q: 'high', f: 'auto' })); return localStorage.getItem('dao.perf') })()",
+  "quiet": true
+ },
+ {
+  "go": "http://localhost:8767/dao-coi-nuoc.html?bits=recheck"
+ },
+ {
+  "wait": 8000
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/setup.js",
+  "quiet": true
+ },
+ {
+  "eval": "window.__dao.perf.setQ('high')",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 1500
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/bitview.js",
+  "args": {
+   "what": "vane",
+   "turn": 220,
+   "d": 3.2,
+   "h": 12
+  },
+  "label": "vane b"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "eval": "JSON.stringify({fps: window.__dao.perf.stats.shown, calls: window.__dao.perf.stats.calls})",
+  "label": "fps"
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.perf.drive(1e-6); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/B11/stage/b-after-vane-12h-b-900.jpg",
+  "quality": 90
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "wait": 3000
+ },
+ {
+  "eval": "JSON.stringify({fps: window.__dao.perf.stats.shown, calls: window.__dao.perf.stats.calls})",
+  "label": "fps"
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.perf.drive(1e-6); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/B11/stage/b-after-vane-12h-b-3900.jpg",
+  "quality": 90
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__log)",
+  "label": "log"
+ }
+]

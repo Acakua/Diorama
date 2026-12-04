@@ -1,0 +1,136 @@
+[
+ {
+  "inject": "production/qa/evidence/L4d/B11/tools/foldprobe.js"
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/buildsave.js",
+  "args": {
+   "less": {
+    "garden": 1,
+    "wood": 1,
+    "dock": 1,
+    "mill": 1,
+    "house": 1,
+    "stones": 1,
+    "meadow": 1,
+    "deep": 1,
+    "wheel": 1,
+    "bridge": 1
+   }
+  },
+  "label": "buildsave",
+  "quiet": true
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "go": "http://localhost:8767/production/qa/evidence/L4d/B11/stage/before.html?open2=before"
+ },
+ {
+  "wait": 12000
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/foldread.js",
+  "args": {
+   "since": 0
+  },
+  "label": "open-built"
+ },
+ {
+  "eval": "(() => { const W = window.__dao.W; W.coins = 1e6; W.wood = 1e6; W.def.cry = 1e6; W.grow.bought = 200; window.__dao.grow.dirty = true; window.__buyAt = performance.now() - window.__fp.t0; return window.__dao.grow.level() })()",
+  "label": "rich",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { const G = window.__dao.grow, before = G.tier('garden'), why = G.can('garden'); G.build('garden'); return 'garden ' + before + ' -> ' + G.tier('garden') + ' ' + why })()",
+  "label": "buy garden",
+  "quiet": true
+ },
+ {
+  "wait": 4000
+ },
+ {
+  "eval": "(() => { const G = window.__dao.grow, before = G.tier('wood'), why = G.can('wood'); G.build('wood'); return 'wood ' + before + ' -> ' + G.tier('wood') + ' ' + why })()",
+  "label": "buy wood",
+  "quiet": true
+ },
+ {
+  "wait": 4000
+ },
+ {
+  "eval": "(() => { const G = window.__dao.grow, before = G.tier('dock'), why = G.can('dock'); G.build('dock'); return 'dock ' + before + ' -> ' + G.tier('dock') + ' ' + why })()",
+  "label": "buy dock",
+  "quiet": true
+ },
+ {
+  "wait": 4000
+ },
+ {
+  "eval": "(() => { const G = window.__dao.grow, before = G.tier('mill'), why = G.can('mill'); G.build('mill'); return 'mill ' + before + ' -> ' + G.tier('mill') + ' ' + why })()",
+  "label": "buy mill",
+  "quiet": true
+ },
+ {
+  "wait": 4000
+ },
+ {
+  "eval": "(() => { const G = window.__dao.grow, before = G.tier('house'), why = G.can('house'); G.build('house'); return 'house ' + before + ' -> ' + G.tier('house') + ' ' + why })()",
+  "label": "buy house",
+  "quiet": true
+ },
+ {
+  "wait": 4000
+ },
+ {
+  "eval": "(() => { const G = window.__dao.grow, before = G.tier('stones'), why = G.can('stones'); G.build('stones'); return 'stones ' + before + ' -> ' + G.tier('stones') + ' ' + why })()",
+  "label": "buy stones",
+  "quiet": true
+ },
+ {
+  "wait": 4000
+ },
+ {
+  "eval": "(() => { const G = window.__dao.grow, before = G.tier('meadow'), why = G.can('meadow'); G.build('meadow'); return 'meadow ' + before + ' -> ' + G.tier('meadow') + ' ' + why })()",
+  "label": "buy meadow",
+  "quiet": true
+ },
+ {
+  "wait": 4000
+ },
+ {
+  "eval": "(() => { const G = window.__dao.grow, before = G.tier('deep'), why = G.can('deep'); G.build('deep'); return 'deep ' + before + ' -> ' + G.tier('deep') + ' ' + why })()",
+  "label": "buy deep",
+  "quiet": true
+ },
+ {
+  "wait": 4000
+ },
+ {
+  "eval": "(() => { const G = window.__dao.grow, before = G.tier('wheel'), why = G.can('wheel'); G.build('wheel'); return 'wheel ' + before + ' -> ' + G.tier('wheel') + ' ' + why })()",
+  "label": "buy wheel",
+  "quiet": true
+ },
+ {
+  "wait": 4000
+ },
+ {
+  "eval": "(() => { const G = window.__dao.grow, before = G.tier('bridge'), why = G.can('bridge'); G.build('bridge'); return 'bridge ' + before + ' -> ' + G.tier('bridge') + ' ' + why })()",
+  "label": "buy bridge",
+  "quiet": true
+ },
+ {
+  "wait": 4000
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/foldread.js",
+  "args": {
+   "since": -1
+  },
+  "label": "buys-late"
+ },
+ {
+  "eval": "JSON.stringify(window.__log || [])",
+  "label": "log"
+ }
+]

@@ -280,3 +280,53 @@ Thấp, dựng hết, góc mặc định: 197 → **122** lượt vẽ (đích �
 Mười P2 code đã sửa (trụ rune, cache-bust, tuyết nón tháp, mây sau chóp, đảo xa ban đêm, koi, salamander, đèn lồng suối, lá trong bóng, LOD hysteresis).
 Smoke qua, `check-page` 0 failed. Còn P2: `Fold` chép lại đỉnh tới 27 ms khi có nguồn mới; viền đêm đảo xa hơi cứng; tuyết nón phủ đều;
 LOD vẫn nhảy từng vật; 6 mesh nhỏ của nhà; một khung 157 lượt vẽ chưa rõ nguồn. Bằng chứng: `production/qa/evidence/L4d/B10/`.
+
+## Vòng B11: dọn P2 của B10 (2026-12-04)
+Đọc `production/qa/evidence/L4d/B10/self-review.md` và `perf.md` trước. Chỉ sửa `dao-coi-nuoc.html` (và Blender nếu mục 4 cần).
+Không sửa `dao-model-*.js`. Không commit. `PT_PORT=9381`. Bằng chứng vào `production/qa/evidence/L4d/B11/`.
+Song song có phiên gameplay sửa cùng file ở worktree khác: sửa bằng khối mới hoặc hàm mới, hạn chế sửa rải rác.
+1. `Fold` không chép lại cả lưới mỗi khi có nguồn mới (27 ms, 22 lần lúc mở trang): chép nối thêm hoặc gom việc vào một lần. Đo lại khựng lúc mở trang và lúc mua bậc.
+2. Tìm khung 157 lượt vẽ trong lúc chạy 30×; đưa về ≤150 nếu được.
+3. Viền đêm đảo xa mềm hơn, giống ánh trăng hơn là nét vẽ.
+4. Tuyết nón tháp: có vệt lộ ngói và tuyết dồn ở diềm.
+5. LOD: chuyển mờ (dither/crossfade) nếu chi phí nhỏ; không thì ghi lý do.
+6. Gộp 6 mesh nhỏ của nhà nếu không đổi hình.
+Giữ đích ≤150 lượt vẽ ở Thấp. Smoke và `check-page` phải qua. Viết `perf.md` và `self-review.md` (tự chấm khắt khe, ảnh so sánh trước/sau).
+
+## Vòng B12: laptop Iris Xe của chủ dự án (2026-12-04, làm sau B11)
+Số đo chủ dự án gửi (artifact bản B10, laptop Iris Xe, màn 60 Hz, 1631×944, đêm 20h có sương mù, góc nhìn từ trên đảo, nút "Đo chi tiết"):
+
+| mức | một khung | tối đa | GPU | CPU |
+|---|---|---|---|---|
+| Thấp | 16,8 ms | 60 | ≤ 11,9 ms | 9,6 ms |
+| Vừa | 26,0 ms | 39 | ≤ 23,0 ms | 10,8 ms |
+| Cao | 40,9 ms | 24 | ≤ 38,0 ms | 8,5 ms |
+| Tối đa | 57,4 ms | 17 | ≤ 53,5 ms | 11,7 ms |
+
+Ở Tối đa: cảnh + vẽ lại bóng 51,4 ms, độ sâu trường ảnh 6,4, phát sáng 3,9, chỉnh màu 1,7; bóng 4096 vẽ lại mỗi khung; 132 lệnh, 0,94 triệu tam giác.
+
+Đích:
+1. Thấp: một khung ≤ 13 ms trên máy này (dư cho 60 khung/giây). CPU 9,6 ms là phần lớn: tìm việc logic/gửi lệnh tốn nhất mỗi khung và cắt.
+2. Vừa: đạt 60 khung/giây (GPU ≤ 14 ms) mà vẫn đẹp hơn Thấp rõ. Tìm xem Vừa thêm gì so với Thấp mà tốn 11 ms GPU (độ phân giải, bóng, MSAA, hậu kỳ) và đổi sang cách rẻ hơn.
+3. Bóng đổ: không vẽ lại mỗi khung khi mặt trời gần như đứng yên (cache, cập nhật thưa, hoặc tách bóng tĩnh/động).
+4. "Tự động" trên máy như thế này phải chọn mức đạt 60 khung/giây; mức Cao/Tối đa chọn tay trên máy yếu thì hiện một dòng nhắc nhẹ.
+Mô phỏng Iris Xe trên máy phát triển bằng cách giới hạn (ví dụ độ phân giải ×1,5 hoặc đo theo tỉ lệ GPU), ghi rõ cách quy đổi. Không đổi hình ở Cao/Tối đa.
+Bằng chứng vào `production/qa/evidence/L4d/B12/`, `perf.md` và `self-review.md`.
+
+## Hàng chờ đồ họa sau B12
+- Khách I3 (nhánh `gameplay-i2`, xem `production/qa/evidence/I3/notes.md` mục "Hình dựng bằng code"): thuyền mây, rương lạ, hạc đưa thư
+  đang là hình tạm bằng code. Dựng lại trong Blender theo `blender-stylized-diorama.md`, thêm người lái buôn trên thuyền, lá thư trong mỏ hạc.
+
+> 2026-12-04 18:00: B11 dừng giữa chừng theo lệnh chủ dự án. Bản làm việc `dao-coi-nuoc.html` giữ nguyên phần B11 sửa dở (chưa kiểm, chưa commit); bằng chứng dở ở `production/qa/evidence/L4d/B11/`. B12 chưa bắt đầu. Nhánh `gameplay-i2` (I2+I3, đã gộp B10) chờ gộp vào main sau B11.
+
+## Vòng A1: sửa theo bảng chấm lại của Astra (2026-12-05, sau B11 và sau khi gộp nhánh gameplay)
+Đọc `production/art/astra-regrade-L4d.md` (điểm thật 6,6/10, VERDICT FAIL) và phiếu `review-astra-1.md` của vòng liên quan.
+Bản tự chấm của bạn **không** được tính; giám khảo Astra chấm lại sau vòng này. Làm theo đúng thứ tự mục "Sửa theo thứ tự này":
+1. P1 vách đáy đảo chính lúc 22h (điều kiện đóng ghi trong bảng).
+2. Nón tháp mùa đông (nếu B11 chưa đóng) và thông ở Thấp.
+3. Đồ nông trại người chơi chạm mỗi lần ghé: chuồng gà 6,5, bao thóc 6, vườn rau, kho củi, sân và thềm 6.
+4. Các asset dưới 6: mèo chỉ gió 4,5, đá tảng 5,5, bờ suối và sen 5,5, bọt chân thác 5,5, mây phép đầu đũa 5,5, đệm tròn 5,5,
+   lòng đảo theo bậc 5,5, dây phơi 5,5, bướm đêm 5,5.
+5. Rồi các P2 còn lại (rèm, chăn, mây, mưa, sương, tinh linh rêu, mandrake).
+Dựng lại trong Blender khi cần (`blender-stylized-diorama.md`), giữ ngân sách ≤150 lượt vẽ ở Thấp. Mỗi asset: ảnh so sánh cùng góc với ảnh đối chứng
+trong bảng, vào `production/qa/evidence/L4d/A1/`. Không commit. Xong thì viết `notes.md` (không tự chấm điểm) để người điều phối gửi giám khảo.

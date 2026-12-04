@@ -1,0 +1,95 @@
+[
+ {
+  "go": "http://localhost:8767/production/qa/evidence/L4d/B11/tools/README.md",
+  "ready": "true",
+  "settle": 200
+ },
+ {
+  "eval": "(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('dao')) localStorage.removeItem(k); return Object.keys(localStorage) })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { localStorage.setItem('dao.perf', JSON.stringify({ q: 'high', f: 'auto' })); return localStorage.getItem('dao.perf') })()",
+  "quiet": true
+ },
+ {
+  "go": "http://localhost:8767/production/qa/evidence/L4d/B11/stage/before.html?sweep=before"
+ },
+ {
+  "wait": 8000
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/setup.js",
+  "quiet": true
+ },
+ {
+  "eval": "window.__dao.perf.setQ('high')",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 1500
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/fadesweep.js",
+  "args": {
+   "level": "high",
+   "frames": 1
+  },
+  "label": "sweep high x1"
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/fadesweep.js",
+  "args": {
+   "level": "high",
+   "frames": 4
+  },
+  "label": "sweep high x4"
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/fadesweep.js",
+  "args": {
+   "level": "mid",
+   "frames": 4
+  },
+  "label": "sweep mid x4"
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/fadesweep.js",
+  "args": {
+   "level": "low",
+   "frames": 4
+  },
+  "label": "sweep low x4"
+ },
+ {
+  "eval": "JSON.stringify(window.__log)",
+  "label": "log"
+ }
+]

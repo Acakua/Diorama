@@ -1,0 +1,256 @@
+[
+ {
+  "go": "http://localhost:8767/production/qa/evidence/L4d/B11/tools/README.md",
+  "ready": "true",
+  "settle": 200
+ },
+ {
+  "eval": "(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('dao')) localStorage.removeItem(k); return Object.keys(localStorage) })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { localStorage.setItem('dao.perf', JSON.stringify({ q: 'low', f: 'auto' })); return localStorage.getItem('dao.perf') })()",
+  "quiet": true
+ },
+ {
+  "go": "http://localhost:8767/dao-coi-nuoc.html?m=after"
+ },
+ {
+  "wait": 8000
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/setup.js",
+  "quiet": true
+ },
+ {
+  "wait": 1000
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/perflow.js",
+  "args": [
+   "low",
+   "high"
+  ],
+  "label": "fresh"
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/calls.js",
+  "label": "fresh calls"
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 1200
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/perflow.js",
+  "args": [
+   "low",
+   "high"
+  ],
+  "label": "max"
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 800
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/calls.js",
+  "label": "max calls"
+ },
+ {
+  "file": "production/qa/evidence/L4d/tools/pals10.js",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/tools/pals.js",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 1500
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/perflow.js",
+  "args": [
+   "low",
+   "high"
+  ],
+  "label": "pals"
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.W.wxWant = 'clear'; D.setHour(6); return 1 })()",
+  "quiet": true
+ },
+ {
+  "wait": 1200
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/tools/pals10.js",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/tools/pals.js",
+  "quiet": true
+ },
+ {
+  "wait": 500
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/perfhour.js",
+  "label": "hour 6 clear"
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.W.wxWant = 'clear'; D.setHour(19); return 1 })()",
+  "quiet": true
+ },
+ {
+  "wait": 1200
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/tools/pals10.js",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/tools/pals.js",
+  "quiet": true
+ },
+ {
+  "wait": 500
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/perfhour.js",
+  "label": "hour 19 clear"
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.W.wxWant = 'clear'; D.setHour(22); return 1 })()",
+  "quiet": true
+ },
+ {
+  "wait": 1200
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/tools/pals10.js",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/tools/pals.js",
+  "quiet": true
+ },
+ {
+  "wait": 500
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/perfhour.js",
+  "label": "hour 22 clear"
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.W.wxWant = 'rain'; D.setHour(6); return 1 })()",
+  "quiet": true
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/tools/pals10.js",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/tools/pals.js",
+  "quiet": true
+ },
+ {
+  "wait": 500
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/perfhour.js",
+  "label": "hour 6 rain"
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.W.wxWant = 'rain'; D.setHour(19); return 1 })()",
+  "quiet": true
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/tools/pals10.js",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/tools/pals.js",
+  "quiet": true
+ },
+ {
+  "wait": 500
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/perfhour.js",
+  "label": "hour 19 rain"
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.W.wxWant = 'rain'; D.setHour(22); return 1 })()",
+  "quiet": true
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/tools/pals10.js",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/tools/pals.js",
+  "quiet": true
+ },
+ {
+  "wait": 500
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/perfhour.js",
+  "label": "hour 22 rain"
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.W.wxWant = null; return JSON.stringify(window.__log) })()",
+  "label": "log"
+ }
+]

@@ -1,0 +1,114 @@
+[
+ {
+  "go": "http://localhost:8767/production/qa/evidence/L4d/B11/tools/README.md",
+  "ready": "true",
+  "settle": 200
+ },
+ {
+  "eval": "(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('dao')) localStorage.removeItem(k); return Object.keys(localStorage) })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { localStorage.setItem('dao.perf', JSON.stringify({ q: 'low', f: 'auto' })); return localStorage.getItem('dao.perf') })()",
+  "quiet": true
+ },
+ {
+  "go": "http://localhost:8767/dao-coi-nuoc.html?check=1"
+ },
+ {
+  "wait": 8000
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/setup.js",
+  "quiet": true
+ },
+ {
+  "eval": "window.__dao.perf.setQ('low')",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 1500
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/perflow.js",
+  "args": [
+   "low"
+  ],
+  "label": "perf low"
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 1500
+ },
+ {
+  "eval": "JSON.stringify(window.__dao.perf.foldStatic())",
+  "label": "fold"
+ },
+ {
+  "shot": "production/qa/evidence/L4d/B11/after-max-default-low.jpg"
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/still.js",
+  "args": {
+   "freeze": true
+  },
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/still.js",
+  "args": {
+   "fold": true,
+   "frames": 3
+  },
+  "label": "calls fold on"
+ },
+ {
+  "shot": "production/qa/evidence/L4d/B11/stage/fold-on.jpg",
+  "quality": 95
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/still.js",
+  "args": {
+   "fold": false,
+   "frames": 3
+  },
+  "label": "calls fold off"
+ },
+ {
+  "shot": "production/qa/evidence/L4d/B11/stage/fold-off.jpg",
+  "quality": 95
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/still.js",
+  "args": {
+   "fold": true,
+   "frames": 3
+  },
+  "label": "calls fold on again"
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/still.js",
+  "args": {
+   "thaw": true
+  },
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__log)",
+  "label": "log"
+ }
+]

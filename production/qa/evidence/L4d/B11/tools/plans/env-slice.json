@@ -1,0 +1,107 @@
+[
+ {
+  "go": "http://localhost:8767/production/qa/evidence/L4d/B11/tools/README.md",
+  "ready": "true",
+  "settle": 200
+ },
+ {
+  "eval": "(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('dao')) localStorage.removeItem(k); return Object.keys(localStorage) })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { localStorage.setItem('dao.perf', JSON.stringify({ q: 'high', f: 'auto' })); return localStorage.getItem('dao.perf') })()",
+  "quiet": true
+ },
+ {
+  "go": "http://localhost:8767/dao-coi-nuoc.html?env=1"
+ },
+ {
+  "wait": 8000
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/setup.js",
+  "quiet": true
+ },
+ {
+  "eval": "window.__dao.perf.setQ('high')",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 1500
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.setHour(18.1); D.settle(60); return 1 })()",
+  "quiet": true
+ },
+ {
+  "wait": 1500
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/still.js",
+  "args": {
+   "freeze": true
+  },
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/envslice.js",
+  "args": {
+   "mode": "whole"
+  },
+  "label": "whole"
+ },
+ {
+  "shot": "production/qa/evidence/L4d/B11/stage/env-whole.jpg",
+  "quality": 95
+ },
+ {
+  "wait": 1500
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/envslice.js",
+  "args": {
+   "mode": "sliced"
+  },
+  "label": "sliced"
+ },
+ {
+  "shot": "production/qa/evidence/L4d/B11/stage/env-sliced.jpg",
+  "quality": 95
+ },
+ {
+  "wait": 1500
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/envslice.js",
+  "args": {
+   "mode": "whole"
+  },
+  "label": "whole again"
+ },
+ {
+  "shot": "production/qa/evidence/L4d/B11/stage/env-whole2.jpg",
+  "quality": 95
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/still.js",
+  "args": {
+   "thaw": true
+  },
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__log)",
+  "label": "log"
+ }
+]

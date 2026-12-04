@@ -1,0 +1,87 @@
+[
+ {
+  "go": "http://localhost:8767/production/qa/evidence/L4d/B11/tools/README.md",
+  "ready": "true",
+  "settle": 200
+ },
+ {
+  "eval": "(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('dao')) localStorage.removeItem(k); return Object.keys(localStorage) })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { localStorage.setItem('dao.perf', JSON.stringify({ q: 'high', f: 'auto' })); return localStorage.getItem('dao.perf') })()",
+  "quiet": true
+ },
+ {
+  "go": "http://localhost:8767/production/qa/evidence/L4d/B11/stage/before.html?pix=1"
+ },
+ {
+  "wait": 8000
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/setup.js",
+  "quiet": true
+ },
+ {
+  "eval": "window.__dao.perf.setQ('high')",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 1500
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/pixdiff.js",
+  "args": {
+   "what": "ember",
+   "d": 14,
+   "up": 5,
+   "h": 20
+  },
+  "label": "ember 20h near"
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/pixdiff.js",
+  "args": {
+   "what": "ember",
+   "d": 9,
+   "up": 1.5,
+   "h": 20
+  },
+  "label": "ember 20h low"
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/pixdiff.js",
+  "args": {
+   "what": "vaneRecv",
+   "d": 12,
+   "up": 9,
+   "h": 12
+  },
+  "label": "vane 12h"
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/pixdiff.js",
+  "args": {
+   "what": "vaneRecv",
+   "d": 12,
+   "up": 9,
+   "h": 16.5
+  },
+  "label": "vane 16.5h"
+ },
+ {
+  "eval": "JSON.stringify(window.__log)",
+  "label": "log"
+ }
+]

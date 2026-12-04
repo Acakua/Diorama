@@ -1,0 +1,103 @@
+[
+ {
+  "go": "http://localhost:8767/production/qa/evidence/L4d/B11/tools/README.md",
+  "ready": "true",
+  "settle": 200
+ },
+ {
+  "eval": "(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('dao')) localStorage.removeItem(k); return Object.keys(localStorage) })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { localStorage.setItem('dao.perf', JSON.stringify({ q: 'high', f: 'auto' })); return localStorage.getItem('dao.perf') })()",
+  "quiet": true
+ },
+ {
+  "go": "http://localhost:8767/dao-coi-nuoc.html?fade=high"
+ },
+ {
+  "wait": 8000
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/setup.js",
+  "quiet": true
+ },
+ {
+  "eval": "window.__dao.perf.setQ('high')",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 1500
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/fadeview.js",
+  "args": {
+   "d": 60,
+   "frames": 40
+  },
+  "label": "d60 f40"
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/fadeview.js",
+  "args": {
+   "d": 30,
+   "frames": 10
+  },
+  "label": "d30 f10"
+ },
+ {
+  "shot": "production/qa/evidence/L4d/B11/stage/fade-high-mid.jpg",
+  "quality": 95
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/fadeview.js",
+  "args": {
+   "d": 30,
+   "frames": 30
+  },
+  "label": "d30 f30"
+ },
+ {
+  "shot": "production/qa/evidence/L4d/B11/stage/fade-high-done.jpg",
+  "quality": 95
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/fadeview.js",
+  "args": {
+   "d": 60,
+   "frames": 10
+  },
+  "label": "d60 f10"
+ },
+ {
+  "shot": "production/qa/evidence/L4d/B11/stage/fade-high-mid-out.jpg",
+  "quality": 95
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/fadeview.js",
+  "args": {
+   "d": 60,
+   "frames": 30
+  },
+  "label": "d60 f30"
+ },
+ {
+  "shot": "production/qa/evidence/L4d/B11/stage/fade-high-done-out.jpg",
+  "quality": 95
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); window.__held = false; return JSON.stringify(window.__log) })()",
+  "label": "log"
+ }
+]

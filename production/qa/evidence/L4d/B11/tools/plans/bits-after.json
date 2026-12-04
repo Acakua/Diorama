@@ -1,0 +1,199 @@
+[
+ {
+  "go": "http://localhost:8767/production/qa/evidence/L4d/B11/tools/README.md",
+  "ready": "true",
+  "settle": 200
+ },
+ {
+  "eval": "(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('dao')) localStorage.removeItem(k); return Object.keys(localStorage) })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { localStorage.setItem('dao.perf', JSON.stringify({ q: 'high', f: 'auto' })); return localStorage.getItem('dao.perf') })()",
+  "quiet": true
+ },
+ {
+  "go": "http://localhost:8767/dao-coi-nuoc.html?bits=after"
+ },
+ {
+  "wait": 8000
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/setup.js",
+  "quiet": true
+ },
+ {
+  "eval": "window.__dao.perf.setQ('high')",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 1500
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/bitview.js",
+  "args": {
+   "what": "vane",
+   "turn": 40,
+   "d": 3.2,
+   "h": 12
+  },
+  "label": "vane-12h-a"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.perf.drive(1e-6); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/B11/stage/b-after-vane-12h-a.jpg",
+  "quality": 90
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/bitview.js",
+  "args": {
+   "what": "vane",
+   "turn": 220,
+   "d": 3.2
+  },
+  "label": "vane-12h-b"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.perf.drive(1e-6); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/B11/stage/b-after-vane-12h-b.jpg",
+  "quality": 90
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/bitview.js",
+  "args": {
+   "what": "vane",
+   "turn": 40,
+   "d": 3.2,
+   "h": 16.5
+  },
+  "label": "vane-16h-a"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.perf.drive(1e-6); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/B11/stage/b-after-vane-16h-a.jpg",
+  "quality": 90
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/bitview.js",
+  "args": {
+   "what": "vane",
+   "turn": 220,
+   "d": 3.2,
+   "h": 9
+  },
+  "label": "vane-9h-b"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.perf.drive(1e-6); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/B11/stage/b-after-vane-9h-b.jpg",
+  "quality": 90
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/bitview.js",
+  "args": {
+   "what": "ember",
+   "turn": 20,
+   "d": 5,
+   "up": 5,
+   "h": 20,
+   "roof": true
+  },
+  "label": "hearth-roof-up-20h"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.perf.drive(1e-6); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/B11/stage/b-after-hearth-roof-up-20h.jpg",
+  "quality": 90
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/bitview.js",
+  "args": {
+   "what": "ember",
+   "turn": 200,
+   "d": 7,
+   "up": 1.5,
+   "roof": false
+  },
+  "label": "hearth-outside-20h"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.perf.drive(1e-6); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/B11/stage/b-after-hearth-outside-20h.jpg",
+  "quality": 90
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.toggleRoof(false); return JSON.stringify(window.__log) })()",
+  "label": "log"
+ }
+]

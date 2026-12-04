@@ -1,0 +1,193 @@
+{
+ "before": {
+  "fresh": {
+   "low": {
+    "benchMs": 6.92,
+    "calls": 76,
+    "tris": 333019
+   },
+   "high": {
+    "benchMs": 7.63,
+    "calls": 124,
+    "tris": 777165
+   }
+  },
+  "fresh calls": {
+   "sum": {
+    "shadow": 12,
+    "scene": 63,
+    "other": 1
+   },
+   "info": 76
+  },
+  "max": {
+   "low": {
+    "benchMs": 10.85,
+    "calls": 121,
+    "tris": 369367
+   },
+   "high": {
+    "benchMs": 10.7,
+    "calls": 176,
+    "tris": 850758
+   }
+  },
+  "max calls": {
+   "sum": {
+    "shadow": 21,
+    "scene": 99,
+    "other": 1
+   },
+   "info": 121
+  },
+  "pals": {
+   "low": {
+    "benchMs": 9.3,
+    "calls": 126,
+    "tris": 377154
+   },
+   "high": {
+    "benchMs": 11.01,
+    "calls": 183,
+    "tris": 866890
+   }
+  },
+  "hour 6 clear": {
+   "calls": 130,
+   "tris": 382600,
+   "ms": 9.29
+  },
+  "hour 19 clear": {
+   "calls": 132,
+   "tris": 377460,
+   "ms": 9.24
+  },
+  "hour 22 clear": {
+   "calls": 123,
+   "tris": 374326,
+   "ms": 9.87
+  },
+  "hour 6 rain": {
+   "calls": 129,
+   "tris": 380794,
+   "ms": 10.61
+  },
+  "hour 19 rain": {
+   "calls": 133,
+   "tris": 382972,
+   "ms": 10.42
+  },
+  "hour 22 rain": {
+   "calls": 125,
+   "tris": 380006,
+   "ms": 9.32
+  },
+  "log": []
+ },
+ "after": {
+  "fresh": {
+   "low": {
+    "benchMs": 5.76,
+    "calls": 75,
+    "tris": 332556
+   },
+   "high": {
+    "benchMs": 8.12,
+    "calls": 124,
+    "tris": 777158
+   }
+  },
+  "fresh calls": {
+   "sum": {
+    "shadow": 12,
+    "scene": 63,
+    "other": 1
+   },
+   "info": 76
+  },
+  "max": {
+   "low": {
+    "benchMs": 7.34,
+    "calls": 118,
+    "tris": 369150
+   },
+   "high": {
+    "benchMs": 9.95,
+    "calls": 173,
+    "tris": 850541
+   }
+  },
+  "max calls": {
+   "sum": {
+    "shadow": 20,
+    "scene": 97,
+    "other": 1
+   },
+   "info": 118
+  },
+  "pals": {
+   "low": {
+    "benchMs": 7.83,
+    "calls": 123,
+    "tris": 376937
+   },
+   "high": {
+    "benchMs": 9.82,
+    "calls": 180,
+    "tris": 866673
+   }
+  },
+  "hour 6 clear": {
+   "calls": 127,
+   "tris": 382383,
+   "ms": 7.87
+  },
+  "hour 19 clear": {
+   "calls": 129,
+   "tris": 377243,
+   "ms": 8.43
+  },
+  "hour 22 clear": {
+   "calls": 120,
+   "tris": 374109,
+   "ms": 8.14
+  },
+  "hour 6 rain": {
+   "calls": 128,
+   "tris": 382537,
+   "ms": 7.72
+  },
+  "hour 19 rain": {
+   "calls": 130,
+   "tris": 382755,
+   "ms": 7.82
+  },
+  "hour 22 rain": {
+   "calls": 122,
+   "tris": 379789,
+   "ms": 7.46
+  },
+  "log": []
+ },
+ "real": {
+  "before": {
+   "sum": {
+    "shadow": 20,
+    "scene": 116,
+    "other": 1
+   },
+   "info": 137,
+   "perfReport": 137,
+   "line": "Tomori đang ăn trưa. Bát canh bí mới nấu."
+  },
+  "after": {
+   "sum": {
+    "shadow": 19,
+    "scene": 113,
+    "other": 1
+   },
+   "info": 133,
+   "perfReport": 133
+  }
+ }
+}

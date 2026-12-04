@@ -1,0 +1,6 @@
+[
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade, H = D.anim.houseArt, out = {};\n      out.sheet = L.sheet(H.mat); out.key = H.mat.customProgramCacheKey(); out.arch = !!D.anim.arch; out.lite = D.perf.stats.Q.lite; out.live = L.live.length; out.l = H.l; out.fade = !!H.fade;\n      try { const was = H.l; H.l = was === 0 ? 1 : 0; L.house(H, was); out.after = { n: L.n, live: L.live.length, fade: !!H.fade }; } catch (e) { out.err = e.stack; }\n      out.src = L.run.toString().slice(0, 200);\n      return JSON.stringify(out) })()",
+  "label": "probe"
+ }
+]

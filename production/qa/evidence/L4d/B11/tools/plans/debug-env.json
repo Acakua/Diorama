@@ -1,0 +1,20 @@
+[
+ {
+  "go": "http://localhost:8767/dao-coi-nuoc.html?debug=2"
+ },
+ {
+  "wait": 4000
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/setup.js",
+  "label": "setup"
+ },
+ {
+  "eval": "(() => { try { return JSON.stringify(window.__dao.bench(3)) } catch (e) { return 'ERR ' + e.stack } })()",
+  "label": "bench"
+ },
+ {
+  "eval": "JSON.stringify(window.__log)",
+  "label": "log"
+ }
+]

@@ -1,0 +1,590 @@
+{
+ "open-built": {
+  "now": 23810,
+  "hooked": 5405.1,
+  "fold": {
+   "on": true,
+   "bakes": 37,
+   "fills": 64,
+   "sources": 115,
+   "nodes": 174,
+   "buckets": [
+    {
+     "name": "fold 1",
+     "live": true,
+     "src": 8,
+     "folded": 6,
+     "tris": 796,
+     "shadowTris": 420
+    },
+    {
+     "name": "fold 2",
+     "live": true,
+     "src": 14,
+     "folded": 5,
+     "tris": 2384,
+     "shadowTris": 0
+    },
+    {
+     "name": "fold 6",
+     "live": true,
+     "src": 4,
+     "folded": 3,
+     "tris": 780,
+     "shadowTris": 732
+    },
+    {
+     "name": "fold 7",
+     "live": false,
+     "src": 2,
+     "folded": 0,
+     "tris": 384,
+     "shadowTris": 384
+    },
+    {
+     "name": "fold 13",
+     "live": true,
+     "src": 3,
+     "folded": 3,
+     "tris": 6,
+     "shadowTris": 0
+    },
+    {
+     "name": "fold 14",
+     "live": false,
+     "src": 1,
+     "folded": 0,
+     "tris": 608,
+     "shadowTris": 0
+    },
+    {
+     "name": "fold 15",
+     "live": false,
+     "src": 1,
+     "folded": 0,
+     "tris": 748,
+     "shadowTris": 0
+    },
+    {
+     "name": "fold 17",
+     "live": true,
+     "src": 3,
+     "folded": 3,
+     "tris": 576,
+     "shadowTris": 0
+    },
+    {
+     "name": "fold 27",
+     "live": false,
+     "src": 5,
+     "folded": 0,
+     "tris": 120,
+     "shadowTris": 0
+    },
+    {
+     "name": "fold 28",
+     "live": false,
+     "src": 10,
+     "folded": 0,
+     "tris": 2712,
+     "shadowTris": 0
+    },
+    {
+     "name": "fold 29",
+     "live": false,
+     "src": 4,
+     "folded": 0,
+     "tris": 96,
+     "shadowTris": 0
+    },
+    {
+     "name": "fold 31",
+     "live": true,
+     "src": 6,
+     "folded": 2,
+     "tris": 2615,
+     "shadowTris": 0
+    },
+    {
+     "name": "fold 32",
+     "live": true,
+     "src": 19,
+     "folded": 14,
+     "tris": 4462,
+     "shadowTris": 3054
+    },
+    {
+     "name": "fold 33",
+     "live": true,
+     "src": 2,
+     "folded": 2,
+     "tris": 1342,
+     "shadowTris": 1342
+    }
+   ]
+  },
+  "bakes": {
+   "n": 37,
+   "sumMs": 314.3,
+   "maxMs": 98.9,
+   "top": [
+    [
+     5560.9,
+     98.9,
+     "fold 1",
+     271296
+    ],
+    [
+     5715.1,
+     57.4,
+     "fold 5",
+     531696
+    ],
+    [
+     5663.3,
+     45.1,
+     "fold 2",
+     374922
+    ],
+    [
+     5780.6,
+     29.5,
+     "fold 10",
+     45294
+    ],
+    [
+     10332.2,
+     22.5,
+     "fold 32",
+     127186
+    ],
+    [
+     14088.1,
+     11,
+     "fold 32",
+     127339
+    ]
+   ],
+   "last": 14088.1
+  },
+  "steps": {
+   "n": 896,
+   "sumMs": 472.8,
+   "top": [
+    [
+     5557.2,
+     279,
+     263.2
+    ],
+    [
+     10318.6,
+     44.3,
+     40.1
+    ],
+    [
+     14087.7,
+     11.6,
+     11
+    ],
+    [
+     6137.3,
+     5,
+     0
+    ],
+    [
+     7536.5,
+     3.4,
+     0
+    ],
+    [
+     7119.5,
+     2.6,
+     0
+    ]
+   ],
+   "over2": 8,
+   "over5": 3,
+   "over10": 3
+  },
+  "renders": {
+   "n": 902,
+   "top": [
+    [
+     8959.1,
+     338
+    ],
+    [
+     6698.4,
+     276.8
+    ],
+    [
+     7122.2,
+     198.5
+    ],
+    [
+     5836.4,
+     154
+    ],
+    [
+     8502.3,
+     101.8
+    ],
+    [
+     6454.8,
+     97.4
+    ]
+   ],
+   "over20": 9
+  },
+  "gaps": [
+   [
+    351.2,
+    44.4
+   ],
+   [
+    5408.2,
+    4989
+   ],
+   [
+    6134.9,
+    661.2
+   ],
+   [
+    6324.6,
+    38.8
+   ],
+   [
+    6449.1,
+    183.4
+   ],
+   [
+    6694,
+    211
+   ],
+   [
+    7002.8,
+    416.8
+   ],
+   [
+    7086.4,
+    83.2
+   ],
+   [
+    7323.5,
+    255.6
+   ],
+   [
+    7430.7,
+    88.9
+   ],
+   [
+    7597.6,
+    133.5
+   ],
+   [
+    7856.6,
+    150.2
+   ],
+   [
+    7886.2,
+    116.5
+   ],
+   [
+    8631.8,
+    688.8
+   ],
+   [
+    8663.2,
+    38.9
+   ],
+   [
+    8679.8,
+    27.8
+   ],
+   [
+    8815.5,
+    33.3
+   ],
+   [
+    8843.1,
+    66.7
+   ],
+   [
+    8876.7,
+    27.8
+   ],
+   [
+    8953.9,
+    38.8
+   ],
+   [
+    9299,
+    405.6
+   ],
+   [
+    10372.9,
+    55.6
+   ]
+  ]
+ },
+ "buys-late": {
+  "now": 64009,
+  "hooked": 5405.1,
+  "fold": {
+   "on": true,
+   "bakes": 41,
+   "fills": 136,
+   "sources": 115,
+   "nodes": 174,
+   "buckets": [
+    {
+     "name": "fold 1",
+     "live": true,
+     "src": 8,
+     "folded": 7,
+     "tris": 944,
+     "shadowTris": 588
+    },
+    {
+     "name": "fold 2",
+     "live": true,
+     "src": 14,
+     "folded": 5,
+     "tris": 2576,
+     "shadowTris": 0
+    },
+    {
+     "name": "fold 6",
+     "live": true,
+     "src": 4,
+     "folded": 3,
+     "tris": 780,
+     "shadowTris": 732
+    },
+    {
+     "name": "fold 7",
+     "live": false,
+     "src": 2,
+     "folded": 0,
+     "tris": 384,
+     "shadowTris": 384
+    },
+    {
+     "name": "fold 13",
+     "live": true,
+     "src": 3,
+     "folded": 3,
+     "tris": 6,
+     "shadowTris": 0
+    },
+    {
+     "name": "fold 14",
+     "live": false,
+     "src": 1,
+     "folded": 0,
+     "tris": 608,
+     "shadowTris": 0
+    },
+    {
+     "name": "fold 15",
+     "live": false,
+     "src": 1,
+     "folded": 0,
+     "tris": 748,
+     "shadowTris": 0
+    },
+    {
+     "name": "fold 17",
+     "live": true,
+     "src": 3,
+     "folded": 3,
+     "tris": 576,
+     "shadowTris": 0
+    },
+    {
+     "name": "fold 27",
+     "live": false,
+     "src": 5,
+     "folded": 0,
+     "tris": 120,
+     "shadowTris": 0
+    },
+    {
+     "name": "fold 28",
+     "live": false,
+     "src": 10,
+     "folded": 0,
+     "tris": 2712,
+     "shadowTris": 0
+    },
+    {
+     "name": "fold 29",
+     "live": false,
+     "src": 4,
+     "folded": 0,
+     "tris": 96,
+     "shadowTris": 0
+    },
+    {
+     "name": "fold 31",
+     "live": true,
+     "src": 6,
+     "folded": 2,
+     "tris": 9480,
+     "shadowTris": 0
+    },
+    {
+     "name": "fold 32",
+     "live": true,
+     "src": 19,
+     "folded": 14,
+     "tris": 19008,
+     "shadowTris": 4070
+    },
+    {
+     "name": "fold 33",
+     "live": true,
+     "src": 2,
+     "folded": 2,
+     "tris": 5200,
+     "shadowTris": 1342
+    }
+   ]
+  },
+  "bakes": {
+   "n": 4,
+   "sumMs": 5.4,
+   "maxMs": 4.1,
+   "top": [
+    [
+     24131.6,
+     4.1,
+     "fold 31",
+     26420
+    ],
+    [
+     41397.6,
+     0.6,
+     "fold 2",
+     8520
+    ],
+    [
+     49441.7,
+     0.4,
+     "fold 1",
+     3156
+    ],
+    [
+     41397.3,
+     0.3,
+     "fold 1",
+     2892
+    ]
+   ],
+   "last": 49441.7
+  },
+  "steps": {
+   "n": 2392,
+   "sumMs": 280.7,
+   "top": [
+    [
+     24131.5,
+     4.4,
+     4.1
+    ],
+    [
+     54243.6,
+     3.2,
+     0
+    ],
+    [
+     23927,
+     1.8,
+     0
+    ],
+    [
+     42106.5,
+     1.8,
+     0
+    ],
+    [
+     39393.8,
+     1.4,
+     0
+    ],
+    [
+     60166.3,
+     1.4,
+     0
+    ]
+   ],
+   "over2": 2,
+   "over5": 0,
+   "over10": 0
+  },
+  "renders": {
+   "n": 2404,
+   "top": [
+    [
+     24663.9,
+     29.6
+    ],
+    [
+     24007.7,
+     19.3
+    ],
+    [
+     25314.2,
+     15.8
+    ],
+    [
+     35953.2,
+     15
+    ],
+    [
+     44166,
+     14.6
+    ],
+    [
+     60033.7,
+     13.4
+    ]
+   ],
+   "over20": 1
+  },
+  "gaps": [
+   [
+    24694.6,
+    33.3
+   ],
+   [
+    24865.5,
+    50
+   ],
+   [
+    28892.5,
+    61.1
+   ],
+   [
+    35972.4,
+    27.8
+   ],
+   [
+    40979.7,
+    55.6
+   ],
+   [
+    45003.6,
+    66.8
+   ],
+   [
+    49008.4,
+    44.5
+   ],
+   [
+    57058.1,
+    66.7
+   ]
+  ]
+ }
+}

@@ -832,12 +832,13 @@ async function loadFar(){try{window.__daoFar=null;await loadScript('dao-far.js')
   Deep.farL=new THREE.Color(1,1,1);Deep.farLeaf=new THREE.Vector4(1,1,1,0);Deep.farShade=new THREE.Vector4(1,1,1,1);
   // the panes get a copy of the lantern material (same program), lit by the hour alone: the shared one follows Tomori's own house and bedtime, so on a young island the far windows never glowed
   Deep.paneMat=lanternMat.clone();Deep.paneMat.emissive.set('#ffb35c');Deep.paneMat.color.set('#a8703a'); // a dim pane, so the low sun does not bleach the amber
-  const mat=new THREE.ShaderMaterial({transparent:true,uniforms:{map:{value:map},mask:{value:mask},uHor:U.hor,uLight:{value:Deep.farL},uLeaf:{value:Deep.farLeaf},uShade:{value:Deep.farShade},uSnow:U.snow,uBloom:U.bloom,uTime:U.time,uNight:U.night},
-    vertexShader:`attribute vec4 aRect,aCard;varying vec2 vUv,vQ;varying float vHaze;varying vec4 vRect;
+  const mat=new THREE.ShaderMaterial({transparent:true,uniforms:{map:{value:map},mask:{value:mask},uHor:U.hor,uLight:{value:Deep.farL},uLeaf:{value:Deep.farLeaf},uShade:{value:Deep.farShade},uSnow:U.snow,uBloom:U.bloom,uTime:U.time,uNight:U.night,uMoon:U.moonD},
+    vertexShader:`attribute vec4 aRect,aCard;uniform vec3 uMoon;varying vec2 vUv,vQ,vMoon;varying float vHaze;varying vec4 vRect;
       void main(){vec3 c=(modelMatrix*instanceMatrix*vec4(0.,0.,0.,1.)).xyz,rt=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]),up=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]);
-        vUv=aRect.xy+uv*aRect.zw;vQ=uv;vHaze=aCard.w;vRect=aRect;gl_Position=projectionMatrix*viewMatrix*vec4(c+rt*(position.x*aCard.x+aCard.y)+up*(position.y*aCard.x+aCard.z),1.);}`,
+        vUv=aRect.xy+uv*aRect.zw;vQ=uv;vHaze=aCard.w;vRect=aRect;vMoon=normalize(vec2(dot(uMoon,rt),dot(uMoon,up)+.35));gl_Position=projectionMatrix*viewMatrix*vec4(c+rt*(position.x*aCard.x+aCard.y)+up*(position.y*aCard.x+aCard.z),1.);}`,
     // vUv is in the upper row (the isle in leaf); the winter picture is the same place half the atlas lower, the masks the same place in an atlas of one row
-    fragmentShader:`uniform sampler2D map,mask;uniform vec3 uHor,uLight;uniform vec4 uLeaf,uShade;uniform float uSnow,uBloom,uTime,uNight;varying vec2 vUv,vQ;varying float vHaze;varying vec4 vRect;
+    fragmentShader:`uniform sampler2D map,mask;uniform vec3 uHor,uLight;uniform vec4 uLeaf,uShade;uniform float uSnow,uBloom,uTime,uNight;varying vec2 vUv,vQ,vMoon;varying float vHaze;varying vec4 vRect;
+      float farA(vec2 q){vec2 u=vRect.xy+clamp(q,0.,1.)*vRect.zw;return mix(texture2D(map,u).a,texture2D(map,u-vec2(0.,.5)).a,uSnow);} // how solid the picture is at a place on the card
       void main(){vec4 t=texture2D(map,vUv),tw=texture2D(map,vUv-vec2(0.,.5)),m=texture2D(mask,vec2(vUv.x,vUv.y*2.-1.));float a=mix(t.a,tw.a,uSnow);if(a<.06)discard;
         vec3 c=t.rgb;float l=dot(c,vec3(.3,.55,.15));
         c=mix(c,l*uLeaf.rgb,m.g*uLeaf.a);c=mix(c,vec3(.905,.381,.539)*(.55+1.6*l),smoothstep(.25,.6,m.a)*uBloom);
@@ -847,9 +848,11 @@ async function loadFar(){try{window.__daoFar=null;await loadScript('dao-far.js')
         c=mix(c*t.a,cw*tw.a,uSnow)/max(a,.001);
         // the haze keeps some of the shade (as the clouds keep their dark undersides at dusk), so a low sun does not flatten the rock; at noon uShade is 1 and nothing changes
         c*=uLight;c=mix(c,uHor*.92*mix(vec3(1.),uShade.rgb,.5*(1.-mix(lit,max(lit,m.g),uSnow))),vHaze);
-        // by night the isle would sink into the sky it is hazed toward: its bulk stays a shade lighter than that sky, and the edge that faces up and to the moon's side takes a thin cool rim
-        // (the picture's own alpha a little way up and across tells where that edge is)
-        if(uNight>.01){float a2=texture2D(map,vRect.xy+clamp(vQ+vec2(-.009,.013),0.,1.)*vRect.zw).a;c+=uNight*(vec3(.04,.06,.105)*clamp((a-a2)*1.6,0.,1.)*(1.-.4*vHaze)+uHor*.3*a);}
+        // by night the isle would sink into the sky it is hazed toward: its bulk stays a shade lighter than that sky, and what lies open to the moon takes moonlight.
+        // "Open" is read from the picture's own alpha at four places on the way to the moon, up to a tenth of the card away, so the light falls off across the crowns and the turf
+        // instead of drawing their edge (B10's one tap made a hard line); it lights the picture's own tones (most of their hue taken out: moonlight is cool), so grass, leaves and rock each answer in their own way
+        if(uNight>.01){float shut=.4*farA(vQ+vMoon*.012)+.3*farA(vQ+vMoon*.03)+.2*farA(vQ+vMoon*.055)+.1*farA(vQ+vMoon*.09),open=1.-shut;open*=open;
+          vec3 own=mix(t.rgb*t.a,tw.rgb*tw.a,uSnow)/max(a,.001);own=mix(vec3(dot(own,vec3(.3,.55,.15))),own,.4);c+=uNight*((vec3(.016,.024,.045)+own*vec3(.14,.21,.37))*open*(.45+.55*lit)*(1.-.4*vHaze)+uHor*.3*a);}
         gl_FragColor=vec4(c,a);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
@@ -2296,7 +2299,7 @@ async function loadHouse(){try{window.__daoHouse=null;await loadScript('dao-hous
   // paper: glass whose vertex colour is warm (every pane's is a plain grey) is lantern paper. It is lit from within like glass, but by day it shows its own colour, matt, not the pane's dark blue
   mat.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nfloat hGlass=smoothstep(.5,.72,1.-sampledDiffuseColor.a);roughnessFactor=mix(roughnessFactor,.1,hGlass);float hPaper=hGlass*smoothstep(.03,.1,vColor.r-vColor.b);diffuseColor.rgb=mix(diffuseColor.rgb,diffuse*vColor.rgb,hPaper);roughnessFactor=mix(roughnessFactor,.9,hPaper);')
     .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor=mix(metalnessFactor,.3,hGlass*(1.-hPaper));').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance*=hGlass;')};
-  mat.customProgramCacheKey=()=>'house';addSnow(mat);return mat},mat=trim('#ffb35c');anim.arch={trim,colScale:F.colScale,uvScale:F.uvScale}; // the same sheet and recipe serve loadSmall
+  mat.customProgramCacheKey=()=>'house';mat.userData.sheet=1;addSnow(mat);return mat},mat=trim('#ffb35c');anim.arch={trim,colScale:F.colScale,uvScale:F.uvScale}; // the same sheet and recipe serve loadSmall
   const g=anim.houseG,lift=anim.roof,geo=k=>{const m=F.meshes[k],q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.BufferAttribute(new Int16Array(buf,m.p,m.verts*3),3));
       q.setAttribute('normal',new THREE.BufferAttribute(new Int8Array(buf,m.n,m.verts*3),3,true));q.setAttribute('uv',new THREE.BufferAttribute(new Uint16Array(buf,m.uv,m.verts*2),2));
       q.setAttribute('color',new THREE.BufferAttribute(new Uint8Array(buf,m.c,m.verts*3),3,true));q.setIndex(new THREE.BufferAttribute(m.i16?new Uint16Array(buf,m.i,m.tris*3):new Uint32Array(buf,m.i,m.tris*3),1));q.userData.ranges=m.ranges;return q},
@@ -2311,8 +2314,8 @@ async function loadHouse(){try{window.__daoHouse=null;await loadScript('dao-hous
   anim.roofMeshes=anim.roofMeshes.filter(o=>o.parent);anim.roofMeshes.push(A.shadow[1]);
   anim.houseArt=A;A.apply(anim.houseTier===undefined?Grow.tier('house'):anim.houseTier);houseLod();g.updateMatrixWorld(true);shadowN=99}catch(e){console.warn('the Blender house is unavailable',e)}}
 // nearest level within about 34, the middle one to about 75, the far one beyond (with LOD_SLACK either way, so a camera lingering near a distance does not flip it); the low level starts one step down. The glass follows the page's own window glow.
-function houseLod(){const A=anim.houseArt;if(!A)return;const d=camera.position.distanceTo(A.c),k=A.l<0?0:LOD_SLACK;let l=d<35.5+(A.w===0?k:-k)?0:d<76.5+(A.w<=1?k:-k)?1:2;A.w=l;l=Math.min(2,l+(Q.lite?1:0));
-  if(l!==A.l){A.l=l;A.lods.forEach((q,i)=>{q.body.visible=q.roof.visible=i===l})}A.mat.emissiveIntensity=anim.glass.emissiveIntensity}
+function houseLod(){LodFade.step();const A=anim.houseArt;if(!A)return;const d=camera.position.distanceTo(A.c),k=A.l<0?0:LOD_SLACK;let l=d<35.5+(A.w===0?k:-k)?0:d<76.5+(A.w<=1?k:-k)?1:2;A.w=l;l=Math.min(2,l+(Q.lite?1:0));
+  if(l!==A.l){const was=A.l;A.l=l;LodFade.house(A,was)}A.mat.emissiveIntensity=anim.glass.emissiveIntensity}
 // The small structures built in Blender on the house's trim sheet (blender/small.py, blender/pack_small.py -> dao-small.js) take the place of their procedural stand-ins:
 // the bridge, the dock with its boathouse, the hen coop, the windmill and its sails, the camp, and the ward pillars with their crystal, rune ring and cap.
 // Each is one mesh holding three levels of detail; the last level is also what casts its shadow. Inside a level the parts lie in the order of the tiers they show at, so a tier is one run of indices.
@@ -2348,7 +2351,7 @@ async function loadSmall(){try{const K=anim.arch;if(!K)throw new Error('the trim
   // the mesh stays one object: two groups per level of detail, the roof's being the last run of indices
   const roof={u:{value:1},c:new V3(BRX,BRY+1.4,BRZ),m:K.trim('#ffb15a')};{const A=S.bridge,m=F.meshes.bridge,g=A.o.geometry,last=m.bands.length-1,base=roof.m.onBeforeCompile;
     roof.m.onBeforeCompile=(s,r)=>{base.call(roof.m,s,r);s.uniforms.uFade=roof.u;s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float uFade;')
-      .replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nif(uFade<.999){if(fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))))>=uFade)discard;}')};roof.m.customProgramCacheKey=()=>'house-fade';
+      .replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\n'+FADE_CUT)};roof.m.customProgramCacheKey=()=>'house-fade';
     for(let l=0;l<3;l++){const r=m.ranges[l],a=r[0][0],b=r[last][0];g.addGroup(a,b-a,0);g.addGroup(b,r[last][1],1)}A.o.material=[lamp,roof.m];
     A.o.onBeforeShadow=()=>g.setDrawRange(...(roof.u.value<.5?A.runOf(Math.min(A.t,2),2):A.dark));
     // folded (Fold), the body is drawn with the sheet's other still things, and so is the roof while it is whole; the mesh itself then draws only a roof that is thinning out
@@ -2364,8 +2367,35 @@ async function loadSmall(){try{const K=anim.arch;if(!K)throw new Error('the trim
 // passes them one at a time where sixteen used to change in the same frame. Both only ever keep the finer level longer than before.
 // The bridge's roof is whole from 6.5 away and gone within 4.
 const LOD_NEAR=31.5,LOD_FAR=73.5,LOD_SLACK=3;
+// A change of level fades across (B11). For a third of a second both levels are drawn, each through a screen pattern that lets through exactly what the other holds back, so no pixel
+// is drawn twice and none is left bare. The pattern is the one the bridge roof thins out by, and the program is that twin's: none is added. It serves what is drawn with a material of
+// the sheet and is not instanced (the house, the small structures, most props); rock and plain-coloured props still change at a stroke. A thing that fades leaves its fold while it
+// does, which adds two or three draws: so not at the low level (they are not in its budget), and six fades at once at most (what comes on top of that changes at a stroke, as before).
+// uFade from 0 to 1 lets that share of the pixels through; below 0 it lets through the others
+const FADE_CUT='if(uFade<.999){float fadeN=fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))));if(uFade<0.?fadeN<-uFade:fadeN>=uFade)discard;}';
+const LodFade={T:.32,max:6,live:[],twins:new Map(),t0:-1,n:0,
+  sheet(m){return!!m&&!Array.isArray(m)&&m.userData.sheet===1}, // a material made by the sheet's recipe (anim.arch.trim)
+  twin(m){const u={value:1},t=anim.arch.trim(m.emissive),base=t.onBeforeCompile;t.userData.u=u;t.customProgramCacheKey=()=>'house-fade';
+    t.onBeforeCompile=(s,r)=>{base.call(t,s,r);s.uniforms.uFade=u;s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float uFade;').replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\n'+FADE_CUT)};return t},
+  // ins come up while outs go; all are meshes drawn with sheet material m. done() is called when the fade is over, also when it could not begin
+  run(ins,outs,m,done){if(Q.lite||this.live.length>=this.max||!anim.arch||!this.sheet(m)){done();return null}
+    let L=this.twins.get(m);if(!L)this.twins.set(m,L=[]);const pair=L.pop()||[this.twin(m),this.twin(m)],F={ins,outs,m,pair,L,k:0,done};pair[0].userData.u.value=0;pair[1].userData.u.value=-1e-4;pair[0].emissiveIntensity=pair[1].emissiveIntensity=m.emissiveIntensity;
+    for(const o of ins){o.material=pair[0];o.userData.fading=true}for(const o of outs){o.material=pair[1];o.userData.fading=true}this.live.push(F);this.n++;return F},
+  end(F){const i=this.live.indexOf(F);if(i<0)return;this.live.splice(i,1);for(const o of F.ins)o.material=F.m,o.userData.fading=false;for(const o of F.outs)o.material=F.m,o.userData.fading=false;F.L.push(F.pair);F.done()},
+  step(){const t=U.time.value,dt=this.t0<0?0:t-this.t0;this.t0=t;if(!this.live.length||dt<=0)return;
+    for(const F of[...this.live]){F.k+=dt/this.T;if(F.k>=1||Q.lite){this.end(F);continue}const k=sstep(0,1,F.k);F.pair[0].userData.u.value=k;F.pair[1].userData.u.value=-Math.max(k,1e-4);F.pair[0].emissiveIntensity=F.pair[1].emissiveIntensity=F.m.emissiveIntensity}},
+  // a prop or a small structure goes to level l: a ghost of it (the same points, the run of indices it showed until now) goes out while it comes in
+  art(A,l){if(A.fade)this.end(A.fade);const o=A.o,m=o.material,was=A.run;
+    if(Q.lite||A.l<0||o.isInstancedMesh||!o.visible||was[1]<3||!this.sheet(m)||this.live.length>=this.max){A.show(A.t,l);return}
+    let gh=A.ghost;if(!gh){const g=new THREE.BufferGeometry(),s=o.geometry;for(const k in s.attributes)g.setAttribute(k,s.attributes[k]);g.setIndex(s.index);g.boundingSphere=s.boundingSphere;
+      gh=A.ghost=new THREE.Mesh(g,m);gh.name=o.name+' (going)';gh.userData.owner=o.userData.owner;gh.userData.noFold=true;gh.castShadow=false;gh.receiveShadow=o.receiveShadow;gh.matrixAutoUpdate=false;gh.visible=false}
+    gh.geometry.setDrawRange(was[0],was[1]);A.show(A.t,l);if(!o.visible||A.run[1]<3)return;
+    gh.matrix.copy(o.matrix);if(gh.parent!==o.parent)o.parent.add(gh);gh.visible=true;A.fade=this.run([o],[gh],m,()=>{gh.visible=false;A.fade=null})},
+  // the house goes from level was to level A.l: both pairs of meshes (walls, roof) are on show while it lasts
+  house(A,was){const show=()=>A.lods.forEach((q,i)=>{q.body.visible=q.roof.visible=i===A.l});if(A.fade)this.end(A.fade);show();if(was<0)return;
+    const a=A.lods[was],b=A.lods[A.l];a.body.visible=a.roof.visible=true;A.fade=this.run([b.body,b.roof],[a.body,a.roof],A.mat,()=>{A.fade=null;show()})}};
 function smallLod(){const Z=anim.smallArt;if(!Z)return;const lite=Q.lite?1:0,home=camera.position.distanceTo(island.position);
-  for(const A of Z.all){const d=A.far?home:camera.position.distanceTo(Z.v.copy(A.c).applyMatrix4(A.o.matrixWorld)),k=A.w<0?0:LOD_SLACK;let l=d<LOD_NEAR+5*A.u+(A.w===0?k:-k)?0:d<LOD_FAR+9*A.u+(A.w<=1?k:-k)?1:2;A.w=l;l=Math.min(2,l+lite);if(l!==A.l)A.show(A.t,l)}
+  for(const A of Z.all){const d=A.far?home:camera.position.distanceTo(Z.v.copy(A.c).applyMatrix4(A.o.matrixWorld)),k=A.w<0?0:LOD_SLACK;let l=d<LOD_NEAR+5*A.u+(A.w===0?k:-k)?0:d<LOD_FAR+9*A.u+(A.w<=1?k:-k)?1:2;A.w=l;l=Math.min(2,l+lite);if(l!==A.l)LodFade.art(A,l)}
   Z.lamp.emissiveIntensity=Math.max(lanternMat.emissiveIntensity,anim.campEmberMat?anim.campEmberMat.emissiveIntensity*.85:0);Z.roof.m.emissiveIntensity=Z.lamp.emissiveIntensity;Z.roof.u.value=sstep(4,6.5,camera.position.distanceTo(Z.roof.c));const D=Place.def;if(D)Z.rune.emissiveIntensity=D.crystal.material.emissiveIntensity*2.2}
 // the props built in Blender (blender/props.py, dao-props.js) on the house's sheet: the waterwheel and its works, the kitchen garden and its crops, the moon garden, the wood store,
 // the porch and yard clutter, the stone circle, the meadow furniture, and four shapes the page draws many times (boulders, pebbles, mushrooms, path lamps). A prop is one mesh that holds
@@ -2527,7 +2557,7 @@ async function loadProps(){try{const K=anim.arch;if(!K)throw new Error('the trim
 // the levels change with distance as the small structures' do (LOD_NEAR, LOD_FAR, the slack and each prop's own spread); the low level starts one step down. The crops change with the season.
 function propLod(){const Z=anim.propArt;if(!Z)return;const lite=Q.lite?1:0,home=camera.position.distanceTo(island.position),si=Sea.cur>=0?Sea.cur:seasonNow();
   for(const A of Z.all){const d=A.far?home:camera.position.distanceTo(Z.v.copy(A.c).applyMatrix4(A.o.matrixWorld)),k=A.w<0?0:LOD_SLACK;let l=d<LOD_NEAR+5*A.u+(A.w===0?k:-k)?0:d<LOD_FAR+9*A.u+(A.w<=1?k:-k)?1:2;A.w=l;l=Math.min(2,l+lite);
-    const t=A.zone==='season'?si:A.t;if(l!==A.l||t!==A.t)A.show(t,l)}
+    const t=A.zone==='season'?si:A.t;if(t!==A.t){if(A.fade)LodFade.end(A.fade);A.show(t,l)}else if(l!==A.l)LodFade.art(A,l)}
   Z.step()}
 // the pines built in Blender (blender/pines.py, dao-pines.js): three shapes, two trees of each, each shape holding its three levels of detail one after the other, trunk included; the page lays all six into one mesh, level by level.
 // Vertex colour is needle or bark colour with the occlusion baked in; uv.x is how far a point sways in the wind, uv.y how much snow it holds (the upper faces of the boughs).
@@ -3086,7 +3116,20 @@ const pmrem=new THREE.PMREMGenerator(renderer);let envRT=null,lastEnvT=-99;
 const envSeen={z:new THREE.Color(-1,-1,-1),h:new THREE.Color(),s:new THREE.Color(),d:new V3(0,1,0),m:new V3(0,1,0),n:0};
 function envStale(){const E=envSeen,far=(a,b)=>Math.max(Math.abs(a.r-b.r),Math.abs(a.g-b.g),Math.abs(a.b-b.b))>.12*(Math.max(a.r,a.g,a.b,b.r,b.g,b.b)+.05),sc=U.sunC.value;
   return far(E.z,U.zen.value)||far(E.h,U.hor.value)||far(E.s,sc)||Math.abs(E.n-U.night.value)>.25||(sc.r+sc.g+sc.b>.05&&E.d.angleTo(U.sunD.value)>.16)||(U.night.value>.05&&E.m.angleTo(U.moonD.value)>.3)}
-function refreshEnv(force){const t=performance.now()/1000;if(!force&&t-lastEnvT<1.2)return;lastEnvT=t;const E=envSeen;E.z.copy(U.zen.value);E.h.copy(U.hor.value);E.s.copy(U.sunC.value);E.d.copy(U.sunD.value);E.m.copy(U.moonD.value);E.n=U.night.value;anim.envN=(anim.envN||0)+1;
+// A rebuild is 26 draws (the sky on six faces, then twenty blur passes down the mip chain): in one frame, on top of a shadow-map frame, that was the frame of 157 to 175 draws.
+// EnvJob spreads it over three frames, 6 + 10 + 10, and the shadow map waits for them (see frame). It drives the generator's own steps (three r170: _setSize, _allocateTargets,
+// _sceneToCubeUV, _applyPMREM, _blur) and takes the blur passes from _applyPMREM itself, so their order and their angles are the library's; without those steps, or when the
+// result is wanted at once (boot, a set hour), it is fromScene in one go as before. The lighting keeps the old sky until the new one is whole.
+const EnvJob={rt:null,q:null,i:0,fresh:false,per:5,ok:['_setSize','_allocateTargets','_sceneToCubeUV','_applyPMREM','_blur'].every(k=>typeof pmrem[k]==='function'),
+  drop(){if(this.rt){this.rt.dispose();this.rt=null;this.q=null}},
+  start(){const was=renderer.getRenderTarget(),rt=this.rt=pmrem._allocateTargets(),q=this.q=[];rt.depthBuffer=true;pmrem._sceneToCubeUV(skyScene,1,1000,rt);
+    pmrem._blur=(...a)=>q.push(a);try{pmrem._applyPMREM(rt)}finally{delete pmrem._blur}renderer.setRenderTarget(was);this.i=0;this.fresh=true},
+  // one slice a frame; true while the frame has drawn (or is to draw) a part of the sky, so it should not redraw the shadow map as well
+  step(){if(!this.rt)return false;if(this.fresh){this.fresh=false;return true}const was=renderer.getRenderTarget(),ac=renderer.autoClear,q=this.q;renderer.autoClear=false;
+    for(const end=Math.min(q.length,this.i+this.per);this.i<end;this.i++)pmrem._blur(...q[this.i]);renderer.autoClear=ac;renderer.setRenderTarget(was);
+    if(this.i>=q.length){const n=this.rt;this.rt=null;this.q=null;scene.environment=n.texture;envRT&&envRT.dispose();envRT=n}return true}};
+function refreshEnv(force){const t=performance.now()/1000;if(!force&&(t-lastEnvT<1.2||EnvJob.rt))return;lastEnvT=t;const E=envSeen;E.z.copy(U.zen.value);E.h.copy(U.hor.value);E.s.copy(U.sunC.value);E.d.copy(U.sunD.value);E.m.copy(U.moonD.value);E.n=U.night.value;anim.envN=(anim.envN||0)+1;
+  EnvJob.drop();if(!force&&EnvJob.ok){pmrem._setSize(256);EnvJob.start();return}
   const n=pmrem.fromScene(skyScene,0,1,1000);scene.environment=n.texture;envRT&&envRT.dispose();envRT=n}
 const sun=new THREE.DirectionalLight('#fff',3);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);const sc=sun.shadow.camera;sc.left=-18;sc.right=18;sc.top=18;sc.bottom=-18;sc.near=1;sc.far=120;sun.shadow.bias=-.00035;sun.shadow.normalBias=.03;sc.layers.enable(1);scene.add(sun,sun.target);
 // Layer 1 is the shadow map's alone: the stand-ins that cast for the ground, the bowl and the house. The shadow pass asks the scene's camera which layers it sees, so the camera takes layer 1 on
@@ -5981,6 +6024,10 @@ const Inner={g:null,scan(){const hg=anim.houseG;if(!hg)return;if(!this.g){this.g
       c.traverse(o=>{if(o.isLight)light=true;if(!o.geometry)return;n++;if(o.isInstancedMesh){if(!o.boundingBox)o.computeBoundingBox();bx.copy(o.boundingBox)}else{if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();bx.copy(o.geometry.boundingBox)}b.union(bx.applyMatrix4(o.matrixWorld).applyMatrix4(inv))});
       if(n&&!light&&b.min.x>-HOUSE.hx+.1&&b.max.x<HOUSE.hx-.1&&b.min.z>-HOUSE.hz+.1&&b.max.z<HOUSE.hz-.1)this.g.add(c)}},
   step(){if(!this.g)return;const c=camera.position;this.g.visible=roofLift>.02||(doorOpen>.04&&c.distanceTo(controls.target)<22)||(insideHouse(c.x,c.z)&&c.y<H.y+6)}};
+// the house's last loose pieces (B11). The cat vane on the ridge is iron like the railings: given what their fold asks of a source (it takes shadows, and its points carry a colour the
+// material never reads) it is drawn, and casts, with them. The embers lie in the hearth's recess in the wall, where only the inside of the house shows them, so they are drawn with the room.
+function houseBits(){if(!anim.houseG)return;anim.houseG.traverse(o=>{const g=o.geometry;if(o.isMesh&&o.material===ironMat&&g.type==='ExtrudeGeometry'&&!g.attributes.color){o.receiveShadow=true;g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(g.attributes.position.count*3).fill(1),3))}});
+  if(anim.ember&&Inner.g&&anim.ember.parent===anim.houseG)Inner.g.add(anim.ember)}
 // crumbs (eyes, beaks, bottle stoppers…) cast shadows of two or three texels: not worth a draw call in every shadow pass
 function trimCasters(){scene.traverse(o=>{if(!o.isMesh||!o.castShadow||o.isInstancedMesh||o.isSkinnedMesh)return;const g=o.geometry;if(!g.boundingSphere)g.computeBoundingSphere();o.getWorldScale(tmpV);if(g.boundingSphere.radius*Math.max(tmpV.x,tmpV.y,tmpV.z)<.045)o.castShadow=false})}
 // wallpaper mode: left alone, the island sheds its captions and the cursor after 45 s; any movement brings them back
@@ -6076,7 +6123,7 @@ function healStaticSlice(){const n=frozenList.length;if(!n){healI=0;return}const
     if(same){healI++;continue}
     o.matrixAutoUpdate=true;healed.push(o.name||o.uuid);const last=frozenList.pop();if(healI<frozenList.length)frozenList[healI]=last;frozenCount=frozenList.length}
   if(healI>=frozenList.length)healI=0}
-window.__dao.perf.foldStatic=v=>{if(v!==undefined)Fold.on=!!v;return{on:Fold.on,bakes:Fold.bakes,fills:Fold.fills,sources:Fold.reg.size,nodes:Fold.nodes.size,buckets:[...Fold.buckets.values()].filter(B=>B.mesh).map(B=>({name:B.mesh.name,live:B.live,src:B.src.length,folded:B.src.filter(S=>S.folded).length,tris:B.nS/3,shadowTris:B.nD/3}))}};
+window.__dao.perf.foldStatic=v=>{if(v!==undefined)Fold.on=!!v;return{on:Fold.on,bakes:Fold.bakes,fills:Fold.fills,grows:Fold.grows,copyMs:+Fold.ms.toFixed(2),copyPeakMs:+Fold.peak.toFixed(2),budgetMs:Fold.budget,hold:Fold.hold,sources:Fold.reg.size,nodes:Fold.nodes.size,buckets:[...Fold.buckets.values()].filter(B=>B.mesh).map(B=>({name:B.mesh.name,live:B.live,src:B.src.length,folded:B.src.filter(S=>S.folded).length,tris:B.nS/3,shadowTris:B.nD/3,points:B.nV,room:B.capV,waste:B.waste}))}};
 window.__dao.perf.staticCheck=()=>{const m=new THREE.Matrix4(),moved=[];
   for(const o of frozenList){m.compose(o.position,o.quaternion,o.scale);let same=true;const a=m.elements,b=o.matrix.elements;
     for(let i=0;i<16;i++)if(Math.abs(a[i]-b[i])>1e-6){same=false;break}if(!same)moved.push(o.name||o.uuid)}
@@ -6088,8 +6135,11 @@ window.__dao.perf.staticCheck=()=>{const m=new THREE.Matrix4(),moved=[];
 // detail of a Blender prop), and after that what it would draw into the shadow map. A folded source leaves the camera's layers, so it is neither drawn nor tested, but it keeps its place
 // in the scene: whatever shows, hides, re-ranges or swaps it works as before and is seen here on the next frame. A source that moves (a band settling in a reveal, the roof lifting) or
 // whose points change is drawn by itself again until it rests. No material and no program is made.
+// A source is copied once: what comes later (a file that arrives, a tier that is bought, a shape seen for the first time) is put after what is there, a few thousand points a frame.
 // userData.fold = {mat, run(r), keep(on)}: the material to fold by; r[0..3] = start and count for the scene, then for the shadow map; keep tells whether it still draws a part itself.
-const Fold={on:true,t:0,made:0,reg:new Map(),nodes:new Map(),buckets:new Map(),inv:new THREE.Matrix4(),m:new THREE.Matrix4(),nm:new THREE.Matrix3(),v:new V3(),r:[0,0,0,0],bakes:0,fills:0,
+const Fold={on:true,t:0,made:0,reg:new Map(),nodes:new Map(),buckets:new Map(),inv:new THREE.Matrix4(),m:new THREE.Matrix4(),nm:new THREE.Matrix3(),v:new V3(),r:[0,0,0,0],bakes:0,fills:0,grows:0,hold:false,budget:1.5,left:0,msNow:0,ms:0,peak:0, // budget: the milliseconds a frame may spend copying points; ms, peak: the time spent copying in all, and the most in one frame
+  // nothing is folded while the island's files are still arriving (the stand-ins they replace would be copied and thrown away); eight seconds at most
+  after(list){this.hold=true;const go=()=>{this.hold=false};Promise.allSettled(list).then(go);setTimeout(go,8000)},
   shape(g){const p=g&&g.attributes.position,n=g&&g.attributes.normal;if(!p||p.normalized||p.itemSize!==3||(n&&n.itemSize!==3)||Object.keys(g.morphAttributes).length)return null;let s='';
     for(const k of Object.keys(g.attributes).sort()){const a=g.attributes[k];if(a.isInterleavedBufferAttribute||k==='tangent')return null;s+=k+a.itemSize+(k==='position'||k==='normal'?'':(a.normalized?'n':'')+a.array.constructor.name)+','}
     return s},
@@ -6098,63 +6148,81 @@ const Fold={on:true,t:0,made:0,reg:new Map(),nodes:new Map(),buckets:new Map(),i
     (!!o.userData.fold||(o.onBeforeRender===P.onBeforeRender&&o.onAfterRender===P.onAfterRender&&o.onBeforeShadow===P.onBeforeShadow&&o.onAfterShadow===P.onAfterShadow))},
   ver(g){let n=g.index?g.index.version:0;for(const k in g.attributes)n+=g.attributes[k].version;return n},
   node(o){let N=this.nodes.get(o);if(!N){const p=o.position,q=o.quaternion,s=o.scale,r=[p.x,p.y,p.z,q.x,q.y,q.z,q.w,s.x,s.y,s.z];N={o,p:o.parent,r,l:r.slice(),still:0,ver:0,vis:true,same:true,ok:true};this.nodes.set(o,N)}return N},
-  bucket(key,o){const f=o.userData.fold;return{key,mat:f&&f.mat||o.material,recv:!!o.receiveShadow,shape:this.shape(o.geometry),src:[],mesh:null,n:0,baked:false,live:false,dirty:true,nS:0,nD:0,ix:null,attr:null}},
+  bucket(key,o){const f=o.userData.fold;return{key,mat:f&&f.mat||o.material,recv:!!o.receiveShadow,shape:this.shape(o.geometry),src:[],mesh:null,live:false,dirty:true,nS:0,nD:0,ix:null,attr:null,nV:0,nI:0,capV:0,capI:0,waste:0,todo:[]}}, // nV, nI: points and indices copied so far; capV, capI: room in the arrays; waste: points of sources that left
+  // one shape of one source inside a bucket: where its points start (v0), how many are copied (done of n), and the state of the source that copy was made from (ver: its attributes, pv: its place)
+  entry(){return{v0:-1,n:0,ni:0,done:0,ver:-1,pv:-1,tv:-1,tp:-1,last:-1,flip:false,m:null,nm:null,c:new V3(),r:0}},
   // the mesh of a bucket is made the first time two of its sources are to be drawn together
   mesh(B){const mesh=B.mesh=new THREE.Mesh(new THREE.BufferGeometry(),B.mat);mesh.name='fold '+(++this.made);mesh.userData.owner='fold';mesh.userData.noFold=true;mesh.receiveShadow=B.recv;mesh.castShadow=false;mesh.matrixAutoUpdate=false;
     mesh.onBeforeShadow=()=>mesh.geometry.setDrawRange(B.nS,B.nD);mesh.onAfterShadow=()=>mesh.geometry.setDrawRange(0,B.nS);island.add(mesh)},
-  drop(S){const o=S.o,f=o.userData.fold;if(S.folded){S.folded=false;o.layers.mask=S.mask;if(f&&f.keep)f.keep(false)}const B=S.b;B.src.splice(B.src.indexOf(S),1);B.baked=false;B.dirty=true;this.reg.delete(o)},
+  drop(S){const o=S.o,f=o.userData.fold;if(S.folded){S.folded=false;o.layers.mask=S.mask;if(f&&f.keep)f.keep(false)}const B=S.b;for(const e of S.geos.values())if(e.v0>=0){B.waste+=e.n;B.nI-=e.ni}B.src.splice(B.src.indexOf(S),1);B.dirty=true;this.reg.delete(o)},
   // take up what is new on the island and let go of what left its place or its bucket; the furniture inside the walls stays out (it is drawn only under a lifted roof)
-  scan(){for(const S of[...this.reg.values()]){let ok=this.free(S.o)&&this.key(S.o)===S.b.key;for(const N of S.chain)if(N.o.parent!==N.p)ok=false;if(!ok)this.drop(S);else S.vol=0}
+  scan(){for(const S of[...this.reg.values()]){let ok=!!S.o.userData.fading||(this.free(S.o)&&this.key(S.o)===S.b.key);for(const N of S.chain)if(N.o.parent!==N.p)ok=false;if(!ok)this.drop(S);else S.vol=0}
     const walk=(o,chain)=>{if(o===Inner.g||o.userData.noFold||o.userData.under)return;const here=o===island?chain:[...chain,o];
-      if(o.isMesh&&!this.reg.has(o)&&this.free(o)){const k=this.key(o);if(k!==null){let B=this.buckets.get(k);if(!B)this.buckets.set(k,B=this.bucket(k,o));
-        const S={o,b:B,chain:here.map(q=>this.node(q)),geos:new Map(),k:[0,0,0,0,0,0,0],mask:o.layers.mask,folded:false,keep:!!(o.userData.fold&&o.userData.fold.keep),vol:0,dead:false,pv:-1,flip:false};B.src.push(S);this.reg.set(o,S)}}
+      if(o.isMesh&&!this.reg.has(o)&&!o.userData.fading&&this.free(o)){const k=this.key(o);if(k!==null){let B=this.buckets.get(k);if(!B)this.buckets.set(k,B=this.bucket(k,o));
+        const S={o,b:B,chain:here.map(q=>this.node(q)),geos:new Map(),k:[0,0,0,0,0,0,0],mask:o.layers.mask,folded:false,keep:!!(o.userData.fold&&o.userData.fold.keep),vol:0,dead:false};B.src.push(S);this.reg.set(o,S)}}
       for(const c of o.children)walk(c,here)};
     walk(island,[]);for(const[k,B]of this.buckets)if(!B.src.length){if(B.mesh){island.remove(B.mesh);B.mesh.geometry.dispose()}this.buckets.delete(k)}const used=new Set();for(const S of this.reg.values())for(const N of S.chain)used.add(N.o);for(const o of[...this.nodes.keys()])if(!used.has(o))this.nodes.delete(o)},
-  // every shape a source of the bucket has been seen with, set into the island's frame
-  bake(B){const v=this.v,m=this.m,nm=this.nm;let nv=0,ni=0,g0=null;if(!B.mesh)this.mesh(B);island.updateWorldMatrix(true,false);this.inv.copy(island.matrixWorld).invert();
-    for(const S of B.src)for(const[g,e]of S.geos){g0=g0||g;e.v0=nv;nv+=g.attributes.position.count;ni+=g.index?g.index.count:g.attributes.position.count}
-    const G=new THREE.BufferGeometry(),out={};for(const k in g0.attributes){const a=g0.attributes[k],f=k==='position'||k==='normal';out[k]=new THREE.BufferAttribute(new(f?Float32Array:a.array.constructor)(nv*a.itemSize),a.itemSize,f?false:a.normalized);G.setAttribute(k,out[k])}
-    const P=out.position.array,Q=out.normal?out.normal.array:null;
-    for(const S of B.src){const o=S.o;o.updateWorldMatrix(true,false);m.multiplyMatrices(this.inv,o.matrixWorld);nm.getNormalMatrix(m);S.flip=m.determinant()<0;S.pv=0;for(const N of S.chain)S.pv+=N.ver;const sc=m.getMaxScaleOnAxis();
-      const a=m.elements,b=nm.elements;
-      for(const[g,e]of S.geos){const A=g.attributes,n=A.position.count,p=A.position.array,q=Q&&A.normal.array; // the arrays themselves, not the accessors: a bucket can hold a quarter of a million points (a normal's length does not matter, it is set to 1)
-        for(let i=0,j=e.v0*3,k=0;i<n;i++,j+=3,k+=3){const x=p[k],y=p[k+1],z=p[k+2];P[j]=a[0]*x+a[4]*y+a[8]*z+a[12];P[j+1]=a[1]*x+a[5]*y+a[9]*z+a[13];P[j+2]=a[2]*x+a[6]*y+a[10]*z+a[14];
-          if(q){const u=q[k],w=q[k+1],t=q[k+2],nx=b[0]*u+b[3]*w+b[6]*t,ny=b[1]*u+b[4]*w+b[7]*t,nz=b[2]*u+b[5]*w+b[8]*t,l=1/(Math.hypot(nx,ny,nz)||1);Q[j]=nx*l;Q[j+1]=ny*l;Q[j+2]=nz*l}}
-        for(const k in A)if(k!=='position'&&k!=='normal')out[k].array.set(A[k].array.subarray(0,n*A[k].itemSize),e.v0*A[k].itemSize);
-        if(!g.boundingSphere)g.computeBoundingSphere();e.c=g.boundingSphere.center.clone().applyMatrix4(m);e.r=g.boundingSphere.radius*sc;e.ver=this.ver(g)}}
-    B.ix=new Uint32Array(Math.max(3,ni*2));B.attr=new THREE.BufferAttribute(B.ix,1);B.attr.setUsage(THREE.DynamicDrawUsage);G.setIndex(B.attr);G.boundingSphere=new THREE.Sphere();B.mesh.geometry.dispose();B.mesh.geometry=G;B.baked=true;this.bakes++},
+  // room in a bucket's arrays for nv points and ni indices. The first time it is made for every source the bucket knows, shown or not (a tier bought later then needs no new arrays);
+  // if it must grow all the same, what was copied before moves over as it is
+  room(B,g0,nv,ni){if(nv<=B.capV&&ni<=B.capI)return;if(!B.mesh)this.mesh(B);let rv=B.waste,ri=0;for(const S of B.src){const g=S.o.geometry,n=g.attributes.position.count;rv+=n;ri+=g.index?g.index.count:n}
+    const capV=Math.ceil(Math.max(nv,rv)*1.1)+1024,capI=Math.ceil(Math.max(ni,ri*2)*1.1)+3072,old=B.mesh.geometry,G=new THREE.BufferGeometry();
+    for(const k in g0.attributes){const a=g0.attributes[k],f=k==='position'||k==='normal',arr=new(f?Float32Array:a.array.constructor)(capV*a.itemSize),was=old.attributes[k];if(was&&B.nV)arr.set(was.array.subarray(0,B.nV*a.itemSize));G.setAttribute(k,new THREE.BufferAttribute(arr,a.itemSize,f?false:a.normalized))}
+    const ix=new Uint32Array(capI);if(B.ix)ix.set(B.ix.subarray(0,Math.min(B.nS+B.nD,capI)));B.ix=ix;B.attr=new THREE.BufferAttribute(ix,1);B.attr.setUsage(THREE.DynamicDrawUsage);G.setIndex(B.attr);
+    G.boundingSphere=old.boundingSphere?old.boundingSphere.clone():new THREE.Sphere();G.setDrawRange(0,B.nS);old.dispose();B.mesh.geometry=G;B.capV=capV;B.capI=capI;this.grows++},
+  // copy what waits in B.todo into the bucket's mesh, set into the island's frame. A shape that is new is put after what is there; one whose source changed is written over where it lies; nothing else is touched,
+  // and only what was written goes to the GPU. this.left is the time the frame may still spend on it: a large shape is copied over several frames, and its source draws by itself until the last point is in.
+  bake(B){const t0=performance.now(),lim=t0+this.left,todo=B.todo;let nv=B.nV,ni=B.nI,over=false;island.updateWorldMatrix(true,false);this.inv.copy(island.matrixWorld).invert();
+    for(const T of todo){const e=T.e,g=T.g,n=g.attributes.position.count;if(e.v0<0||e.n!==n){nv+=n;ni+=(g.index?g.index.count:n)-(e.v0>=0?e.ni:0)}}
+    this.room(B,todo[0].g,nv,ni*2);const out=B.mesh.geometry.attributes,P=out.position.array,Q=out.normal?out.normal.array:null;
+    for(const T of todo){const e=T.e,g=T.g,A=g.attributes,n=A.position.count;
+      if(e.v0<0||e.n!==n){if(e.v0>=0){B.waste+=e.n;B.nI-=e.ni}e.v0=B.nV;e.n=n;e.ni=g.index?g.index.count:n;B.nV+=n;B.nI+=e.ni;e.tv=-1}
+      if(e.tv!==T.ver||e.tp!==T.pv){const o=T.S.o;o.updateWorldMatrix(true,false);e.m=(e.m||new THREE.Matrix4()).multiplyMatrices(this.inv,o.matrixWorld);e.nm=(e.nm||new THREE.Matrix3()).getNormalMatrix(e.m);e.flip=e.m.determinant()<0;e.done=0;e.ver=-1;e.tv=T.ver;e.tp=T.pv;
+        for(const k in A)if(k!=='position'&&k!=='normal'){const a=out[k],s=a.itemSize;a.array.set(A[k].array.subarray(0,n*s),e.v0*s);a.addUpdateRange(e.v0*s,n*s);a.needsUpdate=true}}
+      if(over)continue;
+      const d0=e.done,p=A.position.array,q=Q&&A.normal.array,a=e.m.elements,b=e.nm.elements; // the arrays themselves, not the accessors: a bucket can hold a quarter of a million points (a normal's length does not matter, it is set to 1)
+      while(e.done<n&&!over){const cnt=Math.min(n-e.done,2048); // the clock is read every two thousand points
+        for(let i=0,j=(e.v0+e.done)*3,k=e.done*3;i<cnt;i++,j+=3,k+=3){const x=p[k],y=p[k+1],z=p[k+2];P[j]=a[0]*x+a[4]*y+a[8]*z+a[12];P[j+1]=a[1]*x+a[5]*y+a[9]*z+a[13];P[j+2]=a[2]*x+a[6]*y+a[10]*z+a[14];
+          if(q){const u=q[k],w=q[k+1],t=q[k+2],nx=b[0]*u+b[3]*w+b[6]*t,ny=b[1]*u+b[4]*w+b[7]*t,nz=b[2]*u+b[5]*w+b[8]*t,l=1/(Math.sqrt(nx*nx+ny*ny+nz*nz)||1);Q[j]=nx*l;Q[j+1]=ny*l;Q[j+2]=nz*l}}
+        e.done+=cnt;over=performance.now()>lim}
+      out.position.addUpdateRange((e.v0+d0)*3,(e.done-d0)*3);out.position.needsUpdate=true;if(Q){out.normal.addUpdateRange((e.v0+d0)*3,(e.done-d0)*3);out.normal.needsUpdate=true}
+      if(e.done===n){e.ver=e.tv;e.pv=e.tp;if(!g.boundingSphere)g.computeBoundingSphere();e.c.copy(g.boundingSphere.center).applyMatrix4(e.m);e.r=g.boundingSphere.radius*e.m.getMaxScaleOnAxis()}}
+    const ms=performance.now()-t0;this.bakes++;this.msNow+=ms;this.left-=ms},
   // the indices of what is folded now: the scene's run of every source, then the shadow map's run of every source that casts; the sphere the mesh is culled and sorted by goes round those sources
   fill(B){const I=B.ix,G=B.mesh.geometry,sp=G.boundingSphere,c=sp.center.set(0,0,0);let n=0,w=0;
-    const put=(S,a,cnt)=>{const g=S.o.geometry,v0=S.geos.get(g).v0,ix=g.index?g.index.array:null,f=S.flip?1:0;
+    const put=(S,a,cnt)=>{const g=S.o.geometry,e=S.geos.get(g),v0=e.v0,ix=g.index?g.index.array:null,f=e.flip?1:0;
       if(ix)for(let i=a;i<a+cnt;i+=3){I[n]=ix[i]+v0;I[n+1]=ix[i+1+f]+v0;I[n+2]=ix[i+2-f]+v0;n+=3}else for(let i=a;i<a+cnt;i+=3){I[n]=i+v0;I[n+1]=i+1+f+v0;I[n+2]=i+2-f+v0;n+=3}};
     for(const S of B.src)if(S.k[0]){put(S,S.k[2],S.k[3]);c.add(S.geos.get(S.o.geometry).c);w++}B.nS=n;
     for(const S of B.src)if(S.k[0]&&S.k[6])put(S,S.k[4],S.k[5]);B.nD=n-B.nS;
     c.multiplyScalar(1/Math.max(1,w));sp.radius=0;for(const S of B.src)if(S.k[0]){const e=S.geos.get(S.o.geometry);sp.radius=Math.max(sp.radius,c.distanceTo(e.c)+e.r)}
     B.attr.clearUpdateRanges();B.attr.addUpdateRange(0,n);B.attr.needsUpdate=true;G.setDrawRange(0,B.nS);B.mesh.castShadow=B.nD>0;this.fills++},
-  step(){if(--this.t<=0){this.t=90;this.scan()}
+  step(){if(this.hold)return;if(--this.t<=0){this.t=90;this.scan()}
     for(const N of this.nodes.values()){const o=N.o,p=o.position,q=o.quaternion,s=o.scale,r=N.r,l=N.l;N.ok=o.parent===N.p;N.vis=o.visible!==false;
       // at rest: within a hundredth of a millimetre of where it was set down (a damped move, such as the roof coming down, creeps toward its end for minutes)
       const E=1e-5,ab=Math.abs;if(ab(p.x-r[0])<E&&ab(p.y-r[1])<E&&ab(p.z-r[2])<E&&ab(q.x-r[3])<E&&ab(q.y-r[4])<E&&ab(q.z-r[5])<E&&ab(q.w-r[6])<E&&ab(s.x-r[7])<E&&ab(s.y-r[8])<E&&ab(s.z-r[9])<E){N.same=true;N.still=0;continue}
       N.same=false; // moved: it draws by itself; once it has stood quite still somewhere new for a while, that becomes its place
       if(p.x===l[0]&&p.y===l[1]&&p.z===l[2]&&q.x===l[3]&&q.y===l[4]&&q.z===l[5]&&q.w===l[6]&&s.x===l[7]&&s.y===l[8]&&s.z===l[9]){if(++N.still>45){for(let i=0;i<10;i++)r[i]=l[i];N.ver++;N.same=true;N.still=0}}
       else{N.still=0;l[0]=p.x;l[1]=p.y;l[2]=p.z;l[3]=q.x;l[4]=q.y;l[5]=q.z;l[6]=q.w;l[7]=s.x;l[8]=s.y;l[9]=s.z}}
-    const R=this.r;
-    for(const B of this.buckets.values()){let want=0,dirty=B.dirty;
+    const R=this.r;this.left=this.budget;this.msNow=0;
+    for(const B of this.buckets.values()){let want=0,can=0,dirty=B.dirty;const todo=B.todo;todo.length=0;
+      // more than half of the bucket is what sources that left it had put there: start it over (its sources draw by themselves while they are copied again)
+      if(B.waste>20000&&B.waste>B.nV*.5){for(const S of B.src)for(const e of S.geos.values()){e.v0=-1;e.ver=-1;e.tv=-1}B.nV=B.nI=B.waste=B.capV=B.capI=B.nS=B.nD=0;dirty=true}
       for(const S of B.src){const o=S.o,g=o.geometry,f=o.userData.fold,k=S.k;let ok=this.on&&!S.dead&&(f&&f.mat||o.material)===B.mat&&!!o.receiveShadow===B.recv,e=null,pv=0;
         if(ok)for(const N of S.chain){if(!N.vis||!N.same||!N.ok){ok=false;break}pv+=N.ver}
-        if(ok){e=S.geos.get(g);if(!e){if(this.shape(g)===B.shape){S.geos.set(g,e={v0:0,ver:-1,seen:-1,c:null,r:0});B.baked=false}else ok=false}}
+        if(ok){e=S.geos.get(g);if(!e){if(this.shape(g)===B.shape)S.geos.set(g,e=this.entry());else ok=false}}
         R[0]=R[1]=R[2]=R[3]=0;
-        if(ok){const ver=this.ver(g);if(e.ver!==ver){B.baked=false;if(e.ver>=0&&e.seen!==ver){e.seen=ver;if(++S.vol>3){S.dead=true;ok=false}}} // points that change every frame (cloth in the wind) are not for folding
-          if(pv!==S.pv)B.baked=false}
+        if(ok){const ver=this.ver(g);if(e.last!==ver){if(e.last>=0&&++S.vol>3){S.dead=true;ok=false}e.last=ver} // points that change every frame (cloth in the wind) are not for folding
+          if(ok){can++;if(e.ver!==ver||e.pv!==pv){todo.push({S,g,e,ver,pv});ok=false}}} // new here, or not as it was copied: it waits for its copy and draws by itself meanwhile
         if(ok){if(f&&f.run)f.run(R);else{const d=g.drawRange,tot=g.index?g.index.count:g.attributes.position.count,a=Math.min(d.start,tot);R[0]=R[2]=a;R[1]=R[3]=Math.min(d.count,tot-a)}
           R[1]-=R[1]%3;R[3]-=R[3]%3;if(R[1]<3)ok=false}
         const on=ok?1:0,gi=ok?g.id:0,cs=ok&&o.castShadow&&R[3]>0?1:0;
         if(k[0]!==on||k[1]!==gi||k[2]!==R[0]||k[3]!==R[1]||k[4]!==R[2]||k[5]!==R[3]||k[6]!==cs){dirty=true;k[0]=on;k[1]=gi;k[2]=on?R[0]:0;k[3]=on?R[1]:0;k[4]=on?R[2]:0;k[5]=on?R[3]:0;k[6]=cs}
         want+=on}
+      if(todo.length&&can>1&&this.left>0)this.bake(B); // a source alone in its bucket is never copied: there is nothing to draw it with
       const live=want>1;B.dirty=false;
-      if(live&&(dirty||!B.baked||!B.live)){if(!B.baked)this.bake(B);this.fill(B)}
+      if(live&&(dirty||!B.live))this.fill(B)
       if(live!==B.live||dirty){B.live=live;if(B.mesh)B.mesh.visible=live;for(const S of B.src){const fo=live&&S.k[0]===1;if(fo!==S.folded){S.folded=fo;S.o.layers.mask=fo?0:S.mask}}}
-      for(const S of B.src)if(S.keep)S.o.layers.mask=S.o.userData.fold.keep(S.folded)||!S.folded?S.mask:0}}};
+      for(const S of B.src)if(S.keep)S.o.layers.mask=S.o.userData.fold.keep(S.folded)||!S.folded?S.mask:0}
+    if(this.msNow){this.ms+=this.msNow;if(this.msNow>this.peak)this.peak=this.msNow}}};
 
 /* ---------- seasons and weather ---------- */
 // A season lasts a week of island days, day 1 being autumn (the island's first colours). Each day draws one weather from the season's odds:
@@ -6174,11 +6242,24 @@ function rollWeather(){const o=WXO[seasonNow()];let r=Math.random(),t='clear';fo
 function addSnow(m,yard=false){if(!m||m.userData.snow)return;m.userData.snow=1;const prev=m.onBeforeCompile;
    m.onBeforeCompile=(s,r)=>{if(prev)prev.call(m,s,r);s.uniforms.uSnow=U.snow;s.uniforms.uHouse=U.house;s.uniforms.uHouseE=U.houseE;s.uniforms.uTower=U.tower;s.uniforms.uHouseOn=U.houseOn;
      s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vSnW;').replace('#include <worldpos_vertex>','#include <worldpos_vertex>\nvSnW=worldPosition.xyz;');
-     s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float uSnow,uHouseOn;uniform vec4 uHouse,uHouseE,uTower;varying vec3 vSnW;')
+     s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float uSnow,uHouseOn;uniform vec4 uHouse,uHouseE,uTower;varying vec3 vSnW;\nfloat snH(float n){return fract(sin(n*127.1+3.7)*43758.5453);}float snN(float x,float p){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(snH(mod(i,p)),snH(mod(i+1.,p)),f);}')
        .replace('#include <lights_physical_fragment>',`if(uSnow>.001){vec3 wn=inverseTransformDirection(normal,viewMatrix);vec2 d=vSnW.xz-uHouse.xy,l=vec2(d.x*uHouse.z-d.y*uHouse.w,d.x*uHouse.w+d.y*uHouse.z);
          float under=clamp(step(abs(l.x),uHouseE.x)*step(abs(l.y),uHouseE.y)+step(length(vSnW.xz-uTower.xy),uTower.z),0.,1.)*step(vSnW.y,uHouseE.z)*uHouseOn;
          float cone=step(length(vSnW.xz-uTower.xy),uTower.z*1.45)*step(uTower.w,vSnW.y)*uHouseOn; // the tower's cone is steeper than any roof, and snow still holds on its shingles
-         float sn=uSnow*smoothstep(mix(.5,.2,cone),mix(.85,.5,cone),wn.y)*(1.-under)*(.8+.2*smoothstep(.12,.4,dot(diffuseColor.rgb,vec3(.3333))));    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.84,.88,.93),sn);roughnessFactor=mix(roughnessFactor,.78,sn);}
+         float sn=uSnow*smoothstep(mix(.5,.2,cone),mix(.85,.5,cone),wn.y)*(1.-under)*(.8+.2*smoothstep(.12,.4,dot(diffuseColor.rgb,vec3(.3333))));
+         // on the cone the snow lies almost everywhere, and what slides off it lies heaped along the eave (B11). Only the lower lip of the shingles shows, in a few courses spread up
+         // the cone (courses 1, 4, 8, 11, 15 of 17, counted from the eave), all the way round and in the shingles' own colour. A shingle's lower edge is read from the sheet
+         // (the slate strip has a course every .041 of v, its lower edge at .1885), so the bare strip follows the shingles; the course is read from the height, and the count
+         // changes in the upper half of a shingle, where nothing shows, so the island's bobbing cannot move it
+         if(cone>.5){vec2 td=vSnW.xz-uTower.xy;float r=length(td)/(uTower.z*1.3),ang=atan(td.y,td.x)/6.2832+.5,hs=uTower.z/1.25,lip=0.; // r: 0 at the tip, 1 at the eave; hs: world units to a house unit
+           float heap=smoothstep(.8,.88,r+.045*snN(ang*31.,31.))*step(.05,wn.y);
+           #ifdef USE_MAP
+           float course=floor((vSnW.y-uTower.w-.162*hs)/(.16174*hs)+.4),tp=fract((vMapUv.y-.1885)/.041);
+           float gap=.09+.19*smoothstep(.34,.74,snN(ang*19.+course*5.,19.)); // how far up from the lower edge the shingle is bare: it comes and goes round the cone, a few shingles at a time
+           lip=(1.-smoothstep(gap-.02,gap+.01,tp))*step(mod(course*5.+2.,7.),1.5);
+           #endif
+           sn=mix(sn*(1.-.62*lip),uSnow*(1.-under),heap);} // a dusting stays on the bare strip: slate under frost, not a dark line
+         diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.84,.88,.93),sn);roughnessFactor=mix(roughnessFactor,.78,sn);}
        #include <lights_physical_fragment>`);
      if(yard){const yc=`vec4 _sm=texture2D(map,vMapUv);vec2 _hd=vSnW.xz-uHouse.xy;float _lx=(_hd.x*uHouse.z-_hd.y*uHouse.w)/1.3;float _lz=(_hd.x*uHouse.w+_hd.y*uHouse.z)/1.3;float _yd=max(max(abs(_lx)-(2.6+0.15),_lz-(3.3+0.6)),-(1.9+0.3)-_lz);float _hsh=fract(sin(dot(vSnW.xz,vec2(12.9898,78.233)))*43758.5453);float _w=(1.0-smoothstep(0.0,0.5,_yd+(_hsh-0.5)*0.4))*0.75*uHouseOn;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.4314,0.3294,0.2235)*_sm.rgb,_w);`;
        s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+yc)}};
@@ -6211,7 +6292,7 @@ const Wx={next:6,thunder:-1,
       p.setXYZ(i*2,b.x-side.x*w,b.y,b.z-side.z*w);p.setXYZ(i*2+1,b.x+side.x*w,b.y,b.z+side.z*w)}p.needsUpdate=true;B.geometry.computeBoundingSphere()},
   label(){const t=wxType(),pre=rainy();if(pre)return t=='snow'?'tuyết rơi':t=='storm'?'giông':'mưa';if(t=='fog'&&fogK>.3)return'sương mù';
     if(t=='cloudy')return'nhiều mây';if((t=='rain'||t=='storm'||t=='snow')&&ovK>.25)return W.wx&&hour<W.wx.a&&!W.wxWant?'trời âm u':'nhiều mây';return hour>5.6&&hour<18.6?'nắng':'trời quang'}};
-function buildWeather(){window.__dao.dbg={U,renderer,Wx,Sea,Air,Fold};scene.fog=new THREE.Fog(0x9aa4aa,1e4,2e4);
+function buildWeather(){window.__dao.dbg={U,renderer,Wx,Sea,Air,Fold,EnvJob,refreshEnv,LodFade};scene.fog=new THREE.Fog(0x9aa4aa,1e4,2e4);
   {const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(30*3),3));const ix=[];for(let i=0;i<14;i++)ix.push(i*2,i*2+1,i*2+2,i*2+1,i*2+3,i*2+2);g.setIndex(ix);
    anim.bolt=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:new THREE.Color(3.2,3.5,4.2),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,fog:false}));anim.bolt.frustumCulled=false;anim.bolt.visible=false;scene.add(anim.bolt)}
   if(terrain)addSnow(terrain.material,true);for(const m of[woodMat,stoneMat,plainMat,plasterMat,anim.barkMat,anim.crownMat,Deep.bowlMat])addSnow(m);
@@ -6394,9 +6475,9 @@ function frame(now,manual){if(!manual){requestAnimationFrame(frame);if(Bench.on|
   {const su=finalQ.material.uniforms,d=tmpV.copy(U.sunD.value),front=d.dot(camera.getWorldDirection(new V3()));su.asp.value=camera.aspect;if(front>-.25){const q=d.clone().multiplyScalar(100).add(camera.position).project(camera);su.sunUv.value.set(clamp(q.x*.5+.5,-.12,1.08),Math.max(clamp(q.y*.5+.5,-.12,1.08),d.y>.05?.9:0));su.flareC.value.copy(U.sunC.value).multiplyScalar(sstep(-.25,.45,front)*.9*(d.y>-.02?1:0))}else su.flareC.value.set(0,0,0)}
   focus=damp(focus,camera.position.distanceTo(controls.target),4,dt);prepQ.material.uniforms.focus.value=focus;prepQ.material.uniforms.soft.value=lerp(.4,1,sstep(6,24,focus)); // a miniature's blur from afar; up close most of it goes, so what she is doing stays readable and only the distance softens
   Inner.step();Perf.logic=Perf.ema(Perf.logic,performance.now()-tF);
-  // the shadow map is redrawn only every few frames on the lighter levels
+  // the shadow map is redrawn only every few frames on the lighter levels; a frame that draws a part of the sky for the lighting (EnvJob) leaves it to the next one
   Q.shadowEvery=Q.shadowHz>0?Math.max(1,Math.round(Pace.fps()/Q.shadowHz)):1e9;
-  const shd=++shadowN>=Q.shadowEvery||(manual&&!Bench.on);if(shd){shadowN=0;renderer.shadowMap.needsUpdate=true;if(Q.lite&&++casterT>=24){casterT=0;casterSweep()}}
+  const envDraws=EnvJob.step()&&Q.shadowEvery>1,shd=(++shadowN>=Q.shadowEvery||(manual&&!Bench.on))&&!envDraws;if(shd){shadowN=0;renderer.shadowMap.needsUpdate=true;if(Q.lite&&++casterT>=24){casterT=0;casterSweep()}}
   underLod();underCull();groundLod();grassLod();softLod();houseLod();pathLod();pineLod();smallLod();propLod();vrmLod();Fold.step();critSync();Perf.begin(shd?'sceneS':'scene');renderer.setRenderTarget(rtScene);renderer.render(scene,camera);camera.layers.disable(1);Perf.end();
   if(useAO){Perf.begin('ao');renderer.setRenderTarget(rtAO);aoQ.render(renderer);Perf.end()}
   // with AO, depth of field and bloom all off there is nothing to composite: the shafts and the final pass read the scene target directly (set every frame, so it never depends on an earlier applyQ)
@@ -6468,15 +6549,8 @@ applyTime(hour,-1);refreshEnv(true);
 {renderer.setRenderTarget(rtScene);const warm=renderer.compileAsync(scene,camera);renderer.setRenderTarget(null);await warm;GrowArt.applyAll();for(const p of renderer.info.programs)p.getUniforms()}
 requestAnimationFrame(t=>{last=t;frame(t);const L=$('load');if(L){L.style.opacity=0;setTimeout(()=>L.remove(),1000)}});
 idbGet().then(b=>{if(b)loadVRM(b,false).catch(()=>loadBundled());else loadBundled()});
-loadSoft();
-loadCrowns();
-loadFar();
-mergeSites();
-loadHouse().then(loadSmall).then(loadProps);
-loadPaths();
-loadPines();
-loadUnder();
-loadCritters();
+houseBits();
+{const files=[loadSoft(),loadCrowns(),loadFar()];mergeSites();files.push(loadHouse().then(loadSmall).then(loadProps),loadPaths(),loadPines(),loadUnder(),loadCritters());Fold.after(files)} // same order as before; Fold starts when all of them are in (or have failed)
 </script>
 
 

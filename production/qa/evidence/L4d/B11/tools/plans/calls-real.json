@@ -1,0 +1,60 @@
+[
+ {
+  "go": "http://localhost:8767/production/qa/evidence/L4d/B11/tools/README.md",
+  "ready": "true",
+  "settle": 200
+ },
+ {
+  "eval": "(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('dao')) localStorage.removeItem(k); return Object.keys(localStorage) })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { localStorage.setItem('dao.perf', JSON.stringify({ q: 'low', f: 'auto' })); return localStorage.getItem('dao.perf') })()",
+  "quiet": true
+ },
+ {
+  "go": "http://localhost:8767/production/qa/evidence/L4d/B11/stage/before.html?calls=real"
+ },
+ {
+  "wait": 8000
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/buildsave.js",
+  "args": {
+   "less": {}
+  },
+  "label": "buildsave",
+  "quiet": true
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "go": "http://localhost:8767/production/qa/evidence/L4d/B11/stage/before.html?calls2=real"
+ },
+ {
+  "wait": 6000
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/setup.js",
+  "quiet": true
+ },
+ {
+  "wait": 1000
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/calls.js",
+  "label": "calls real"
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/perflow.js",
+  "args": [
+   "low"
+  ],
+  "label": "perf real"
+ },
+ {
+  "eval": "JSON.stringify({pal: window.__dao.W.grow.pal, lv: window.__dao.W.grow.lv, line: document.getElementById('line').textContent})",
+  "label": "ctx"
+ }
+]

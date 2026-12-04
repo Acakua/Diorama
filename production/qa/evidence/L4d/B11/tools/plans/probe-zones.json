@@ -1,0 +1,5 @@
+[
+ {
+  "eval": "(() => { const D = window.__dao, out = {}; for (const z of Object.keys(D.growArt.bands)) out[z] = D.growArt.bands[z].map(b => b.from + '-' + b.to).join(' '); return JSON.stringify({ zones: out, keys: Object.keys(localStorage), tiers: D.W.grow }) })()"
+ }
+]

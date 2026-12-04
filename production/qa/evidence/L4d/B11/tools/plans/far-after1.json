@@ -1,0 +1,116 @@
+[
+ {
+  "go": "http://localhost:8767/production/qa/evidence/L4d/B11/tools/README.md",
+  "ready": "true",
+  "settle": 200
+ },
+ {
+  "eval": "(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('dao')) localStorage.removeItem(k); return Object.keys(localStorage) })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { localStorage.setItem('dao.perf', JSON.stringify({ q: 'high', f: 'auto' })); return localStorage.getItem('dao.perf') })()",
+  "quiet": true
+ },
+ {
+  "go": "http://localhost:8767/dao-coi-nuoc.html?far=after1"
+ },
+ {
+  "wait": 8000
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/setup.js",
+  "quiet": true
+ },
+ {
+  "eval": "window.__dao.perf.setQ('high')",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 1500
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/farview.js",
+  "args": {
+   "i": 0,
+   "h": 22,
+   "ty": 2
+  },
+  "label": "isle 0"
+ },
+ {
+  "shot": "production/qa/evidence/L4d/B11/stage/far-after1-isle0-22h.jpg",
+  "quality": 92
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/farview.js",
+  "args": {
+   "i": 1,
+   "h": 22,
+   "ty": 2
+  },
+  "label": "isle 1"
+ },
+ {
+  "shot": "production/qa/evidence/L4d/B11/stage/far-after1-isle1-22h.jpg",
+  "quality": 92
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/farview.js",
+  "args": {
+   "i": 2,
+   "h": 22,
+   "ty": 2
+  },
+  "label": "isle 2"
+ },
+ {
+  "shot": "production/qa/evidence/L4d/B11/stage/far-after1-isle2-22h.jpg",
+  "quality": 92
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/farview.js",
+  "args": {
+   "i": 3,
+   "h": 22,
+   "ty": 2
+  },
+  "label": "isle 3"
+ },
+ {
+  "shot": "production/qa/evidence/L4d/B11/stage/far-after1-isle3-22h.jpg",
+  "quality": 92
+ },
+ {
+  "file": "production/qa/evidence/L4d/B11/tools/farview.js",
+  "args": {
+   "i": 4,
+   "h": 22,
+   "ty": 2
+  },
+  "label": "isle 4"
+ },
+ {
+  "shot": "production/qa/evidence/L4d/B11/stage/far-after1-isle4-22h.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__log)",
+  "label": "log"
+ }
+]
