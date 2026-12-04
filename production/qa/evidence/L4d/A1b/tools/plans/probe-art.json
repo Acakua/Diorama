@@ -1,0 +1,6 @@
+[
+ {
+  "eval": "(() => { const D = window.__dao, out = {};\n  const describe = art => { const r = {}; for (const k of Object.keys(art)) { const v = art[k]; r[k] = v && v.isObject3D ? 'obj:' + v.name : Array.isArray(v) ? 'array' + v.length : typeof v === 'object' && v ? Object.keys(v).slice(0, 40).join(',') : typeof v; } return r; };\n  out.small = describe(D.anim.smallArt); out.prop = describe(D.anim.propArt); out.house = describe(D.anim.houseArt); out.soft = describe(D.anim.softLod || {});\n  return JSON.stringify(out); })()",
+  "label": "art"
+ }
+]

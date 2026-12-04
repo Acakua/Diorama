@@ -1,0 +1,6 @@
+[
+ {
+  "eval": "(() => { const D = window.__dao, out = {}; for (let h = 5; h < 22; h += .25) { D.setHour(h); const c = D.agent.cur; (out[c] = out[c] || []).push(h); } D.setHour(12); return JSON.stringify(out) })()",
+  "label": "schedule"
+ }
+]

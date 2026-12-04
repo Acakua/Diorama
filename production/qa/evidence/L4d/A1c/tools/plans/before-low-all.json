@@ -1,0 +1,1034 @@
+[
+ {
+  "go": "http://localhost:8772/production/qa/evidence/L4d/A1c/tools/README.md",
+  "ready": "true",
+  "settle": 200
+ },
+ {
+  "eval": "(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('dao')) localStorage.removeItem(k); return Object.keys(localStorage) })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { localStorage.setItem('dao.perf', JSON.stringify({ q: 'low', f: 'auto' })); return localStorage.getItem('dao.perf') })()",
+  "quiet": true
+ },
+ {
+  "go": "http://localhost:8772/production/qa/evidence/L4d/A1c/stage/before.html"
+ },
+ {
+  "wait": 8000
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/setup.js",
+  "quiet": true
+ },
+ {
+  "eval": "window.__dao.perf.setQ('low')",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 1500
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/views.js",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { const D = window.__dao, GA = D.growArt; D.W.grow.pal = 10; D.W.grow.t.house = Math.max(D.W.grow.t.house || 0, 3); D.W.grow.t.garden = Math.max(D.W.grow.t.garden || 0, 4); GA.hooks.pals(10); return JSON.stringify({ moth: D.crit2.mothOn, house: D.W.grow.t.house }) })()",
+  "label": "setup"
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 1200
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(12); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.coopBody.parent, [-7.6, 2.3, 5.6], [-10.9, 0.75, 2.7]))",
+  "label": "view boulders-a"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.coopBody.parent, [-7.6, 2.3, 5.6], [-10.9, 0.75, 2.7]))",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/boulders-a-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(12); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.coopBody.parent, [8.3, 2.6, 1.6], [10.6, 0.8, -0.9]))",
+  "label": "view boulders-b"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.coopBody.parent, [8.3, 2.6, 1.6], [10.6, 0.8, -0.9]))",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/boulders-b-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(12); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.coopBody.parent, [-0.1, 4.4, 5.2], [-0.6, 0.48, 3.3]))",
+  "label": "view stream-top"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.coopBody.parent, [-0.1, 4.4, 5.2], [-0.6, 0.48, 3.3]))",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/stream-top-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(12); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.coopBody.parent, [5.2, 3.4, 12.6], [1.9, 0.5, 8.4]))",
+  "label": "view boulders-bank"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.coopBody.parent, [5.2, 3.4, 12.6], [1.9, 0.5, 8.4]))",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/boulders-bank-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(12); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.growArt.apply('wheel', 2); return 1 })()",
+  "label": "pre stream-nolily"
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.coopBody.parent, [-0.1, 4.4, 5.2], [-0.6, 0.48, 3.3]))",
+  "label": "view stream-nolily"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/stream-nolily-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { const D = window.__dao, GA = D.growArt; let mx = 0; for (const b of GA.bands.wheel) { mx = Math.max(mx, b.from); if (isFinite(b.to)) mx = Math.max(mx, b.to); } GA.apply('wheel', mx); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(12); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify((() => { const D = window.__dao, b = D.anim.fallBot, iy = window.__dao.anim.coopBody.parent.position.y, l = Math.hypot(b.x, b.z), ox = b.x / l, oz = b.z / l; D.anchor = false; const tgt = [b.x, iy + b.y + 1.3, b.z], cam = [tgt[0] + ox * 13 - oz * 2.5, tgt[1] + 0.6, tgt[2] + oz * 13 + ox * 2.5]; D.setView(cam, tgt); return [cam, tgt].map(v => v.map(x => +x.toFixed(2))); })())",
+  "label": "view fall"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify((() => { const D = window.__dao, b = D.anim.fallBot, iy = window.__dao.anim.coopBody.parent.position.y, l = Math.hypot(b.x, b.z), ox = b.x / l, oz = b.z / l; D.anchor = false; const tgt = [b.x, iy + b.y + 1.3, b.z], cam = [tgt[0] + ox * 13 - oz * 2.5, tgt[1] + 0.6, tgt[2] + oz * 13 + ox * 2.5]; D.setView(cam, tgt); return [cam, tgt].map(v => v.map(x => +x.toFixed(2))); })())",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/fall-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify((() => { const D = window.__dao, b = D.anim.fallBot, iy = window.__dao.anim.coopBody.parent.position.y, l = Math.hypot(b.x, b.z), ox = b.x / l, oz = b.z / l; D.anchor = false; const tgt = [b.x, iy + b.y + 1.3, b.z], cam = [tgt[0] + ox * 13 - oz * 2.5, tgt[1] + 0.6, tgt[2] + oz * 13 + ox * 2.5]; D.setView(cam, tgt); return [cam, tgt].map(v => v.map(x => +x.toFixed(2))); })())",
+  "label": "view fall-seq"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify((() => { const D = window.__dao, b = D.anim.fallBot, iy = window.__dao.anim.coopBody.parent.position.y, l = Math.hypot(b.x, b.z), ox = b.x / l, oz = b.z / l; D.anchor = false; const tgt = [b.x, iy + b.y + 1.3, b.z], cam = [tgt[0] + ox * 13 - oz * 2.5, tgt[1] + 0.6, tgt[2] + oz * 13 + ox * 2.5]; D.setView(cam, tgt); return [cam, tgt].map(v => v.map(x => +x.toFixed(2))); })())",
+  "quiet": true
+ },
+ {
+  "wait": 500
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/fall-seq-0-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "wait": 450
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/fall-seq-1-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "wait": 450
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/fall-seq-2-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "wait": 450
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/fall-seq-3-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "wait": 450
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(12); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify((() => { const D = window.__dao, p = D.anim.clouds[0].g.position; D.anchor = false; const cam = [p.x - 16, p.y + 5, p.z + 26], tgt = [p.x + 2, p.y + 7.5, p.z]; D.setView(cam, tgt); return [cam, tgt].map(v => v.map(x => +x.toFixed(2))); })())",
+  "label": "view cloud-12h"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify((() => { const D = window.__dao, p = D.anim.clouds[0].g.position; D.anchor = false; const cam = [p.x - 16, p.y + 5, p.z + 26], tgt = [p.x + 2, p.y + 7.5, p.z]; D.setView(cam, tgt); return [cam, tgt].map(v => v.map(x => +x.toFixed(2))); })())",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/cloud-12h-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(18); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify((() => { const D = window.__dao, p = D.anim.clouds[0].g.position; D.anchor = false; const cam = [p.x - 16, p.y + 5, p.z + 26], tgt = [p.x + 2, p.y + 7.5, p.z]; D.setView(cam, tgt); return [cam, tgt].map(v => v.map(x => +x.toFixed(2))); })())",
+  "label": "view cloud-18h"
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify((() => { const D = window.__dao, p = D.anim.clouds[0].g.position; D.anchor = false; const cam = [p.x - 16, p.y + 5, p.z + 26], tgt = [p.x + 2, p.y + 7.5, p.z]; D.setView(cam, tgt); return [cam, tgt].map(v => v.map(x => +x.toFixed(2))); })())",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/cloud-18h-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(22); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify((() => { const D = window.__dao, p = D.anim.clouds[0].g.position; D.anchor = false; const cam = [p.x - 16, p.y + 5, p.z + 26], tgt = [p.x + 2, p.y + 7.5, p.z]; D.setView(cam, tgt); return [cam, tgt].map(v => v.map(x => +x.toFixed(2))); })())",
+  "label": "view cloud-22h"
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify((() => { const D = window.__dao, p = D.anim.clouds[0].g.position; D.anchor = false; const cam = [p.x - 16, p.y + 5, p.z + 26], tgt = [p.x + 2, p.y + 7.5, p.z]; D.setView(cam, tgt); return [cam, tgt].map(v => v.map(x => +x.toFixed(2))); })())",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/cloud-22h-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(12); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify((() => { const D = window.__dao, g = D.crit.moss[4].g, v = D.anim.propArt.v.clone(); g.getWorldPosition(v); const a = g.rotation.y; D.anchor = false; window.__grass(true); const cam = [v.x + Math.sin(a + .5) * 0.9 * 1, v.y + 0.38, v.z + Math.cos(a + .5) * 0.9 * 1], tgt = [v.x, v.y + 0.1, v.z]; D.setView(cam, tgt); return [cam, tgt].map(q => q.map(x => +x.toFixed(2))); })())",
+  "label": "view mossling4-front"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify((() => { const D = window.__dao, g = D.crit.moss[4].g, v = D.anim.propArt.v.clone(); g.getWorldPosition(v); const a = g.rotation.y; D.anchor = false; window.__grass(true); const cam = [v.x + Math.sin(a + .5) * 0.9 * 1, v.y + 0.38, v.z + Math.cos(a + .5) * 0.9 * 1], tgt = [v.x, v.y + 0.1, v.z]; D.setView(cam, tgt); return [cam, tgt].map(q => q.map(x => +x.toFixed(2))); })())",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/mossling4-front-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(12); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify((() => { const D = window.__dao, g = D.crit.moss[4].g, v = D.anim.propArt.v.clone(); g.getWorldPosition(v); const a = g.rotation.y; D.anchor = false; window.__grass(true); const cam = [v.x + Math.sin(a + .5) * 0.75 * -1, v.y + 0.8, v.z + Math.cos(a + .5) * 0.75 * -1], tgt = [v.x, v.y + 0.1, v.z]; D.setView(cam, tgt); return [cam, tgt].map(q => q.map(x => +x.toFixed(2))); })())",
+  "label": "view mossling4-back"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify((() => { const D = window.__dao, g = D.crit.moss[4].g, v = D.anim.propArt.v.clone(); g.getWorldPosition(v); const a = g.rotation.y; D.anchor = false; window.__grass(true); const cam = [v.x + Math.sin(a + .5) * 0.75 * -1, v.y + 0.8, v.z + Math.cos(a + .5) * 0.75 * -1], tgt = [v.x, v.y + 0.1, v.z]; D.setView(cam, tgt); return [cam, tgt].map(q => q.map(x => +x.toFixed(2))); })())",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/mossling4-back-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(12); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify((() => { const D = window.__dao, m = D.crit2.mand[0], v = D.anim.propArt.v.clone(); m.m.getWorldPosition(v); D.anchor = false; window.__grass(true); const cam = [v.x - 0.5 * .55, v.y + 0.3, v.z + 0.5 * .83], tgt = [v.x, v.y + .08, v.z]; D.setView(cam, tgt); return { state: m.state, y: +m.y.toFixed(3), cam, tgt }; })())",
+  "label": "view mandrake-close"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify((() => { const D = window.__dao, m = D.crit2.mand[0], v = D.anim.propArt.v.clone(); m.m.getWorldPosition(v); D.anchor = false; window.__grass(true); const cam = [v.x - 0.5 * .55, v.y + 0.3, v.z + 0.5 * .83], tgt = [v.x, v.y + .08, v.z]; D.setView(cam, tgt); return { state: m.state, y: +m.y.toFixed(3), cam, tgt }; })())",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/mandrake-close-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(12); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify((() => { const D = window.__dao, m = D.crit2.mand[0], v = D.anim.propArt.v.clone(); m.m.getWorldPosition(v); D.anchor = false; window.__grass(true); const cam = [v.x - 2.6 * .55, v.y + 1.7, v.z + 2.6 * .83], tgt = [v.x, v.y + .08, v.z]; D.setView(cam, tgt); return { state: m.state, y: +m.y.toFixed(3), cam, tgt }; })())",
+  "label": "view mandrake-bed"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify((() => { const D = window.__dao, m = D.crit2.mand[0], v = D.anim.propArt.v.clone(); m.m.getWorldPosition(v); D.anchor = false; window.__grass(true); const cam = [v.x - 2.6 * .55, v.y + 1.7, v.z + 2.6 * .83], tgt = [v.x, v.y + .08, v.z]; D.setView(cam, tgt); return { state: m.state, y: +m.y.toFixed(3), cam, tgt }; })())",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/mandrake-bed-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(10); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify((() => { const D = window.__dao, V = D.anim.propArt.v.constructor; let o = null; D.anim.houseG.traverse(q => { if (q.name === 'ChairCushion') o = q; }); if (!o) return 'none'; D.toggleRoof(true); if (D.V && D.V.vrm) D.V.vrm.scene.visible = false; let lo = [9e9, 9e9, 9e9], hi = [-9e9, -9e9, -9e9]; o.updateWorldMatrix(true, true); o.traverse(q => { if (!q.isMesh) return; q.geometry.computeBoundingBox(); const b = q.geometry.boundingBox; for (let i = 0; i < 8; i++) { const p = new V(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).applyMatrix4(q.matrixWorld); p.toArray().forEach((x, k) => { lo[k] = Math.min(lo[k], x); hi[k] = Math.max(hi[k], x); }); } }); const c = lo.map((x, k) => (x + hi[k]) / 2), h = new V(); D.anim.houseG.getWorldPosition(h); let dx = h.x - c[0], dz = h.z - c[2]; const l = Math.hypot(dx, dz) || 1, tn = 0; [dx, dz] = [(dx * Math.cos(tn) - dz * Math.sin(tn)) / l, (dx * Math.sin(tn) + dz * Math.cos(tn)) / l]; D.anchor = false; const cam = [c[0] + dx * 1.1, hi[1] + 0.05, c[2] + dz * 1.1], tgt = [c[0], hi[1] - .02, c[2]]; D.setView(cam, tgt); return { lo: lo.map(x => +x.toFixed(2)), hi: hi.map(x => +x.toFixed(2)), cam: cam.map(x => +x.toFixed(2)) }; })())",
+  "label": "view cushion-chair"
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/cushion-chair-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(10); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify((() => { const D = window.__dao, V = D.anim.propArt.v.constructor; let o = null; D.anim.houseG.traverse(q => { if (q.name === 'CatCushion') o = q; }); if (!o) return 'none'; D.toggleRoof(true); if (D.V && D.V.vrm) D.V.vrm.scene.visible = false; let lo = [9e9, 9e9, 9e9], hi = [-9e9, -9e9, -9e9]; o.updateWorldMatrix(true, true); o.traverse(q => { if (!q.isMesh) return; q.geometry.computeBoundingBox(); const b = q.geometry.boundingBox; for (let i = 0; i < 8; i++) { const p = new V(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).applyMatrix4(q.matrixWorld); p.toArray().forEach((x, k) => { lo[k] = Math.min(lo[k], x); hi[k] = Math.max(hi[k], x); }); } }); const c = lo.map((x, k) => (x + hi[k]) / 2), h = new V(); D.anim.houseG.getWorldPosition(h); let dx = h.x - c[0], dz = h.z - c[2]; const l = Math.hypot(dx, dz) || 1, tn = 1.2; [dx, dz] = [(dx * Math.cos(tn) - dz * Math.sin(tn)) / l, (dx * Math.sin(tn) + dz * Math.cos(tn)) / l]; D.anchor = false; const cam = [c[0] + dx * 0.55, hi[1] + 0.5, c[2] + dz * 0.55], tgt = [c[0], hi[1] - .02, c[2]]; D.setView(cam, tgt); return { lo: lo.map(x => +x.toFixed(2)), hi: hi.map(x => +x.toFixed(2)), cam: cam.map(x => +x.toFixed(2)) }; })())",
+  "label": "view cushion-cat"
+ },
+ {
+  "wait": 1500
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/cushion-cat-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.toggleRoof(false); if (D.V && D.V.vrm) D.V.vrm.scene.visible = true; return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(22); return 1 })()",
+  "quiet": true
+ },
+ {
+  "wait": 3500
+ },
+ {
+  "eval": "JSON.stringify((() => { const D = window.__dao, m = D.crit2.moths.items[0], iy = D.anim.coopBody.parent.position.y; m.x = -6.0; m.z = 8.0; m.y = 1.3; D.anchor = false; window.__grass(true); const l = Math.hypot(m.x, m.z), tgt = [m.x, m.y + iy, m.z], cam = [m.x + m.x / l * .32, m.y + iy + .5, m.z + m.z / l * .32]; D.setView(cam, tgt); return [cam, tgt].map(v => v.map(x => +x.toFixed(2))); })())",
+  "label": "view moth"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify((() => { const D = window.__dao, m = D.crit2.moths.items[0], iy = D.anim.coopBody.parent.position.y; m.x = -6.0; m.z = 8.0; m.y = 1.3; D.anchor = false; window.__grass(true); const l = Math.hypot(m.x, m.z), tgt = [m.x, m.y + iy, m.z], cam = [m.x + m.x / l * .32, m.y + iy + .5, m.z + m.z / l * .32]; D.setView(cam, tgt); return [cam, tgt].map(v => v.map(x => +x.toFixed(2))); })())",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { const D = window.__dao, m = D.crit2.moths.items[0]; m.x = -6.0; m.z = 8.0; m.y = 1.3; D.bench(1); return [m.x, m.y, m.z].map(x => +x.toFixed(2)) })()",
+  "label": "moth at"
+ },
+ {
+  "eval": "(() => { const D = window.__dao, m = D.crit2.moths.items[0]; m.x = -6.0; m.z = 8.0; m.y = 1.3; D.bench(1); return [m.x, m.y, m.z].map(x => +x.toFixed(2)) })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.dbg.U.time.value = window.__t0 + 0; D.bench(1); D.dbg.U.time.value = window.__t0 + 0; D.bench(1); return 1 })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/moth-p0-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.dbg.U.time.value = window.__t0 + 0.05; D.bench(1); D.dbg.U.time.value = window.__t0 + 0.05; D.bench(1); return 1 })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/moth-p1-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.dbg.U.time.value = window.__t0 + 0.1; D.bench(1); D.dbg.U.time.value = window.__t0 + 0.1; D.bench(1); return 1 })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/moth-p2-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.dbg.U.time.value = window.__t0 + 0.15; D.bench(1); D.dbg.U.time.value = window.__t0 + 0.15; D.bench(1); return 1 })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/moth-p3-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.dbg.U.time.value = window.__t0 + 0.2; D.bench(1); D.dbg.U.time.value = window.__t0 + 0.2; D.bench(1); return 1 })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/moth-p4-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.dbg.U.time.value = window.__t0 + 0.25; D.bench(1); D.dbg.U.time.value = window.__t0 + 0.25; D.bench(1); return 1 })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/moth-p5-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(9); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.W.wxWant = 'fog'; return window.__dao.W.wxWant })()",
+  "label": "pre fog-default"
+ },
+ {
+  "eval": "JSON.stringify(window.__world([-32.6, 29.5, 36.3], [0, 1, 0]))",
+  "label": "view fog-default"
+ },
+ {
+  "wait": 9000
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__world([-32.6, 29.5, 36.3], [0, 1, 0]))",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/fog-default-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(9); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.W.wxWant = 'fog'; return window.__dao.W.wxWant })()",
+  "label": "pre fog-stream"
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.coopBody.parent, [7.5, 6.5, 12.5], [-1.0, 0.5, 2.0]))",
+  "label": "view fog-stream"
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.coopBody.parent, [7.5, 6.5, 12.5], [-1.0, 0.5, 2.0]))",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/fog-stream-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(9); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.W.wxWant = 'fog'; return window.__dao.W.wxWant })()",
+  "label": "pre fog-stream-top"
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.coopBody.parent, [-0.1, 4.4, 5.2], [-0.6, 0.48, 3.3]))",
+  "label": "view fog-stream-top"
+ },
+ {
+  "wait": 1500
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.coopBody.parent, [-0.1, 4.4, 5.2], [-0.6, 0.48, 3.3]))",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/fog-stream-top-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(12); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.W.wxWant = 'rain'; return window.__dao.W.wxWant })()",
+  "label": "pre rain-default"
+ },
+ {
+  "eval": "JSON.stringify(window.__world([-32.6, 29.5, 36.3], [0, 1, 0]))",
+  "label": "view rain-default"
+ },
+ {
+  "wait": 9000
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__world([-32.6, 29.5, 36.3], [0, 1, 0]))",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/rain-default-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(12); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.W.wxWant = 'rain'; return window.__dao.W.wxWant })()",
+  "label": "pre rain-close"
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.houseG, [-2.0, 1.7, 6.6], [0.2, 1.4, 2.7]))",
+  "label": "view rain-close"
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.houseG, [-2.0, 1.7, 6.6], [0.2, 1.4, 2.7]))",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/rain-close-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.houseG, [-2.0, 1.7, 6.6], [0.2, 1.4, 2.7]))",
+  "label": "view rain-seq"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.houseG, [-2.0, 1.7, 6.6], [0.2, 1.4, 2.7]))",
+  "quiet": true
+ },
+ {
+  "wait": 500
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/rain-seq-0-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "wait": 300
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/rain-seq-1-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "wait": 300
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/rain-seq-2-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "wait": 300
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(12); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.W.wxWant = 'storm'; return window.__dao.W.wxWant })()",
+  "label": "pre storm-default"
+ },
+ {
+  "eval": "JSON.stringify(window.__world([-32.6, 29.5, 36.3], [0, 1, 0]))",
+  "label": "view storm-default"
+ },
+ {
+  "wait": 9000
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__world([-32.6, 29.5, 36.3], [0, 1, 0]))",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/storm-default-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(12); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.W.wxWant = 'storm'; return window.__dao.W.wxWant })()",
+  "label": "pre storm-close"
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.houseG, [-2.0, 1.7, 6.6], [0.2, 1.4, 2.7]))",
+  "label": "view storm-close"
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.houseG, [-2.0, 1.7, 6.6], [0.2, 1.4, 2.7]))",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/storm-close-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.houseG, [-2.0, 1.7, 6.6], [0.2, 1.4, 2.7]))",
+  "label": "view storm-seq"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.houseG, [-2.0, 1.7, 6.6], [0.2, 1.4, 2.7]))",
+  "quiet": true
+ },
+ {
+  "wait": 500
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/storm-seq-0-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "wait": 300
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/storm-seq-1-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "wait": 300
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/storm-seq-2-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "wait": 300
+ },
+ {
+  "eval": "(() => { window.__dao.W.wxWant = 'clear'; return window.__dao.W.wxWant })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__log||[])",
+  "label": "log"
+ }
+]

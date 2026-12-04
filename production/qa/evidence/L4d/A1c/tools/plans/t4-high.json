@@ -1,0 +1,390 @@
+[
+ {
+  "go": "http://localhost:8772/production/qa/evidence/L4d/A1c/tools/README.md",
+  "ready": "true",
+  "settle": 200
+ },
+ {
+  "eval": "(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('dao')) localStorage.removeItem(k); return Object.keys(localStorage) })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { localStorage.setItem('dao.perf', JSON.stringify({ q: 'high', f: 'auto' })); return localStorage.getItem('dao.perf') })()",
+  "quiet": true
+ },
+ {
+  "go": "http://localhost:8772/dao-coi-nuoc.html"
+ },
+ {
+  "wait": 8000
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/setup.js",
+  "quiet": true
+ },
+ {
+  "eval": "window.__dao.perf.setQ('high')",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 1500
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/views.js",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { const D = window.__dao, GA = D.growArt; D.W.grow.pal = 10; D.W.grow.t.house = Math.max(D.W.grow.t.house || 0, 3); D.W.grow.t.garden = Math.max(D.W.grow.t.garden || 0, 4); GA.hooks.pals(10); return JSON.stringify({ moth: D.crit2.mothOn, house: D.W.grow.t.house }) })()",
+  "label": "setup"
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 1200
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(12); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.coopBody.parent, [-5.6, 5.2, -1.6], [-7.5, 0.6, -6.2]))",
+  "label": "view boulders-cluster"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.coopBody.parent, [-5.6, 5.2, -1.6], [-7.5, 0.6, -6.2]))",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/boulders-cluster-t4-high.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(12); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify((() => { const D = window.__dao, g = D.crit.moss[4].g, v = D.anim.propArt.v.clone(); g.getWorldPosition(v); const a = g.rotation.y; D.anchor = false; window.__grass(true); const cam = [v.x + Math.sin(a + .5) * 0.9 * 1, v.y + 0.38, v.z + Math.cos(a + .5) * 0.9 * 1], tgt = [v.x, v.y + 0.1, v.z]; D.setView(cam, tgt); return [cam, tgt].map(q => q.map(x => +x.toFixed(2))); })())",
+  "label": "view mossling4-front"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify((() => { const D = window.__dao, g = D.crit.moss[4].g, v = D.anim.propArt.v.clone(); g.getWorldPosition(v); const a = g.rotation.y; D.anchor = false; window.__grass(true); const cam = [v.x + Math.sin(a + .5) * 0.9 * 1, v.y + 0.38, v.z + Math.cos(a + .5) * 0.9 * 1], tgt = [v.x, v.y + 0.1, v.z]; D.setView(cam, tgt); return [cam, tgt].map(q => q.map(x => +x.toFixed(2))); })())",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/mossling4-front-t4-high.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(12); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify((() => { const D = window.__dao, g = D.crit.moss[4].g, v = D.anim.propArt.v.clone(); g.getWorldPosition(v); const a = g.rotation.y; D.anchor = false; window.__grass(true); const cam = [v.x + Math.sin(a + .5) * 0.75 * -1, v.y + 0.8, v.z + Math.cos(a + .5) * 0.75 * -1], tgt = [v.x, v.y + 0.1, v.z]; D.setView(cam, tgt); return [cam, tgt].map(q => q.map(x => +x.toFixed(2))); })())",
+  "label": "view mossling4-back"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify((() => { const D = window.__dao, g = D.crit.moss[4].g, v = D.anim.propArt.v.clone(); g.getWorldPosition(v); const a = g.rotation.y; D.anchor = false; window.__grass(true); const cam = [v.x + Math.sin(a + .5) * 0.75 * -1, v.y + 0.8, v.z + Math.cos(a + .5) * 0.75 * -1], tgt = [v.x, v.y + 0.1, v.z]; D.setView(cam, tgt); return [cam, tgt].map(q => q.map(x => +x.toFixed(2))); })())",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/mossling4-back-t4-high.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(12); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify((() => { const D = window.__dao, g = D.crit.moss[5].g, v = D.anim.propArt.v.clone(); g.getWorldPosition(v); const a = g.rotation.y; D.anchor = false; window.__grass(true); const cam = [v.x + Math.sin(a + .5) * 0.9 * 1, v.y + 0.38, v.z + Math.cos(a + .5) * 0.9 * 1], tgt = [v.x, v.y + 0.1, v.z]; D.setView(cam, tgt); return [cam, tgt].map(q => q.map(x => +x.toFixed(2))); })())",
+  "label": "view mossling5-front"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify((() => { const D = window.__dao, g = D.crit.moss[5].g, v = D.anim.propArt.v.clone(); g.getWorldPosition(v); const a = g.rotation.y; D.anchor = false; window.__grass(true); const cam = [v.x + Math.sin(a + .5) * 0.9 * 1, v.y + 0.38, v.z + Math.cos(a + .5) * 0.9 * 1], tgt = [v.x, v.y + 0.1, v.z]; D.setView(cam, tgt); return [cam, tgt].map(q => q.map(x => +x.toFixed(2))); })())",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/mossling5-front-t4-high.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(12); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify((() => { const D = window.__dao, g = D.crit.moss[5].g, v = D.anim.propArt.v.clone(); g.getWorldPosition(v); const a = g.rotation.y; D.anchor = false; window.__grass(true); const cam = [v.x + Math.sin(a + .5) * 0.75 * -1, v.y + 0.8, v.z + Math.cos(a + .5) * 0.75 * -1], tgt = [v.x, v.y + 0.1, v.z]; D.setView(cam, tgt); return [cam, tgt].map(q => q.map(x => +x.toFixed(2))); })())",
+  "label": "view mossling5-back"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify((() => { const D = window.__dao, g = D.crit.moss[5].g, v = D.anim.propArt.v.clone(); g.getWorldPosition(v); const a = g.rotation.y; D.anchor = false; window.__grass(true); const cam = [v.x + Math.sin(a + .5) * 0.75 * -1, v.y + 0.8, v.z + Math.cos(a + .5) * 0.75 * -1], tgt = [v.x, v.y + 0.1, v.z]; D.setView(cam, tgt); return [cam, tgt].map(q => q.map(x => +x.toFixed(2))); })())",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/mossling5-back-t4-high.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(10); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify((() => { const D = window.__dao, V = D.anim.propArt.v.constructor; let o = null; D.anim.houseG.traverse(q => { if (q.name === 'CatCushion') o = q; }); if (!o) return 'none'; D.toggleRoof(true); if (D.V && D.V.vrm) D.V.vrm.scene.visible = false; let lo = [9e9, 9e9, 9e9], hi = [-9e9, -9e9, -9e9]; o.updateWorldMatrix(true, true); o.traverse(q => { if (!q.isMesh) return; q.geometry.computeBoundingBox(); const b = q.geometry.boundingBox; for (let i = 0; i < 8; i++) { const p = new V(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).applyMatrix4(q.matrixWorld); p.toArray().forEach((x, k) => { lo[k] = Math.min(lo[k], x); hi[k] = Math.max(hi[k], x); }); } }); const c = lo.map((x, k) => (x + hi[k]) / 2), h = new V(); D.anim.houseG.getWorldPosition(h); let dx = h.x - c[0], dz = h.z - c[2]; const l = Math.hypot(dx, dz) || 1, tn = 1.2; [dx, dz] = [(dx * Math.cos(tn) - dz * Math.sin(tn)) / l, (dx * Math.sin(tn) + dz * Math.cos(tn)) / l]; D.anchor = false; const cam = [c[0] + dx * 1.0, hi[1] + .05, c[2] + dz * 1.0], tgt = [c[0], hi[1] - .02, c[2]]; D.setView(cam, tgt); return { lo: lo.map(x => +x.toFixed(2)), hi: hi.map(x => +x.toFixed(2)), cam: cam.map(x => +x.toFixed(2)) }; })())",
+  "label": "view cushion-cat"
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/cushion-cat-t4-high.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.toggleRoof(false); if (D.V && D.V.vrm) D.V.vrm.scene.visible = true; return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(22); return 1 })()",
+  "quiet": true
+ },
+ {
+  "wait": 3500
+ },
+ {
+  "eval": "JSON.stringify((() => { const D = window.__dao, m = D.crit2.moths.items[0], iy = D.anim.coopBody.parent.position.y; m.x = -6.0; m.z = 8.0; m.y = 1.3; D.anchor = false; window.__grass(true); const l = Math.hypot(m.x, m.z), tgt = [m.x, m.y + iy, m.z], cam = [m.x + m.x / l * .32, m.y + iy + .5, m.z + m.z / l * .32]; D.setView(cam, tgt); return [cam, tgt].map(v => v.map(x => +x.toFixed(2))); })())",
+  "label": "view moth"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify((() => { const D = window.__dao, m = D.crit2.moths.items[0], iy = D.anim.coopBody.parent.position.y; m.x = -6.0; m.z = 8.0; m.y = 1.3; D.anchor = false; window.__grass(true); const l = Math.hypot(m.x, m.z), tgt = [m.x, m.y + iy, m.z], cam = [m.x + m.x / l * .32, m.y + iy + .5, m.z + m.z / l * .32]; D.setView(cam, tgt); return [cam, tgt].map(v => v.map(x => +x.toFixed(2))); })())",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { const D = window.__dao, m = D.crit2.moths.items[0]; m.x = -6.0; m.z = 8.0; m.y = 1.3; D.bench(1); return [m.x, m.y, m.z].map(x => +x.toFixed(2)) })()",
+  "label": "moth at"
+ },
+ {
+  "eval": "(() => { const D = window.__dao, m = D.crit2.moths.items[0]; m.x = -6.0; m.z = 8.0; m.y = 1.3; D.bench(1); return [m.x, m.y, m.z].map(x => +x.toFixed(2)) })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.dbg.U.time.value = window.__t0 + 0; D.bench(1); D.dbg.U.time.value = window.__t0 + 0; D.bench(1); return 1 })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/moth-p0-t4-high.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.dbg.U.time.value = window.__t0 + 0.05; D.bench(1); D.dbg.U.time.value = window.__t0 + 0.05; D.bench(1); return 1 })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/moth-p1-t4-high.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.dbg.U.time.value = window.__t0 + 0.1; D.bench(1); D.dbg.U.time.value = window.__t0 + 0.1; D.bench(1); return 1 })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/moth-p2-t4-high.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.dbg.U.time.value = window.__t0 + 0.15; D.bench(1); D.dbg.U.time.value = window.__t0 + 0.15; D.bench(1); return 1 })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/moth-p3-t4-high.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.dbg.U.time.value = window.__t0 + 0.2; D.bench(1); D.dbg.U.time.value = window.__t0 + 0.2; D.bench(1); return 1 })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/moth-p4-t4-high.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.dbg.U.time.value = window.__t0 + 0.25; D.bench(1); D.dbg.U.time.value = window.__t0 + 0.25; D.bench(1); return 1 })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/moth-p5-t4-high.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(9); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.W.wxWant = 'fog'; return window.__dao.W.wxWant })()",
+  "label": "pre fog-stream"
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.coopBody.parent, [-4.6, 3.4, -3.4], [2.6, 0.3, 6.6]))",
+  "label": "view fog-stream"
+ },
+ {
+  "wait": 9000
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.coopBody.parent, [-4.6, 3.4, -3.4], [2.6, 0.3, 6.6]))",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/fog-stream-t4-high.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.W.wxWant = 'clear'; return window.__dao.W.wxWant })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__log||[])",
+  "label": "log"
+ }
+]

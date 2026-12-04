@@ -1,0 +1,33 @@
+[
+ {
+  "eval": "(() => { window.__dao.setHour(12); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.goto('water'); let n = 0; for (; n < 80; n++) { D.settle(40); const A = D.agent; if (A.cur === 'water' && !A.walking) break; } D.settle(90); const A = D.agent; window.__ag = [A.x, A.y, A.z, A.heading]; return { cur: A.cur, walking: !!A.walking, n, cloud: D.cloud ? 1 : 0, at: window.__ag.map(v => +v.toFixed(2)) }; })()",
+  "label": "pre"
+ },
+ {
+  "eval": "(() => { const D = window.__dao, c = D.cloud, o = (c && c.isObject3D) ? c : null; const M = D.crit2.moths; return JSON.stringify({ cloudKeys: c ? Object.keys(c).slice(0, 12) : null, type: typeof c, pos: o && o.position.toArray().map(v => +v.toFixed(2)), scale: o && +o.scale.x.toFixed(2), vis: o && o.visible, ag: [D.agent.x, D.agent.y, D.agent.z, D.agent.heading].map(v => +v.toFixed(2)), mothVis: M.R.visible, mothShow: M.F.show(), mothIm: M.F.im && [M.F.im.visible, M.F.im.count], moth0: M.items[0] }) })()",
+  "label": "state"
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(22); return 1 })()",
+  "quiet": true
+ },
+ {
+  "wait": 3000
+ },
+ {
+  "eval": "(() => { const D = window.__dao, c = D.cloud, o = (c && c.isObject3D) ? c : null; const M = D.crit2.moths; return JSON.stringify({ cloudKeys: c ? Object.keys(c).slice(0, 12) : null, type: typeof c, pos: o && o.position.toArray().map(v => +v.toFixed(2)), scale: o && +o.scale.x.toFixed(2), vis: o && o.visible, ag: [D.agent.x, D.agent.y, D.agent.z, D.agent.heading].map(v => +v.toFixed(2)), mothVis: M.R.visible, mothShow: M.F.show(), mothIm: M.F.im && [M.F.im.visible, M.F.im.count], moth0: M.items[0] }) })()",
+  "label": "state 22h"
+ }
+]

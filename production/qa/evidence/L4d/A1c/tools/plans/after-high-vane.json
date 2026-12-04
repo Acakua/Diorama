@@ -1,0 +1,368 @@
+[
+ {
+  "go": "http://localhost:8772/production/qa/evidence/L4d/A1c/tools/README.md",
+  "ready": "true",
+  "settle": 200
+ },
+ {
+  "eval": "(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('dao')) localStorage.removeItem(k); return Object.keys(localStorage) })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { localStorage.setItem('dao.perf', JSON.stringify({ q: 'high', f: 'auto' })); return localStorage.getItem('dao.perf') })()",
+  "quiet": true
+ },
+ {
+  "go": "http://localhost:8772/dao-coi-nuoc.html"
+ },
+ {
+  "wait": 8000
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/setup.js",
+  "quiet": true
+ },
+ {
+  "eval": "window.__dao.perf.setQ('high')",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 1500
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/views.js",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { const D = window.__dao, GA = D.growArt; D.W.grow.pal = 10; D.W.grow.t.house = Math.max(D.W.grow.t.house || 0, 3); D.W.grow.t.garden = Math.max(D.W.grow.t.garden || 0, 4); GA.hooks.pals(10); return JSON.stringify({ moth: D.crit2.mothOn, house: D.W.grow.t.house }) })()",
+  "label": "setup"
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 1200
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(9); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.houseG, [-1.1, 4.65, 1.9], [-1.5, 4.51, 0]))",
+  "label": "view vane-a-9h"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.houseG, [-1.1, 4.65, 1.9], [-1.5, 4.51, 0]))",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/vane-a-9h-after-high.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(9); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.houseG, [-2.6, 4.75, -1.5], [-1.5, 4.51, 0]))",
+  "label": "view vane-b-9h"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.houseG, [-2.6, 4.75, -1.5], [-1.5, 4.51, 0]))",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/vane-b-9h-after-high.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(9); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.houseG, [-5.5, 6.45, 8.5], [-1.2, 3.45, 0]))",
+  "label": "view vane-far-9h"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.houseG, [-5.5, 6.45, 8.5], [-1.2, 3.45, 0]))",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/vane-far-9h-after-high.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(12); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.houseG, [-1.1, 4.65, 1.9], [-1.5, 4.51, 0]))",
+  "label": "view vane-a-12h"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.houseG, [-1.1, 4.65, 1.9], [-1.5, 4.51, 0]))",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/vane-a-12h-after-high.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(12); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.houseG, [-2.6, 4.75, -1.5], [-1.5, 4.51, 0]))",
+  "label": "view vane-b-12h"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.houseG, [-2.6, 4.75, -1.5], [-1.5, 4.51, 0]))",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/vane-b-12h-after-high.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(12); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.houseG, [-5.5, 6.45, 8.5], [-1.2, 3.45, 0]))",
+  "label": "view vane-far-12h"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.houseG, [-5.5, 6.45, 8.5], [-1.2, 3.45, 0]))",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/vane-far-12h-after-high.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(16); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.houseG, [-1.1, 4.65, 1.9], [-1.5, 4.51, 0]))",
+  "label": "view vane-a-16h"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.houseG, [-1.1, 4.65, 1.9], [-1.5, 4.51, 0]))",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/vane-a-16h-after-high.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(16); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.houseG, [-2.6, 4.75, -1.5], [-1.5, 4.51, 0]))",
+  "label": "view vane-b-16h"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.houseG, [-2.6, 4.75, -1.5], [-1.5, 4.51, 0]))",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/vane-b-16h-after-high.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(16); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.houseG, [-5.5, 6.45, 8.5], [-1.2, 3.45, 0]))",
+  "label": "view vane-far-16h"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1c/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__local(window.__dao.anim.houseG, [-5.5, 6.45, 8.5], [-1.2, 3.45, 0]))",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/vane-far-16h-after-high.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__log||[])",
+  "label": "log"
+ }
+]

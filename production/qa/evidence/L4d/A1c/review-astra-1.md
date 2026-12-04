@@ -1,0 +1,44 @@
+# Astra chấm L4d · A1c
+
+**Mèo chỉ gió đạt điều kiện đóng P1.** Ở hai mặt, mắt lần được từ chân mèo qua thanh mũi tên, moay-ơ và trục xuống nóc. Ở góc cả mái, con mèo vẫn đọc được trước thanh đỡ. **Điểm tổng thể phần chấm lại: 6,9/10**; trung bình của đúng 10 hạng mục này ở A1b là 6,45/10. Hai đệm được chấm lần đầu, ghi riêng, không dùng để tính mức tiến bộ. Đây không phải điểm tổng của toàn bộ L4d.
+
+Đã mở **32/32 tờ**: 26 tờ so sánh, 4 tờ chuỗi, 2 tờ nhận dạng. Trong tờ so sánh, trái là A1b, phải là A1c. Chuỗi thác đặt A1b **trên**, A1c **dưới**; chuỗi mưa/giông chỉ có A1c; hai ô nhận dạng là **hai vật khác nhau**, không phải trước/sau. Mặc định là 12h mùa thu; giờ khác ghi bên dưới. Chỉ chấm ảnh, không xem trang chạy, không suy ra chuyển động liên tục hay hiệu năng từ các khung mẫu.
+
+## P1 của A1b · Mèo chỉ gió — 5,8 → 7,7/10 · Đóng
+
+Ở 9h, 12h và 16h, cả Cao lẫn Thấp, mặt A có đầu mèo và đầu tên hướng phải trên nền lá vàng; mặt B hướng trái trên nền trời. **Khoảng sáng dưới bụng vẫn còn, nhưng dừng ở hai chân**: đó là lỗ khoét trong hình, không còn là khe hở dưới cả con mèo như BEFORE. Giữa thanh đỡ và chữ thập phương hướng nay có nút trục tối nối hai tầng. Ở hàng cả mái, ngay phía trên con rồng xanh, vẫn thấy một cột chạy từ sống mái đến thanh; tai nhọn và đuôi cong không nhập vào giá. **P3 — giữ nguyên** lỗ dưới bụng và độ dày thanh hiện tại; không cần viền sáng hay phóng to vật. Duyệt liên kết nhìn thấy, không duyệt cơ chế xoay.
+
+## Đối chiếu chín P2 của A1b
+
+| Hạng mục · điểm A1b → A1c /10 | Quyết định và bằng chứng | Việc tiếp theo |
+|---|---|---|
+| **Đá tảng · 6,6 → 6,9** | **Đóng P2 ở các bờ đã chụp.** Ở hàng *bờ suối gần ao*, cỏ chạm chân tảng tam giác cạnh nhà và tảng dẹt gần máy, không còn hai quầng đất sạch giống nhau. Ở Thấp vẫn nhìn ra cạnh vát; ở Cao, tảng nhỏ *dưới cây* mất một phần mặt trước sau lá cỏ. | **P3:** chỉ hạ vài ngọn trước mặt vát của tảng nhỏ để lộ lại cạnh dưới; không phát trống quanh cả viên. Hàng góc rào ít thay đổi. Không mở rộng kết luận sang cụm tây bắc chưa có tờ đối chứng. |
+| **Bờ suối và sen · 6,2 → 7,0** | **Đóng P2.** Nhìn từ trên, nhất là ở Thấp, dải trắng đặc ngay dưới cụm sen đã vỡ thành các nét hẹp có nước xanh xen giữa; hoa và khía lá không còn chìm trong vệt lóe. Hàng *chưa mọc sen*, bậc 2: không thấy một đĩa nước lặng tròn đánh dấu chỗ hoa sẽ mọc. | **P3:** giữ ánh nước ở giữa dòng. Nếu chỉnh nữa, chỉ giảm vài vệt trắng tụ ở góc dưới phải tờ Cao, không hạ sáng cả suối. Không chấm lại đèn lồng hoặc nhịp lấp lánh. |
+| **Bọt và sương chân thác · 6,3 → 6,3** | **Giữ P2; không có sửa hình.** Bốn khung cách khoảng 0,45 giây đều có hơi ở chân dòng giữa, nên không phải một đốm tình cờ trong ảnh tĩnh. Nhưng ở Cao, từ khung 2 đến 4, lõi nước vẫn xuống thẳng trước mỏm đá, còn vệt xòe bên phải đổi thành một túm riêng. Ở Thấp khung 3–4, túm trắng lệch phải trong khi giữa dòng rất mỏng. **Có sương ở chân, chưa có đuôi nước xòe liền mạch.** | Loang riêng 1/5 cuối dải giữa: mở dần tới khoảng 1,5 lần bề ngang trước khi hạ độ đục; để hạt sương rời xuất hiện ngoài mép này. Giữ hai dòng nhỏ hai bên. Kiểm lại bốn khung cùng góc ở Thấp, không chọn riêng khung sương dày nhất. |
+| **Bướm đêm · 6,0 → 6,8** | **Đóng P2 về hình cánh ở 22h.** Trên nền cỏ, cánh trước nở ở vai, mép ngoài gãy nhẹ, gốc hẹp và có hai thùy nhỏ phía sau: không còn hai que đầu tròn. **Ô AFTER pha khép bị cắt ngọn ở Cao và mất gần hết cánh trước ở Thấp.** Đối chiếu thêm 12 khung gốc A1c còn trong thư mục: khung 3 Cao và khung 2 Thấp thấy trọn dáng hẹp; khung 0 Cao và khung 5 Thấp thấy dáng mở. | **P3:** ghép lại tờ với khoảng trống trên đầu cánh bằng ít nhất nửa chiều dài thân. Thân còn thẳng như viên nang; nếu sửa, thuôn phần bụng thay vì tăng phát sáng. Chưa chấm đường bay tự nhiên. |
+| **Mây trời · 6,9 → 6,9** | **Đóng P2 xác minh; không tăng điểm cho ảnh mới.** Cụm lớn bên trái chóp tháp gần trắng đều lúc 12h; lúc 18h có bụng tím dưới phần đỉnh màu kem, rõ cả ở Thấp. Lúc 22h cụm thành khối lam trên trời chàm, nhẹ hơn ô cửa ấm; không cần làm sáng mây đêm. | **P3:** nếu sửa dáng trưa, hạ riêng một múi ở đáy cụm dài bên phải để phá đường ngang. Không tô dải tím quanh toàn bộ chân mây. |
+| **Mưa trước nhà và giông · 6,7 → 6,9** | **Giữ P2, đã giảm.** Điểm cũ là của mưa thường, không phải điểm cũ cho giông. Góc toàn đảo phân biệt được mưa xám xanh và giông tối lạnh. Ở chuỗi Thấp, mái, biển hiệu và cửa còn đọc được, nhưng khung mưa 3 có nét sáng dài giữa mặt cửa; khung giông 1 có vệt sát biển hiệu và một vệt qua lan can. Chúng đã thưa, nhưng vẫn giống sợi chỉ trước hiên. Khung BEFORE giông Cao có tia chớp; không dùng chênh sáng của riêng cặp đó để cộng điểm. | Giữ độ đục nền mưa và màu trời. Cắt tiếp **chỉ các vệt tiền cảnh dài nhất**: ở góc trước nhà, lấy nửa chiều cao cánh cửa làm mốc tối đa. Kiểm lại ba nhịp mưa và ba nhịp giông ở Thấp. |
+| **Sương mù · 6,8 → 7,0** | **Đóng lỗi vòng đều, còn P2 ở cuối dải suối.** Lúc 9h mép trái đảo bớt quầng, sương đọng phía nước mà không phủ mờ nhà. Nhưng hàng *dọc suối từ phía ao* lộ một cạnh xiên gần thẳng ngay bên phải mái tiền cảnh: nước đổi đột ngột từ trắng sữa sang xanh. Thấy ở cả hai mức, rõ nhất ở Thấp. Hàng nhìn xuống sen vẫn thấy hoa. | Cho dải sương tan dần trên 1/4 đoạn cuối trước ao; để một bờ tan sớm hơn bờ kia. Duyệt lại ở chính góc dọc, không tăng sương toàn đảo để giấu mép cắt. Sương bình minh không thuộc phép thử 9h. |
+| **Tinh linh rêu · 6,9 → 7,0** | **Đóng phần lưng; còn P2 xác minh mặt Cao.** Hàng sau nay thấy trọn mũ nấm đỏ và các cụm rêu lớn trên lưng ở hai mức, không còn thân cây che. Ở Thấp, hai mắt đen và má hồng nổi trên mặt xanh; thay đổi độ sáng sườn khá nhỏ. Ở Cao, nhiều lá cỏ vẫn cắt ngang mắt và má, nên chưa thể duyệt đường chuyển màu ở cả hai bên mặt. | Chụp cùng con số 4 khi nó đứng trong một khe cỏ, máy ngang tầm mắt hoặc lệch khoảng 20°; vẫn bật cỏ. Chưa cần sửa mũ nấm, cụm lưng hay làm sáng toàn thân. |
+| **Mandrake lúc vùi · 6,3 → 6,8** | **Đạt hình tĩnh; còn P2 xác minh lúc chui lên.** Cạnh hoa chuông tím, lá dài vẫn lệch trái; ở cả góc cận và cả luống nay có đất đội lên quanh cổ rễ, khác mặt luống phẳng của A1b. Riêng cục bên phải ở Thấp trông hơi giống viên sỏi đặt rời. Không có khung con bước ra để chứng minh đất ở lại. | **P3 về hình:** ấn khoảng 1/3 cục bên phải xuống luống, giữ cạnh nứt hướng về cổ. **P2 về bằng chứng:** cùng một góc, chụp lúc vùi → thân ra khỏi hốc → bước đầu tiên, sao cho thấy đồng thời con rễ và chỗ đất cũ. |
+
+## Hai đệm · chấm lần đầu, không chuyển điểm từ bánh
+
+| Đối tượng ở 10h | Điểm /10 · mức | Nhận xét trên tờ nhận dạng Cao/Thấp |
+|---|---|---|
+| **Đệm ghế trống — ChairCushion** | **6,7 · P3** | Ô trái nhìn ngang: thấy cạnh bo, vải kẻ vàng–xanh chạy từ mặt xuống hông và mép xanh sẫm tựa lên gỗ. Đọc đúng là đệm, nhưng cạnh trước dày và đều gần suốt chiều ngang. Nếu làm mềm, ép nhẹ một góc trước khoảng 1/5 bề dày; không khoét lòng giữa ghế trống. |
+| **Đệm giỏ Nao — CatCushion** | **6,2 · P2** | Ô phải nhìn chếch xuống: phân biệt được miếng vải kẻ xanh vuông với thành giỏ tròn nâu. Que ghế che bên trái, mặt ghế che mép gần; ô kẻ ở phần còn thấy gần như thẳng. Đủ chấm khả năng nhận dạng, **chưa đủ chấm độ dày hay độ lún**. Trước khi sửa lưới, chụp riêng giỏ trống ở góc 3/4 thấp, cho thấy mặt trên, một góc đệm và chỗ mép đệm chạm thành giỏ trong cùng khung; có thể tạm ẩn chiếc ghế chắn máy để lấy ảnh nhận dạng. |
+
+**Ổ bánh trên thớt vẫn là bánh.** Không chuyển mốc 5,5 sang đệm nào, không yêu cầu sửa bánh; vết rạch trên vỏ chỉ là tùy chọn P3.
+
+## Phạm vi nghiệm thu
+
+**Thứ tự vòng tới:** sửa đầu dải sương trước ao và phần xòe cuối thác; kiểm vệt mưa sát hiên ở Thấp. Với mặt tinh linh Cao, mandrake bước khỏi hốc và mép đệm giỏ, lấy ảnh đúng điều kiện trước khi sửa hình. Trong chín P2 cũ, **bốn đã đóng** (đá tảng, bờ suối/sen, bướm đêm, mây); **năm còn việc** (thác, mưa/giông, sương mù, mặt tinh linh Cao, mandrake khi rời hốc). P2 của đệm giỏ là mục nhận dạng mới.
+
+**Ngoài điểm A1c:** lòng đảo theo bậc giữ **5,5**; rèm **6,5**; giường/chăn/gối **6,5**. Không có bằng chứng mới cho mùa đông, koi chuyển động, salamander 20h ở Thấp, chuyển LOD khi zoom, đom đóm hay hiệu năng Iris Xe. Chuồng gà, bao thóc, thềm hiên, mây phép tưới và dây phơi không được chấm lại chỉ vì xuất hiện trong nền.
+
+**Art bible §8, trong phạm vi ảnh nộp:** (a) **PASS** — mèo và mái tách được ngay; (b) **PASS** cho ba giờ chụp mây mùa thu và sự phân biệt mưa/giông, các mùa khác **NOT JUDGED**; (c) **PASS** — thấy cấu tạo tấm sắt trên giá và vải trên gỗ; (d) **NOT JUDGED** toàn tiêu chí sinh vật vì mặt rêu Cao còn bị che và các con nhỏ chủ yếu có ảnh cận; (e) **FAIL** cục bộ ở đuôi thác còn thẳng trước khi tản thành hạt; (f) **FAIL** cục bộ ở cạnh dải sương và vệt mưa sát hiên; (g) **NOT JUDGED** — không có khung HUD. Hai điểm không đạt cục bộ là P2, không làm mất tiêu điểm của cảnh ở cỡ chơi.
+
+**P1 còn mở trong phạm vi A1c: không có.** Phán quyết không thay cho nghiệm thu các mục ngoài vòng.
+
+VERDICT: PASS

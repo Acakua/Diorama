@@ -1,0 +1,44 @@
+{
+ "before": {
+  "perfReport low": {
+   "calls": 117,
+   "tris": 367758,
+   "benchMs": 4.5
+  },
+  "one frame with shadows": {
+   "gl draws": 117,
+   "three counted": 117,
+   "split": {
+    "shadow": 19,
+    "scene": 97,
+    "other": 1
+   }
+  },
+  "log": []
+ },
+ "after": {
+  "perfReport low": {
+   "calls": 117,
+   "tris": 368292,
+   "benchMs": 4.04
+  },
+  "one frame with shadows": {
+   "gl draws": 117,
+   "three counted": 117,
+   "split": {
+    "shadow": 19,
+    "scene": 97,
+    "other": 1
+   }
+  },
+  "log": []
+ },
+ "tris by level, before -> after": {
+  "coop": "3805/1931/395 -> 4111/2107/465",
+  "porch": "2044 in all -> 2044",
+  "yard": "2038 in all -> 2068",
+  "boulder0..3": "158/74/18, 158/72/18, 159/73/18, 160/73/19 -> 158/74/18, 156/71/18, 159/73/18, 160/73/19",
+  "mossling": "2485/1062 -> 2125/957",
+  "mandrake": "752/428 -> 760/436"
+ }
+}

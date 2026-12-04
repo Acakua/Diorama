@@ -1,0 +1,38 @@
+{
+ "before": {
+  "perfReport low": {
+   "calls": 118,
+   "tris": 368699,
+   "benchMs": 7.68
+  },
+  "one frame with shadows": {
+   "gl draws": 118,
+   "three counted": 118,
+   "split": {
+    "shadow": 19,
+    "scene": 98,
+    "other": 1
+   }
+  },
+  "log": []
+ },
+ "after": {
+  "perfReport low": {
+   "calls": 118,
+   "tris": 369380,
+   "benchMs": 4.91
+  },
+  "one frame with shadows": {
+   "gl draws": 118,
+   "three counted": 118,
+   "split": {
+    "shadow": 19,
+    "scene": 98,
+    "other": 1
+   }
+  },
+  "log": []
+ },
+ "note": "before = the A1b working copy (stage/before.html), after = this round; Low, every zone previewed at its last tier, default view, 12h, new save. One run each.",
+ "mossling tris": "2125/957 -> 2125/957"
+}

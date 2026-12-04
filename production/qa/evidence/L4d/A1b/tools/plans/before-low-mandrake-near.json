@@ -1,0 +1,132 @@
+[
+ {
+  "go": "http://localhost:8772/production/qa/evidence/L4d/A1b/tools/README.md",
+  "ready": "true",
+  "settle": 200
+ },
+ {
+  "eval": "(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('dao')) localStorage.removeItem(k); return Object.keys(localStorage) })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { localStorage.setItem('dao.perf', JSON.stringify({ q: 'low', f: 'auto' })); return localStorage.getItem('dao.perf') })()",
+  "quiet": true
+ },
+ {
+  "go": "http://localhost:8772/production/qa/evidence/L4d/A1b/stage/before/before.html"
+ },
+ {
+  "wait": 8000
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1b/tools/setup.js",
+  "quiet": true
+ },
+ {
+  "eval": "window.__dao.perf.setQ('low')",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1b/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1b/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 1500
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1b/tools/views.js",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { const D = window.__dao, GA = D.growArt; D.W.grow.pal = 10; D.W.grow.t.house = Math.max(D.W.grow.t.house || 0, 3); D.W.grow.t.garden = Math.max(D.W.grow.t.garden || 0, 4); GA.hooks.pals(10); return JSON.stringify({ moth: D.crit2.mothOn, house: D.W.grow.t.house }) })()",
+  "label": "setup"
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1b/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 1200
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(12); return 1 })()",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1b/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 600
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { const S = window.__dao.crit2.sheep; if (S) { S.g.visible = false; window.__dao.crit2.sheepOn = false; } return 1 })()",
+  "label": "pre mandrake-near"
+ },
+ {
+  "eval": "JSON.stringify((() => { const D = window.__dao, m = D.crit2.mand[0], v = D.anim.propArt.v.clone(); m.m.getWorldPosition(v); D.anchor = false; const cam = [v.x - 0.3 * .55, v.y + 0.2, v.z + 0.3 * .83], tgt = [v.x, v.y + .08, v.z]; D.setView(cam, tgt); return { state: m.state, y: +m.y.toFixed(3), cam, tgt }; })())",
+  "label": "view mandrake-near"
+ },
+ {
+  "eval": "(() => { const D = window.__dao; for (let i = 0; i < 4; i++) D.bench(1); return 1 })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1b/raw/mandrake-near-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(12); return 1 })()",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1b/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 600
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { const S = window.__dao.crit2.sheep; if (S) { S.g.visible = false; window.__dao.crit2.sheepOn = false; } return 1 })()",
+  "label": "pre mandrake-bed"
+ },
+ {
+  "eval": "JSON.stringify((() => { const D = window.__dao, m = D.crit2.mand[0], v = D.anim.propArt.v.clone(); m.m.getWorldPosition(v); D.anchor = false; const cam = [v.x - 2.6 * .55, v.y + 1.7, v.z + 2.6 * .83], tgt = [v.x, v.y + .08, v.z]; D.setView(cam, tgt); return { state: m.state, y: +m.y.toFixed(3), cam, tgt }; })())",
+  "label": "view mandrake-bed"
+ },
+ {
+  "eval": "(() => { const D = window.__dao; for (let i = 0; i < 4; i++) D.bench(1); return 1 })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1b/raw/mandrake-bed-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__log)",
+  "label": "log"
+ }
+]

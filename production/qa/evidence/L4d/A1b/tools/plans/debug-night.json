@@ -1,0 +1,24 @@
+[
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); window.__dao.setHour(23.5); return 1 })()",
+  "quiet": true
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "eval": "(() => { const D = window.__dao, M = D.crit2.moths; return JSON.stringify({ night: +D.dbg.U.night.value.toFixed(2), vis: M.R.visible, show: M.F.show(), season: D.W.season, wx: D.W.wx, item0: [M.items[0].x, M.items[0].y, M.items[0].z].map(v => +v.toFixed(2)) }) })()",
+  "label": "23.5h"
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(22); return 1 })()",
+  "quiet": true
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "eval": "(() => { const D = window.__dao, M = D.crit2.moths; return JSON.stringify({ night: +D.dbg.U.night.value.toFixed(2), vis: M.R.visible, show: M.F.show(), mothOn: D.crit2.mothOn }) })()",
+  "label": "22h"
+ }
+]

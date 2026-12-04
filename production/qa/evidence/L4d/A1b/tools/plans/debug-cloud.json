@@ -1,0 +1,32 @@
+[
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); window.__dao.setHour(12); return 1 })()",
+  "quiet": true
+ },
+ {
+  "wait": 1500
+ },
+ {
+  "eval": "(() => { const D = window.__dao; return JSON.stringify({ clouds: D.anim.clouds.map(c => [c.g.position.toArray().map(v => +v.toFixed(1)), c.sc, c.top.length, c.bot.length, c.top[0].map(v => +v.toFixed(2))]), cam: D.underCamera.position.toArray().map(v => +v.toFixed(1)), level: D.perf.stats.level }) })()",
+  "label": "clouds"
+ },
+ {
+  "eval": "JSON.stringify(window.__world([-32.6, 29.5, 36.3], [0, 6, 0]))",
+  "quiet": true
+ },
+ {
+  "wait": 1200
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1b/raw/debug-default-after.jpg",
+  "quality": 85
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.setHour(22); const M = D.crit2.moths; return JSON.stringify({ on: D.crit2.mothOn, show: M.F && M.F.show && M.F.show(), rVisible: M.R.visible, items: M.items.slice(0, 3).map(m => [m.x, m.y, m.z, m.rest].map(v => +(+v).toFixed(2))), keys: Object.keys(M.F || {}) }) })()",
+  "label": "moths"
+ },
+ {
+  "eval": "JSON.stringify(window.__log)",
+  "label": "log"
+ }
+]

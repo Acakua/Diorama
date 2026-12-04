@@ -1,0 +1,13 @@
+[
+ {
+  "eval": "(() => { const D = window.__dao; D.perf.drive(0); D.setHour(12); const A = D.agent; return JSON.stringify({cur: A.cur, fit: A.fitFrom, walking: A.walking, x: A.x, z: A.z, heading: A.heading, final: A.final}) })()",
+  "label": "agent"
+ },
+ {
+  "wait": 4000
+ },
+ {
+  "eval": "(() => { const D = window.__dao, A = D.agent, h = D.anim.houseG; h.updateWorldMatrix(true,false); const v = D.anim.propArt.v.clone().set(A.x, A.y, A.z); h.worldToLocal(v); return JSON.stringify({cur: A.cur, walking: A.walking, x: A.x, z: A.z, houseLocal: v.toArray().map(q => +q.toFixed(2))}) })()",
+  "label": "agent2"
+ }
+]

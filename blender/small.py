@@ -366,11 +366,12 @@ def vine(b, foot, top, turns=1.2, radius=0.07, blossoms=("#d98aa6", "#f0e6d0"), 
             flower(b, tuple(loose(1.0)), 0.03, paint(blossoms[0]))
 
 
-def sack(b, at, radius=0.1, height=0.25, hex_colour="#d9cba6", label=None, lying=False):
+def sack(b, at, radius=0.1, height=0.25, hex_colour="#d9cba6", label=None, lying=False, tip=None):
     """A sack of grain or flour sewn from one length of cloth: a slumped pillow, flatter than it is wide and squarer than it
     is round, heaviest low down, with a seam down one narrow side; the mouth is gathered in pleats under a cord and the spare
     cloth stands above it in a short, lopsided ruff. `label` is the way the stamped face looks; `lying` lays the sack on its
-    back with the mouth towards `label`."""
+    back with the mouth towards `label`; `tip` = (heading, angle) tips the whole sack that far towards (sin heading, cos heading),
+    for one that rests against something, and `label` is then an angle in the tipped frame."""
     x, y, z = at
     lod = b.lod
     tint = tone("canvas", hex_colour) * b.jit(0.05)
@@ -382,6 +383,10 @@ def sack(b, at, radius=0.1, height=0.25, hex_colour="#d9cba6", label=None, lying
         b.push(x, y + radius * 0.5, z, ry=math.pi / 2 - facing, rx=math.pi / 2 - 0.1)
         x = y = z = 0.0
         facing, lean_x, lean_z = -math.pi / 2, 0.0, 0.0
+    elif tip is not None:  # the foot on the side it tips to digs in, so the sack is lifted by about what that foot drops
+        b.push(x, y + radius * 0.55 * math.sin(tip[1]), z, ry=tip[0], rx=tip[1])
+        x = y = z = 0.0
+        lean_x, lean_z = 0.0, 0.0
     ex = np.array([math.sin(facing), 0.0, -math.cos(facing)])   # along the width
     ez = np.array([math.cos(facing), 0.0, math.sin(facing)])    # out of the stamped face
     wide, deep, body = radius * 1.14, radius * 0.84, height * 0.8
@@ -492,7 +497,7 @@ def sack(b, at, radius=0.1, height=0.25, hex_colour="#d9cba6", label=None, lying
                     b.poly(strip, [(0.3, vp), (0.31, vp), (0.32, vp), (0.31, vp)], rust * 0.9, [ez] * 4)
     else:
         b.disc(top[0], top[1], top[2], neck * 0.9, "canvas", tint * 0.8, segs=4)
-    if lying:
+    if lying or tip is not None:
         b.pop()
 
 
@@ -1098,10 +1103,33 @@ def build_coop(b):
     zf = hz + 0.004
     arch = [(-0.05, floor + 0.01), (0.15, floor + 0.01), (0.15, floor + 0.17), (0.11, floor + 0.23), (0.05, floor + 0.25), (-0.01, floor + 0.23), (-0.05, floor + 0.17)]
     b.poly([(x, y, zf) for x, y in arch], [(0.3 + 0.01 * k, b.vmap("paint", 0, 0.5)) for k in range(len(arch))], hole)
+    new_wood = tone("paint", "#d6b684")  # sawn boards not yet weathered: the lightest wood of the coop
+    with b.own(1031):
+        # daylight that falls through the hole onto the straw of the floor: a warm wedge low in the dark
+        sun_low, sun_high = tone("paint", "#e2bd68"), tone("paint", "#5a4226")
+        vp = b.vmap("paint", 0, 0.5)
+        b.poly([(-0.035, floor + 0.012, zf + 0.005), (0.135, floor + 0.012, zf + 0.005), (0.105, floor + 0.085, zf + 0.005), (0.0, floor + 0.07, zf + 0.005)],
+               [(0.3, vp), (0.31, vp), (0.31, vp), (0.3, vp)], np.array([sun_low, sun_low, sun_high, sun_high]))
+        # the door, hung on the jamb away from the ramps and left standing open: it reaches out past the eave into the sun
+        b.push(-0.065, 0.0, zf + 0.012, ry=-0.42)
+        b.box((0.0, floor + 0.118, 0.11), (0.016, 0.2, 0.2), new_wood, strip="paint", chamfer=0.004 if lod < 2 else 0)
+        b.box((0.0, floor + 0.232, 0.11), (0.016, 0.03, 0.13), new_wood * 0.94, strip="paint", chamfer=0.004 if lod < 2 else 0)
+        if lod < 2:
+            for y in (floor + 0.06, floor + 0.18):
+                b.box((0.011, y, 0.11), (0.008, 0.026, 0.19), tone("plank", "#8a5f3c"), strip="plank", chamfer=0)
+        if lod == 0:
+            b.box((0.012, floor + 0.12, 0.185), (0.01, 0.012, 0.03), 1.0, strip="iron", chamfer=0)
+        b.pop()
     if lod < 2:
         for a, c in zip(arch[1:], arch[2:] + arch[:1]):
-            b.beam((a[0], a[1], zf + 0.01), (c[0], c[1], zf + 0.01), 0.03, 0.022, dark_wood(), up=(0, 0, 1), chamfer=0, caps=False)
+            dark_wood()  # the frame was dark: its numbers are still drawn so that what follows keeps its own
+            b.beam((a[0], a[1], zf + 0.012), (c[0], c[1], zf + 0.012), 0.038, 0.026, new_wood * (0.9 if a[0] == c[0] else 1.0), strip="paint", up=(0, 0, 1), chamfer=0, caps=False)
         b.box((0.05, floor - 0.005, zf + 0.04), (0.26, 0.022, 0.09), tone("plank", "#a0704c"), strip="plank", chamfer=0.005)
+    else:  # far away the frame is one pale band over the hole and one each side
+        with b.own(1032):
+            for x in (-0.062, 0.162):
+                b.box((x, floor + 0.1, zf + 0.008), (0.03, 0.2, 0.016), new_wood, strip="paint", chamfer=0)
+            b.box((0.05, floor + 0.255, zf + 0.008), (0.2, 0.03, 0.016), new_wood, strip="paint", chamfer=0)
     zr = -hz - 0.004
     b.quad([(0.12, 0.26, zr), (-0.12, 0.26, zr), (-0.12, 0.4, zr), (0.12, 0.4, zr)], "paint", hole, ulen=0.02, v0=0.4, v1=0.6)
     if lod < 2:
@@ -1210,9 +1238,11 @@ def build_coop(b):
     stone_block(b, (0, 0.075, 0), (0.62, 0.17, 0.36), tone("course", "#8f8880"), chamfer=0.03, sub=0)
     b.quad([(-0.25, 0.164, 0.13), (0.25, 0.164, 0.13), (0.25, 0.164, -0.13), (-0.25, 0.164, -0.13)], "paint", tone("paint", "#2f4f5a"), ulen=0.02, v0=0.4, v1=0.6)
     b.pop()
-    sack(b, (1.9, 0.0, -0.62), 0.105, 0.26, "#c2a877", label=1.9)
+    sack(b, (1.88, 0.0, -0.61), 0.13, 0.5, "#c2a877", label=1.9)  # taller than the fence: its tied mouth stands clear of the top rail
     if lod < 2:
-        sack(b, (2.12, 0.0, -0.67), 0.09, 0.27, "#cdb98c", label=0.12, lying=True)
+        sack(b, (2.16, 0.0, -0.67), 0.09, 0.27, "#cdb98c", label=0.12, lying=True)
+    with b.own(1033):  # and one out in the open of the yard, tipped against the long side of the trough
+        sack(b, (2.26, 0.0, -0.04), 0.105, 0.3, "#d6c493", label=math.pi / 2, tip=(math.pi, 0.5))
     if lod == 0:
         for _ in range(16):
             b.blob((b.rand(1.75, 2.45), 0.012, b.rand(-0.1, 0.4)), 0.012, paint("#e0c070"), (1.0, 0.5, 1.0))

@@ -1,0 +1,46 @@
+[
+ {
+  "eval": "(() => { window.__dao.setHour(12); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify((() => { const D = window.__dao, m = D.crit2.mand[0], v = D.anim.propArt.v.clone(); m.m.getWorldPosition(v); D.anchor = false; window.__grass(true); const cam = [v.x - 0.5 * .55, v.y + 0.3, v.z + 0.5 * .83], tgt = [v.x, v.y + .08, v.z]; D.setView(cam, tgt); return { state: m.state, y: +m.y.toFixed(3), k: m.md && +m.md.k.toFixed(2), cam, tgt }; })())",
+  "label": "view"
+ },
+ {
+  "wait": 600
+ },
+ {
+  "eval": "(() => { const D = window.__dao, o = D.crit2.mound, a = o.instanceMatrix.array; a[13] = 0.03; o.instanceMatrix.needsUpdate = true; D.anim.mandWalk0 = D.anim.mandWalk; return a[13] })()",
+  "quiet": true
+ },
+ {
+  "wait": 300
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/mound-dy0.jpg",
+  "quality": 90
+ },
+ {
+  "eval": "(() => { const D = window.__dao, o = D.crit2.mound, a = o.instanceMatrix.array; a[13] = 0.05; o.instanceMatrix.needsUpdate = true; D.anim.mandWalk0 = D.anim.mandWalk; return a[13] })()",
+  "quiet": true
+ },
+ {
+  "wait": 300
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/mound-dy1.jpg",
+  "quality": 90
+ },
+ {
+  "eval": "(() => { const D = window.__dao, o = D.crit2.mound, a = o.instanceMatrix.array; a[13] = 0.07; o.instanceMatrix.needsUpdate = true; D.anim.mandWalk0 = D.anim.mandWalk; return a[13] })()",
+  "quiet": true
+ },
+ {
+  "wait": 300
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1c/raw/mound-dy2.jpg",
+  "quality": 90
+ }
+]

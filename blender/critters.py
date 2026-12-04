@@ -863,8 +863,10 @@ def mossling(q):
     def moss(v):
         tone = fbm(v, 55.0, 8, 3)
         height = smooth(0.02, 0.15, v[:, 1])
+        calm = smooth(-0.045, 0.06, v[:, 2])                 # the front of the body, round the face: short even velvet, no flecks; it gives way to the flecked moss over the whole flank, not at a line beside the cheeks
         colour = mix(deep, mid, smooth(0.3, 0.6, tone))
-        colour = mix(colour, light, smooth(0.55, 0.8, tone) * (0.35 + 0.65 * height))
+        colour = mix(colour, mix(deep, mid, 0.62), 0.8 * calm)
+        colour = mix(colour, light, 0.45 * smooth(0.55, 0.8, tone) * (0.35 + 0.65 * height) * (1.0 - calm))  # and the pale flecks elsewhere are fewer by half
         return colour * (0.78 + 0.3 * height[:, None])
 
     body.paint(moss)
@@ -872,17 +874,28 @@ def mossling(q):
     rng = np.random.default_rng(11)
     # cushions of moss: low domes that follow the body and are sunk into it, a few large and many small, each round in outline,
     # dark where it meets the body and pale on its crown, so that the fellow reads as one soft tussock and not as a ball with blocks on it
-    want = seg(30, q, 15)
+    # They are gathered: each of five clumps has one big cushion at its heart and smaller ones crowding it, on the crown, the back and
+    # the flanks, and between the clumps the body's own moss shows. Only the hearts are pale.
+    hearts = [np.array(d) / np.linalg.norm(d) for d in ((-0.5, 0.62, -0.6), (0.62, 0.42, -0.66), (0.12, 0.97, -0.2), (-0.93, 0.2, -0.3), (0.9, 0.3, -0.05))]
+    reach = (0.5, 0.44, 0.4, 0.3, 0.28)
+    want = seg(22, q, 12)
     placed = []
-    for attempt in range(600):
+    for attempt in range(1200):
         if len(placed) == want:
             break
-        angle = rng.uniform(0, 2 * math.pi)
-        lift = rng.uniform(-0.12, 1.45)
-        direction = np.array([math.cos(angle) * math.cos(lift), math.sin(lift), math.sin(angle) * math.cos(lift)])
-        radius = 0.013 + 0.017 * rng.uniform(0.0, 1.0) ** 2.2
-        if direction[2] > 0.35 and -0.4 < direction[1] < 0.82 and abs(direction[0]) < 0.66 + radius * 9:
-            continue  # the face stays clear, chin and all
+        clump = attempt % len(hearts)
+        if len(placed) < len(hearts):       # the hearts first
+            clump = len(placed)
+            direction, radius = hearts[clump], 0.03 - 0.0035 * clump
+        else:
+            direction = hearts[clump] + rng.normal(0.0, reach[clump] * 0.62, 3)
+            direction /= np.linalg.norm(direction)
+            away = float(np.linalg.norm(direction - hearts[clump]))
+            radius = max(0.0105, 0.021 - 0.014 * away + 0.004 * rng.uniform(-1.0, 1.0))
+        if direction[1] < -0.12:
+            continue
+        if direction[2] > 0.16 and -0.45 < direction[1] < 0.84 and abs(direction[0]) < 0.84 + radius * 6:
+            continue  # the face stays clear, chin and cheeks and all
         if any(np.linalg.norm(direction - other) * 0.08 < 0.62 * (radius + size) for other, size in placed):
             continue
         placed.append((direction, radius))
@@ -891,7 +904,9 @@ def mossling(q):
             root[1] = 0.035
         out = direction / np.array([0.085, 0.08, 0.08])
         tuft = dome(root, out, radius * 1.12, radius * rng.uniform(0.5, 0.68), 9 if q > 0.7 else 7, wobble=(0.16, rng.uniform(0, 6.28)))
-        crown = mix(mid, light, rng.uniform(0.3, 0.95)) * (0.92 + 0.2 * max(0.0, direction[1]))
+        # the pale crowns are for the top of the fellow: a cushion on the flank beside a cheek keeps to the body's greens, so the light does not jump at the edge of the face
+        beside_cheek = float(smooth(0.45, 0.85, abs(direction[0])) * smooth(-0.5, 0.05, direction[2]) * smooth(0.75, 0.35, direction[1]))
+        crown = mix(mid, light, (0.78 if len(placed) <= len(hearts) else rng.uniform(0.08, 0.4)) * (1.0 - 0.6 * beside_cheek)) * (0.9 + 0.18 * max(0.0, direction[1]))
         height = tuft.height
         tuft.paint(lambda v: mix(moss(v), crown, smooth(0.12, 0.9, height)))   # the skirt takes the colour of the moss it grows out of
         tuft.ao = 0.2
@@ -975,6 +990,9 @@ def mandrake(q):
         size = 1.0 if k % 2 == 0 else 0.78
         blade = leaf(0.112 * size, 0.032 * size, seg(5, q, 3), fold=0.3, droop=0.28).both_sides()
         blade.place((0.0, 0.116, 0.0), euler(0, angle, 0) @ rot_x(-1.08 + 0.2 * (k % 2)))
+        if k == 0:  # the one leaf that gives it away among the crops: half as long again, bowed out sideways and down, far past the tuft
+            blade = leaf(0.2, 0.042, seg(6, q, 4), fold=0.34, droop=0.75).both_sides()
+            blade.place((0.0, 0.114, 0.0), euler(0, angle, 0) @ rot_x(-0.95))   # it climbs a hand, then reaches three tufts' width out, clear of the soil when planted
         shade = 0.8 + 0.25 * ((k * 7) % 5) / 4.0
         blade.paint(lambda v, shade=shade: mix(hexc("#3f6a2c"), hexc("#6a9a40"), smooth(0.12, 0.2, v[:, 1])) * shade)
         blade.ao = 0.35

@@ -1175,12 +1175,20 @@ function buildCreatures2(){const std=(c,o={})=>new THREE.MeshStandardMaterial({c
      for(let k=0;k<5;k++){const a=k/5*6.283;part(b,SPH,std(pick(['#4f7a3a','#5d8a3c','#3f6a2c'])),Math.cos(a)*.025,.16,Math.sin(a)*.025,.022,.05,.012,Math.sin(a)*.6,a,-Math.cos(a)*.6)}
      for(const sd of[-1,1])part(b,SPH,std('#1a1410',{roughness:.3}),sd*.017,.075,.042,.007);part(b,BX(.018,.003,.003),std('#5a2a20'),0,.055,.046);
      const legs=[-1,1].map(sd=>{const l=new THREE.Group();l.position.set(sd*.02,-.045,0);b.add(l);part(l,new THREE.CylinderGeometry(.006,.003,.05,5),std(c),0,-.025,0);return l});
-     m.position.set(x,0,z);GrowArt.add('garden',3,Infinity,m);Crit2.mand.push({m,b,legs,x,z,tx:x,tz:z,y:-.09,state:'planted',st:rand(8,25),h:rand(6)})})}
+     m.position.set(x,0,z);GrowArt.add('garden',3,Infinity,m);Crit2.mand.push({m,b,legs,x,z,tx:x,tz:z,y:-.09,state:'planted',st:rand(8,25),h:rand(6)})});
+    // where a mandrake is dug in, the soil it pushed aside stands as a cracked rim round its neck: six slabs tipped up at their inner edge. The rim belongs to the spot, not to the creature:
+    // it stays behind and sinks when the mandrake walks off, and another rises where it digs in again (stepLife2). One instanced draw for the three
+    {const slabs=[];for(let k=0;k<6;k++){const a=k/6*6.283+.3*Math.sin(k*2.1),r=.066+.01*Math.sin(k*3.7);slabs.push(new THREE.IcosahedronGeometry(1,0).applyMatrix4(M(Math.cos(a)*r,.006,Math.sin(a)*r,0,-a+k,-.5-.2*Math.sin(k*4.1),.027+.007*Math.sin(k*1.3),.012,.024+.006*Math.cos(k*2.9))))}
+     const mound=new THREE.InstancedMesh(mergeGeometries(slabs),std('#75563c',{roughness:1,flatShading:true}),Crit2.mand.length);mound.receiveShadow=true;mound.frustumCulled=false;G.add(mound);GrowArt.add('garden',3,Infinity,mound);Crit2.mound=mound;
+     // the top of the soil there: the bed's ridges (blender/props.py: four along x, crowns at .075, furrows at .045), the ground itself outside the bed
+     Crit2.moundY=(x,z)=>Math.abs(x)<.8&&Math.abs(z)<.5?.045+.03*(1-Math.abs((((z+.5)/.25)%1+1)%1-.5)*2):mandGround({x,z});
+     Crit2.mand.forEach((m,i)=>{m.md={i,x:m.x,z:m.z,k:1,shown:1,was:m.state,rot:i*2.4};mound.setMatrixAt(i,M(m.x,Crit2.moundY(m.x,m.z),m.z,0,m.md.rot,0))})}}
   // ---- moon moths: pale luminous wings with long tails, out after dark around the moonflowers, the lamps and the old trees
-  {const T=canvasTex(256,(g,S)=>{g.clearRect(0,0,S,S);const fw=new Path2D();fw.moveTo(0,S*.55);fw.bezierCurveTo(S*.4,S*.62,S*.85,S*.66,S*.9,S*.82);fw.bezierCurveTo(S*.6,S*.95,S*.2,S*.8,0,S*.6);fw.closePath();
-      const hw=new Path2D();hw.moveTo(0,S*.47);hw.bezierCurveTo(S*.3,S*.4,S*.5,S*.25,S*.42,S*.12);hw.lineTo(S*.62,S*.02);hw.lineTo(S*.5,S*.2);hw.bezierCurveTo(S*.45,S*.35,S*.2,S*.45,0,S*.44);hw.closePath();
+  {const T=canvasTex(256,(g,S)=>{g.clearRect(0,0,S,S);// each wing leaves the body by a narrow root; the forewing then broadens to a wide shoulder and a straight outer edge (a sail, not a paddle), the hindwing is a small lobe with a short tail
+      const fw=new Path2D();fw.moveTo(0,S*.5);fw.bezierCurveTo(S*.2,S*.47,S*.5,S*.44,S*.78,S*.42);fw.bezierCurveTo(S*.92,S*.55,S*.99,S*.75,S*.93,S*.93);fw.bezierCurveTo(S*.6,S*.96,S*.25,S*.78,0,S*.55);fw.closePath();
+      const hw=new Path2D();hw.moveTo(0,S*.5);hw.bezierCurveTo(S*.2,S*.47,S*.42,S*.38,S*.38,S*.22);hw.lineTo(S*.5,S*.05);hw.lineTo(S*.27,S*.2);hw.bezierCurveTo(S*.22,S*.3,S*.1,S*.42,0,S*.46);hw.closePath();
       for(const p of[fw,hw]){const gr=g.createRadialGradient(0,S*.5,4,0,S*.5,S*.9);gr.addColorStop(0,'#cfeec8');gr.addColorStop(.6,'#a8f0d8');gr.addColorStop(1,'#e8fff4');g.fillStyle=gr;g.fill(p);g.lineWidth=3;g.strokeStyle='rgba(120,160,120,.8)';g.stroke(p)}
-      g.fillStyle='rgba(255,230,160,.9)';g.beginPath();g.arc(S*.5,S*.72,9,0,6.3);g.fill();g.beginPath();g.arc(S*.28,S*.33,6,0,6.3);g.fill()},true,false);
+      g.fillStyle='rgba(255,230,160,.9)';g.beginPath();g.arc(S*.62,S*.68,10,0,6.3);g.fill();g.beginPath();g.arc(S*.22,S*.36,5,0,6.3);g.fill();for(const p of[fw,hw]){g.save();g.clip(p);g.fillStyle='#3a332c';g.beginPath();g.ellipse(0,S*.5,S*.16,S*.1,0,0,6.3);g.fill();g.restore()}},true,false); // the dark of the root stays inside the wings: outside them it read as a peg the wings were stuck on
    const wg=new THREE.PlaneGeometry(.08,.08);wg.rotateX(-Math.PI/2);wg.translate(.04,0,0);const wgl=wg.clone();wgl.scale(-1,1,1);const mm=new THREE.MeshStandardMaterial({map:T,alphaTest:.45,side:THREE.DoubleSide,emissiveMap:T,emissive:'#ffffff',emissiveIntensity:1.4,roughness:.6});
    const n=10,R2=new THREE.InstancedMesh(wg,mm,n),L2=new THREE.InstancedMesh(wgl,mm,n);for(const m of[R2,L2]){m.frustumCulled=false;island.add(m)}
    const spots=[...Place.moon.map(f=>{const p=new V3();f.getWorldPosition(p);p.y-=island.position.y;return[p.x,p.z,p.y+.15]}),...Place.lamps.map(l=>[l[0],l[2],l[1]+1.15]),[-1.9,7.7,hAt(-1.9,7.7)+2.6],[.6,-8.1,hAt(.6,-8.1)+2.8],[1.6,-10.7,hAt(1.6,-10.7)+.6]];
@@ -1189,7 +1197,7 @@ function buildCreatures2(){const std=(c,o={})=>new THREE.MeshStandardMaterial({c
   {const lift=anim.roof,perch=[];for(const x of[-.6,.6,1.9])perch.push(()=>lift.localToWorld(new V3(x,3.95,0)).sub(island.position));
    perch.push(()=>Place.mill.g.localToWorld(new V3(0,3.38,0)).sub(island.position));
    for(const t of TREES.slice(0,7))perch.push(()=>new V3(t.x+.3,hAt(t.x,t.z)+t.h*.93,t.z+.2));for(const l of Place.lamps.slice(0,6))perch.push(()=>new V3(l[0],l[1]+1.3,l[2]));
-   for(const u of[.3,.55,.8])perch.push(()=>new V3(lerp(7.6,8.4,u),Math.max(hAt(7.6,-6.4),hAt(8.4,-5.4))+1.27-.08*Math.sin(u*Math.PI),lerp(-6.4,-5.4,u)));
+   for(const u of[.3,.55,.8])perch.push(()=>new V3(lerp(7.6,8.4,u),Math.max(hAt(7.6,-6.4),hAt(8.4,-5.4))+1.27-.16*Math.sin(u*Math.PI),lerp(-6.4,-5.4,u)));
     perch.push(()=>hw3(-1.0,.88,2.69).sub(island.position));perch.push(()=>hw3(1.1,.88,2.69).sub(island.position));
     perch.push(()=>Place.mill.hub.localToWorld(new V3(.18,1.12,.02)).sub(island.position));
    const bm=std('#8a6040'),cm=std('#e8d8b8'),dm=std('#2a2018'),km=std('#d8a040');Crit2.birds=[];
@@ -1235,7 +1243,9 @@ function stepCreatures2(dt,sdt,h){const t=U.time.value,night=clamp(1-sstep(5.2,6
    S.pf.forEach((p,i)=>{const k=1+.04*Math.sin(t*.8+i*1.7);p.scale.setScalar(.15*k*(i?.85+.15*Math.sin(i):1.3))});
    S.rain=Math.max(0,S.rain-sdt);if(S.rain>0&&Math.random()<dt*28){const p=tmpV.set(S.x+rand(-.2,.2),S.y-.15,S.z+rand(-.2,.2));p.y+=island.position.y;Magic.emit(p,new V3(0,-1.6,0),C.aqua,.5,.025,2,1)}}
   // mandrakes: planted most of the time; one climbs out, waddles to a new spot and plants itself again
-  for(const m of Crit2.mand){if(!anim.mandWalk)break;m.st-=sdt;if(m.state=='planted'){m.y=damp(m.y,-.09,3,sdt);if(m.st<0){m.state='up';m.st=1.2}}
+  for(const m of Crit2.mand){if(!anim.mandWalk)break;m.st-=sdt;
+    {const d=m.md,o=Crit2.mound;if(m.state!==d.was){if(m.state=='down'){d.x=m.x;d.z=m.z;d.k=0;d.rot+=1.9}d.was=m.state}d.k=damp(d.k,m.state=='walk'?0:1,m.state=='walk'?2.5:3.5,sdt);
+     if(Math.abs(d.k-d.shown)>.004||(d.k!==d.shown&&Math.abs(d.k-(m.state=='walk'?0:1))<.004)){d.shown=d.k;o.setMatrixAt(d.i,M(d.x,Crit2.moundY(d.x,d.z)-.012*(1-d.k),d.z,0,d.rot,0,1,Math.max(d.k,.001),1));o.instanceMatrix.needsUpdate=true}}if(m.state=='planted'){m.y=damp(m.y,-.09,3,sdt);if(m.st<0){m.state='up';m.st=1.2}}
     else if(m.state=='up'){m.y=damp(m.y,.07,6,sdt);if(m.st<0){m.state='walk';if(m.goal){m.tx=m.goal[0];m.tz=m.goal[1];m.goal=null}else{const a=rand(6.283);m.tx=clamp(m.x+Math.cos(a)*.45,-.7,.7);m.tz=clamp(m.z+Math.sin(a)*.3,-.4,.4)}}}
     else if(m.state=='walk'){const dx=m.tx-m.x,dz=m.tz-m.z,d=Math.hypot(dx,dz);if(d>.01){const st=Math.min(d,.12*sdt);m.x+=dx/d*st;m.z+=dz/d*st;m.h=angleTo(m.h,Math.atan2(dx,dz),6,sdt)}else{m.state='down';m.st=1.4}m.b.rotation.z=Math.sin(t*9)*.18;m.legs.forEach((l,i)=>l.rotation.x=Math.sin(t*9+i*Math.PI)*.6)}
     else if(m.state=='down'){m.y=damp(m.y,-.09,2.5,sdt);m.b.rotation.z=0;if(m.st<0){m.state='planted';m.st=m.far?999:rand(15,40)}}
@@ -1314,10 +1324,10 @@ function buildWater(){
   const NG=`float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
     float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
     float fb(vec2 p){return .5*vn(p)+.3*vn(p*2.1+3.)+.2*vn(p*4.3+7.);}`;
-  const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:true,uniforms:{uT:U.time,zen:U.zen,hor:U.hor,sunC:U.sunC,sunD:U.sunD,dayL:U.dayL,moonD:U.moonD,night:U.night,uIce:U.ice},
+  const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:true,uniforms:{uT:U.time,zen:U.zen,hor:U.hor,sunC:U.sunC,sunD:U.sunD,dayL:U.dayL,moonD:U.moonD,night:U.night,uIce:U.ice,uLily:{value:[0,1,2,3,4].map(()=>new V3(0,0,1e4)),n:0},uLilyK:{value:0}},
     vertexShader:`attribute vec3 aF; varying vec2 vU; varying vec3 vW; varying vec3 vF;
       void main(){vU=uv;vF=aF;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
-    fragmentShader:`uniform float uT,dayL,night,uIce;uniform vec3 zen,hor,sunC,sunD,moonD;varying vec2 vU;varying vec3 vW;varying vec3 vF;${NG}
+    fragmentShader:`uniform float uT,dayL,night,uIce,uLilyK;uniform vec3 zen,hor,sunC,sunD,moonD,uLily[5];varying vec2 vU;varying vec3 vW;varying vec3 vF;${NG}
       float h(vec2 p,float sp){return fb(vec2(p.x*2.6,p.y*1.1-uT*sp))+.45*fb(vec2(p.x*5.5+3.,p.y*2.6-uT*sp*1.6));}
       void main(){float w=vF.x,foamK=vF.y,alpha=vF.z;float sp=mix(.7,4.6,foamK);vec2 p=vU;
         float e=.04;float n=h(p,sp);vec2 d=vec2(h(p+vec2(e,0),sp)-n,h(p+vec2(0,e),sp)-n)/e;
@@ -1328,25 +1338,27 @@ function buildWater(){
         vec3 deep=mix(vec3(.015,.075,.08),vec3(.05,.2,.18),1.-smoothstep(.0,.9,1.-e01))*(.25+.75*dayL);
         vec3 c=mix(deep,sky,fr);
         float sAm=dot(sunD,vec3(0,1,0))>-.05?1.:0.;
-        c+=sunC*pow(max(dot(Rf,sunD),0.),260.)*6.*sAm+vec3(.6,.7,.9)*pow(max(dot(Rf,moonD),0.),400.)*night*1.5;
+        float calm=smoothstep(.6,.95,e01)*(1.-foamK);for(int i=0;i<5;i++)calm=max(calm,uLilyK*(1.-smoothstep(.22,.6,distance(vW.xz,uLily[i].xz)))); // the still water round a lily is there once the lilies are (uLilyK: the wheel zone's hook)
+        float glit=.22+.78*smoothstep(.44,.62,fb(vec2(p.x*24.,p.y*10.-uT*1.6))); // the sun's path on the water is broken into glitter: flecks that come and go, not sheets of white
+        c+=(sunC*pow(max(dot(Rf,sunD),0.),420.)*3.8*sAm+vec3(.6,.7,.9)*pow(max(dot(Rf,moonD),0.),400.)*night*1.5)*(1.-.86*calm)*glit;
         float lines=fb(vec2(p.x*(foamK>.8?15.:7.),p.y*(foamK>.8?.45:.9)-uT*sp*1.3));
-        float fm=smoothstep(.56,.74,lines)*foamK+smoothstep(.72,1.,e01)*smoothstep(.45,.7,fb(vec2(p.x*4.,p.y*3.-uT*.4)))*.5*(1.-foamK);
+        float fm=smoothstep(.56,.74,lines)*foamK+smoothstep(.72,1.,e01)*smoothstep(.45,.7,fb(vec2(p.x*4.,p.y*3.-uT*.4)))*.34*(1.-foamK);
         c=mix(c,vec3(.92,.95,.93)*(.2+.8*dayL),clamp(fm,0.,.92));
         float a=mix(.62,.86,fr)*smoothstep(1.02,.86,e01);a=max(a,fm*.95);a*=alpha;
-        if(foamK>.8) a*=smoothstep(.2,.55,lines+alpha*.55);
+        if(foamK>.8) a*=smoothstep(1.,mix(.82,.2,1.-alpha),e01)*smoothstep(.12,.6,lines+alpha*.6); // the fall's edges feather wider the further it has fallen, before it thins to nothing
         if(uIce>.001){float ik=uIce*(1.-smoothstep(.15,.5,foamK));float cr=smoothstep(.47,.5,fb(p*vec2(9.,4.)+11.))*(1.-smoothstep(.5,.53,fb(p*vec2(9.,4.)+11.)));
           vec3 ice=mix(vec3(.62,.74,.8),vec3(.86,.92,.96),fb(p*vec2(3.,1.5)+5.))*(.3+.7*dayL)+sky*.25-cr*.12;c=mix(c,ice,ik);a=mix(a,max(a,.88*alpha),ik);}
         gl_FragColor=vec4(c,a);}`});
   const ribbon=(pts,across)=>{const pos=[],uv=[],f=[],idx=[];const n=across;
     pts.forEach((s,i)=>{const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)];let tx=b.x-a.x,tz=b.z-a.z,l=Math.hypot(tx,tz)||1;tx/=l;tz/=l;
-      for(let j=0;j<=n;j++){const u=j/n*2-1,x=s.x+(-tz)*u*s.w,z=s.z+tx*u*s.w;pos.push(x,s.y,z);uv.push(u*s.w,s.arc);f.push(s.w,s.foam,s.alpha)}});
+      const uw=s.uw||s.w;for(let j=0;j<=n;j++){const u=j/n*2-1,x=s.x+(-tz)*u*s.w,z=s.z+tx*u*s.w;pos.push(x,s.y,z);uv.push(u*uw,s.arc);f.push(uw,s.foam,s.alpha)}});
     for(let i=0;i<pts.length-1;i++)for(let j=0;j<n;j++){const a=i*(n+1)+j,b=a+n+1;idx.push(a,a+1,b,a+1,b+1,b)}
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setAttribute('aF',new THREE.Float32BufferAttribute(f,3));g.setIndex(idx);return g};
   const lane=STREAM.map((s,i)=>{const next=STREAM[Math.min(STREAM.length-1,i+1)],slope=(s.y-next.y)/Math.max(.001,next.arc-s.arc||.001);return{...s,foam:sstep(.1,.5,slope)*.75,alpha:1}});
-  const m1=new THREE.Mesh(ribbon(lane,14),mat);m1.renderOrder=1;island.add(m1);
+  const m1=new THREE.Mesh(ribbon(lane,14),mat);m1.renderOrder=1;island.add(m1);anim.lilyU=mat.uniforms.uLily;anim.lilyK=mat.uniforms.uLilyK;
   // the fall off the rim
   const last=STREAM[STREAM.length-1],dir=new V3(last.x,0,last.z).normalize(),fall=[];let px=last.x,pz=last.z,arc=last.arc;
-  for(let i=0;i<=46;i++){const s=i/46,o=Math.sqrt(s)*1.25,y=last.y-.02-s*s*6.5,x=last.x+dir.x*o,z=last.z+dir.z*o;arc+=Math.hypot(x-px,z-pz)+.25;px=x;pz=z;fall.push({x,y,z,w:last.w*(1.1+s*.8),arc,foam:1,alpha:Math.pow(1-s,1.25)})}
+  for(let i=0;i<=46;i++){const s=i/46,o=Math.sqrt(s)*1.25,y=last.y-.02-s*s*6.5,x=last.x+dir.x*o,z=last.z+dir.z*o;arc+=Math.hypot(x-px,z-pz)+.25;px=x;pz=z;fall.push({x,y,z,w:last.w*(1.1+s*.8+1.3*sstep(.68,1,s)),uw:last.w*1.1,arc,foam:1,alpha:Math.pow(1-s,1.25)})}
   const m2=new THREE.Mesh(ribbon(fall,10),mat.clone());m2.material.side=THREE.DoubleSide;m2.material.uniforms=mat.uniforms;m2.material.depthWrite=false;m2.renderOrder=2;island.add(m2);
   anim.fallTop=new V3(last.x+dir.x*.5,last.y-.9,last.z+dir.z*.5);anim.fallBot=new V3(last.x+dir.x*1.15,last.y-5,last.z+dir.z*1.15);
 }
@@ -1759,6 +1771,7 @@ function buildHouse(){
      for(const target of[-1.2,1.2,3.3,6.3,9.2]){let best=null,bd=1e9;
        for(let i=1;i<STREAM.length-1;i++){const s=STREAM[i],sl=Math.abs(s.y-STREAM[i+1].y);const d=Math.abs(s.z-target)+sl*3;if(d<bd&&s.w<1.1){bd=d;best=s}}
        if(!best||nearWalk(best.x,best.z,.15))continue;
+       {const L=anim.lilyU;if(L&&L.n<5)L.value[L.n++].set(best.x,best.y,best.z)}
        bank.P.add(new THREE.CircleGeometry(.12,12),'#4f7433',M(best.x,best.y+.014,best.z,-Math.PI/2,0,0));
        bank.P.add(SPH,'#d98aa6',M(best.x,best.y+.035,best.z,0,0,0,.035,.02,.035));propSrc.lilies.push([best.x,best.y,best.z]);WaterPieces.push(['lily',best.x,best.z,.12])}
      bank.build();propOld.bank=[bank.grp]}
@@ -1807,10 +1820,18 @@ function buildHouse(){
     Object.defineProperty(crystalMat,'emissiveIntensity',{get:()=>anim.lamp.material.emissiveIntensity,set:()=>{},configurable:true});
     const CR=new Batch(crystalMat);for(let i=0;i<14;i++){const t=i/13;CR.add(new THREE.OctahedronGeometry(.035),'#ffe0a0',M(lerp(-1.48,1.48,t),1.6-.14*Math.sin(Math.PI*t),3.03))}CR.build(witch.grp); // hung in front of the porch fascia, clear of the shingles
     for(let i=0;i<12;i++){const t=i/11;witch.P.add(new THREE.ConeGeometry(.05,.09,3),pick(['#d84a33','#e9c23f','#5d8a3c','#7a5ea8']),M(lerp(-1.4,1.4,t),1.72-.16*Math.sin(Math.PI*t),2.72,Math.PI,0,0))}}
-   {const sh=new THREE.Shape();sh.moveTo(-.09,-.12);sh.lineTo(.09,-.12);sh.lineTo(.11,.06);sh.lineTo(.05,.16);sh.lineTo(.02,.1);sh.lineTo(-.02,.16);sh.lineTo(-.07,.06);sh.lineTo(-.12,.18);sh.lineTo(-.15,.15);sh.lineTo(-.1,-.02);sh.lineTo(-.09,-.12);
-    const vane=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.02,bevelEnabled:false}),ironMat);vane.position.set(-1.5,APEX+.52,0);witchL.grp.add(vane);
-    witchL.IR.add(new THREE.CylinderGeometry(.014,.018,.55,8),'#1e1c1b',M(-1.5,APEX+.25,0));
-    witchL.IR.add(BX(.3,.012,.012),'#1e1c1b',M(-1.5,APEX+.56,0));witchL.IR.add(BX(.012,.012,.24),'#1e1c1b',M(-1.5,APEX+.56,0));
+   {// the cat, the arrow it walks along, the arrowhead and the fletching are one plate of cut iron: head and two ears at the pointing end, a long tail curled up over the other; the edge is
+    // chamfered so that one side of the outline catches the light. The plate rides a spindle that runs down through a boss at the compass arms into a collar on the ridge post.
+    // VY is the top of the Blender house's post once the ridge has sagged (house.py: APEX+.5 less the sag at x=-1.5); the procedural shell's post and arms below are set to the same heights
+    const VY=APEX+.381,b=.014,sh=new THREE.Shape(),cat=[[-.3,-b-.038],[-.245,-b-.038],[-.215,-b],[.215,-b],[.205,-b/2-.046],[.31,-b/2],[.205,-b/2+.046],[.215,0],[.095,0],[.105,.1],[.15,.115],[.185,.14],[.175,.185],[.165,.24],[.14,.195],[.115,.245],[.095,.185],[.06,.16],[-.08,.165],[-.13,.175],[-.165,.23],[-.17,.29],[-.15,.33],[-.165,.36],[-.205,.345],[-.215,.28],[-.2,.2],[-.165,.13],[-.15,.05],[-.13,0],[-.215,0],[-.245,.038],[-.3,.038],[-.268,-b/2]];
+    sh.moveTo(cat[0][0],cat[0][1]);for(let i=1;i<cat.length;i++)sh.lineTo(cat[i][0],cat[i][1]);sh.lineTo(cat[0][0],cat[0][1]);
+    const belly=new THREE.Path();belly.moveTo(-.09,0);belly.lineTo(-.085,.07);belly.lineTo(.05,.07);belly.lineTo(.055,0);belly.lineTo(-.09,0);sh.holes.push(belly); // the gap under the belly, between the legs: both feet stand on the bar
+    const turn=(rTop,rBot,y0,y1)=>new THREE.CylinderGeometry(rTop,rBot,y1-y0,8).applyMatrix4(M(-1.5,VY+(y0+y1)/2,0)).toNonIndexed();
+    const plate=new THREE.ExtrudeGeometry(sh,{depth:.014,bevelEnabled:true,bevelThickness:.007,bevelSize:.007,bevelSegments:1}).applyMatrix4(M(-1.5,VY+.118,-.007));
+    // from the post up: a collar on the post's top, the spindle, the boss that holds the compass arms, the pivot hub under the bar
+    const vane=new THREE.Mesh(mergeGeometries([plate,turn(.02,.025,-.012,.012),turn(.014,.014,.012,.112),turn(.028,.028,.038,.083),turn(.021,.026,.083,.098)]),ironMat);vane.userData.vane=true;witchL.grp.add(vane);
+    witchL.IR.add(new THREE.CylinderGeometry(.014,.018,.42,8),'#1e1c1b',M(-1.5,APEX+.171,0));
+    witchL.IR.add(BX(.3,.012,.012),'#1e1c1b',M(-1.5,VY+.06,0));witchL.IR.add(BX(.012,.012,.24),'#1e1c1b',M(-1.5,VY+.06,0));
     for(const[x,z]of[[-2.1,.85],[.25,.7],[1.95,.8],[-.45,1.35],[2.15,1.15]])for(let i=0;i<6;i++)
       witchL.P.add(SPH,pick(['#f4a6c2','#ffffff','#ffe9a8']),M(x+rand(-.12,.12),roofY(z)+.045,z+rand(-.12,.12),0,0,0,rand(.02,.035)))}
   const shellBands=bands.slice();buildInterior(g,band);
@@ -2569,13 +2590,18 @@ async function loadProps(){try{const K=anim.arch;if(!K)throw new Error('the trim
   const zones=[...new Set(all.map(A=>A.zone).filter(z=>z&&z!=='season').concat(Object.keys(extra)))];
   for(const z of zones){const old=GrowArt.hooks[z],mine=all.filter(A=>A.zone===z),set=t=>{for(const A of mine)A.show(t,Math.max(A.l,0));for(const f of extra[z]||[])f(t);bald()};GrowArt.hooks[z]=t=>{if(old)old(t);set(t)}}
   // no grass grows through what stands on the ground: a few discs by tier; a blade inside one is marked and the grass shader shrinks it away
+  let rockBald=null;
   const bald=()=>{const A=anim.grass&&anim.grass.geometry.attributes.aBald;if(!A)return;const B=A.array,m=anim.grass.instanceMatrix.array,n=anim.grassMax,L=[],put=(x,z,r)=>L.push([x,z,r]),w=S.wood,tw=tier('wood'),ts=tier('stones');
     if(S.bench){const[x,,z,r]=S.bench;for(const d of[-.38,.38])put(x+Math.cos(r)*d,z-Math.sin(r)*d,.5)}if(S.stump)put(S.stump[0],S.stump[2],.5);
     {const lx=RING[0]-1.4,lz=RING[1]+.75;for(const d of[-.45,.45])put(lx+d*.98,lz-d*.18,.48)}
     if(w){put(w.block[0],w.block[2],.45);if(tw>=1)put(w.pile[0]+(tw>=2?.35:0),w.pile[2],tw>=2?1.25:.85);if(tw>=3){put(w.barrow[0],w.barrow[2],.7);put(w.kindling[0],w.kindling[2],.3)}}
     if(tier('wheel')>=2&&houseOn){const a=hl(-2.9,-1.9);put(a[0],a[1],.5)}if(tier('yard')>=1&&Crit.lbasket)put(Crit.lbasket.x,Crit.lbasket.z,.32);if(tier('meadow')>=3&&S.teaAt){put(S.teaAt[0],S.teaAt[2],.55);put(S.teaAt[0]+.55,S.teaAt[2]+.2,.4)}
     S.slots.forEach(([a,x,,z],i)=>{const stands=i<3||(i<5?ts>=1:ts>=2);if(stands)put(x,z,.36);else put(CIRCLE[0]+Math.cos(a)*2.15,CIRCLE[1]+Math.sin(a)*2.15,.6)});
-    for(let i=0;i<n;i++){const x=m[i*16+12],z=m[i*16+14];let k=0;for(const e of L){const d=Math.hypot(x-e[0],z-e[1]);if(d<e[2])k=Math.max(k,1-sstep(e[2]*.7,e[2],d))}B[i]=k}A.needsUpdate=true};
+    // the boulders: bare ground a hand wider than the stone on the side of its split face only (ROCK_FACE: the faces' angles in blender/props.py), so that the face and the foot under it are seen over the grass.
+    // Round the back the grass closes in to the stone, and the edge of the patch wavers: no boulder sits in a mown ring. They never move, so their share is worked out once
+    if(!rockBald||rockBald.length!==n){rockBald=new Float32Array(n);const D=[],ROCK_FACE=[.6,2.5,4.3,5.4];for(const r of S.rocks){const e=r.m.elements,s=Math.hypot(e[0],e[1],e[2]);if(s>.3){const f=ROCK_FACE[r.k];v.set(Math.cos(f),0,Math.sin(f)).transformDirection(r.m);const h=Math.hypot(v.x,v.z)||1;D.push([e[12],e[14],s*1.15+.32,v.x/h,v.z/h,s*.78,e[12]*1.7+e[14]*2.3])}}
+      for(let i=0;i<n;i++){const x=m[i*16+12],z=m[i*16+14];let k=0;for(const e of D){const dx=x-e[0],dz=z-e[1],d=Math.hypot(dx,dz);if(d<e[2]*1.15){const c=(dx*e[3]+dz*e[4])/(d||1),R=lerp(e[5],e[2],sstep(-.2,.5,c))*(1+.13*Math.sin(Math.atan2(dz,dx)*3+e[6]));if(d<R)k=Math.max(k,1-sstep(R*.7,R,d))}}rockBald[i]=k}}
+    for(let i=0;i<n;i++){const x=m[i*16+12],z=m[i*16+14];let k=rockBald[i];for(const e of L){const d=Math.hypot(x-e[0],z-e[1]);if(d<e[2])k=Math.max(k,1-sstep(e[2]*.7,e[2],d))}B[i]=k}A.needsUpdate=true};
   // the wheel throws a little water where it meets the stream, and the scoops spill into the flume
   {const p=new V3(),vel=new V3(),white=new THREE.Color(3.2,3.8,4.2);let acc=0;
     anim.wheelSplash=dt=>{if(tier('wheel')<1||!houseOn||!(anim.wheelSpeed>.12))return;acc+=dt*26*anim.wheelSpeed/.55;if(acc<1)return;
@@ -2844,14 +2870,14 @@ function buildYard(){
   motes.build();anim.moteG=motes.grp;
   anim.gardenDraw={w:{mesh:gW.W.build(gW.grp,false),r:[[0,0],[GW0,GW1],[GW0,GW2],[GW0,GW3],[GW0,GW4]]},p:{r:[[GP4,GP5],[0,GP1],[0,GP2],[0,GP3],[0,GP4]]}};
   siteMarker('garden',G.x,G.z,G.hx*2,G.hz*2,0,{openSide:3});
-  // well-worn laundry line
-  const la=[7.6,-6.4],lb=[8.4,-5.4],ly=Math.max(at(la[0],la[1]),at(lb[0],lb[1]));
+  // well-worn laundry line: it hangs LINE_SAG at its middle (as blender/props.py builds it), and the washing and the sparrows hang with it
+  const LINE_SAG=.16,la=[7.6,-6.4],lb=[8.4,-5.4],ly=Math.max(at(la[0],la[1]),at(lb[0],lb[1]));
   {const rope=(B,sag)=>{const pts=[],rr=[];for(let i=0;i<=8;i++){const t=i/8;pts.push(new V3(lerp(la[0],lb[0],t),ly+1.32-sag*Math.sin(t*Math.PI),lerp(la[1],lb[1],t)));rr.push(.006)}B.W.add(taperTube(pts,rr,4),'#d7ccb4')};
-    const strung=growBand('yard',1,Infinity,island);propOld.laundry=[strung.grp];propSrc.laundry=[la[0],at(la[0],la[1]),la[1],at(lb[0],lb[1])-at(la[0],la[1])];for(const q of[la,lb])strung.W.add(CYLT,dk(),M(q[0],(at(q[0],q[1])+ly+1.4)/2,q[1],0,0,0,.035,ly+1.4-at(q[0],q[1])+.02,.035));rope(strung,.08);strung.build()}
+    const strung=growBand('yard',1,Infinity,island);propOld.laundry=[strung.grp];propSrc.laundry=[la[0],at(la[0],la[1]),la[1],at(lb[0],lb[1])-at(la[0],la[1])];for(const q of[la,lb])strung.W.add(CYLT,dk(),M(q[0],(at(q[0],q[1])+ly+1.4)/2,q[1],0,0,0,.035,ly+1.4-at(q[0],q[1])+.02,.035));rope(strung,LINE_SAG);strung.build()}
   anim.cloth=[];const lr=Math.atan2(lb[0]-la[0],lb[1]-la[1])-Math.PI/2;
-  for(const[t,c,w,h]of[[.22,'#c9543c',.34,.5],[.5,'#e8e2cf',.4,.42],[.76,'#3f5f87',.3,.55]]){const g=new THREE.PlaneGeometry(w,h,8,8);const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:c,roughness:.95,side:THREE.DoubleSide}));m.position.set(lerp(la[0],lb[0],t),ly+1.26-h/2,lerp(la[1],lb[1],t));m.rotation.y=lr;m.castShadow=true;m.receiveShadow=true;island.add(m);anim.cloth.push({m,g,h,base:g.attributes.position.array.slice(),ph:rand(6),p0:m.position.clone(),r0:lr,done:true})}
+  for(const[t,c,w,h]of[[.22,'#c9543c',.34,.5],[.5,'#e8e2cf',.4,.42],[.76,'#3f5f87',.3,.55]]){const g=new THREE.PlaneGeometry(w,h,8,8);const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:c,roughness:.95,side:THREE.DoubleSide}));m.position.set(lerp(la[0],lb[0],t),ly+1.26-LINE_SAG*Math.sin(t*Math.PI)-h/2,lerp(la[1],lb[1],t));m.rotation.y=lr;m.castShadow=true;m.receiveShadow=true;island.add(m);anim.cloth.push({m,g,h,base:g.attributes.position.array.slice(),ph:rand(6),p0:m.position.clone(),r0:lr,done:true})}
   {const extra=growBand('yard',1,Infinity,island),CLx=new Batch(clothMat),t=.62,x=lerp(la[0],lb[0],t),z=lerp(la[1],lb[1],t);
-    for(const[sd,c]of[[-1,'#e8e2cf'],[1,'#c9543c']])CLx.add(new THREE.PlaneGeometry(.09,.2),c,M(x+sd*.06,ly+1.16,z+sd*.03,0,lr,0));CLx.build(extra.grp);extra.build();propOld.laundry.push(extra.grp)}
+    for(const[sd,c]of[[-1,'#e8e2cf'],[1,'#c9543c']])CLx.add(new THREE.PlaneGeometry(.09,.2),c,M(x+sd*.06,ly+1.16-LINE_SAG*Math.sin(t*Math.PI),z+sd*.03,0,lr,0));CLx.build(extra.grp);extra.build();propOld.laundry.push(extra.grp)}
   // coop: an upturned crate at tier 0, today's raised coop at tier 1, then a wing and a yard
   const[cx,cz]=COOP,coopG=new THREE.Group();coopG.position.set(cx,at(cx,cz),cz);coopG.rotation.y=-2.8;island.add(coopG);anim.coopBody=coopG;
   const C2=new Batch(woodMat);
@@ -3014,8 +3040,9 @@ const Air={pos:null,box:null,col:null,ext:null,at:{},n:0,light:new THREE.Color(1
           if(kind>5.5){float r=aBox.y; // rain or snow: the same drops, shared out by how hard each falls
             if(r<uSnow/(uSnow+uRain+1e-5)){p.y=mod(p.y*.733-uT*(.55+r*.5),22.)-6.;p.x=p.x*.95+sin(uT*.7+r*40.)*.35;p.z=p.z*.95+cos(uT*.6+r*31.)*.35;mv=modelViewMatrix*vec4(p,1.);
               mv.xy+=q*max(.05+.06*r,1.5*uPx*-mv.z);c=vec4(.95,.97,1.,uSnow*.9*smoothstep(-6.,-4.,p.y));kind=7.;}
-            else{p.y=mod(p.y-uT*19.,30.)-9.;mv=modelViewMatrix*vec4(p,1.);vec3 up=(modelViewMatrix*vec4(-.03,.5,0.,0.)).xyz*(2.4+3.2*r),side=normalize(cross(up,vec3(0.,0.,1.))+vec3(1e-5,0.,0.))*max(.014,1.6*uPx*-mv.z);
-              mv.xyz+=up*(q.y+.5)+side*q.x;c=vec4(.8,.88,.95,(.2+.18*r)*uRain);}}
+            else{p.y=mod(p.y-uT*19.,30.)-9.;mv=modelViewMatrix*vec4(p,1.);float shortK=step(.66,fract(r*7.31)),nearK=1.-smoothstep(.45,.9,-mv.z/max(length(cameraPosition),1.));
+              vec3 up=(modelViewMatrix*vec4(-.03+(fract(r*13.7)-.5)*.05,.5,0.,0.)).xyz*(2.4+3.2*r)*mix(1.,.48,shortK)*mix(1.,.42,1.-smoothstep(2.5,9.,-mv.z)),side=normalize(cross(up,vec3(0.,0.,1.))+vec3(1e-5,0.,0.))*max(.014,1.6*uPx*-mv.z);
+              mv.xyz+=up*(q.y+.5)+side*q.x;c=vec4(.8,.88,.95,(.2+.18*r)*uRain*(1.-.34*nearK)*mix(1.,1.15,shortK));}}
           else{mv=modelViewMatrix*vec4(p,1.);float cs=cos(aBox.z),sn=sin(aBox.z);vec2 e=vec2(q.x,q.y*aBox.y)*size;mv.xy+=vec2(e.x*cs-e.y*sn,e.x*sn+e.y*cs);
             if(kind<1.5||(kind>2.5&&kind<4.5))fog=smoothstep(uFogN,uFogF,-mv.z);}
           vCol=c;vK=vec4(kind,aExt.y,fog,(p.y+q.y*size*uUpY-aExt.x)/max(size,1e-4));gl_Position=projectionMatrix*mv;}`,
@@ -3042,11 +3069,12 @@ const Spire={c:null,f:new V3(),r:new V3(),u:new V3(),d:new V3(),tx:0,ty:0,tz:1,
   /** how far a cloud of size sc at (x,y,z) rides up */
   lift(x,y,z,sc){if(!this.c)this.init();if((anim.houseTier===undefined?Grow.tier('house'):anim.houseTier)<3)return 0;const d=this.d.set(x,y-.2*sc,z).sub(this.c),depth=d.dot(this.f),w=1.65*sc+1,lat=Math.abs(d.dot(this.r)/depth-this.tx)*this.tz;
     if(lat>=w||depth<this.tz-6)return 0;const t=this.ty+.9/this.tz,need=(t*depth-d.dot(this.u))/(this.u.y-t*this.f.y);return Math.max(0,need)*(1-sstep(.7*w,w,lat))*sstep(this.tz-6,this.tz-4,depth)}};
+const CLOUD_LOBES=[[-.95,.5,.78],[-.2,.75,1],[1.3,.3,.5]]; // a cloud's three heaps: middle (in cloud sizes along x), radius, puff size
 function buildAtmos(){
   // the two cloud colours of the hour (applyTime sets them): the lit crown and the shade
   pool.cloudM=[{color:new THREE.Color()},{color:new THREE.Color()}];
   anim.clouds=[];const defs=[[-4.9,13,-8.5,4.4],[2.3,11.6,-6,2.6],[8.8,13,-7.8,3.8],[14.3,10.9,-3.9,2.2],[-17.5,12.4,-6.5,2.8],[11,15.6,3.9,2]];
-  for(const[x,y,z,sc]of defs){const g=new THREE.Object3D();g.position.set(x,y,z);const n=62,parts=[[],[]];for(let i=0;i<n;i++){const u=rand(6.28),rr=sc*Math.sqrt(rand()),hh=rand(0,1),top=hh>.28,k=(top?rand(.42,1.05):rand(.7,1.3))*sc*.62;parts[top?0:1].push([Math.cos(u)*rr*1.25,hh*sc*.62*(1-rr/sc*.6)-sc*.1,Math.sin(u)*rr*.6,k,i])}
+  for(const[x,y,z,sc]of defs){const g=new THREE.Object3D();g.position.set(x,y,z);const n=62,parts=[[],[]];for(let i=0;i<n;i++){const l=CLOUD_LOBES[i%10<3?0:i%10<8?1:2],lr=l[1]*sc,u=rand(6.28),rr=lr*Math.sqrt(rand()),hh=rand(0,1),top=hh>.28,k=(top?rand(.42,1.05):rand(.7,1.3)*.8)*sc*.62*l[2];parts[top?0:1].push([l[0]*sc+Math.cos(u)*rr,(top?hh:hh*.5)*sc*.62*l[2]*(1-rr/lr*.6)-sc*.1,Math.sin(u)*rr*.6,k,i])}
     anim.clouds.push({g,sc,top:parts[0],bot:parts[1],foot:-sc*.2,base:new V3(x,y,z),a:Math.atan2(z,x),r:Math.hypot(x,z),sp:rand(.0015,.004)})}
   // pools for smoke and mist: each puff is a plain record with the fields a sprite had (place, size, colour, opacity), which the air copies
   const sp=(n,color,opacity)=>Array.from({length:n},()=>({s:{position:new V3(),scale:new V3(1,1,1),visible:false,material:{color:new THREE.Color(color),opacity}},life:0,max:1,v:new V3(),gr:1}));
@@ -3068,17 +3096,23 @@ function buildAtmos(){
   {const R0=9.6,R1=18.5,seg=72,pos=[],uv=[],idx=[];for(let j=0;j<=seg;j++){const a=j/seg*6.2832;for(let i=0;i<=3;i++){const t=i/3,r=lerp(R0,R1,t);pos.push(Math.cos(a)*r,-1.7-1.5*t,Math.sin(a)*r);uv.push(t,0)}}
     for(let j=0;j<seg;j++)for(let i=0;i<3;i++){const a=j*4+i,b=a+4;idx.push(a,b,a+1,a+1,b,b+1)}
     const n0=pos.length/3,px=3.25,pz=6.3,pr=2.5;pos.push(px,.6,pz);uv.push(.5,1);for(let j=0;j<=24;j++){const a=j/24*6.2832;pos.push(px+Math.cos(a)*pr*1.15,.6,pz+Math.sin(a)*pr*.9);uv.push(1,1)}for(let j=0;j<24;j++)idx.push(n0,n0+1+j+1,n0+1+j);
+    // a third part lies along the stream (uv.y 2: centre line and both edges), for foggy days only; it stops short of the pond, which has its own patch
+    {let prev=-1;for(let i=0;i<STREAM.length;i+=6){const s=STREAM[i],a=STREAM[Math.max(0,i-3)],b=STREAM[Math.min(STREAM.length-1,i+3)];if(Math.hypot(s.x-px,s.z-pz)<pr){prev=-1;continue}let tx=b.x-a.x,tz=b.z-a.z;const l=Math.hypot(tx,tz)||1,hw=s.w*1.5+.5;tx/=l;tz/=l;
+      const n=pos.length/3;pos.push(s.x-tz*hw,s.y+.16,s.z+tx*hw,s.x,s.y+.2,s.z,s.x+tz*hw,s.y+.16,s.z-tx*hw);uv.push(1,2,.3,2,1,2);if(prev>=0)idx.push(prev,n,prev+1,prev+1,n,n+1,prev+1,n+1,prev+2,prev+2,n+1,n+2);prev=n}}
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);
-    const m=new THREE.ShaderMaterial({uniforms:{uT:U.time,uK:{value:0},uC:{value:new THREE.Color()}},transparent:true,depthWrite:false,side:THREE.DoubleSide,
+    const fallEnd=STREAM[STREAM.length-1],m=new THREE.ShaderMaterial({uniforms:{uT:U.time,uK:{value:0},uS:{value:0},uA:{value:new THREE.Vector2(Math.atan2(fallEnd.z,fallEnd.x),Math.atan2(pz,px))},uC:{value:new THREE.Color()}},transparent:true,depthWrite:false,side:THREE.DoubleSide,
       vertexShader:`varying vec2 vUv;varying vec3 vW;void main(){vUv=uv;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
-      fragmentShader:`uniform float uT,uK;uniform vec3 uC;varying vec2 vUv;varying vec3 vW;
+      fragmentShader:`uniform float uT,uK,uS;uniform vec2 uA;uniform vec3 uC;varying vec2 vUv;varying vec3 vW;
         float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
         float n2(vec2 p,float w){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);float x0=mod(i.x,w),x1=mod(i.x+1.,w);return mix(mix(h2(vec2(x0,i.y)),h2(vec2(x1,i.y)),f.x),mix(h2(vec2(x0,i.y+1.)),h2(vec2(x1,i.y+1.)),f.x),f.y);}
         float wisp(vec2 p,float w){return n2(p,w)*.55+n2(p*2.+7.,w*2.)*.3+n2(p*4.+3.,w*4.)*.15;}
         void main(){float a;
-          if(vUv.y>.5){float n=wisp(vW.xz*.85+vec2(uT*.045,-uT*.03),4096.);a=(1.-smoothstep(.2,1.,vUv.x))*smoothstep(.3,.76,n)*.72;} // the pond: small wisps drifting, gone at its rim
+          if(vUv.y>1.5){float n=wisp(vW.xz*.7+vec2(uT*.04,-uT*.028),4096.);a=(1.-smoothstep(.3,1.,vUv.x))*smoothstep(.3,.78,n)*.62*uS;} // the stream, on a foggy day (uS): wisps that lie in its bed
+          else if(vUv.y>.5){float n=wisp(vW.xz*.85+vec2(uT*.045,-uT*.03),4096.);a=(1.-smoothstep(.2,1.,vUv.x))*smoothstep(.3,.76,n)*.72;} // the pond: small wisps drifting, gone at its rim
           else{float g=atan(vW.z,vW.x),n=wisp(vec2(g*1.909859+uT*.01,(length(vW.xz)+1.5*sin(g*2.+1.3)+1.1*sin(g*5.-uT*.02))*.4-uT*.012),12.); // the collar: long wisps that wrap round the island, thin by the rock and out in the sky
-            a=smoothstep(0.,.34,vUv.x)*(1.-smoothstep(.45,1.,vUv.x))*(.07+.93*smoothstep(.3,.94,n))*.6;}
+            a=smoothstep(0.,.34,vUv.x)*(1.-smoothstep(.45,1.,vUv.x))*(.07+.93*smoothstep(.3,.94,n))*.6;
+            // on a foggy day the collar is no even ring: it lies thick below where the water is (the fall's mouth, the pond's side of the rim) and thins to a quarter away from it
+            float wet=max(smoothstep(.05,.95,cos(g-uA.x)),.8*smoothstep(.05,.95,cos(g-uA.y)));a*=mix(1.,.25+1.05*wet,uS);}
           gl_FragColor=vec4(uC,a*uK);}`});
     const o=new THREE.Mesh(g,m);o.frustumCulled=false;o.renderOrder=2.8;o.visible=false;o.name='morning mist';island.add(o);anim.haze=o}
   // birds
@@ -3122,7 +3156,7 @@ function airStep(dt){const A=Air,at=A.at,L=A.light,T=A.tmp,cam=camera.position,i
   const u=A.u,wet=rainK>.02||snowK>.02;u.uRain.value=rainK;u.uSnow.value=snowK;u.uPx.value=px;u.uUpY.value=camera.matrixWorld.elements[5];u.uFogC.value.copy(scene.fog.color);u.uFogN.value=scene.fog.near;u.uFogF.value=scene.fog.far;u.uShade.value.copy(c2);
   A.flush(wet?A.n:at.drop);
   // morning mist lies on the pond and under the island's rim from first light until the sun is up, and on foggy days
-  {const H=anim.haze,k=Math.max(sstep(4.4,5.4,hour)*(1-sstep(7,8.6,hour))*(1-rainK)*(1-.6*snowK),fogK*.6);H.visible=k>.01;H.material.uniforms.uK.value=k;H.material.uniforms.uC.value.copy(sky0.c1).lerp(sky0.h,.35)}}
+  {const H=anim.haze,k=Math.max(sstep(4.4,5.4,hour)*(1-sstep(7,8.6,hour))*(1-rainK)*(1-.6*snowK),fogK*.92);H.visible=k>.01;H.material.uniforms.uK.value=k;H.material.uniforms.uS.value=k>.01?fogK*.92/k:0;H.material.uniforms.uC.value.copy(sky0.c1).lerp(sky0.h,.35)}}
 function spawnSprite(list,pos,vel,max,s0,gr,op){const it=list.find(i=>i.life<=0);if(!it)return;it.life=it.max=max;it.s.position.copy(pos);it.v.copy(vel);it.s.scale.setScalar(s0);it.gr=gr;it.op=op;it.s.visible=true}
 function tickSprites(list,dt){for(const it of list)if(it.life>0){it.life-=dt;if(it.life<=0){it.s.visible=false;continue}it.s.position.addScaledVector(it.v,dt);const s=it.s.scale.x+it.gr*dt;it.s.scale.set(s,s,1);const f=it.life/it.max;it.s.material.opacity=it.op*Math.min(1,f*1.6)*Math.min(1,(1-f)*5)}}
 function spark(p,v,c,life=.8,g=6){const P=pool.sparks,i=P.items.findIndex(x=>x.life<=0);if(i<0)return;const it=P.items[i];it.life=life;it.p.copy(p);it.v.copy(v);it.g=g;it.c.copy(c)}
@@ -3681,7 +3715,7 @@ function stepAgent(dt,t){
   const wantMap=shut?P_.fShut:P_.fOpen;if(P_.faceM.map!==wantMap){P_.faceM.map=wantMap;P_.faceM.needsUpdate=false}
   const casting=a.cast&&here&&!air;P_.faceM.emissiveIntensity=shut?0:damp(P_.faceM.emissiveIntensity,casting?1.15:.42,4,dt);
   // wand tip
-  const T=mv.a;P_.wand.userData.tip.getWorldPosition(T);const C=Magic.C,tipOn=P_.wand.visible;Magic.tipGlow.visible=casting;Magic.tipGlow.position.copy(T);Magic.tipGlow.scale.setScalar((casting?.15:.08)+.015*Math.sin(t*9));
+  const T=mv.a;P_.wand.userData.tip.getWorldPosition(T);const C=Magic.C,tipOn=P_.wand.visible;Magic.tipGlow.visible=casting;Magic.tipGlow.position.copy(T);Magic.tipGlow.scale.setScalar((casting?(AG.cur=='water'?.1:.15):.08)+.015*Math.sin(t*9));
   const fwd=mv.f.set(Math.sin(AG.heading),0,Math.cos(AG.heading));
   if(casting&&Math.random()<dt*30)Magic.emit(T,mv.b.copy(unit()).multiplyScalar(.28).add(mv.c.set(0,.14,0)),C.violet,1,.045);
   if(air&&Math.random()<dt*70){mv.b.set(AG.x,AG.y+.3,AG.z).addScaledVector(fwd,-.75);Magic.emit(mv.b,mv.c.copy(unit()).multiplyScalar(.12),Math.random()<.5?C.gold:C.violet,1.7,.075,.1)}
@@ -3695,10 +3729,10 @@ function stepAgent(dt,t){
     if(u>.62){const q=fade((u-.62)/.38),px=lerp(b.x,WOODPILE[0]+.4,q),pz=lerp(b.z,WOODPILE[1],q),py=lerp(b.y,b.y+.42,q)+Math.sin(q*Math.PI)*.8;log.visible=true;log.position.set(px,py,pz);log.rotation.set(q*5,q*3,0);if(Math.random()<dt*22)Magic.emit(log.position,mv.b.set(0,0,0),C.violet,.6,.04)}
     if(Math.random()<dt*22){mv.b.copy(T);mv.c.set(b.x-T.x,b.y+.5-T.y,b.z-T.z).multiplyScalar(1.1);Magic.emit(mv.b,mv.c,C.violet,.85,.038)}}
   const watering=AG.cur=='water'&&here,cl=Magic.cloud;cl.visible=watering;
-  if(watering){const cx=AG.x+fwd.x*1.15,cz=AG.z+fwd.z*1.15,gy=hAt(cx,cz);cl.position.set(cx,gy+2.1+Math.sin(t)*.05,cz);cl.scale.setScalar(damp(cl.scale.x,1,3,dt));
-    if(Math.random()<dt*70)spark(mv.b.set(cx+rand(-.55,.55),gy+1.95,cz+rand(-.32,.32)),mv.c.set(0,-1.5,0),col('#bfe2ef'),.75,2.2);
+  if(watering){const cx=AG.x+fwd.x*1.8,cz=AG.z+fwd.z*1.8,gy=hAt(cx,cz);cl.position.set(cx,gy+1.85+Math.sin(t)*.05,cz);cl.scale.setScalar(damp(cl.scale.x,.85,3,dt));
+    if(Math.random()<dt*70)spark(mv.b.set(cx+rand(-.47,.47),gy+1.72,cz+rand(-.27,.27)),mv.c.set(0,-1.5,0),col('#bfe2ef'),.75,2.2);
     if(Math.random()<dt*20)Magic.emit(mv.b.set(cx+rand(-.8,.8),gy+.08,cz+rand(-.7,.7)),mv.c.set(0,rand(.3,.7),0),C.green,1.2,.04);
-    if(Math.random()<dt*14){Magic.emit(T,mv.c.set(cx-T.x,gy+1.9-T.y,cz-T.z).multiplyScalar(.9),C.aqua,1,.04)}}else cl.scale.setScalar(.01);
+    if(Math.random()<dt*14){Magic.emit(T,mv.c.set(cx-T.x,gy+1.7-T.y,cz-T.z).multiplyScalar(.9),C.aqua,1,.04)}}else cl.scale.setScalar(.01);
   if(AG.cur=='wash'&&here&&Math.random()<dt*60){const a2=t*2+rand(.5),q=rand(1);mv.b.set(AG.x+fwd.x*(.75-q*.42)+Math.cos(a2)*.08,AG.y+.05+q*.62,AG.z+fwd.z*(.75-q*.42)+Math.sin(a2)*.08);Magic.emit(mv.b,mv.c.set(-fwd.x*.3,.45,-fwd.z*.3),C.aqua,.7,.05)}
   if(AG.cur=='feed'&&here&&Math.random()<dt*34){spark(T,mv.b.copy(fwd).multiplyScalar(rand(.5,1.3)).add(mv.c.set(rand(-.5,.5),rand(.2,.6),rand(-.5,.5))),col('#e0c67a'),.8,4.5);Magic.emit(T,mv.c.copy(unit()).multiplyScalar(.28),C.gold,.8,.04)}
   const bk=Magic.book,reading=a.book&&!prop&&here;bk.visible=reading;if(reading){bk.position.set(AG.x+fwd.x*.46,AG.y+(AG.inside?.74:AG.cur=='picnic'?.42:1.02)+Math.sin(t*1.2)*.02,AG.z+fwd.z*.46);bk.rotation.set(0,AG.heading,0);bk.rotateX(-.75);const u=(t%9)/9;bk.userData.leaf.rotation.z=u>.85?Math.PI*fade((u-.85)/.15):0;if(Math.random()<dt*7){mv.b.copy(bk.position);mv.b.y+=.05;Magic.emit(mv.b,mv.c.set(rand(-.1,.1),.28,rand(-.1,.1)),C.gold,1.4,.028)}}
@@ -3797,7 +3831,7 @@ function styleLinh(vrm){const tint=(m,c,sh)=>{if(m.color)m.color.set(c);if(m.sha
     else if(/Bottoms/.test(n))tint(m,'#51456c','#332b49');
     else if(/Shoes/.test(n))tint(m,'#65452f','#39271d')}})}
 // Every dao-*.js asset is asked for with one stamp, so a browser never pairs this page with an older copy of an asset from its cache. Change it whenever one of those files changes.
-const ASSET_V='b10';
+const ASSET_V='a1c';
 function loadScript(src){return new Promise((res,rej)=>{const e=document.createElement('script');e.src=/^dao-[\w-]+\.js$/.test(src)?src+'?v='+ASSET_V:src;e.onload=res;e.onerror=rej;document.head.appendChild(e)})}
 async function loadBundled(){modelMsg('Đang tải Tomori…');try{window.__daoM=[];await loadScript('dao-model-1.js');await loadScript('dao-model-2.js');await loadScript('dao-model-3.js');const t=window.__daoM.join('');window.__daoM=null;const bin=atob(t),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);await loadVRM(u.buffer,false,true)}catch(e){console.error(e);modelMsg('Chưa tải được mô hình Tomori, đang dùng bản dựng sẵn.')}}
 function modelMsg(t){$('modelMsg').textContent=t}
@@ -4274,7 +4308,7 @@ GrowArt.waterPathCheck=()=>{
   return bad;
 };
 /** keep the shared world points and the movable parts in step with the shown tier */
-GrowArt.hooks.wheel=t=>{anim.wheelSpin=t>=1};
+GrowArt.hooks.wheel=t=>{anim.wheelSpin=t>=1;if(anim.lilyK)anim.lilyK.value=t>=3?1:0};
 GrowArt.hooks.dock=t=>{const n=[2,4,4,6,8][Math.min(t,4)];for(let i=0;i<Crit.koi.length;i++)Crit.koi[i].g.visible=i<n||(i===4&&!!W.goldKoi);
   const A=dockWoodArt;if(A.mesh){const k=Math.max(0,Math.min(t,4)),end=A.r[k]||0;A.mesh.geometry.setDrawRange(0,end)}};
 GrowArt.hooks.bridge=t=>{anim.bridgeTier=t;if(anim.pathArt)anim.pathArt.apply();const C=anim.bridgeCobble;if(C)C.mesh.count=C.bank+(t>=2?C.bridge:0)};
@@ -6062,14 +6096,14 @@ async function loadCritters(){try{window.__daoCritters=null;await loadScript('da
   flock('mandrake',Place.garden.g,Crit2.mand,{mat:{kind:5,rough:.9},root:m=>m.m,glow:()=>0,tint:(m,i)=>rel(['#d8b48a','#c99a8a','#d2a878'][i%3],'#d8b48a'),
     pose:(m,P,o)=>{P[o]=m.b.rotation.z;P[o+1]=m.b.rotation.x;P[o+2]=m.legs[0].rotation.x;P[o+3]=m.legs[1].rotation.x}});
   // butterflies and moths: both wings (and the butterfly's body) in one mesh; the game writes each one's place and flap itself
-  {const wings=(body,spot)=>{const P=[],N=[],UV=[],C=[],A=[],G=[],I=[],quad=(sd,k)=>{const b=P.length/3;for(const[x,z,u,v]of[[0,-.035,0,1],[.07,-.035,1,1],[.07,.035,1,0],[0,.035,0,0]]){P.push(sd*x,0,z);N.push(0,1,0);UV.push(u,v);C.push(1,1,1);A.push(0,0,0,k);G.push(1,1,1)}I.push(b,b+2,b+1,b,b+3,b+2)};
-      quad(1,1);quad(-1,2);if(body){const c=new THREE.CapsuleGeometry(.005,.04,3,6).rotateX(Math.PI/2),p=c.attributes.position,q=c.attributes.normal,b=P.length/3;
-        for(let i=0;i<p.count;i++){P.push(p.getX(i),p.getY(i),p.getZ(i));N.push(q.getX(i),q.getY(i),q.getZ(i));UV.push(spot[0],spot[1]);C.push(.3,.3,.3);A.push(0,0,0,0);G.push(0,0,0)}for(let i=0;i<c.index.count;i++)I.push(b+c.index.getX(i))}
+  {const wings=(body,spot,br=.005,bl=.04,bc=.3)=>{const P=[],N=[],UV=[],C=[],A=[],G=[],I=[],quad=(sd,k)=>{const b=P.length/3;for(const[x,z,u,v]of[[0,-.035,0,1],[.07,-.035,1,1],[.07,.035,1,0],[0,.035,0,0]]){P.push(sd*x,0,z);N.push(0,1,0);UV.push(u,v);C.push(1,1,1);A.push(0,0,0,k);G.push(1,1,1)}I.push(b,b+2,b+1,b,b+3,b+2)};
+      quad(1,1);quad(-1,2);if(body){const c=new THREE.CapsuleGeometry(br,bl,3,6).rotateX(Math.PI/2),p=c.attributes.position,q=c.attributes.normal,b=P.length/3;
+        for(let i=0;i<p.count;i++){P.push(p.getX(i),p.getY(i),p.getZ(i));N.push(q.getX(i),q.getY(i),q.getZ(i));UV.push(spot[0],spot[1]);C.push(bc,bc,bc);A.push(0,0,0,0);G.push(0,0,0)}for(let i=0;i<c.index.count;i++)I.push(b+c.index.getX(i))}
       const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(UV,2));
       g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.setAttribute('aRig',new THREE.Float32BufferAttribute(A,4));g.setAttribute('aGlow',new THREE.Float32BufferAttribute(G,3));g.setIndex(I);return g};
     const tints=['#bfe6ff','#e0f4ff','#d6c8ff','#fff0b0'],B=Crit.bf,M2=Crit2.moths;
     Flock.geo.butterfly={geo:wings(true,[.06,.44]),lods:[]};B.F=flock('butterfly',island,B.items,{mat:{kind:6,rough:.6,side:THREE.DoubleSide,map:Crit.T.wing,alphaTest:.45},glow:()=>Crit.wingM.emissiveIntensity,tint:(f,i)=>col(tints[i%4])});B.F.show=()=>Crit.morphoOn&&B.R.visible;B.F.old=[B.R,B.L,B.B];
-    Flock.geo.moth={geo:wings(false),lods:[]};M2.F=flock('moth',island,M2.items,{mat:{kind:6,rough:.6,side:THREE.DoubleSide,map:M2.mm.map,alphaTest:.45},glow:()=>M2.mm.emissiveIntensity});M2.F.show=()=>Crit2.mothOn&&M2.R.visible;M2.F.old=[M2.R,M2.L]}
+    Flock.geo.moth={geo:wings(true,[.5,.3],.009,.03,.13),lods:[]};M2.F=flock('moth',island,M2.items,{mat:{kind:6,rough:.6,side:THREE.DoubleSide,map:M2.mm.map,alphaTest:.45},glow:()=>M2.mm.emissiveIntensity});M2.F.show=()=>Crit2.mothOn&&M2.R.visible;M2.F.old=[M2.R,M2.L]}
   // the single creatures
   {const K=Life.cat;critSkin('cat',{rough:.62,cast:true,glow:()=>1.5,extra:()=>K.charms?K.charms.filter(q=>q.visible).length:0});if(K.charms)for(const q of K.charms)q.material.visible=false}
   critSkin('owl',{rough:.9,cast:true,glow:()=>.9*Crit.owlEye.emissiveIntensity});
@@ -6390,7 +6424,7 @@ const Inner={g:null,scan(){const hg=anim.houseG;if(!hg)return;if(!this.g){this.g
   step(){if(!this.g)return;const c=camera.position;this.g.visible=roofLift>.02||(doorOpen>.04&&c.distanceTo(controls.target)<22)||(insideHouse(c.x,c.z)&&c.y<H.y+6)}};
 // the house's last loose pieces (B11). The cat vane on the ridge is iron like the railings: given what their fold asks of a source (it takes shadows, and its points carry a colour the
 // material never reads) it is drawn, and casts, with them. The embers lie in the hearth's recess in the wall, where only the inside of the house shows them, so they are drawn with the room.
-function houseBits(){if(!anim.houseG)return;anim.houseG.traverse(o=>{const g=o.geometry;if(o.isMesh&&o.material===ironMat&&g.type==='ExtrudeGeometry'&&!g.attributes.color){o.receiveShadow=true;g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(g.attributes.position.count*3).fill(1),3))}});
+function houseBits(){if(!anim.houseG)return;anim.houseG.traverse(o=>{const g=o.geometry;if(o.isMesh&&o.material===ironMat&&(g.type==='ExtrudeGeometry'||o.userData.vane)&&!g.attributes.color){o.receiveShadow=true;g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(g.attributes.position.count*3).fill(1),3))}});
   if(anim.ember&&Inner.g&&anim.ember.parent===anim.houseG)Inner.g.add(anim.ember)}
 // crumbs (eyes, beaks, bottle stoppers…) cast shadows of two or three texels: not worth a draw call in every shadow pass
 function trimCasters(){scene.traverse(o=>{if(!o.isMesh||!o.castShadow||o.isInstancedMesh||o.isSkinnedMesh)return;const g=o.geometry;if(!g.boundingSphere)g.computeBoundingSphere();o.getWorldScale(tmpV);if(g.boundingSphere.radius*Math.max(tmpV.x,tmpV.y,tmpV.z)<.045)o.castShadow=false})}
@@ -6652,7 +6686,7 @@ const Wx={next:6,thunder:-1,
     this.next-=dt;flashK=Math.max(0,flashK-dt*4.5);if(stormK>.6&&this.next<=0){this.next=4+Math.random()*9;flashK=1;this.bolt();this.thunder=.4+Math.random()*1.8}
     if(this.thunder>0){this.thunder-=dt;if(this.thunder<=0)Sound.thunder()}const B=anim.bolt;if(B){B.visible=flashK>.55;B.material.opacity=flashK}
     // fog keeps its look at any zoom: it starts and ends at a fixed share of the camera's distance
-    const dd=camera.position.distanceTo(controls.target);if(fogK<.002){scene.fog.near=1e4;scene.fog.far=2e4}else{scene.fog.near=dd*lerp(3,.45,fogK);scene.fog.far=dd*lerp(8,1.7,fogK)}scene.fog.color.copy(sky0.h).lerp(col('#9aa4aa'),.35)},
+    const dd=camera.position.distanceTo(controls.target);if(fogK<.002){scene.fog.near=1e4;scene.fog.far=2e4}else{scene.fog.near=dd*lerp(3,.6,fogK);scene.fog.far=dd*lerp(8,2,fogK)}scene.fog.color.copy(sky0.h).lerp(col('#9aa4aa'),.35)},
   bolt(){const B=anim.bolt,p=B.geometry.attributes.position,a=Math.atan2(-camera.position.z,-camera.position.x)+(Math.random()-.5)*1.8,r=26+Math.random()*18,cx=Math.cos(a)*r,cz=Math.sin(a)*r,side=new V3(-Math.sin(a),0,Math.cos(a));let x=0,z=0;
     for(let i=0;i<=14;i++){const y=20-i*1.6,w=.16*(1-i/17);x+=(Math.random()-.5)*1.1;z+=(Math.random()-.5)*.4;const b=new V3(cx+side.x*x,y,cz+side.z*x).addScaledVector(new V3(Math.cos(a),0,Math.sin(a)),z);
       p.setXYZ(i*2,b.x-side.x*w,b.y,b.z-side.z*w);p.setXYZ(i*2+1,b.x+side.x*w,b.y,b.z+side.z*w)}p.needsUpdate=true;B.geometry.computeBoundingSphere()},
@@ -6801,7 +6835,7 @@ function frame(now,manual){if(!manual){requestAnimationFrame(frame);if(Bench.on|
   // smoke
   const smokeRate=houseOn?(fireOn?.22:(awake?.55:99)):((fireOn||night>.3)?.8:99);smokeT=Math.min(smokeT,smokeRate)-dt;if(smokeT<=0){smokeT=smokeRate;tmpV.copy(houseOn?anim.chimneyTop:anim.campSmoke);tmpV.y+=island.position.y-(houseOn?.2:0);const lit=sky0.c1;const it=pool.smoke.find(i=>i.life<=0);if(it)it.s.material.color.copy(lit).multiplyScalar(.82);smokeV.set(houseOn?.17+rand(-.05,.05):.09,houseOn?.52:.3,houseOn?.05+rand(-.05,.05):.03);spawnSprite(pool.smoke,tmpV,smokeV,houseOn?7:5,.19,.16,fireOn?(houseOn?.34:.26):(houseOn?.24:.22))}
   tickSprites(pool.smoke,dt);
-  mistT-=dt;if(mistT<=0){mistT=.17;const top=rng()<.5,base=top?anim.fallTop:anim.fallBot;tmpV.copy(base).add(new V3(rand(-.32,.32),rand(-.25,.3)+(top?-1.2:0),rand(-.3,.3)));const it=pool.mist.find(i=>i.life<=0);if(it)it.s.material.color.copy(sky0.c1).multiplyScalar(.98);spawnSprite(pool.mist,tmpV,new V3(rand(-.1,.1),top?-.8:-.5,rand(-.1,.1)),top?1.8:3,top?.3:.6,.34,top?.3:.2)}
+  mistT-=dt;if(mistT<=0){mistT=.17;const top=rng()<.5,base=top?anim.fallTop:anim.fallBot;{const sp=top?.34:.8;tmpV.copy(base).add(new V3(rand(-sp,sp),top?rand(-.25,.3)-1.2:rand(-.7,.5),rand(-sp,sp)))}const it=pool.mist.find(i=>i.life<=0);if(it)it.s.material.color.copy(sky0.c1).multiplyScalar(.98);spawnSprite(pool.mist,tmpV,top?new V3(rand(-.1,.1),-.8,rand(-.1,.1)):new V3(rand(-.26,.26),-.45,rand(-.26,.26)),top?1.8:3.2,top?.3:.85,top?.34:.42,top?.24:.14)}
   tickSprites(pool.mist,dt);
   // falling leaves
   {const F=anim.fallLeaves;if(!F.off)for(const l of F.items){if(l.delay>0){l.delay-=dt;continue}

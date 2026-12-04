@@ -1,0 +1,6 @@
+[
+ {
+  "eval": "(() => { const D = window.__dao, L = D.anim.lilyU; return JSON.stringify({ n: L.n, lilies: L.value.map(v => v.toArray().map(x => +x.toFixed(2))), islandY: +D.anim.coopBody.parent.position.y.toFixed(2), moon: D.crit2.moths.spots.slice(0, 3).map(s => s.map(x => +x.toFixed(2))) }) })()",
+  "label": "lilies"
+ }
+]

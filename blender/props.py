@@ -852,11 +852,15 @@ SHAPE_BANDS = ["0+"]
 LAMP_BANDS = ["1+", "4+"]
 
 
-def boulder(seed, squash=(1.0, 1.0, 1.0), cuts=5, lumps=0.22):
-    """A boulder about its own centre, radius about one: the page scales, turns and sinks it as it did the old ball."""
+def boulder(seed, squash=(1.0, 1.0, 1.0), cuts=5, lumps=0.22, face=0.0):
+    """A boulder about its own centre, radius about one: the page scales, turns and sinks it as it did the old ball.
+    Besides its random cuts it has one broad face split off towards `face` (an angle about y): too steep for moss, so it
+    stays bare stone from the ground up and gives the boulder a side that is read at a glance."""
     def build(b):
         b.at("0+")
-        rock(b, (0, 0, 0), squash, seed, cuts=cuts, lumps=lumps, centred=True, floor=-0.7, moss=0.95, damp=0.75, base_y=-0.45, strata=0.24, moss_from=0.22, cut_depth=(0.64, 0.84))
+        split = ((math.cos(face) * 0.96, 0.16, math.sin(face) * 0.96), 0.5)
+        rock(b, (0, 0, 0), squash, seed, cuts=cuts, lumps=lumps, centred=True, floor=-0.7, moss=0.95, damp=0.75, base_y=-0.45, strata=0.24, moss_from=0.22, cut_depth=(0.64, 0.84),
+             faces=(split,))
     return build
 
 
@@ -1469,12 +1473,18 @@ def build_porch(b):
             b.box((0, 0.135, -0.02), (0.08, 0.02, 0.09), boot * 1.5, strip="paint", chamfer=0)
         b.pop()
     b.at("1+")
-    for x, z, colour, kind in ((1.28, 2.55, "#5d8a3c", 0), (1.42, 2.38, "#7a9a4a", 1), (-1.42, 2.52, "#4f7433", 2)):
-        clay_pot(b, x, floor, z)
-        if kind == 0:  # a round bush of thyme
+    # None of the pots stands behind a post or the balusters any more (the posts are at x = +-0.62 and +-1.48, z = 2.69):
+    # the big one sits on the end of the top step, out in the sun; the sage by the open bay, a pot's width clear of its post;
+    # the lavender, taller than the rail's foot, in the middle of the left bay.
+    step_top = 0.205
+    for x, z, colour, kind in ((0.47, 2.95, "#5d8a3c", 0), (-0.47, 2.6, "#7a9a4a", 1), (-1.05, 2.52, "#4f7433", 2)):
+        if kind == 0:  # a round bush of thyme in the big pot
+            clay_pot(b, x, step_top, z, radius=0.105, height=0.17)
             for k in range(6 if lod == 0 else 3):
-                b.blob((x + b.rand(-0.04, 0.04), floor + 0.15 + b.rand(0, 0.04), z + b.rand(-0.04, 0.04)), 0.04 if lod == 0 else 0.055, tone("paint", colour))
-        elif kind == 1:  # sage: broad pale leaves
+                b.blob((x + 1.5 * b.rand(-0.04, 0.04), step_top + 0.215 + 1.5 * b.rand(0, 0.04), z + 1.5 * b.rand(-0.04, 0.04)), 0.062 if lod == 0 else 0.085, tone("paint", colour))
+            continue
+        clay_pot(b, x, floor, z)
+        if kind == 1:  # sage: broad pale leaves
             for k in range(7 if lod == 0 else 4 if lod == 1 else 2):
                 frond(b, (x, floor + 0.11, z), k * 0.9, 0.13, tone("paint", colour) * b.jit(0.1), lift=0.8, width=0.3, fold=0.05)
         else:  # lavender: thin stems with purple heads
@@ -1504,6 +1514,7 @@ def build_porch(b):
 YARD_BANDS = ["0+", "1+"]
 YARD_PIECES = ["bench", "stump", "ringlog", "laundry", "basket"]
 LAUNDRY = (0.8, 1.0, -0.299)   # from the first post to the second: dx, dz, and how much lower its ground lies
+LINE_SAG = 0.16                # how far the line hangs at its middle (the page hangs its washing and perches its sparrows by the same number)
 
 
 def build_yard(b):
@@ -1555,16 +1566,16 @@ def build_yard(b):
         b.beam((x, foot - 0.08, z), (x, top + 0.02, z), 0.06, 0.06, dark_wood(b, 1.2), up=(1, 0, 0), chamfer=0.01 if lod == 0 else 0)
         if lod < 2:
             b.beam((x - dz * 0.09, top - 0.06, z + dx * 0.09), (x + dz * 0.09, top - 0.06, z - dx * 0.09), 0.035, 0.035, dark_wood(b, 1.25), chamfer=0)
-    line = rope(b, (0.0, 1.32, 0.0), (dx, 1.32, dz), sag=0.08, radius=0.007, tint=tone("paint", "#d7ccb4"))
+    line = rope(b, (0.0, 1.32, 0.0), (dx, 1.32, dz), sag=LINE_SAG, radius=0.007, tint=tone("paint", "#d7ccb4"), segs=8 if lod == 0 else 4 if lod == 1 else 2)
     if lod == 0:
         for t in (0.15, 0.3, 0.43, 0.57, 0.7, 0.84):
             x, z = dx * t, dz * t
-            y = 1.32 - 0.08 * math.sin(math.pi * t)
+            y = 1.32 - LINE_SAG * math.sin(math.pi * t)
             b.box((x, y - 0.01, z), (0.012, 0.045, 0.012), tone("plank", "#c9a877"), strip="plank", chamfer=0)
     if lod < 2:  # two small things left on the line
         along = np.array([dx, 0.0, dz]) / math.hypot(dx, dz)
         for t, width, drop_len, colour in ((0.36, 0.1, 0.2, "#e8e2cf"), (0.5, 0.09, 0.17, "#c9543c")):
-            y = 1.32 - 0.08 * math.sin(math.pi * t)
+            y = 1.32 - LINE_SAG * math.sin(math.pi * t)
             at = np.array([dx * t, y, dz * t])
             a, c = at - along * width / 2, at + along * width / 2
             low = np.array([0.0, -drop_len, 0.0])
@@ -1656,10 +1667,10 @@ PROPS = {
     "yard": (build_yard, YARD_BANDS, YARD_PIECES, "island", 210, 0.0),
     "meadow": (build_meadow, MEADOW_BANDS, MEADOW_PIECES, "island", 211, {1: 0.0}),
     "swing": (build_swing, SWING_BANDS, None, "swing", 212, None),
-    "boulder0": (boulder(11, (1.0, 1.0, 1.0)), SHAPE_BANDS, None, "rock", 221, None),
-    "boulder1": (boulder(23, (1.12, 0.92, 0.9), cuts=6), SHAPE_BANDS, None, "rock", 222, None),
-    "boulder2": (boulder(37, (0.9, 1.08, 1.1), cuts=4, lumps=0.28), SHAPE_BANDS, None, "rock", 223, None),
-    "boulder3": (boulder(52, (1.05, 0.86, 1.05), cuts=7, lumps=0.18), SHAPE_BANDS, None, "rock", 224, None),
+    "boulder0": (boulder(11, (1.0, 1.0, 1.0), face=0.6), SHAPE_BANDS, None, "rock", 221, None),
+    "boulder1": (boulder(23, (1.12, 0.92, 0.9), cuts=6, face=2.5), SHAPE_BANDS, None, "rock", 222, None),
+    "boulder2": (boulder(37, (0.9, 1.08, 1.1), cuts=4, lumps=0.28, face=4.3), SHAPE_BANDS, None, "rock", 223, None),
+    "boulder3": (boulder(52, (1.05, 0.86, 1.05), cuts=7, lumps=0.18, face=5.4), SHAPE_BANDS, None, "rock", 224, None),
     "pebble": (build_pebble, SHAPE_BANDS, None, "rock", 225, None),
     "mushroom": (build_mushroom, SHAPE_BANDS, None, "shape", 226, 0.0),
     "lamp": (build_lamp, LAMP_BANDS, None, "shape", 227, 0.0),
