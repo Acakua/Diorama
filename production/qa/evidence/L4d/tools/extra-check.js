@@ -1,0 +1,1 @@
+(()=>{const D=window.__dao,a=D.anim;return JSON.stringify({lamps:D.place.lamps.length,lampSum:D.place.lamps.reduce((s,p)=>s+p[0]*7+p[2]*13,0).toFixed(3),pumps:D.life.pump.count,hens:D.hens.length,floaters:a.floaters.length,stream:D.world.STREAM.length})})()

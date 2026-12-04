@@ -1,0 +1,1 @@
+(()=>{window.__dao.growArt.apply('stones');return 1})()

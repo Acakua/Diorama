@@ -1,5 +1,1 @@
-
-(() => {
-  const D = window.__dao;
-  return JSON.stringify(Object.keys(D));
-})()
+(()=>JSON.stringify(Object.keys(window.__dao)))()

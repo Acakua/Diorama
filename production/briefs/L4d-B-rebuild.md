@@ -181,3 +181,22 @@ DONE khi không còn P0/P1, lượt vẽ nhóm sinh vật giảm mạnh và hìn
 
 ## B6 kết quả (2026-12-04)
 Vector tự chấm: sinh vật trung bình 5.6→7.2; gà hết chồng nhau; không P0/P1. Claude soát ảnh: đồng ý. Smoke PASS. Lượt vẽ cả khung: save mới Thấp 257→188, dựng hết Thấp 414→278, đủ bạn đảo Thấp 513→280. P2 để lại: koi bơi xuyên nhau, đệm rêu mossling khối, salamander cháy trắng, hạc thư sự kiện chưa gộp, còn 16–17 lượt (đích ~12).
+
+## Vòng B7: Công trình nhỏ còn lại, đá và đạo cụ
+Gồm: cối nước (Gemini 6.5), vườn + luống + hàng rào (5.5), kho gỗ / đống củi, sân, vòng đá (4.5), đá tảng (4.5), nấm, đèn
+đường, ghế/bàn/xô/thùng/giỏ và đạo cụ I1 còn dựng bằng code. Đo `drawReport` theo owner trước để biết thứ nào đắt và xấu nhất;
+làm theo thứ tự đó.
+Hướng mỹ thuật: cùng ngôn ngữ B1/B4 (bầu bĩnh, gỗ `#4d3221`/`#a0704c`, đá `#8f8880`/`#7d766e`, rêu `#5f6c34`, độ nhám 0.85–0.92).
+Đá tảng và vòng đá: khối đá phong hóa mềm có mặt vát, rêu ở mặt trên và chân, cỡ khác nhau, không phải cầu méo một màu; vòng
+đá có khắc nhẹ. Cối nước: bánh xe có gầu, trục, nước tung tóe ở chân (giữ quay). Vườn: luống đất có mép gỗ, cây trồng theo
+mùa đọc được. Nấm: mũ có đốm, thân cong.
+Kỹ thuật: dùng chung atlas kiến trúc B1 (đạo cụ gỗ/đá) để gộp; vật lặp (đá, nấm, đèn, cọc rào) là `InstancedMesh` có LOD; vật
+tĩnh cùng vật liệu gộp thành một mesh theo bậc (`drawRange`/`groups` như B4); bỏ `bumpMap` ở asset đã có atlas; bóng bản nhẹ;
+vật nhỏ < 0,5 không đổ bóng ở Thấp; mặt nạ cỏ dưới vật đặt trên đất.
+Giữ: `GrowArt` từng bậc, hành vi I1 (thu hoạch, củi, dấu), đèn, đường đi Tomori, mùa (tuyết, lá).
+Ảnh trước/sau: cận từng nhóm (Cao, Thấp), góc mặc định Thấp/Cao (dựng hết và save mới), 18h, mùa đông, mỗi bậc của cối nước và
+vườn. Số: `drawReport` theo owner và `perfReport(['low','high'])` save mới + dựng hết. Ghi vào `production/qa/evidence/L4d/B7/`
+(perf.md + self-review.md; DONE khi không còn P0/P1 và mỗi nhóm mới ≥ cũ + 1,5).
+
+## B7 kết quả (2026-12-04)
+Vector tự chấm: cối nước 6.5→8, vườn 5.5→8, vòng đá 4.5→7, đá tảng 4.5→6.5, kho củi, sân, nấm, đèn, bàn trà +1.5…2; không P0/P1. Claude soát ảnh: đồng ý. Smoke PASS. Dựng hết, Thấp: 276→233 lượt vẽ, 602k→416k tam giác. P2 để lại: bánh xe chạm góc tháp, đèn lồng suối ban ngày màu chàm, đá lối vòng đá chồng dải lát, LOD nhảy cấp không mượt, dao-props.js 1,27 MB, còn vài đạo cụ cũ chưa gộp.

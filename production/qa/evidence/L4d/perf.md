@@ -132,3 +132,14 @@ mèo, cú, cừu mây, rồng, salamander thành `SkinnedMesh` 1 lượt vẽ; m
 521 840 → 481 138 tam giác; Cao: 458 → 242, 1 139 092 → 1 100 679.
 Save mới, Thấp: 194 → 149, 317 370 → 316 591.
 Sinh vật không đổ bóng ở Thấp. Sửa gà chồng nhau: ngày 61 % mẫu có cặp < 0,2 → 0 % < 0,44; đêm 100 % → 0 % < 0,2.
+
+## Vòng B7: công trình nhỏ còn lại, đá và đạo cụ
+
+Chi tiết: `production/qa/evidence/L4d/B7/perf.md`, tự chấm: `production/qa/evidence/L4d/B7/self-review.md`.
+Cối nước, vườn (cây trồng theo mùa), vườn trăng, kho củi, hiên và sân, vòng đá + sàn đài, bàn trà và xích đu dựng lại trong Blender
+trên atlas kiến trúc B1 (`dao-props.js` 1 268 372 byte, không có texture riêng): 13 mesh theo bậc + 4 hình lặp
+(đá tảng gộp, sỏi, nấm, đèn đường instanced). Đá tự nhiên vẽ bằng vân đá của trang. Cọc mốc công trường gộp một mesh; cỏ co lại dưới vật đặt trên đất.
+Góc rộng, dựng hết, Thấp: 232 → 186 lượt vẽ, 469 110 → 315 535 tam giác;
+Cao: 231 → 185, 1 093 066 → 944 331.
+Save mới, Thấp: 148 → 126, 316 652 → 282 987;
+Cao: 148 → 129, 921 872 → 885 305.

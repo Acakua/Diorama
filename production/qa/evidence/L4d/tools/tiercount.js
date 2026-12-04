@@ -1,0 +1,1 @@
+(()=>{const D=window.__dao,o={};for(const z of ['house','wheel','garden','wood','coop','dock','mill','bridge','yard','paths','stones','meadow','deep']){D.growArt.allTo(99);o[z]=D.growArt.shown[z]}D.growArt.allTo(-1);o.pals=D.W.grow.pal;return JSON.stringify(o)})()

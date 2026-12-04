@@ -1,1 +1,1 @@
-(()=>JSON.stringify({errors:(window.__errors||[]).length,crit:!!window.DAO_CRITTERS,hens:window.__dao.anim.hens?window.__dao.anim.hens.length:null}))()
+(()=>JSON.stringify((window.__log||[]).slice(-12)))()

@@ -1,0 +1,1 @@
+(()=>{const D=window.__dao;return JSON.stringify({speed:D.anim.wheelSpeed,spin:D.anim.wheelSpin,splash:typeof D.anim.wheelSplash,hour:1})})()
