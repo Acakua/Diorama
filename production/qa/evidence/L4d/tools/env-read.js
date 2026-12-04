@@ -1,0 +1,1 @@
+(()=>JSON.stringify({n:window.__dao.anim.envN||0}))()

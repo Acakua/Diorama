@@ -1,0 +1,1 @@
+(()=>{const D=window.__dao;D.settle(90);const A=D.agent;return JSON.stringify([A.cur,A.walking?1:0,A.inside?1:0,+A.x.toFixed(1),+A.y.toFixed(1),+A.z.toFixed(1),JSON.stringify(D.W.plan).slice(0,160)])})()

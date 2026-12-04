@@ -1,1 +1,3 @@
-(() => { const D = window.__dao, Dp = D.deep; return JSON.stringify({ rock: !!Dp.rock, lod: Dp.rock && Dp.rock.l, run: Dp.rock && Dp.rock.run, crystals: Dp.crystals.map(c => c.count), old: Dp.old === null, log: (window.__log || []).slice(-5) }); })()
+(()=>{const D=window.__dao,A=D.anim;const out={keys:Object.keys(D).slice(0,60)};
+try{out.chimneyTop=A.chimneyTop.toArray().map(v=>+v.toFixed(2));out.high=A.chimneyHigh.toArray().map(v=>+v.toFixed(2));out.low=A.chimneyLow.toArray().map(v=>+v.toFixed(2))}catch(e){out.err=String(e)}
+return JSON.stringify(out)})()

@@ -1,0 +1,1 @@
+(()=>{const A=window.__dao.agent;return JSON.stringify([A.cur,A.walking?1:0,+A.x.toFixed(1),+A.z.toFixed(1),+A.heading.toFixed(2)])})()

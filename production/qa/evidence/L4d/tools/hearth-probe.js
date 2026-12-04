@@ -1,0 +1,3 @@
+(()=>{const D=window.__dao,scene=D.crit.koi[0].g.parent.parent;let air=null;scene.traverse(o=>{if(o.name=='air')air=o});
+if(!air)return JSON.stringify({none:1});const at=575,P=air.geometry.attributes.aPos.array,B=air.geometry.attributes.aBox.array,C=air.geometry.attributes.aCol.array;
+return JSON.stringify({pos:[P[at*3],P[at*3+1],P[at*3+2]].map(v=>+v.toFixed(2)),size:+B[at*4].toFixed(3),col:[C[at*4],C[at*4+1],C[at*4+2]].map(v=>+v.toFixed(2))})})()

@@ -143,3 +143,17 @@ Góc rộng, dựng hết, Thấp: 232 → 186 lượt vẽ, 469 110 → 315 535
 Cao: 231 → 185, 1 093 066 → 944 331.
 Save mới, Thấp: 148 → 126, 316 652 → 282 987;
 Cao: 148 → 129, 921 872 → 885 305.
+
+## Vòng B8: mây, khói, sương, hạt + ba đổi công nghệ
+
+Chi tiết: `production/qa/evidence/L4d/B8/perf.md`, tự chấm: `production/qa/evidence/L4d/B8/self-review.md`.
+Mây, khói, sương thác, lá rơi, tia lửa, ánh lửa lò, đom đóm, mưa, tuyết, mây tưới vườn thành **một** lượt vẽ `air`
+(thẻ instanced quay mặt về máy quay, một shader, alpha nhân sẵn; mưa/tuyết rơi trong vertex shader) + một mesh sương sáng sớm mới;
+không có file tài nguyên mới, không dùng Blender. Nhóm khí quyển: 27–37 → 1 lượt vẽ (6h, sương, mưa, tuyết: 2).
+Góc rộng 12h, save mới, Thấp: 126 → 98 lượt vẽ, 282 987 → 280 926 tam giác; Cao: 129 → 99, 885 305 → 883 240.
+Dựng hết, Thấp: 186 → 157, 315 535 → 313 472; Cao: 185 → 159, 944 331 → 942 289.
+Đủ bạn đảo, Thấp: 189 → 163; Cao: 197 → 161. (`drawReport` đếm `air` là 2 tam giác; thực 1 232 lúc quang, 6 432 lúc mưa/tuyết.)
+benchMs đo xen kẽ 8 vòng: Thấp 6,10 → 6,03 ms, Cao 7,53 → 7,55 ms (không đổi trong mức nhiễu).
+Đổi công nghệ: không còn `MeshPhysicalMaterial` (vải dùng Standard + một dòng ngả màu ở mép nghiêng); DOF còn 40 % khi máy quay lại gần dưới 6 đơn vị,
+không đổi từ khoảng cách mặc định; `refreshEnv` theo ngưỡng màu trời 12 %: một ngày quang 1x 131 → 70 lần.
+Sửa kèm hai lỗi có sẵn: khói ra ở thân ống khói thay vì miệng ống, và nhịp khói kẹt tới 99 s.

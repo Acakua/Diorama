@@ -1,0 +1,1 @@
+(()=>{const W=window.__dao.W;if(W.plan){W.plan.a='practice';if(W.plan.morning=='practice')W.plan.morning='sweep'}return JSON.stringify(W.plan)})()

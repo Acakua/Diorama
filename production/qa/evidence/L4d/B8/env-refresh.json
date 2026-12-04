@@ -1,0 +1,569 @@
+{
+ "note": "refreshEnv calls over one clear day at 1x (960 s), level mid; rows are [real seconds, calls so far, day, clock]",
+ "before": [
+  [
+   0,
+   5,
+   {
+    "day": 1,
+    "clock": "00:04"
+   }
+  ],
+  [
+   118,
+   21,
+   "1",
+   "03:02"
+  ],
+  [
+   237,
+   38,
+   "1",
+   "05:59"
+  ],
+  [
+   355,
+   54,
+   "1",
+   "08:57"
+  ],
+  [
+   474,
+   70,
+   "1",
+   "11:55"
+  ],
+  [
+   598,
+   87,
+   "1",
+   "15:01"
+  ],
+  [
+   716,
+   104,
+   "1",
+   "17:59"
+  ],
+  [
+   835,
+   120,
+   "1",
+   "20:56"
+  ],
+  [
+   953,
+   136,
+   "1",
+   "23:54"
+  ]
+ ],
+ "after": [
+  [
+   0,
+   4,
+   {
+    "day": 1,
+    "clock": "00:04"
+   }
+  ],
+  [
+   118,
+   6,
+   "1",
+   "03:02"
+  ],
+  [
+   237,
+   24,
+   "1",
+   "06:00"
+  ],
+  [
+   355,
+   33,
+   "1",
+   "08:58"
+  ],
+  [
+   474,
+   38,
+   "1",
+   "11:55"
+  ],
+  [
+   598,
+   43,
+   "1",
+   "15:01"
+  ],
+  [
+   716,
+   51,
+   "1",
+   "17:59"
+  ],
+  [
+   835,
+   72,
+   "1",
+   "20:57"
+  ],
+  [
+   953,
+   74,
+   "1",
+   "23:54"
+  ]
+ ],
+ "after_first_rule_6_percent": [
+  [
+   0,
+   11,
+   {
+    "day": 1,
+    "clock": "00:04"
+   }
+  ],
+  [
+   118,
+   16,
+   "1",
+   "03:02"
+  ],
+  [
+   237,
+   47,
+   "1",
+   "06:00"
+  ],
+  [
+   355,
+   68,
+   "1",
+   "08:57"
+  ],
+  [
+   473,
+   77,
+   "1",
+   "11:55"
+  ],
+  [
+   599,
+   87,
+   "1",
+   "15:03"
+  ],
+  [
+   718,
+   104,
+   "1",
+   "18:01"
+  ],
+  [
+   836,
+   146,
+   "1",
+   "20:59"
+  ],
+  [
+   955,
+   149,
+   "1",
+   "23:56"
+  ]
+ ],
+ "simulated_from_sky_samples": {
+  "first rule (6 %, sun 0.08 rad)": [
+   139,
+   [
+    3,
+    37,
+    20,
+    9,
+    9,
+    17,
+    41,
+    3
+   ],
+   {
+    "zen": 13,
+    "hor": 76,
+    "sun colour": 5,
+    "night": 13,
+    "sun angle": 22,
+    "moon": 10
+   }
+  ],
+  "final rule (12 %, sun 0.16 rad)": [
+   67,
+   [
+    2,
+    18,
+    9,
+    5,
+    4,
+    8,
+    19,
+    2
+   ],
+   {
+    "zen": 6,
+    "hor": 40,
+    "sun colour": 3,
+    "night": 1,
+    "sun angle": 12,
+    "moon": 5
+   }
+  ]
+ },
+ "bench_quiet_rounds": [
+  {
+   "before-low": 6.16,
+   "after-low": 5.82,
+   "before-high": 6.9,
+   "after-high": 7.8
+  },
+  {
+   "before-low": 5.58,
+   "after-low": 6.29,
+   "before-high": 7.62,
+   "after-high": 8.19
+  },
+  {
+   "before-low": 6.36,
+   "after-low": 5.9,
+   "before-high": 7.34,
+   "after-high": 8.95
+  },
+  {
+   "before-low": 6.13,
+   "after-low": 5.82,
+   "before-high": 7.96,
+   "after-high": 7.07
+  },
+  {
+   "before-low": 5.87,
+   "after-low": 6.07,
+   "before-high": 7.44,
+   "after-high": 6.97
+  },
+  {
+   "before-low": 5.89,
+   "after-low": 6.04,
+   "before-high": 7.63,
+   "after-high": 7.72
+  },
+  {
+   "before-low": 5.97,
+   "after-low": 5.82,
+   "before-high": 7.84,
+   "after-high": 6.75
+  },
+  {
+   "before-low": 6.85,
+   "after-low": 6.48,
+   "before-high": 7.51,
+   "after-high": 6.99
+  }
+ ],
+ "bench_detail_rounds": [
+  {
+   "before": {
+    "low": {
+     "calls": 222,
+     "benchMs": 5.87,
+     "logic": 1.428,
+     "cpuScene": 3.482,
+     "gpuScene": 3.607,
+     "cpuFrame": 1.938,
+     "gpuFrame": 0.755
+    },
+    "high": {
+     "calls": 294,
+     "benchMs": 7.44,
+     "logic": 1.436,
+     "cpuScene": 3.812,
+     "gpuScene": 6.874,
+     "cpuFrame": 3.424,
+     "gpuFrame": 2.92
+    }
+   },
+   "after": {
+    "low": {
+     "calls": 194,
+     "benchMs": 6.07,
+     "logic": 1.536,
+     "cpuScene": 3.231,
+     "gpuScene": 3.735,
+     "cpuFrame": 2.006,
+     "gpuFrame": 0.761
+    },
+    "high": {
+     "calls": 265,
+     "benchMs": 6.97,
+     "logic": 1.573,
+     "cpuScene": 3.48,
+     "gpuScene": 5.912,
+     "cpuFrame": 3.447,
+     "gpuFrame": 2.969
+    }
+   }
+  },
+  {
+   "after": {
+    "low": {
+     "calls": 202,
+     "benchMs": 6.04,
+     "logic": 1.432,
+     "cpuScene": 3.387,
+     "gpuScene": 3.401,
+     "cpuFrame": 1.915,
+     "gpuFrame": 0.796
+    },
+    "high": {
+     "calls": 277,
+     "benchMs": 7.72,
+     "logic": 1.747,
+     "cpuScene": 3.667,
+     "gpuScene": 5.737,
+     "cpuFrame": 3.927,
+     "gpuFrame": 3.002
+    }
+   },
+   "before": {
+    "low": {
+     "calls": 222,
+     "benchMs": 5.89,
+     "logic": 1.49,
+     "cpuScene": 3.433,
+     "gpuScene": 3.242,
+     "cpuFrame": 1.967,
+     "gpuFrame": 0.73
+    },
+    "high": {
+     "calls": 293,
+     "benchMs": 7.63,
+     "logic": 1.422,
+     "cpuScene": 3.984,
+     "gpuScene": 6.266,
+     "cpuFrame": 3.38,
+     "gpuFrame": 3.142
+    }
+   }
+  },
+  {
+   "before": {
+    "low": {
+     "calls": 229,
+     "benchMs": 5.97,
+     "logic": 1.314,
+     "cpuScene": 3.579,
+     "gpuScene": 3.426,
+     "cpuFrame": 1.828,
+     "gpuFrame": 0.818
+    },
+    "high": {
+     "calls": 304,
+     "benchMs": 7.84,
+     "logic": 1.617,
+     "cpuScene": 4.265,
+     "gpuScene": 5.795,
+     "cpuFrame": 3.701,
+     "gpuFrame": 3.727
+    }
+   },
+   "after": {
+    "low": {
+     "calls": 194,
+     "benchMs": 5.82,
+     "logic": 1.54,
+     "cpuScene": 2.959,
+     "gpuScene": 3.384,
+     "cpuFrame": 2.01,
+     "gpuFrame": 0.768
+    },
+    "high": {
+     "calls": 265,
+     "benchMs": 6.75,
+     "logic": 1.417,
+     "cpuScene": 3.976,
+     "gpuScene": 5.731,
+     "cpuFrame": 3.335,
+     "gpuFrame": 2.921
+    }
+   }
+  },
+  {
+   "after": {
+    "low": {
+     "calls": 194,
+     "benchMs": 6.48,
+     "logic": 1.569,
+     "cpuScene": 3.141,
+     "gpuScene": 3.13,
+     "cpuFrame": 2.135,
+     "gpuFrame": 0.746
+    },
+    "high": {
+     "calls": 265,
+     "benchMs": 6.99,
+     "logic": 1.421,
+     "cpuScene": 3.664,
+     "gpuScene": 5.641,
+     "cpuFrame": 3.263,
+     "gpuFrame": 2.906
+    }
+   },
+   "before": {
+    "low": {
+     "calls": 228,
+     "benchMs": 6.85,
+     "logic": 1.541,
+     "cpuScene": 3.81,
+     "gpuScene": 3.713,
+     "cpuFrame": 2.082,
+     "gpuFrame": 0.844
+    },
+    "high": {
+     "calls": 302,
+     "benchMs": 7.51,
+     "logic": 1.454,
+     "cpuScene": 3.865,
+     "gpuScene": 5.845,
+     "cpuFrame": 3.539,
+     "gpuFrame": 2.91
+    }
+   }
+  }
+ ],
+ "bench_final_noisy_rounds": [
+  {
+   "before": {
+    "low": {
+     "calls": 232,
+     "benchMs": 6.97,
+     "logic": 1.73,
+     "cpuScene": 4.246,
+     "gpuScene": 3.897,
+     "cpuFrame": 2.3,
+     "gpuFrame": 0.881
+    },
+    "high": {
+     "calls": 302,
+     "benchMs": 10.23,
+     "logic": 1.725,
+     "cpuScene": 4.825,
+     "gpuScene": 8.098,
+     "cpuFrame": 4.21,
+     "gpuFrame": 3.809
+    }
+   },
+   "after": {
+    "low": {
+     "calls": 194,
+     "benchMs": 7.23,
+     "logic": 1.877,
+     "cpuScene": 5.299,
+     "gpuScene": 4.16,
+     "cpuFrame": 2.505,
+     "gpuFrame": 0.882
+    },
+    "high": {
+     "calls": 265,
+     "benchMs": 10.21,
+     "logic": 1.73,
+     "cpuScene": 4.948,
+     "gpuScene": 10.381,
+     "cpuFrame": 4.05,
+     "gpuFrame": 5.422
+    }
+   }
+  },
+  {
+   "after": {
+    "low": {
+     "calls": 194,
+     "benchMs": 9.42,
+     "logic": 2.275,
+     "cpuScene": 4.635,
+     "gpuScene": 4.379,
+     "cpuFrame": 3.065,
+     "gpuFrame": 1.015
+    },
+    "high": {
+     "calls": 265,
+     "benchMs": 8.59,
+     "logic": 1.739,
+     "cpuScene": 4.986,
+     "gpuScene": 6.942,
+     "cpuFrame": 4.02,
+     "gpuFrame": 4.007
+    }
+   },
+   "before": {
+    "low": {
+     "calls": 225,
+     "benchMs": 7.87,
+     "logic": 1.683,
+     "cpuScene": 5.318,
+     "gpuScene": 3.959,
+     "cpuFrame": 2.317,
+     "gpuFrame": 1.003
+    },
+    "high": {
+     "calls": 294,
+     "benchMs": 12.39,
+     "logic": 1.701,
+     "cpuScene": 4.982,
+     "gpuScene": 8.675,
+     "cpuFrame": 4.452,
+     "gpuFrame": 6.159
+    }
+   }
+  },
+  {
+   "before": {
+    "low": {
+     "calls": 221,
+     "benchMs": 7.24,
+     "logic": 1.569,
+     "cpuScene": 4.334,
+     "gpuScene": 4.596,
+     "cpuFrame": 2.218,
+     "gpuFrame": 0.917
+    },
+    "high": {
+     "calls": 293,
+     "benchMs": 8.91,
+     "logic": 1.718,
+     "cpuScene": 4.748,
+     "gpuScene": 6.787,
+     "cpuFrame": 4.39,
+     "gpuFrame": 3.292
+    }
+   },
+   "after": {
+    "low": {
+     "calls": 202,
+     "benchMs": 6.95,
+     "logic": 1.711,
+     "cpuScene": 4.257,
+     "gpuScene": 4.988,
+     "cpuFrame": 2.282,
+     "gpuFrame": 1.079
+    },
+    "high": {
+     "calls": 276,
+     "benchMs": 8.75,
+     "logic": 1.765,
+     "cpuScene": 4.473,
+     "gpuScene": 6.605,
+     "cpuFrame": 4.207,
+     "gpuFrame": 3.555
+    }
+   }
+  }
+ ]
+}

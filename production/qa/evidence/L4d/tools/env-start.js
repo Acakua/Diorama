@@ -1,0 +1,1 @@
+(()=>{const D=window.__dao;D.perf.setQ('mid');D.W.wxWant='clear';D.setHour(0.02);return 1})()

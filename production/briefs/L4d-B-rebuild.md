@@ -200,3 +200,28 @@ vườn. Số: `drawReport` theo owner và `perfReport(['low','high'])` save m�
 
 ## B7 kết quả (2026-12-04)
 Vector tự chấm: cối nước 6.5→8, vườn 5.5→8, vòng đá 4.5→7, đá tảng 4.5→6.5, kho củi, sân, nấm, đèn, bàn trà +1.5…2; không P0/P1. Claude soát ảnh: đồng ý. Smoke PASS. Dựng hết, Thấp: 276→233 lượt vẽ, 602k→416k tam giác. P2 để lại: bánh xe chạm góc tháp, đèn lồng suối ban ngày màu chàm, đá lối vòng đá chồng dải lát, LOD nhảy cấp không mượt, dao-props.js 1,27 MB, còn vài đạo cụ cũ chưa gộp.
+
+## Vòng B8: Mây, khói, sương + đổi công nghệ đã được phép
+Hiện tại: mây, khói ống khói, sương, lá bay, đom đóm, tia lửa… là nhiều `Sprite`/mesh rời (`buildAtmos` khoảng 27–30 lượt vẽ).
+Đích: cả nhóm 2–3 lượt vẽ, đẹp bằng hoặc hơn.
+Hướng mỹ thuật: mây bồng kiểu bông gòn vẽ tay, đáy phẳng hơi lạnh, đỉnh sáng ấm, mép mềm (không thẻ cứng, không thấy viền
+vuông); khói ống khói cuộn mềm mảnh, tan dần, đổi màu theo giờ; sương sáng sớm mỏng sát mặt nước và gầm đảo.
+Kỹ thuật:
+- mây: một `InstancedMesh` thẻ (hoặc vài khối mềm) với shader mềm mép, sáng theo `uLight`/màu trời, LOD/số lượng theo mức;
+- khói, lá bay, đom đóm, tia lửa, tuyết rơi, mưa: hệ hạt instancing chung (một geometry, chuyển động trong vertex shader theo
+  `uTime` + pha instance), mỗi loại một đoạn hoặc chung một lượt vẽ;
+- sương: một mặt/khối với shader, không chồng nhiều thẻ trong suốt.
+Đổi công nghệ (Gemini cho phép, làm luôn, kèm ảnh trước/sau):
+1. `MeshPhysicalMaterial` (sheen) → `MeshStandardMaterial` ở mọi chỗ còn dùng (đồ vải…), giữ cảm giác vải bằng màu/nhám.
+2. DOF: giảm khi máy quay lại gần (vẫn giữ mờ xa nhẹ ở mức Vừa); không tắt DOF ở Vừa.
+3. `refreshEnv`: làm mới khi màu trời đổi quá một ngưỡng, không theo bước giờ cố định; đo số lần làm mới trong một ngày chơi
+   trước/sau.
+Không làm: giảm đèn điểm, đổi `rtScene` khỏi HalfFloat, bỏ AO ở Vừa, thu bloom khi chưa có A/B 22h.
+Giữ: thời tiết (mưa, tuyết, bão), giờ trong ngày, mùa, sự kiện I1 có hạt (đèn trời, phép…).
+Ảnh trước/sau: góc mặc định 6h (sương), 12h, 18h, 22h, mưa, tuyết, bão; cận ống khói; cận đồ vải (trước/sau đổi vật liệu); cận
+có DOF ở Vừa. Số: `drawReport` theo owner và `perfReport(['low','high'])` save mới + dựng hết. Ghi vào
+`production/qa/evidence/L4d/B8/` (perf.md + self-review.md; DONE khi không còn P0/P1, nhóm khí quyển ≤ 3 lượt vẽ, hình không
+xấu đi).
+
+## B8 kết quả (2026-12-04)
+Vector tự chấm: mây 6.5→7.5, khói 5→7.5, mưa 6→7, DOF cận 6→7.5, sương sáng mới 7; đồ vải sheen→Standard không đổi hình; refreshEnv 131→70 lần/ngày. Khí quyển 27–37 → 1–2 lượt vẽ. Cả khung Thấp: save mới 153→126, dựng hết 233→202. Claude soát ảnh: đồng ý. Smoke PASS. P2: lá/tia lửa không nhận bóng, bóng tím chân mây 18h mỏng, vành sương gầm đảo đều, Thấp vẫn 2 600 thẻ mưa.

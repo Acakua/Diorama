@@ -1,0 +1,1 @@
+(()=>{const D=window.__dao;return JSON.stringify(D.crit.koi.map(k=>[+(k.c?k.c.x:0).toFixed(2),+(k.c?k.c.y:0).toFixed(2),+(k.c?k.c.z:0).toFixed(2),+k.a.toFixed(2),+k.b.toFixed(2)]))})()

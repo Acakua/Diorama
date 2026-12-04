@@ -1,1 +1,1 @@
-(()=>JSON.stringify((window.__log||[]).slice(-5)))()
+(()=>JSON.stringify({log:(window.__log||[]).slice(-12)}))()

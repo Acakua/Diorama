@@ -1,0 +1,1 @@
+(()=>{const D=window.__dao;return JSON.stringify({roof:typeof D.toggleRoof,keys:Object.keys(D.anim).filter(k=>/roof/i.test(k))})})()

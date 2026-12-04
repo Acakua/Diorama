@@ -1,1 +1,1 @@
-(() => { const D = window.__dao; D.perf.setQ('low'); D.W.wxWant = 'clear'; D.setHour(12); D.settle(60); D.anchor = false; return JSON.stringify({ level: D.perf.stats.level, season: D.W.season }); })()
+(() => { const D = window.__dao; D.perf.setQ('high'); D.W.wxWant = 'clear'; D.setHour(12); D.settle(60); D.anchor = false; return JSON.stringify({ level: D.perf.stats.level, season: D.W.season }); })()

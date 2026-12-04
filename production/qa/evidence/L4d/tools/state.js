@@ -1,5 +1,1 @@
-(() => {
-  const D = window.__dao;
-  const errors = (window.__errors || []).slice(-6);
-  return JSON.stringify({ errors, log: (window.__log || []).slice(-6) });
-})()
+(()=>{const D=window.__dao,W=D.W,A=D.agent;return JSON.stringify({hour:D.perf&&D.perf.stats?D.perf.stats.hour:null,keysW:Object.keys(W).slice(0,50),speed:W.speed,paused:W.paused,cur:A.cur})})()

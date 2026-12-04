@@ -129,3 +129,4 @@ LOD), không theo asset gốc. Skill Blender §3/§4 sửa theo (LOD chain, impo
 - 2026-12-04 B5 đáy đảo + gầm đảo: tự chấm 7.0/6.5, Claude đồng ý, smoke PASS. `dao-under.js`. Evidence `L4d/B5/`.
 - 2026-12-04 B6 sinh vật gộp instancing (`dao-critters.js`): tự chấm 7.2 (cũ 5.6), dựng hết Thấp 414→278 lượt vẽ, smoke PASS. Evidence `L4d/B6/`.
 - 2026-12-04 B7 công trình/đá/đạo cụ còn lại (`dao-props.js`): tự chấm +1.5…2.5 mỗi nhóm, dựng hết Thấp 276→233 lượt vẽ, 602k→416k tam giác, smoke PASS. Evidence `L4d/B7/`.
+- 2026-12-04 B8 mây/khói/sương/hạt gộp 1–2 lượt vẽ + sheen→Standard, DOF cận, refreshEnv theo ngưỡng: dựng hết Thấp 233→202 lượt vẽ, smoke PASS. Evidence `L4d/B8/`. Từ đây Vector chạy 2 phiên song song.

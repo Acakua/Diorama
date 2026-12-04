@@ -1517,7 +1517,7 @@ function buildHouse(){
     for(const sd of[-1,1])tired.ST.add(pick(ROCKS),cS(),M(cx+sd*.42,.09,cz+sd*.16,rand(),rand(),rand(),.16,.12,.16));
     anim.chimneyHigh=new V3(cx,5.05,cz).multiplyScalar(HS).applyAxisAngle(eY,H.rot).add(new V3(H.x,H.y,H.z));
     anim.chimneyLow=new V3(cx,4.2,cz).multiplyScalar(HS).applyAxisAngle(eY,H.rot).add(new V3(H.x,H.y,H.z));
-    anim.chimneyTop=anim.chimneyHigh}
+    anim.chimneyTop=anim.chimneyHigh.clone()}
 
   // ---- the roof: boards, mossy shingles, ridge, barge boards, fascia; two dormers on the front
   const dormers=[-1.3,1.3],RL=hx+.35,ef=hz+.25,eb=hz+.35;
@@ -2798,39 +2798,128 @@ function buildZones(){
 /* ---------- atmosphere ---------- */
 const pool={};
 function puffTex(seed){const S=128,f=tileNoise(S,5,4);return canvasTex(S,(g)=>{const d=g.createImageData(S,S);for(let j=0;j<S;j++)for(let i=0;i<S;i++){const dx=(i+.5)/S*2-1,dy=(j+.5)/S*2-1,r=Math.sqrt(dx*dx+dy*dy),a=clamp(1-r);const v=f[(j*S+i+seed*311)%(S*S)],k=(j*S+i)*4,al=Math.pow(a,.8)*sstep(.12,.5,a+(v-.5)*1.2);d.data[k]=d.data[k+1]=d.data[k+2]=255;d.data[k+3]=clamp(al*1.15)*255}g.putImageData(d,0,0)},true,false)}
+// The air: clouds, the garden's rain cloud, waterfall mist, smoke, falling leaves, sparks, the hearth's glow, fireflies, rain and snow are one mesh of camera-facing cards, drawn once.
+// A card has a place, a box (size, height against width, turn, kind), a colour and two extras (the height its foot is cut flat at, its picture). Rain and snow fall in the vertex shader;
+// the rest is written each frame from the small pools the page already animates. Colour is premultiplied, so cards that glow (alpha 0) and cards that veil blend in the same draw.
+// Kinds: 1 wisp (smoke, mist), 2 cotton (cloud), 3 dot, 4 leaf, 5 glow, 6 rain or snow.
+const Air={pos:null,box:null,col:null,ext:null,at:{},n:0,light:new THREE.Color(1,1,1),tmp:new THREE.Color(),
+  /** lay out the sections in the order they are drawn; returns the first card of each */
+  plan(parts){for(const[k,n]of parts){this.at[k]=this.n;this.n+=n}const N=this.n;this.pos=new Float32Array(N*3);this.box=new Float32Array(N*4);this.col=new Float32Array(N*4);this.ext=new Float32Array(N*2)},
+  put(i,x,y,z,size,tall,turn,kind,c,a,cut=-1e3,pic=0){const P=this.pos,B=this.box,C=this.col,E=this.ext;P[i*3]=x;P[i*3+1]=y;P[i*3+2]=z;B[i*4]=size;B[i*4+1]=tall;B[i*4+2]=turn;B[i*4+3]=kind;C[i*4]=c.r;C[i*4+1]=c.g;C[i*4+2]=c.b;C[i*4+3]=a;E[i*2]=cut;E[i*2+1]=pic},
+  off(i){this.box[i*4]=0;this.col[i*4+3]=0},
+  build(){const g=new THREE.InstancedBufferGeometry().copy(new THREE.PlaneGeometry(1,1)),A=(name,arr,n)=>{const a=new THREE.InstancedBufferAttribute(arr,n);a.setUsage(THREE.DynamicDrawUsage);g.setAttribute(name,a);return a};
+    this.aPos=A('aPos',this.pos,3);this.aBox=A('aBox',this.box,4);this.aCol=A('aCol',this.col,4);this.aExt=A('aExt',this.ext,2);
+    // one picture of four tiles: two wisps of smoke above, a heap of cotton below (the fourth is spare)
+    const S=128,wisp=[puffTex(1),puffTex(7)],map=canvasTex(S*2,(c)=>{c.clearRect(0,0,S*2,S*2);wisp.forEach((t,i)=>c.drawImage(t.image,i*S,0,S,S));
+      // cotton: round lobes heaped on a flat foot, each a soft disc, so the edge of a cloud is a row of soft bumps and never a card's corner
+      const lobes=[[.5,.56,.3],[.3,.6,.2],[.7,.6,.21],[.4,.42,.2],[.61,.4,.2],[.5,.3,.15],[.2,.68,.12],[.81,.68,.12],[.33,.3,.11],[.7,.29,.1]];
+      // each lobe is lit from above and a touch cooler round its rim, so a heap of them keeps its bumps where they overlap
+      for(const[x,y,r]of lobes){const q=c.createRadialGradient((x-.2*r)*S,S+(y-.3*r)*S,r*S*.1,x*S,S+y*S,r*S);q.addColorStop(0,'rgba(255,255,255,.95)');q.addColorStop(.5,'rgba(244,246,250,.62)');q.addColorStop(1,'rgba(214,220,234,0)');c.fillStyle=q;c.fillRect(0,S,S,S)}},true,false);
+    map.wrapS=map.wrapT=THREE.ClampToEdgeWrapping;this.map=map;wisp.forEach(t=>t.dispose());
+    const U_=this.u={map:{value:map},uT:U.time,uRain:{value:0},uSnow:{value:0},uPx:{value:.001},uUpY:{value:1},uFogC:{value:new THREE.Color()},uFogN:{value:1e4},uFogF:{value:2e4},uShade:{value:new THREE.Color()}};
+    const m=new THREE.ShaderMaterial({uniforms:U_,transparent:true,depthWrite:false,blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,
+      vertexShader:`attribute vec3 aPos;attribute vec4 aBox,aCol;attribute vec2 aExt;uniform float uT,uRain,uSnow,uPx,uUpY,uFogN,uFogF;varying vec2 vUv;varying vec4 vCol;varying vec4 vK;
+        void main(){vUv=uv;float kind=aBox.w,size=aBox.x;vec3 p=aPos;vec4 c=aCol;vec2 q=position.xy;vec4 mv;float fog=0.;
+          if(kind>5.5){float r=aBox.y; // rain or snow: the same drops, shared out by how hard each falls
+            if(r<uSnow/(uSnow+uRain+1e-5)){p.y=mod(p.y*.733-uT*(.55+r*.5),22.)-6.;p.x=p.x*.95+sin(uT*.7+r*40.)*.35;p.z=p.z*.95+cos(uT*.6+r*31.)*.35;mv=modelViewMatrix*vec4(p,1.);
+              mv.xy+=q*max(.05+.06*r,1.5*uPx*-mv.z);c=vec4(.95,.97,1.,uSnow*.9*smoothstep(-6.,-4.,p.y));kind=7.;}
+            else{p.y=mod(p.y-uT*19.,30.)-9.;mv=modelViewMatrix*vec4(p,1.);vec3 up=(modelViewMatrix*vec4(-.03,.5,0.,0.)).xyz*(2.4+3.2*r),side=normalize(cross(up,vec3(0.,0.,1.))+vec3(1e-5,0.,0.))*max(.014,1.6*uPx*-mv.z);
+              mv.xyz+=up*(q.y+.5)+side*q.x;c=vec4(.8,.88,.95,(.2+.18*r)*uRain);}}
+          else{mv=modelViewMatrix*vec4(p,1.);float cs=cos(aBox.z),sn=sin(aBox.z);vec2 e=vec2(q.x,q.y*aBox.y)*size;mv.xy+=vec2(e.x*cs-e.y*sn,e.x*sn+e.y*cs);
+            if(kind<1.5||(kind>2.5&&kind<4.5))fog=smoothstep(uFogN,uFogF,-mv.z);}
+          vCol=c;vK=vec4(kind,aExt.y,fog,(p.y+q.y*size*uUpY-aExt.x)/max(size,1e-4));gl_Position=projectionMatrix*mv;}`,
+      fragmentShader:`uniform sampler2D map;uniform vec3 uFogC,uShade;varying vec2 vUv;varying vec4 vCol;varying vec4 vK;
+        void main(){float k=vK.x,a,glow=0.;vec2 d=vUv-.5;vec3 c=vCol.rgb;
+          if(k<2.5){float row=floor(vK.y*.5+.01);vec4 t=texture2D(map,(clamp(vUv,.012,.988)+vec2(vK.y-2.*row,1.-row))*.5);a=t.a;
+            // cotton: the cloud's shade colour gathers toward its foot, where it is cut flat; its crown is lit
+            if(k>1.5){float h=smoothstep(-.02,.62,vK.w);c=mix(mix(c,uShade,.62),c*1.05,h)*mix(vec3(1.),t.rgb,.38)*mix(.95,1.03,smoothstep(.2,.85,vUv.y));a*=smoothstep(-.03,.14,vK.w);}}
+          else if(k<3.5)a=smoothstep(.5,.34,length(d));
+          else if(k<4.5){float t=d.y+.5,w=.37*pow(max(sin(3.14159*t),0.),1.2)*(1.2-.5*t);a=smoothstep(w,w-.06,abs(d.x));c*=1.-.26*smoothstep(.03,.0,abs(d.x))-.13*step(0.,d.x);} // a leaf: pointed, folded along its rib
+          else if(k<5.5){float r=clamp(1.-length(d)*2.,0.,1.);a=r*r;glow=1.;}
+          else if(k<6.5)a=(1.-abs(d.x)*2.)*smoothstep(.5,-.35,d.y)*smoothstep(-.5,-.44,d.y); // a streak of rain: bright at its head, thinning out behind
+          else a=smoothstep(.5,.12,length(d));
+          a*=vCol.a;c=mix(c,uFogC,vK.z);gl_FragColor=vec4(c*a,a*(1.-glow));}`});
+    const o=new THREE.Mesh(g,m);o.frustumCulled=false;o.renderOrder=3;o.name='air';scene.add(o);this.mesh=o;return o},
+  /** the instance buffers go to the card; n cards are drawn */
+  flush(n){for(const a of[this.aPos,this.aBox,this.aCol,this.aExt]){a.clearUpdateRanges();a.addUpdateRange(0,this.at.drop*a.itemSize);a.needsUpdate=true}this.mesh.geometry.instanceCount=n}};
 function buildAtmos(){
-  const t1=puffTex(1),t2=puffTex(7);pool.cloudM=[new THREE.SpriteMaterial({map:t1,transparent:true,depthWrite:false,opacity:.95}),new THREE.SpriteMaterial({map:t2,transparent:true,depthWrite:false,opacity:.75})];
-  pool.puffG=new THREE.PlaneGeometry(1,1);pool.puffM=pool.cloudM.map(m=>new THREE.ShaderMaterial({uniforms:{map:{value:m.map},color:{value:m.color},opacity:{value:m.opacity}},transparent:true,depthWrite:false,
-    vertexShader:`varying vec2 vUv;void main(){vUv=uv;vec4 mv=modelViewMatrix*vec4(instanceMatrix[3].xyz,1.);mv.xy+=position.xy*length(instanceMatrix[0].xyz);gl_Position=projectionMatrix*mv;}`,
-    fragmentShader:`uniform sampler2D map;uniform vec3 color;uniform float opacity;varying vec2 vUv;void main(){vec4 t=texture2D(map,vUv);gl_FragColor=vec4(color*t.rgb,t.a*opacity);}`}));
+  // the two cloud colours of the hour (applyTime sets them): the lit crown and the shade
+  pool.cloudM=[{color:new THREE.Color()},{color:new THREE.Color()}];
   anim.clouds=[];const defs=[[-4.9,13,-8.5,4.4],[2.3,11.6,-6,2.6],[8.8,13,-7.8,3.8],[14.3,10.9,-3.9,2.2],[-17.5,12.4,-6.5,2.8],[11,15.6,3.9,2]];
-  for(const[x,y,z,sc]of defs){const g=new THREE.Group();g.position.set(x,y,z);scene.add(g);const n=62,parts=[[],[]];for(let i=0;i<n;i++){const u=rand(6.28),rr=sc*Math.sqrt(rand()),hh=rand(0,1),top=hh>.28,k=(top?rand(.42,1.05):rand(.7,1.3))*sc*.62;parts[top?0:1].push([Math.cos(u)*rr*1.25,hh*sc*.62*(1-rr/sc*.6)-sc*.1,Math.sin(u)*rr*.6,k])}
-    const[top,bot]=parts.map((P,j)=>{const m=new THREE.InstancedMesh(pool.puffG,pool.puffM[j],P.length);P.forEach((p,i)=>{o3.position.set(p[0],p[1],p[2]);o3.rotation.set(0,0,0);o3.scale.setScalar(p[3]);o3.updateMatrix();m.setMatrixAt(i,o3.matrix)});m.renderOrder=3;g.add(m);return m});
-    anim.clouds.push({g,top,bot,base:new V3(x,y,z),a:Math.atan2(z,x),r:Math.hypot(x,z),sp:rand(.0015,.004)})}
-  // pooled sprites for smoke & mist
-  const sp=(n,mat)=>Array.from({length:n},()=>{const s=new THREE.Sprite(mat.clone());s.visible=false;s.renderOrder=4;scene.add(s);return{s,life:0,max:1,v:new V3(),gr:1}});
-  pool.smoke=sp(18,new THREE.SpriteMaterial({map:t1,transparent:true,depthWrite:false,color:'#c9c5bd',opacity:.4}));
-  pool.mist=sp(22,new THREE.SpriteMaterial({map:t2,transparent:true,depthWrite:false,color:'#f0f6f5',opacity:.35}));
-  pool.fire=sp(1,new THREE.SpriteMaterial({map:t1,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,color:new THREE.Color(9,3.4,.8)}))[0];
+  for(const[x,y,z,sc]of defs){const g=new THREE.Object3D();g.position.set(x,y,z);const n=62,parts=[[],[]];for(let i=0;i<n;i++){const u=rand(6.28),rr=sc*Math.sqrt(rand()),hh=rand(0,1),top=hh>.28,k=(top?rand(.42,1.05):rand(.7,1.3))*sc*.62;parts[top?0:1].push([Math.cos(u)*rr*1.25,hh*sc*.62*(1-rr/sc*.6)-sc*.1,Math.sin(u)*rr*.6,k,i])}
+    anim.clouds.push({g,top:parts[0],bot:parts[1],foot:-sc*.2,base:new V3(x,y,z),a:Math.atan2(z,x),r:Math.hypot(x,z),sp:rand(.0015,.004)})}
+  // pools for smoke and mist: each puff is a plain record with the fields a sprite had (place, size, colour, opacity), which the air copies
+  const sp=(n,color,opacity)=>Array.from({length:n},()=>({s:{position:new V3(),scale:new V3(1,1,1),visible:false,material:{color:new THREE.Color(color),opacity}},life:0,max:1,v:new V3(),gr:1}));
+  pool.smoke=sp(40,'#c9c5bd',.4);pool.mist=sp(22,'#f0f6f5',.35);pool.fire=sp(1,'#ffffff',0)[0];pool.fire.s.material.color.setRGB(9,3.4,.8);
   pool.fire.s.visible=true;pool.fire.s.position.set(...(()=>{const q=new V3(-2.36*HS,FLOOR+.22*HS-H.y,-.5*HS).applyAxisAngle(new V3(0,1,0),H.rot);return[q.x+H.x,q.y+H.y,q.z+H.z]})());
-  // falling leaves
+  // falling leaves: the mesh is kept off the scene for its material (the leaf litter of the seasons uses it) and its instance colours (the season repaints them)
   const lm=new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:.8,map:null});
-  const lg=new THREE.PlaneGeometry(.1,.14),fl=new THREE.InstancedMesh(lg,lm,70);fl.castShadow=false;fl.frustumCulled=false;island.add(fl);anim.fallLeaves={mesh:fl,items:Array.from({length:70},(_,i)=>{const t=pick(TREES);const it={t,x:0,y:-99,z:0,rx:rand(6),rz:rand(6),ph:rand(6),v:rand(.32,.6),delay:rand(0,14)};fl.setColorAt(i,col(pick(['#d9742a','#c75a20','#e8a42f','#b7461b'])));return it})};
+  const lg=new THREE.PlaneGeometry(.1,.14),fl=new THREE.InstancedMesh(lg,lm,70);fl.castShadow=false;fl.frustumCulled=false;anim.fallLeaves={mesh:fl,items:Array.from({length:70},(_,i)=>{const t=pick(TREES);const it={t,x:0,y:-99,z:0,rx:rand(6),rz:rand(6),ph:rand(6),v:rand(.32,.6),delay:rand(0,14)};fl.setColorAt(i,col(pick(['#d9742a','#c75a20','#e8a42f','#b7461b'])));return it})};
   // fireflies
-  const fp=new Float32Array(40*3);const fg=new THREE.BufferGeometry();fg.setAttribute('position',new THREE.BufferAttribute(fp,3));const fm=new THREE.PointsMaterial({map:t1,size:.14,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,color:new THREE.Color(4,5.4,1.2),opacity:0});anim.fireflies={mesh:new THREE.Points(fg,fm),items:Array.from({length:40},()=>{const a=rand(6.28),r=rand(2,12);return{x:Math.cos(a)*r,z:Math.sin(a)*r,ph:rand(6),sp:rand(.2,.7)}})};anim.fireflies.mesh.frustumCulled=false;scene.add(anim.fireflies.mesh);
+  anim.fireflies={glow:new THREE.Color(4,5.4,1.2),items:Array.from({length:40},()=>{const a=rand(6.28),r=rand(2,12);return{x:Math.cos(a)*r,z:Math.sin(a)*r,ph:rand(6),sp:rand(.2,.7)}})};
   // sparks: wood chips, water drops, seed
-  const sg=new THREE.IcosahedronGeometry(.022,0),si=new THREE.InstancedMesh(sg,new THREE.MeshStandardMaterial({roughness:.7}),60);si.frustumCulled=false;si.castShadow=false;island.add(si);pool.sparks={mesh:si,items:Array.from({length:60},()=>({life:0,p:new V3(),v:new V3(),g:6}))};for(let i=0;i<60;i++)si.setColorAt(i,col('#fff'));
-  // rain
-  const RN=2400,rp=new Float32Array(RN*2*3),rs=new Float32Array(RN*2);for(let i=0;i<RN;i++){const a=rand(6.28),r=20*Math.sqrt(rand()),x=Math.cos(a)*r,y=rand(30),z=Math.sin(a)*r;rp.set([x,y,z,x-.03,y+.5,z],i*6);rs[i*2]=0;rs[i*2+1]=1}
-  const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.BufferAttribute(rp,3));const rm=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uT:U.time,uA:{value:0}},
-    vertexShader:`uniform float uT;void main(){vec3 p=position;p.y=mod(p.y-uT*19.,30.)-9.+(position.y-floor(position.y/.5)*.5)*0.;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,fragmentShader:`uniform float uA;void main(){gl_FragColor=vec4(.8,.88,.95,uA);}`});
-  anim.rain=new THREE.LineSegments(rg,rm);anim.rain.frustumCulled=false;anim.rain.visible=false;scene.add(anim.rain);
+  pool.sparks={items:Array.from({length:60},()=>({life:0,p:new V3(),v:new V3(),g:6,c:new THREE.Color(1,1,1)}))};
+  // rain and snow share one field of drops
+  const RN=2400,DN=2600;Air.plan([['cloud',defs.length*62],['wand',11],['mist',22],['smoke',40],['leaf',70],['spark',60],['fire',1],['fly',40],['drop',DN]]);
+  for(let i=0;i<RN;i++){const a=rand(6.28),r=20*Math.sqrt(rand()),x=Math.cos(a)*r,y=rand(30),z=Math.sin(a)*r;Air.put(Air.at.drop+i,x,y,z,1,Math.random(),0,6,Air.light,1)}
+  for(let i=RN;i<DN;i++){const a=Math.random()*6.283,r=20*Math.sqrt(Math.random());Air.put(Air.at.drop+i,Math.cos(a)*r,Math.random()*30,Math.sin(a)*r,1,Math.random(),0,6,Air.light,1)}
+  Air.build();
+  // morning mist: one sheet with two parts, a collar under the island's rim and a patch on the pond; its shader drifts a soft noise over it and fades it out at every edge
+  {const R0=9.6,R1=18.5,seg=72,pos=[],uv=[],idx=[];for(let j=0;j<=seg;j++){const a=j/seg*6.2832;for(let i=0;i<=3;i++){const t=i/3,r=lerp(R0,R1,t);pos.push(Math.cos(a)*r,-1.7-1.5*t,Math.sin(a)*r);uv.push(t,0)}}
+    for(let j=0;j<seg;j++)for(let i=0;i<3;i++){const a=j*4+i,b=a+4;idx.push(a,b,a+1,a+1,b,b+1)}
+    const n0=pos.length/3,px=3.25,pz=6.3,pr=2.5;pos.push(px,.6,pz);uv.push(.5,1);for(let j=0;j<=24;j++){const a=j/24*6.2832;pos.push(px+Math.cos(a)*pr*1.15,.6,pz+Math.sin(a)*pr*.9);uv.push(1,1)}for(let j=0;j<24;j++)idx.push(n0,n0+1+j+1,n0+1+j);
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);
+    const m=new THREE.ShaderMaterial({uniforms:{uT:U.time,uK:{value:0},uC:{value:new THREE.Color()}},transparent:true,depthWrite:false,side:THREE.DoubleSide,
+      vertexShader:`varying vec2 vUv;varying vec3 vW;void main(){vUv=uv;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+      fragmentShader:`uniform float uT,uK;uniform vec3 uC;varying vec2 vUv;varying vec3 vW;
+        float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+        float n2(vec2 p,float w){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);float x0=mod(i.x,w),x1=mod(i.x+1.,w);return mix(mix(h2(vec2(x0,i.y)),h2(vec2(x1,i.y)),f.x),mix(h2(vec2(x0,i.y+1.)),h2(vec2(x1,i.y+1.)),f.x),f.y);}
+        float wisp(vec2 p,float w){return n2(p,w)*.55+n2(p*2.+7.,w*2.)*.3+n2(p*4.+3.,w*4.)*.15;}
+        void main(){float a;
+          if(vUv.y>.5){float n=wisp(vW.xz*.85+vec2(uT*.045,-uT*.03),4096.);a=(1.-smoothstep(.2,1.,vUv.x))*smoothstep(.3,.76,n)*.72;} // the pond: small wisps drifting, gone at its rim
+          else{float g=atan(vW.z,vW.x),n=wisp(vec2(g*1.909859+uT*.01,(length(vW.xz)+1.5*sin(g*2.+1.3)+1.1*sin(g*5.-uT*.02))*.4-uT*.012),12.); // the collar: long wisps that wrap round the island, thin by the rock and out in the sky
+            a=smoothstep(0.,.34,vUv.x)*(1.-smoothstep(.45,1.,vUv.x))*(.07+.93*smoothstep(.3,.94,n))*.6;}
+          gl_FragColor=vec4(uC,a*uK);}`});
+    const o=new THREE.Mesh(g,m);o.frustumCulled=false;o.renderOrder=2.8;o.visible=false;o.name='morning mist';island.add(o);anim.haze=o}
   // birds
   anim.birds=[];
 }
+// the air, each frame: every pool writes its cards in the order they are drawn (clouds far to near, then the things near the ground, the drops last)
+function airStep(dt){const A=Air,at=A.at,L=A.light,T=A.tmp,cam=camera.position,iy=island.position.y,lite=!!Q.lite,tt=U.time.value,tanF=Math.tan(camera.fov*Math.PI/360),px=2*tanF/(innerHeight*pr);let i=at.cloud;
+  // clouds: seen from above, a cloud's cool foot is drawn before its lit crown; from below, after. The low setting leaves out a third of the puffs and swells the rest.
+  // They drift a millimetre a frame, so their cards are rewritten every third frame.
+  const cs=A.order||(A.order=anim.clouds.slice()),c1=pool.cloudM[0].color,c2=pool.cloudM[1].color;
+  if((A.tick=(A.tick||0)+1)%3==1){for(const c of cs)c.d=c.g.position.distanceToSquared(cam);cs.sort((a,b)=>b.d-a.d);
+  for(const c of cs){const p=c.g.position,up=cam.y>p.y,cut=p.y+c.foot;for(let pass=0;pass<2;pass++){const top=(pass==1)==up;for(const q of top?c.top:c.bot){if(lite&&q[4]%3==2)continue;
+    A.put(i++,p.x+q[0],p.y+q[1],p.z+q[2],q[3]*(lite?1.14:1),1,0,2,top?c1:c2,top?.95:.75,cut,top?2:1)}}}
+  while(i<at.wand)A.off(i++)}
+  i=at.wand;
+  // the little rain cloud she waters the garden with
+  {const cl=Magic.cloud,s=cl.scale.x,p=cl.position,ch=cl.children;for(let j=0;j<11;j++){const k=(j+7)%11,o=ch[k],top=k<7;if(!cl.visible){A.off(i++);continue}
+    A.put(i++,p.x+o.position.x*s,p.y+o.position.y*s,p.z+o.position.z*s,o.scale.x*s,1,0,2,top?c1:c2,top?.95:.75,p.y-.34*s,top?2:1)}}
+  // waterfall mist, and smoke that turns as it climbs and leans on the wind
+  pool.mist.forEach((m,j)=>{const s=m.s;if(m.life>0&&s.visible)A.put(i,s.position.x,s.position.y,s.position.z,s.scale.x,1,j*1.7,1,s.material.color,s.material.opacity,-1e3,1);else A.off(i);i++});
+  pool.smoke.forEach((m,j)=>{const s=m.s;if(m.life>0&&s.visible){const age=m.max-m.life,w=.035*age,f=m.life/m.max;
+    A.put(i,s.position.x+Math.sin(age*.9+j*1.7)*w,s.position.y,s.position.z+Math.cos(age*.7+j*2.3)*w,s.scale.x,1,j*2.4+age*(j%2?.34:-.27),1,s.material.color,m.op*Math.min(1,f*1.6)*Math.min(1,(1-f)*14),-1e3,j%2)}else A.off(i);i++}); // it shows from the pot's rim and thins out as it climbs
+  // falling leaves and petals: a leaf tumbling shows now its face, now its edge
+  {const F=anim.fallLeaves,ci=F.mesh.instanceColor.array;F.items.forEach((l,j)=>{if(F.off||l.delay>0||l.y<-50)A.off(i);else A.put(i,l.x,l.y+iy,l.z,.15,.3+.7*Math.abs(Math.cos(l.rx)),l.rz,4,T.setRGB(ci[j*3]*L.r,ci[j*3+1]*L.g,ci[j*3+2]*L.b),1);i++})}
+  // wood chips, water drops, seed
+  for(const s of pool.sparks.items){if(s.life>0)A.put(i,s.p.x,s.p.y+iy,s.p.z,.028,1,0,3,T.copy(s.c).multiply(L),1);else A.off(i);i++}
+  // the hearth's glow
+  {const s=pool.fire.s,o=s.material.opacity;if(o>.004)A.put(i,s.position.x,s.position.y,s.position.z,s.scale.x*1.2,1,0,5,T.copy(s.material.color).multiplyScalar(o*1.9),1);else A.off(i);i++}
+  // fireflies
+  {const F=anim.fireflies,fo=clamp(sstep(19,20,hour)*(1-sstep(23,24,hour))+(1-sstep(3,5,hour))*.7)*(1-rainK)*(1-snowK)*SEAP.fire[Math.max(0,Sea.cur)];
+    F.items.forEach((f,j)=>{if(fo<=.01){A.off(i++);return}const t=tt*f.sp+f.ph;let x=f.x+Math.sin(t)*.7,z=f.z+Math.cos(t*1.3)*.7,y=hAt(x,z)+.5+Math.sin(t*2.1)*.3;
+      if(Seas.ff&&j%2==0){const a=t*1.7+j,r=.32+.22*Math.sin(t*.9+j),q=Seas.ffK,P=Seas.ffP;x=lerp(x,P.x+Math.cos(a)*r,q);z=lerp(z,P.z+Math.sin(a)*r,q);y=lerp(y,P.y+.22*Math.sin(t*2+j),q)}
+      A.put(i++,x,y,z,Math.max(.16*tanF,2.4*px*Math.hypot(x-cam.x,y-cam.y,z-cam.z)),1,0,5,T.copy(F.glow).multiplyScalar(fo*(.8+.2*Math.sin(t*5.3+j))),1)})}
+  // rain and snow
+  const u=A.u,wet=rainK>.02||snowK>.02;u.uRain.value=rainK;u.uSnow.value=snowK;u.uPx.value=px;u.uUpY.value=camera.matrixWorld.elements[5];u.uFogC.value.copy(scene.fog.color);u.uFogN.value=scene.fog.near;u.uFogF.value=scene.fog.far;u.uShade.value.copy(c2);
+  A.flush(wet?A.n:at.drop);
+  // morning mist lies on the pond and under the island's rim from first light until the sun is up, and on foggy days
+  {const H=anim.haze,k=Math.max(sstep(4.4,5.4,hour)*(1-sstep(7,8.6,hour))*(1-rainK)*(1-.6*snowK),fogK*.6);H.visible=k>.01;H.material.uniforms.uK.value=k;H.material.uniforms.uC.value.copy(sky0.c1).lerp(sky0.h,.35)}}
 function spawnSprite(list,pos,vel,max,s0,gr,op){const it=list.find(i=>i.life<=0);if(!it)return;it.life=it.max=max;it.s.position.copy(pos);it.v.copy(vel);it.s.scale.setScalar(s0);it.gr=gr;it.op=op;it.s.visible=true}
 function tickSprites(list,dt){for(const it of list)if(it.life>0){it.life-=dt;if(it.life<=0){it.s.visible=false;continue}it.s.position.addScaledVector(it.v,dt);const s=it.s.scale.x+it.gr*dt;it.s.scale.set(s,s,1);const f=it.life/it.max;it.s.material.opacity=it.op*Math.min(1,f*1.6)*Math.min(1,(1-f)*5)}}
-function spark(p,v,c,life=.8,g=6){const P=pool.sparks,i=P.items.findIndex(x=>x.life<=0);if(i<0)return;const it=P.items[i];it.life=life;it.p.copy(p);it.v.copy(v);it.g=g;P.mesh.setColorAt(i,c);P.mesh.instanceColor.needsUpdate=true}
+function spark(p,v,c,life=.8,g=6){const P=pool.sparks,i=P.items.findIndex(x=>x.life<=0);if(i<0)return;const it=P.items[i];it.life=life;it.p.copy(p);it.v.copy(v);it.g=g;it.c.copy(c)}
 
 /* ---------- sky ---------- */
 const skyMat=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,depthTest:false,uniforms:{zen:U.zen,hor:U.hor,sunC:U.sunC,sunD:U.sunD,moonD:U.moonD,night:U.night},
@@ -2847,8 +2936,14 @@ const skyMat=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,dept
       gl_FragColor=vec4(c,1.);}`});
 const skyGeo=new THREE.SphereGeometry(300,48,32),sky=new THREE.Mesh(skyGeo,skyMat);sky.frustumCulled=false;sky.renderOrder=-10;scene.add(sky);
 const skyScene=new THREE.Scene();skyScene.add(new THREE.Mesh(skyGeo,skyMat));
-const pmrem=new THREE.PMREMGenerator(renderer);let envRT=null,lastEnvH=-99,lastEnvT=-99;
-function refreshEnv(force){const t=performance.now()/1000;if(!force&&t-lastEnvT<1.2)return;lastEnvT=t;const n=pmrem.fromScene(skyScene,0,1,1000);scene.environment=n.texture;envRT&&envRT.dispose();envRT=n}
+const pmrem=new THREE.PMREMGenerator(renderer);let envRT=null,lastEnvT=-99;
+// the sky as the environment last saw it. It is rebuilt when a sky colour has moved by about an eighth, or the sun by some 9 degrees; a still sky (noon, night) costs next to nothing.
+// Over a clear day that is about 67 rebuilds where a rebuild every 0.18 h made 133, and at dusk and dawn they come a little closer together than they did.
+const envSeen={z:new THREE.Color(-1,-1,-1),h:new THREE.Color(),s:new THREE.Color(),d:new V3(0,1,0),m:new V3(0,1,0),n:0};
+function envStale(){const E=envSeen,far=(a,b)=>Math.max(Math.abs(a.r-b.r),Math.abs(a.g-b.g),Math.abs(a.b-b.b))>.12*(Math.max(a.r,a.g,a.b,b.r,b.g,b.b)+.05),sc=U.sunC.value;
+  return far(E.z,U.zen.value)||far(E.h,U.hor.value)||far(E.s,sc)||Math.abs(E.n-U.night.value)>.25||(sc.r+sc.g+sc.b>.05&&E.d.angleTo(U.sunD.value)>.16)||(U.night.value>.05&&E.m.angleTo(U.moonD.value)>.3)}
+function refreshEnv(force){const t=performance.now()/1000;if(!force&&t-lastEnvT<1.2)return;lastEnvT=t;const E=envSeen;E.z.copy(U.zen.value);E.h.copy(U.hor.value);E.s.copy(U.sunC.value);E.d.copy(U.sunD.value);E.m.copy(U.moonD.value);E.n=U.night.value;anim.envN=(anim.envN||0)+1;
+  const n=pmrem.fromScene(skyScene,0,1,1000);scene.environment=n.texture;envRT&&envRT.dispose();envRT=n}
 const sun=new THREE.DirectionalLight('#fff',3);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);const sc=sun.shadow.camera;sc.left=-18;sc.right=18;sc.top=18;sc.bottom=-18;sc.near=1;sc.far=120;sun.shadow.bias=-.00035;sun.shadow.normalBias=.03;sc.layers.enable(1);scene.add(sun,sun.target);
 const bounce=new THREE.HemisphereLight('#ffffff','#6b5a3e',.35);scene.add(bounce);const fill=new THREE.DirectionalLight('#fff',.7);fill.position.set(-20,14,26);scene.add(fill);
 const inLight=new THREE.PointLight('#ffb066',0,9,1.6),porch=new THREE.PointLight('#ffb066',0,7,1.8);scene.add(inLight,porch);
@@ -2877,11 +2972,12 @@ function applyTime(h,dt){
   U.wind.value=1+rainK*1.3+stormK*1.6+snowK*.3+.4*Math.sin(simT*.11)+(W.moodKind=='annoyed'?Math.max(0,-(W.mood??0)-.1)*2:0);
   pool.cloudM[0].color.copy(sky0.c1).multiplyScalar(1.15);pool.cloudM[1].color.copy(sky0.c2);
   if(anim.groundShadow)anim.groundShadow.material.opacity=.55*(.25+.75*clamp(si/3));
+  Air.light.copy(sky0.h).lerp(sky0.z,.4).multiplyScalar(envLvl*1.1).add(farSun.copy(sky0.s).multiplyScalar(si*.19)); // what lights a leaf or a wood chip in the air
   // the light the far-isle pictures are shown in: the sun or moon by its strength plus the sky's own light (about 1 at noon)
   if(Deep.farL){Deep.farL.copy(sky0.h).lerp(sky0.z,.4).multiplyScalar(envLvl*1.1).add(farSun.copy(sky0.s).multiplyScalar(si*.19));
     // low sun or moon: the unlit sides go darker and cooler (as the undersides of the clouds do), so the isles keep their form; the falls keep little of their white at night
     const low=clamp((1-si/3.7)*1.6),day=isDay?si/3.7:0;Deep.farShade.set(lerp(1,.36,low),lerp(1,.4,low),lerp(1,.62,low),.08+.92*sstep(.3,.9,day))}
-  if(Math.abs(h-lastEnvH)>.18||dt<0){lastEnvH=h;refreshEnv(dt<0)}
+  if(dt<0||envStale())refreshEnv(dt<0)
 }
 
 /* ---------- Tomori, cô gái phép thuật ---------- */
@@ -2962,9 +3058,12 @@ function updSkirt(S,t,wind){const{g,rows,segs,L,hem,pl,f0,f1,off,amp}=S,P=g.attr
 function buildPerson(){
   const std=(c,r=.8,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:r,...o});
   const weave=greyTex(256,(i,j)=>.86+.09*Math.sin(i*1.57)*Math.sin(j*1.57)+rand(-.04,.04));
-  const fabric=(c,sh,r=.72)=>new THREE.MeshPhysicalMaterial({color:c,roughness:r,sheen:1,sheenRoughness:.45,sheenColor:new THREE.Color(sh),bumpMap:weave,bumpScale:.5});
+  // cloth is a matte standard material whose colour lifts toward its nap where the weave turns away from the eye; that stands in for the sheen lobe of a physical material at a fraction of its shader
+  const nap=(m,sh,k)=>{const u=m.userData.nap={c:{value:new THREE.Color(sh)},k:{value:k}};m.onBeforeCompile=s=>{s.uniforms.uNap=u.c;s.uniforms.uNapK=u.k;
+    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 uNap;uniform float uNapK;').replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n{float nv=1.-saturate(abs(dot(normal,normalize(vViewPosition))));diffuseColor.rgb=mix(diffuseColor.rgb,uNap,uNapK*nv*nv);}')};m.customProgramCacheKey=()=>'nap';return m};
+  const fabric=(c,sh,r=.72,k=1)=>nap(new THREE.MeshStandardMaterial({color:new THREE.Color(c).lerp(new THREE.Color(sh),.08*k),roughness:r,bumpMap:weave,bumpScale:.5}),sh,.5*k);
   const warm=m=>{m.onBeforeCompile=q=>{q.fragmentShader=q.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*vec3(.42,.3,.25);')};return m};const skin=warm(std('#f2cdb0',.52)),robe=fabric('#51456c','#88789d',.92),blouse=fabric('#ddcdb0','#bda985',.98),stock=fabric('#c8a56f','#dbc08e',.98);
-  const brass=std('#9c7a45',.45,{metalness:.85}),silver=std('#d4d7dc',.28,{metalness:.95}),cord=std('#746047',.9),herbStem=std('#6b7d45',.8),lav=std('#9a7fcf',.7),apMat=new THREE.MeshPhysicalMaterial({map:apronTex(),color:'#e8ddc8',roughness:.98,sheen:.18,sheenColor:new THREE.Color('#e8ddca'),side:THREE.DoubleSide});
+  const brass=std('#9c7a45',.45,{metalness:.85}),silver=std('#d4d7dc',.28,{metalness:.95}),cord=std('#746047',.9),herbStem=std('#6b7d45',.8),lav=std('#9a7fcf',.7),apMat=nap(new THREE.MeshStandardMaterial({map:apronTex(),color:'#e8ddc8',roughness:.98,side:THREE.DoubleSide}),'#e8ddca',.09);
   const gold=brass,leather=std('#493021',.9),leatherL=std('#775039',.92),gem=std('#caa2ff',.1,{emissive:'#9a5cff',emissiveIntensity:3.2,metalness:.2});
   const add=(p,geo,m,x=0,y=0,z=0,sx=1,sy=sx,sz=sx)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;o.receiveShadow=true;p.add(o);return o};
   const piv=(p,x,y,z)=>{const g=new THREE.Group();g.position.set(x,y,z);p.add(g);return g};
@@ -2972,7 +3071,7 @@ function buildPerson(){
   const body=piv(root,0,.5,0);
   add(body,loft([[.05,.066,.052],[-.01,.09,.07],[-.08,.098,.08],[-.13,.08,.07]],28),stock);
   const skTex=skirtTex();
-  const skMat=new THREE.MeshPhysicalMaterial({map:skTex,roughness:.82,sheen:.6,sheenRoughness:.5,sheenColor:new THREE.Color('#7a6e8c'),side:THREE.DoubleSide});
+  const skMat=nap(new THREE.MeshStandardMaterial({map:skTex,roughness:.86,side:THREE.DoubleSide}),'#7a6e8c',.3);
   const skirts=[buildSkirt(body,skMat,.36,.25,10),buildSkirt(body,apMat,.27,.232,3,10,24,{f0:-.88,f1:.88,off:.016,amp:.3,ur:1})];
   const spine=piv(body,0,.03,0);
   add(spine,loft([[-.01,.08,.062],[.05,.075,.056],[.11,.09,.064,0,.004],[.18,.104,.074,0,.008],[.24,.108,.066],[.285,.094,.056],[.31,.036,.034]],32),robe);
@@ -2997,7 +3096,7 @@ function buildPerson(){
   {const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(st.pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(st.nor,3));g.setAttribute('aT',new THREE.Float32BufferAttribute(st.tan,3));g.setIndex(st.idx);add(head,g,hMat)}
   // an old felt witch hat: soft brim, a bent tip, faded ribbon, a patch and a sprig of lavender
   const hat=piv(head,0,.146,-.006);hat.rotation.x=-.14;hat.rotation.z=.06;
-  const felt=fabric('#49364f','#78647d',.98);felt.sheen=.18;
+  const felt=fabric('#49364f','#78647d',.98,.18);
   {const bg=new THREE.LatheGeometry([[.075,0],[.1,.002],[.15,-.004],[.2,-.016],[.232,-.03],[.245,-.043]].map(v=>new THREE.Vector2(v[0],v[1])),56),q=bg.attributes.position;for(let i=0;i<q.count;i++){const x=q.getX(i),z=q.getZ(i),rr=Math.hypot(x,z),a=Math.atan2(z,x);q.setY(i,q.getY(i)+.007*Math.sin(a*3+.6)*(rr/.245)-.004*Math.max(0,Math.cos(a-1.3))*(rr/.245))}bg.computeVertexNormals();add(hat,bg,felt).material.side=THREE.DoubleSide}
   const crownR=[[0,.094,.1],[.06,.078,.082,0,-.006],[.12,.058,.06,.004,-.024],[.18,.04,.042,.012,-.055],[.235,.025,.026,.03,-.1],[.27,.014,.014,.055,-.15],[.29,.006,.006,.08,-.19],[.296,.001,.001,.095,-.21]];
   add(hat,loft(crownR,28,{f:(a,t)=>1+.045*Math.sin(a*3+t*7)+.02*Math.sin(a*7)}),felt);
@@ -3079,7 +3178,7 @@ function buildPerson(){
   const scarf=new THREE.Group(),cape=new THREE.Group();robeG.add(scarf,cape);
   {const t=new THREE.Mesh(new THREE.TorusGeometry(.052,.017,8,30),knit);t.position.set(0,.292,.004);t.rotation.x=Math.PI/2;t.scale.set(1.08,.92,1);t.castShadow=true;scarf.add(t);
    for(const sd of[-1,1]){const tl=new THREE.Mesh(rbox(.04,.12,.012,.004),knit);tl.position.set(sd*.02,.235,.088);tl.rotation.set(-.12,0,sd*.1);tl.castShadow=true;scarf.add(tl)}}
-  {const wool=fabric('#713b50','#b78291',.98),fur=std('#ded5c8',1);wool.sheen=.16;wool.side=THREE.DoubleSide;const c=new THREE.Mesh(new THREE.CylinderGeometry(.062,.132,.11,30,1,true),wool);c.position.y=.245;c.scale.set(1.15,1,.98);c.castShadow=true;cape.add(c);
+  {const wool=fabric('#713b50','#b78291',.98,.16),fur=std('#ded5c8',1);wool.side=THREE.DoubleSide;const c=new THREE.Mesh(new THREE.CylinderGeometry(.062,.132,.11,30,1,true),wool);c.position.y=.245;c.scale.set(1.15,1,.98);c.castShadow=true;cape.add(c);
    const hem=new THREE.Mesh(new THREE.TorusGeometry(.132,.009,6,36),fur);hem.position.y=.19;hem.rotation.x=Math.PI/2;hem.scale.set(1.15,.98,1);cape.add(hem)}
   scarf.visible=cape.visible=false;
   Object.assign(P_,{robeMat:robe,scarf,cape,robeG,hairMesh,root,body,spine,neck,head,hat,hatPatch,hatRibbon,hatFeather,L,R:Rr,LL,RL,props:{rod,bowl,paddle,basket,needles,quill,cup,letter},wand,broom,line,bob,skirts,faceM,fOpen,fShut,guides,strands,hairG,hairReady:false,lastHead:new V3(),blink:2});
@@ -3138,7 +3237,7 @@ function buildMagic(){
   // enchanted ladle
   const ladle=new THREE.Group();{const a=new THREE.Mesh(new THREE.CylinderGeometry(.009,.011,.42,6),wood);a.position.y=.16;const b=new THREE.Mesh(SPH,wood);b.scale.set(.05,.03,.05);b.position.y=-.05;ladle.add(a,b)}ladle.visible=false;scene.add(ladle);Magic.ladle=ladle;
   // private rain cloud for the garden
-  const cl=new THREE.Group();for(let i=0;i<11;i++){const s=new THREE.Sprite(pool.cloudM[i<7?0:1]);const a=rand(6.28),r=rand(0,.62);s.position.set(Math.cos(a)*r*1.3,i<7?rand(0,.3):-.12,Math.sin(a)*r*.8);const k=rand(.55,.95);s.scale.set(k,k,1);s.renderOrder=3;cl.add(s)}cl.visible=false;scene.add(cl);Magic.cloud=cl;
+  const cl=new THREE.Group();for(let i=0;i<11;i++){const s=new THREE.Object3D();const a=rand(6.28),r=rand(0,.62);s.position.set(Math.cos(a)*r*1.3,i<7?rand(0,.3):-.12,Math.sin(a)*r*.8);const k=rand(.55,.95);s.scale.set(k,k,1);cl.add(s)}cl.visible=false;Magic.cloud=cl; // the air draws its eleven puffs
   // floating candles indoors
   Magic.candles=[0,1,2].map(i=>{const g=new THREE.Group(),c=new THREE.Mesh(new THREE.CylinderGeometry(.018,.02,.11,8),std('#f3ead6',.5,{emissive:'#ffb060',emissiveIntensity:.25}));g.add(c);const f=glow(new THREE.Color(7,3.4,1),.09);f.position.y=.085;g.add(f);g.visible=false;scene.add(g);return g});
   // leaping fish
@@ -5427,12 +5526,12 @@ const aoQ=new FullScreenQuad(new THREE.ShaderMaterial({uniforms:{tD:{value:dTex}
       float rad=.34,ru=rad/(2.*(-p.z)*tanF);
       for(int i=0;i<12;i++){float f=(float(i)+.5)/12.;float an=a+float(i)*2.4;vec2 off=vec2(cos(an)/asp,sin(an))*sqrt(f)*ru;vec3 q=vp(vUv+off);vec3 v=q-p;float l=dot(v,v);o+=max(dot(n,v)-.012,0.)/(l+.012)*smoothstep(rad*rad*3.,0.,l);}
       float ao=mix(1.,clamp(1.-1.05*o/12.,0.,1.),near_k);gl_FragColor=vec4(ao,ao,ao,1.);}`}));
-const prepQ=new FullScreenQuad(new THREE.ShaderMaterial({uniforms:{tC:{value:rtScene.texture},tD:{value:dTex},tA:{value:rtAO.texture},near:{value:.2},far:{value:600},focus:{value:40},amt:{value:7},px:{value:new THREE.Vector2()},useAO:{value:1}},vertexShader:postV,
-  fragmentShader:`varying vec2 vUv;uniform sampler2D tC,tD,tA;uniform float near,far,focus,amt,useAO;uniform vec2 px;
+const prepQ=new FullScreenQuad(new THREE.ShaderMaterial({uniforms:{tC:{value:rtScene.texture},tD:{value:dTex},tA:{value:rtAO.texture},near:{value:.2},far:{value:600},focus:{value:40},amt:{value:7},soft:{value:1},px:{value:new THREE.Vector2()},useAO:{value:1}},vertexShader:postV,
+  fragmentShader:`varying vec2 vUv;uniform sampler2D tC,tD,tA;uniform float near,far,focus,amt,soft,useAO;uniform vec2 px;
     float lz(float d){return (near*far)/(far-d*(far-near));}
     float ao(vec2 u){vec2 e=px*2.;float s=0.;for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++)s+=texture2D(tA,u+vec2(float(i),float(j))*e).r*(i==0&&j==0?4.:(i==0||j==0?2.:1.));return s/16.;} // 3x3 tent over the half-res AO: the per-pixel sample rotation otherwise shows as a fine crosshatch
     void main(){vec3 c=texture2D(tC,vUv).rgb;if(useAO>.5)c*=ao(vUv);float d=texture2D(tD,vUv).x,z=lz(d);
-      gl_FragColor=vec4(c,d>=.9999?amt*.3:clamp(abs(z-focus)/z*.95,0.,1.)*amt);}`}));
+      gl_FragColor=vec4(c,d>=.9999?amt*.3:clamp(abs(z-focus)/z*.95,0.,1.)*amt*soft);}`})); // soft: the blur eases off as the camera comes close (see the frame), the sky keeps its own
 const dofQ=new FullScreenQuad(new THREE.ShaderMaterial({uniforms:{tP:{value:null},px:{value:new THREE.Vector2()}},vertexShader:postV,
   fragmentShader:`varying vec2 vUv;uniform sampler2D tP;uniform vec2 px;
     void main(){vec4 c0=texture2D(tP,vUv);float r=c0.a;if(r<1.){gl_FragColor=vec4(c0.rgb,1.);return;}
@@ -5752,7 +5851,7 @@ function foldRigid(){const held=new Set(),seen=new Set();
   const stdKey=m=>['std',m.roughness,m.metalness,m.emissive.getHexString(),m.emissiveIntensity,m.side,m.flatShading?1:0].join('|'),mats=new Map();let before=0,after=0;
   for(const r of roots){const groups=new Map();
     r.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh||o.children.length||held.has(o)||o.userData.shell||!o.visible||o.renderOrder||o.onBeforeRender!==THREE.Object3D.prototype.onBeforeRender)return;const m=o.material;if(Array.isArray(m)||o.geometry.morphAttributes&&Object.keys(o.geometry.morphAttributes).length)return;
-      const plain=m.isMeshStandardMaterial&&!m.isMeshPhysicalMaterial&&!held.has(m)&&!m.map&&!m.alphaMap&&!m.normalMap&&!m.bumpMap&&!m.emissiveMap&&!m.roughnessMap&&!m.transparent&&!m.vertexColors&&m.alphaTest===0;
+      const plain=m.isMeshStandardMaterial&&!m.userData.nap&&!held.has(m)&&!m.map&&!m.alphaMap&&!m.normalMap&&!m.bumpMap&&!m.emissiveMap&&!m.roughnessMap&&!m.transparent&&!m.vertexColors&&m.alphaTest===0;
       const k=o.parent.uuid+'|'+(plain?stdKey(m):'same|'+m.uuid);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(o)});
     for(const[k,list]of groups){if(list.length<2)continue;const p=list[0].parent,m0=list[0].material,plain=!k.includes('|same|');
       const keepUv=!plain&&list.every(o=>o.geometry.attributes.uv),keepCol=!plain&&list.every(o=>o.geometry.attributes.color),geos=[];let cast=false,recv=false;
@@ -5832,8 +5931,6 @@ const Wx={next:6,thunder:-1,
   step(dt){const t=wxType(),pre=rainy(),fogUp=t=='fog'&&(W.wxWant||!W.wx||hour<W.wx.b);
     rainK=damp(rainK,pre&&(t=='rain'||t=='storm'||(t!=='snow'&&raining))?1:0,1.2,dt);snowK=damp(snowK,pre&&t=='snow'?1:0,.8,dt);stormK=damp(stormK,pre&&t=='storm'?1:0,1,dt);
     ovK=damp(ovK,{clear:0,cloudy:.55,rain:pre?.9:.35,storm:pre?1:.45,snow:pre?.75:.35,fog:fogUp?.45:.1}[t]??0,.6,dt);fogK=damp(fogK,fogUp?1:pre&&t=='snow'?.35:pre&&t!='storm'?.2:0,.5,dt);
-    // snow
-    const S=anim.snow;if(S){S.visible=snowK>.02;S.material.uniforms.uA.value=snowK*.9;S.material.uniforms.uH.value=innerHeight*pr/(2*Math.tan(camera.fov*Math.PI/360))}
     // lightning: a flash that lights the island, a bolt far off, thunder a moment later
     this.next-=dt;flashK=Math.max(0,flashK-dt*4.5);if(stormK>.6&&this.next<=0){this.next=4+Math.random()*9;flashK=1;this.bolt();this.thunder=.4+Math.random()*1.8}
     if(this.thunder>0){this.thunder-=dt;if(this.thunder<=0)Sound.thunder()}const B=anim.bolt;if(B){B.visible=flashK>.55;B.material.opacity=flashK}
@@ -5845,12 +5942,6 @@ const Wx={next:6,thunder:-1,
   label(){const t=wxType(),pre=rainy();if(pre)return t=='snow'?'tuyết rơi':t=='storm'?'giông':'mưa';if(t=='fog'&&fogK>.3)return'sương mù';
     if(t=='cloudy')return'nhiều mây';if((t=='rain'||t=='storm'||t=='snow')&&ovK>.25)return W.wx&&hour<W.wx.a&&!W.wxWant?'trời âm u':'nhiều mây';return hour>5.6&&hour<18.6?'nắng':'trời quang'}};
 function buildWeather(){window.__dao.dbg={U,renderer,Wx,Sea};scene.fog=new THREE.Fog(0x9aa4aa,1e4,2e4);
-  {const N=2600,p=new Float32Array(N*3),q=new Float32Array(N);for(let i=0;i<N;i++){const a=Math.random()*6.283,r=19*Math.sqrt(Math.random());p[i*3]=Math.cos(a)*r;p[i*3+1]=Math.random()*22;p[i*3+2]=Math.sin(a)*r;q[i]=Math.random()}
-   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('aR',new THREE.BufferAttribute(q,1));
-   const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uT:U.time,uA:{value:0},uH:{value:600}},
-     vertexShader:`attribute float aR;uniform float uT,uH;varying float vA;void main(){vec3 p=position;p.y=mod(p.y-uT*(.55+aR*.5),22.)-6.;p.x+=sin(uT*.7+aR*40.)*.35;p.z+=cos(uT*.6+aR*31.)*.35;vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;gl_PointSize=max(1.5,uH*(.05+.06*aR)/-mv.z);vA=smoothstep(-6.,-4.,p.y);}`,
-     fragmentShader:`uniform float uA;varying float vA;void main(){float a=smoothstep(.5,.12,length(gl_PointCoord-.5));gl_FragColor=vec4(.95,.97,1.,a*uA*vA);}`});
-   anim.snow=new THREE.Points(g,m);anim.snow.frustumCulled=false;anim.snow.visible=false;anim.snow.renderOrder=2;scene.add(anim.snow)}
   {const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(30*3),3));const ix=[];for(let i=0;i<14;i++)ix.push(i*2,i*2+1,i*2+2,i*2+1,i*2+3,i*2+2);g.setIndex(ix);
    anim.bolt=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:new THREE.Color(3.2,3.5,4.2),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,fog:false}));anim.bolt.frustumCulled=false;anim.bolt.visible=false;scene.add(anim.bolt)}
   if(terrain)addSnow(terrain.material,true);for(const m of[woodMat,stoneMat,plainMat,plasterMat,anim.barkMat,anim.crownMat,Deep.bowlMat])addSnow(m);
@@ -5899,7 +5990,7 @@ const Seas={chore:['sow','fireflies','rake','snowman'],last:'',done:{},ff:false,
      list.forEach(([lx,lz],i)=>{o.position.set(lx,hAt(lx,lz)+.014,lz);o.rotation.set(-Math.PI/2+(Math.random()-.5)*.4,0,Math.random()*6.28);o.scale.setScalar(.8+Math.random()*.5);o.updateMatrix();I.setMatrixAt(i,o.matrix);I.setColorAt(i,c.set(pal[i%pal.length]).multiplyScalar(.6+Math.random()*.3))});
      I.receiveShadow=true;I.frustumCulled=false;island.add(I);I.visible=false;this.litter=I}},
   // what she wears: the dress follows the season, and winter adds a scarf and a capelet
-  season(si){if(P_.robeMat){P_.robeMat.color.set(['#675681','#68809a','#536184','#713b50'][si]);P_.robeMat.sheenColor.set(['#aa99c0','#a5b5c8','#909bb4','#b78291'][si])}
+  season(si){if(P_.robeMat){const m=P_.robeMat,n=m.userData.nap.c.value.set(['#aa99c0','#a5b5c8','#909bb4','#b78291'][si]);m.color.set(['#675681','#68809a','#536184','#713b50'][si]).lerp(n,.08)}
     if(P_.scarf)P_.scarf.visible=P_.cape.visible=si==3;if(this.litter)this.litter.visible=si==2;this.sproutK=-1;
     // a chore planned for another season gives way to an ordinary afternoon
     const p=W.plan;if(p){if(['sow','rake','snowman'].includes(p.b)&&p.b!=this.chore[si])p.b='fish';if(p.eve=='fireflies'&&si!=1)p.eve='night'}},
@@ -5969,7 +6060,7 @@ function frame(now,manual){if(!manual){requestAnimationFrame(frame);if(Bench.on|
   island.position.y=Math.sin(U.time.value*.31)*.06;
   const FC=anim.floatCull;FC.f.setFromProjectionMatrix(FC.m.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));for(const im of FC.all)im.visible=false;
   for(const f of anim.floaters){f.a+=dt*f.sp;f.rot+=dt*.04;FC.s.center.set(Math.cos(f.a)*f.r,f.y+Math.sin(U.time.value*.4+f.ph)*.25,Math.sin(f.a)*f.r);f.im.setMatrixAt(f.i,f.m.makeRotationY(f.rot).scale(f.sv).setPosition(FC.s.center));f.im.instanceMatrix.needsUpdate=true;if(FC.f.intersectsSphere(FC.s)&&underOpen(FC.s.center.x,FC.s.center.y,FC.s.center.z))f.im.visible=true}
-  for(const c of anim.clouds){c.a+=dt*c.sp*.5;c.g.position.set(Math.cos(c.a)*c.r,c.base.y+Math.sin(U.time.value*.1+c.a)*.2,Math.sin(c.a)*c.r);const up=camera.position.y>c.g.position.y;c.top.renderOrder=up?3.01:3;c.bot.renderOrder=up?3:3.01}
+  for(const c of anim.clouds){c.a+=dt*c.sp*.5;c.g.position.set(Math.cos(c.a)*c.r,c.base.y+Math.sin(U.time.value*.1+c.a)*.2,Math.sin(c.a)*c.r)}
   // night-life lights
   const night=clamp(1-sstep(5.2,6.6,hour)+sstep(17.0,18.4,hour)),inhab=AG.inside&&AG.cur!='sleep',awake=hour>5.5&&hour<22.1;
   const fireOn=(hour>18.7&&hour<22.2)||(hour>5.6&&hour<7.6)||rainy()||(AG.cur=='bake'&&!AG.walking);
@@ -5991,27 +6082,23 @@ function frame(now,manual){if(!manual){requestAnimationFrame(frame);if(Bench.on|
   {const q=hl(-1.9,1.0),tucked=AG.cur=='sleep'&&!AG.walking&&Math.hypot(AG.x-q[0],AG.z-q[1])<.2;if(tucked!==!!anim.tucked){anim.tucked=tucked;if(anim.quiltNight){anim.quiltNight.visible=tucked;anim.quiltDay.visible=anim.blanket.visible=!tucked}
     if(tucked){anim.hid=[];P_.root.traverse(o=>{if(o.visible&&o.isMesh&&P_.skirts.some(k=>k.g===o.geometry))anim.hid.push(o)});if(P_.robeG&&P_.robeG.visible)anim.hid.push(P_.robeG);for(const o of anim.hid)o.visible=false}else{for(const o of anim.hid||[])o.visible=true;anim.hid=[]}}}
   // smoke
-  smokeT-=dt;const smokeRate=houseOn?(fireOn?.32:(awake?1.2:99)):((fireOn||night>.3)?1.6:99);if(smokeT<=0){smokeT=smokeRate;tmpV.copy(houseOn?anim.chimneyTop:anim.campSmoke);tmpV.y+=island.position.y;const lit=sky0.c1;const it=pool.smoke.find(i=>i.life<=0);if(it)it.s.material.color.copy(lit).multiplyScalar(.82);smokeV.set(houseOn?.17+rand(-.05,.05):.09,houseOn?.52:.3,houseOn?.05+rand(-.05,.05):.03);spawnSprite(pool.smoke,tmpV,smokeV,houseOn?7:5,.16,.2,fireOn?(houseOn?.42:.3):(houseOn?.2:.26))}
+  const smokeRate=houseOn?(fireOn?.22:(awake?.55:99)):((fireOn||night>.3)?.8:99);smokeT=Math.min(smokeT,smokeRate)-dt;if(smokeT<=0){smokeT=smokeRate;tmpV.copy(houseOn?anim.chimneyTop:anim.campSmoke);tmpV.y+=island.position.y-(houseOn?.2:0);const lit=sky0.c1;const it=pool.smoke.find(i=>i.life<=0);if(it)it.s.material.color.copy(lit).multiplyScalar(.82);smokeV.set(houseOn?.17+rand(-.05,.05):.09,houseOn?.52:.3,houseOn?.05+rand(-.05,.05):.03);spawnSprite(pool.smoke,tmpV,smokeV,houseOn?7:5,.19,.16,fireOn?(houseOn?.34:.26):(houseOn?.24:.22))}
   tickSprites(pool.smoke,dt);
   mistT-=dt;if(mistT<=0){mistT=.17;const top=rng()<.5,base=top?anim.fallTop:anim.fallBot;tmpV.copy(base).add(new V3(rand(-.32,.32),rand(-.25,.3)+(top?-1.2:0),rand(-.3,.3)));const it=pool.mist.find(i=>i.life<=0);if(it)it.s.material.color.copy(sky0.c1).multiplyScalar(.98);spawnSprite(pool.mist,tmpV,new V3(rand(-.1,.1),top?-.8:-.5,rand(-.1,.1)),top?1.8:3,top?.3:.6,.34,top?.3:.2)}
   tickSprites(pool.mist,dt);
   // falling leaves
-  {const F=anim.fallLeaves;F.mesh.visible=!F.off;if(!F.off)F.items.forEach((l,i)=>{if(l.delay>0){l.delay-=dt;o3.position.set(0,-99,0);o3.updateMatrix();F.mesh.setMatrixAt(i,o3.matrix);return}
+  {const F=anim.fallLeaves;if(!F.off)for(const l of F.items){if(l.delay>0){l.delay-=dt;continue}
     if(l.y<-50){const a=rand(6.28),r=rand(.4,l.t.c);l.x=l.t.x+Math.cos(a)*r;l.z=l.t.z+Math.sin(a)*r;l.y=hAt(l.t.x,l.t.z)+l.t.h*rand(.6,.95)}
-    const g=hAt(l.x,l.z)+.02;if(l.y>g){const w=U.wind.value;l.y-=l.v*dt;l.x+=dt*(.17*w+.2*Math.sin(U.time.value*1.7+l.ph));l.z+=dt*(.08*w+.2*Math.cos(U.time.value*1.3+l.ph));l.rx+=dt*2.1;l.rz+=dt*1.6}else{l.delay=rand(4,16);l.y=-99}
-    o3.position.set(l.x,l.y,l.z);o3.rotation.set(l.rx,l.ph,l.rz);o3.updateMatrix();F.mesh.setMatrixAt(i,o3.matrix)});F.mesh.instanceMatrix.needsUpdate=true}
+    const g=hAt(l.x,l.z)+.02;if(l.y>g){const w=U.wind.value;l.y-=l.v*dt;l.x+=dt*(.17*w+.2*Math.sin(U.time.value*1.7+l.ph));l.z+=dt*(.08*w+.2*Math.cos(U.time.value*1.3+l.ph));l.rx+=dt*2.1;l.rz+=dt*1.6}else{l.delay=rand(4,16);l.y=-99}}}
   // sparks
-  {const P=pool.sparks;P.items.forEach((s,i)=>{if(s.life>0){s.life-=dt;s.v.y-=s.g*dt;s.p.addScaledVector(s.v,dt);o3.position.copy(s.p);o3.scale.setScalar(.45)}else{o3.position.set(0,-99,0)}o3.rotation.set(s.life*9,s.life*7,0);o3.updateMatrix();P.mesh.setMatrixAt(i,o3.matrix)});P.mesh.instanceMatrix.needsUpdate=true}
+  for(const s of pool.sparks.items)if(s.life>0){s.life-=dt;s.v.y-=s.g*dt;s.p.addScaledVector(s.v,dt)}
   // laundry
   for(const c of anim.cloth){const p=c.g.attributes.position,b=c.base;for(let i=0;i<p.count;i++){const y=b[i*3+1],k=(c.h/2-y)/c.h;p.array[i*3+2]=k*(.11*Math.sin(U.time.value*2.4+b[i*3]*9+c.ph)+.1)*U.wind.value}p.needsUpdate=true;c.g.computeVertexNormals()}
-  // fireflies
-  {const F=anim.fireflies,fo=clamp(sstep(19,20,hour)*(1-sstep(23,24,hour))+(1-sstep(3,5,hour))*.7)*(1-rainK)*(1-snowK)*SEAP.fire[Math.max(0,Sea.cur)];F.mesh.material.opacity=fo;if(fo>.01){const p=F.mesh.geometry.attributes.position;F.items.forEach((f,i)=>{const t=U.time.value*f.sp+f.ph;let x=f.x+Math.sin(t)*.7,z=f.z+Math.cos(t*1.3)*.7,y=hAt(x,z)+.5+Math.sin(t*2.1)*.3;
-      if(Seas.ff&&i%2==0){const a=t*1.7+i,r=.32+.22*Math.sin(t*.9+i),q=Seas.ffK,P=Seas.ffP;x=lerp(x,P.x+Math.cos(a)*r,q);z=lerp(z,P.z+Math.sin(a)*r,q);y=lerp(y,P.y+.22*Math.sin(t*2+i),q)}p.setXYZ(i,x,y,z)});p.needsUpdate=true}}
   // birds
   // paper cranes wheel over the island, flapping and gliding
   {const show=hour>6.5&&hour<19.6&&!rainy(),tt=U.time.value;anim.birds.forEach(b=>{b.g.visible=show;if(!show)return;const a=tt*b.sp+b.o,r=b.rad+Math.sin(tt*.21+b.ph)*1.5;b.g.position.set(Math.cos(a)*r,b.y+Math.sin(a*2+b.ph)*.6,Math.sin(a)*r);b.g.rotation.set(0,-a+(b.sp<0?Math.PI:0),Math.sin(tt*.5+b.ph)*.15);const glide=Math.sin(tt*.7+b.ph)>.35,f=glide?.12+.05*Math.sin(tt*2+b.ph):Math.sin(tt*4.2+b.ph)*.62;b.l.rotation.z=f;b.r.rotation.z=-f})}
-  // rain
-  anim.rain.visible=rainK>.02;anim.rain.material.uniforms.uA.value=.3*rainK;
+  // clouds, smoke, mist, leaves, sparks, fireflies, rain and snow: one draw
+  airStep(dt);
   // camera
   if(follow){const tg=tmpV.set(AG.x,AG.y+(AG.inside?.75:.95),AG.z);const before=controls.target.clone();controls.target.lerp(tg,1-Math.exp(-3.5*dt));camera.position.add(controls.target.clone().sub(before));
     if(AG.inside&&roofLift>.3){const off=camera.position.clone().sub(controls.target),sp=new THREE.Spherical().setFromVector3(off);const lim=.55;if(sp.phi>lim){sp.phi=damp(sp.phi,lim,2.2,dt);off.setFromSpherical(sp);camera.position.copy(controls.target).add(off)}}}
@@ -6035,7 +6122,7 @@ function frame(now,manual){if(!manual){requestAnimationFrame(frame);if(Bench.on|
     Mun.render()}
   // render
   {const su=finalQ.material.uniforms,d=tmpV.copy(U.sunD.value),front=d.dot(camera.getWorldDirection(new V3()));su.asp.value=camera.aspect;if(front>-.25){const q=d.clone().multiplyScalar(100).add(camera.position).project(camera);su.sunUv.value.set(clamp(q.x*.5+.5,-.12,1.08),Math.max(clamp(q.y*.5+.5,-.12,1.08),d.y>.05?.9:0));su.flareC.value.copy(U.sunC.value).multiplyScalar(sstep(-.25,.45,front)*.9*(d.y>-.02?1:0))}else su.flareC.value.set(0,0,0)}
-  focus=damp(focus,camera.position.distanceTo(controls.target),4,dt);prepQ.material.uniforms.focus.value=focus;
+  focus=damp(focus,camera.position.distanceTo(controls.target),4,dt);prepQ.material.uniforms.focus.value=focus;prepQ.material.uniforms.soft.value=lerp(.4,1,sstep(6,24,focus)); // a miniature's blur from afar; up close most of it goes, so what she is doing stays readable and only the distance softens
   Inner.step();Perf.logic=Perf.ema(Perf.logic,performance.now()-tF);
   // the shadow map is redrawn only every few frames on the lighter levels
   Q.shadowEvery=Q.shadowHz>0?Math.max(1,Math.round(Pace.fps()/Q.shadowHz)):1e9;

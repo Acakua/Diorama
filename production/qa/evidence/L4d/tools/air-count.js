@@ -1,0 +1,1 @@
+(()=>{const D=window.__dao,scene=D.crit.koi[0].g.parent.parent;let air=null;scene.traverse(o=>{if(o.name=='air')air=o});return JSON.stringify({count:air.geometry.instanceCount,max:air.geometry.attributes.aPos.count})})()

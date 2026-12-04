@@ -1,0 +1,1 @@
+(()=>{const D=window.__dao;return JSON.stringify({grow:Object.keys(D.grow),upg:D.W.upg,g:D.W.grow})})()

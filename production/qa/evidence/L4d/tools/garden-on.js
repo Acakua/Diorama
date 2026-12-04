@@ -1,0 +1,1 @@
+(()=>{const D=window.__dao;D.W.grow.t.garden=3;D.W.plan.late=false;return 1})()
