@@ -1,0 +1,410 @@
+{
+ "before-1": {
+  "low-wide": {
+   "draws": 158,
+   "tris": 315300,
+   "cast": 35,
+   "castTris": 149126,
+   "pick": {
+    "loadUnder": {
+     "draws": 4,
+     "tris": 15204,
+     "cast": 0,
+     "castTris": 0
+    },
+    "loadPines": {
+     "draws": 3,
+     "tris": 1734,
+     "cast": 3,
+     "castTris": 1734
+    }
+   },
+   "under": "L1",
+   "pines": "L1"
+  },
+  "low-default": {
+   "draws": 158,
+   "tris": 315300,
+   "cast": 35,
+   "castTris": 149126,
+   "pick": {
+    "loadUnder": {
+     "draws": 4,
+     "tris": 15204,
+     "cast": 0,
+     "castTris": 0
+    },
+    "loadPines": {
+     "draws": 3,
+     "tris": 1734,
+     "cast": 3,
+     "castTris": 1734
+    }
+   },
+   "under": "L1",
+   "pines": "L1"
+  },
+  "high-wide": {
+   "draws": 160,
+   "tris": 944102,
+   "cast": 89,
+   "castTris": 272705,
+   "pick": {
+    "loadUnder": {
+     "draws": 4,
+     "tris": 33344,
+     "cast": 1,
+     "castTris": 27872
+    },
+    "loadPines": {
+     "draws": 3,
+     "tris": 15402,
+     "cast": 3,
+     "castTris": 15402
+    }
+   },
+   "under": "L0",
+   "pines": "L0"
+  },
+  "high-default": {
+   "draws": 160,
+   "tris": 947636,
+   "cast": 89,
+   "castTris": 276239,
+   "pick": {
+    "loadUnder": {
+     "draws": 4,
+     "tris": 33344,
+     "cast": 1,
+     "castTris": 27872
+    },
+    "loadPines": {
+     "draws": 3,
+     "tris": 15402,
+     "cast": 3,
+     "castTris": 15402
+    }
+   },
+   "under": "L0",
+   "pines": "L0"
+  },
+  "perf": {
+   "low": {
+    "benchMs": 6.85,
+    "calls": 203,
+    "tris": 414381
+   },
+   "high": {
+    "benchMs": 9.82,
+    "calls": 276,
+    "tris": 1206363
+   }
+  }
+ },
+ "after-1": {
+  "low-wide": {
+   "draws": 158,
+   "tris": 315958,
+   "cast": 35,
+   "castTris": 149112,
+   "pick": {
+    "loadUnder": {
+     "draws": 4,
+     "tris": 15764,
+     "cast": 0,
+     "castTris": 0
+    },
+    "loadPines": {
+     "draws": 3,
+     "tris": 1720,
+     "cast": 3,
+     "castTris": 1720
+    }
+   },
+   "under": "L1",
+   "pines": "L1"
+  },
+  "low-default": {
+   "draws": 158,
+   "tris": 315958,
+   "cast": 35,
+   "castTris": 149112,
+   "pick": {
+    "loadUnder": {
+     "draws": 4,
+     "tris": 15764,
+     "cast": 0,
+     "castTris": 0
+    },
+    "loadPines": {
+     "draws": 3,
+     "tris": 1720,
+     "cast": 3,
+     "castTris": 1720
+    }
+   },
+   "under": "L1",
+   "pines": "L1"
+  },
+  "high-wide": {
+   "draws": 160,
+   "tris": 952542,
+   "cast": 89,
+   "castTris": 281129,
+   "pick": {
+    "loadUnder": {
+     "draws": 4,
+     "tris": 35478,
+     "cast": 1,
+     "castTris": 30102
+    },
+    "loadPines": {
+     "draws": 3,
+     "tris": 21596,
+     "cast": 3,
+     "castTris": 21596
+    }
+   },
+   "under": "L0",
+   "pines": "L0"
+  },
+  "high-default": {
+   "draws": 160,
+   "tris": 956076,
+   "cast": 89,
+   "castTris": 284663,
+   "pick": {
+    "loadUnder": {
+     "draws": 4,
+     "tris": 35478,
+     "cast": 1,
+     "castTris": 30102
+    },
+    "loadPines": {
+     "draws": 3,
+     "tris": 21596,
+     "cast": 3,
+     "castTris": 21596
+    }
+   },
+   "under": "L0",
+   "pines": "L0"
+  },
+  "perf": {
+   "low": {
+    "benchMs": 7.51,
+    "calls": 203,
+    "tris": 415039
+   },
+   "high": {
+    "benchMs": 9.02,
+    "calls": 276,
+    "tris": 1214509
+   }
+  }
+ },
+ "before-2": {
+  "low-wide": {
+   "draws": 158,
+   "tris": 315272,
+   "cast": 36,
+   "castTris": 158858,
+   "pick": {
+    "loadUnder": {
+     "draws": 4,
+     "tris": 15204,
+     "cast": 1,
+     "castTris": 9732
+    },
+    "loadPines": {
+     "draws": 3,
+     "tris": 1734,
+     "cast": 3,
+     "castTris": 1734
+    }
+   },
+   "under": "L1",
+   "pines": "L1"
+  },
+  "low-default": {
+   "draws": 158,
+   "tris": 315272,
+   "cast": 36,
+   "castTris": 158858,
+   "pick": {
+    "loadUnder": {
+     "draws": 4,
+     "tris": 15204,
+     "cast": 1,
+     "castTris": 9732
+    },
+    "loadPines": {
+     "draws": 3,
+     "tris": 1734,
+     "cast": 3,
+     "castTris": 1734
+    }
+   },
+   "under": "L1",
+   "pines": "L1"
+  },
+  "high-wide": {
+   "draws": 160,
+   "tris": 944074,
+   "cast": 89,
+   "castTris": 272705,
+   "pick": {
+    "loadUnder": {
+     "draws": 4,
+     "tris": 33344,
+     "cast": 1,
+     "castTris": 27872
+    },
+    "loadPines": {
+     "draws": 3,
+     "tris": 15402,
+     "cast": 3,
+     "castTris": 15402
+    }
+   },
+   "under": "L0",
+   "pines": "L0"
+  },
+  "high-default": {
+   "draws": 160,
+   "tris": 947608,
+   "cast": 89,
+   "castTris": 276239,
+   "pick": {
+    "loadUnder": {
+     "draws": 4,
+     "tris": 33344,
+     "cast": 1,
+     "castTris": 27872
+    },
+    "loadPines": {
+     "draws": 3,
+     "tris": 15402,
+     "cast": 3,
+     "castTris": 15402
+    }
+   },
+   "under": "L0",
+   "pines": "L0"
+  },
+  "perf": {
+   "low": {
+    "benchMs": 8.42,
+    "calls": 203,
+    "tris": 414353
+   },
+   "high": {
+    "benchMs": 8.87,
+    "calls": 276,
+    "tris": 1206335
+   }
+  }
+ },
+ "after-2": {
+  "low-wide": {
+   "draws": 158,
+   "tris": 316070,
+   "cast": 35,
+   "castTris": 149112,
+   "pick": {
+    "loadUnder": {
+     "draws": 4,
+     "tris": 15764,
+     "cast": 0,
+     "castTris": 0
+    },
+    "loadPines": {
+     "draws": 3,
+     "tris": 1720,
+     "cast": 3,
+     "castTris": 1720
+    }
+   },
+   "under": "L1",
+   "pines": "L1"
+  },
+  "low-default": {
+   "draws": 158,
+   "tris": 316070,
+   "cast": 35,
+   "castTris": 149112,
+   "pick": {
+    "loadUnder": {
+     "draws": 4,
+     "tris": 15764,
+     "cast": 0,
+     "castTris": 0
+    },
+    "loadPines": {
+     "draws": 3,
+     "tris": 1720,
+     "cast": 3,
+     "castTris": 1720
+    }
+   },
+   "under": "L1",
+   "pines": "L1"
+  },
+  "high-wide": {
+   "draws": 160,
+   "tris": 952654,
+   "cast": 89,
+   "castTris": 281129,
+   "pick": {
+    "loadUnder": {
+     "draws": 4,
+     "tris": 35478,
+     "cast": 1,
+     "castTris": 30102
+    },
+    "loadPines": {
+     "draws": 3,
+     "tris": 21596,
+     "cast": 3,
+     "castTris": 21596
+    }
+   },
+   "under": "L0",
+   "pines": "L0"
+  },
+  "high-default": {
+   "draws": 160,
+   "tris": 956188,
+   "cast": 89,
+   "castTris": 284663,
+   "pick": {
+    "loadUnder": {
+     "draws": 4,
+     "tris": 35478,
+     "cast": 1,
+     "castTris": 30102
+    },
+    "loadPines": {
+     "draws": 3,
+     "tris": 21596,
+     "cast": 3,
+     "castTris": 21596
+    }
+   },
+   "under": "L0",
+   "pines": "L0"
+  },
+  "perf": {
+   "low": {
+    "benchMs": 6.72,
+    "calls": 203,
+    "tris": 415151
+   },
+   "high": {
+    "benchMs": 7.58,
+    "calls": 276,
+    "tris": 1214621
+   }
+  }
+ }
+}

@@ -6,10 +6,13 @@ Run inside Blender (after under_sheet.py):
     runpy.run_path(r"...\\blender\\under.py")["main"](r"...\\blender\\out\\under")
 
 Axes and units are the page's (x, y up, z; the rim is the circle of radius 13 at y = 0). From the turf down: topsoil
-and subsoil with stones, roots and rootlets; then eight beds, warm stone standing proud and slate set back, each bed a
-ring of faceted blocks whose undersides overhang the bed below; six fissures split the beds and show a seam of pale
-violet crystal on the core behind them; shards of rock hang under the ledges, and the lowest ones close like a claw
-around the heart stone. Roots grip the wall and then hang free; vines hang from the rim.
+and subsoil with stones, roots and rootlets; then eight beds, warm stone standing proud and slate set back. The beds
+dip across the island, pinch and slip at the fissures, and turn into the other rock for a stretch, so none is a level
+ring; buttresses (columns of proud blocks) stand across two or three of them. Every block is a stone with a body: a
+face that bulges a little, a chamfer all round, a corner broken off now and then. Six fissures split the beds and show
+a seam of pale violet crystal on the core behind them; shards of rock hang under the ledges in clusters of unlike
+pieces, and the lowest ones close like a claw around the heart stone. Roots grip the wall and then hang free; vines
+with folded leaves hang from the rim and lie over whatever stands out below it.
 
 One mesh holds three levels of detail (the last one also casts the shadow). Vertex colour is a tint times the baked
 occlusion. Bands: "0+" everything, "3+" the blossoms on the vines (the last tier of the zone "deep").
@@ -40,6 +43,11 @@ STEP = {"warm": 0.2, "slate": -0.2}
 STRIP_HEIGHT = {"soil": 1.76, "slate": 2.4, "warm": 2.4, "facet": 1.44, "bark": 0.64, "leaf": 0.48, "glow": 1.12}
 CORE_BACK = 0.8
 FISSURES = [(18, 0.30, 3, 7), (102, -0.22, 2, 5), (158, 0.18, 4, 9), (216, -0.30, 4, 8), (272, 0.24, 3, 6), (331, -0.20, 5, 9)]  # azimuth, fault, first and last bed it opens in
+MIN_BED = 0.45  # a bed may pinch to this, never to nothing
+# azimuths of the buttresses: columns of proud blocks that stand across two or three beds, away from the fissures and
+# from the page's falls (the stream leaves the rim at 59 degrees, the two thin falls at 41 and 79)
+PILLARS = [122, 140, 180, 197, 238, 255, 293, 311, 352]
+LOW_PILLARS = [48, 80, 133, 172, 204, 262, 300, 345]  # more of them on the lower beds, which lie well inside the falls
 SPOUTS = [(1.38, 1.55), (0.72, 2.45)]  # azimuth and depth of the two thin falls of the page: a lip of rock under each
 
 
@@ -76,7 +84,8 @@ class Shape:
         self.fine = Wave(rng, [11, 17, 23])
         self.bed_waves = [Wave(rng, [2, 3, 5, 8, 13]) for _ in DEPTHS]
         self.soil_hem = Wave(rng, [5, 9, 14, 22])
-        self.dip_towards = math.radians(200)
+        self.dip_towards = math.radians(140)  # the strike faces the page's first view, so the beds run slanting across it
+        self.memo = {}
         self.fissures = []
         for degrees, fault, first, last in FISSURES:
             self.fissures.append({
@@ -102,7 +111,7 @@ class Shape:
         return max(0.2, r1 + (r1 - r0) / (d1 - d0) * (depth - d1))
 
     def body(self, theta, depth):
-        amp = 0.012 + 0.085 * smooth(depth / 11.0)
+        amp = 0.012 + 0.105 * smooth(depth / 10.0)
         return self.base(depth) * (1 + amp * self.lobes(theta, depth) + 0.012 * smooth(depth / 3.0) * self.fine(theta))
 
     def fault(self, theta):
@@ -112,16 +121,26 @@ class Shape:
     def boundary(self, k, theta):
         if k == 0:
             return 0.0
+        key = (k, round(theta % TAU, 6))
+        if key in self.memo:
+            return self.memo[key]
         wave = self.bed_waves[k](theta)
         if k == 1:
-            return DEPTHS[1] + 0.07 * wave
-        if k == 2:
-            return DEPTHS[2] + 0.2 * self.soil_hem(theta) + 0.1 * wave
-        if k == len(DEPTHS) - 1:
-            return DEPTHS[k] + 0.2 * wave
-        # the beds dip a few degrees across the island, swell and pinch, and slip at the fissures
-        dip = 0.05 * self.base(DEPTHS[k]) * math.sin(theta - self.dip_towards) * smooth((k - 2) / 2.0)
-        return DEPTHS[k] + 0.3 * wave + dip + self.fault(theta)
+            depth = DEPTHS[1] + 0.07 * wave
+        elif k == 2:
+            depth = DEPTHS[2] + 0.2 * self.soil_hem(theta) + 0.1 * wave
+        elif k == len(DEPTHS) - 1:
+            depth = max(DEPTHS[k] + 0.2 * wave, self.boundary(k - 1, theta) + MIN_BED)
+        else:
+            # the beds dip across the island, swell and pinch out, and slip at the fissures: so no bed is a level ring.
+            # All of it grows below the first bed (the turf's hem stays level) and fades towards the narrow bottom
+            grow = smooth((k - 2) / 2.5)
+            fade = 1.0 - 0.75 * smooth((k - 6) / 3.0)
+            dip = 0.085 * self.base(DEPTHS[k]) * math.sin(theta - self.dip_towards) * grow * fade
+            depth = DEPTHS[k] + (0.3 + 0.14 * grow * fade) * wave + dip + self.fault(theta) * (1.0 + 0.9 * grow) * fade
+            depth = max(depth, self.boundary(k - 1, theta) + MIN_BED)
+        self.memo[key] = depth
+        return depth
 
     def point(self, theta, radius, depth):
         cx, cz = self.centre(depth)
@@ -134,12 +153,15 @@ class Shape:
 def design(seed=41):
     """Everything random is decided here, once, so the three levels of detail are the same island."""
     rng = random.Random(seed)
+    extra = random.Random(seed * 977 + 5)  # what the second pass added draws from here
     S = Shape(rng)
     plan = {"shape": S, "beds": [], "shards": [], "roots": [], "rootlets": [], "vines": [], "moss": [], "stones": [], "seams": [], "crystals": []}
+    other = {"warm": "slate", "slate": "warm"}
 
     # ---- the beds of rock: rings of blocks, split by the fissures
     for k in range(2, len(KINDS)):
-        kind = KINDS[k]
+        bed_kind = KINDS[k]
+        lens = Wave(extra, [1, 2, 3, 5])  # where the bed turns into the other rock for a stretch
         d_mid = (DEPTHS[k] + DEPTHS[k + 1]) / 2
         r_mid = S.base(d_mid)
         cuts = []
@@ -165,6 +187,7 @@ def design(seed=41):
             skew_a = 0.0
             for j, w in enumerate(weights):
                 b = a + (end - start) * w / total
+                kind = other[bed_kind] if lens((a + b) / 2) > (0.48 if k < 6 else 0.3) else bed_kind
                 skew_b = 0.0 if j == count - 1 else rng.uniform(-0.24, 0.24) / r_mid
                 offset = STEP[kind] + rng.uniform(-0.2, 0.24)
                 proud = False
@@ -176,7 +199,13 @@ def design(seed=41):
                 rise = rng.uniform(0.2, 0.5) if kind == "warm" and rng.random() < 0.14 else 0.0
                 if drop or rise:
                     offset += 0.1
+                # a tall block now and then is two stones, one set back from the other
+                parts = None
+                if not proud and DEPTHS[k + 1] - DEPTHS[k] > 1.2 and (b - a) * r_mid > 1.1 and extra.random() < 0.26:
+                    at, step = extra.uniform(0.38, 0.62), extra.uniform(0.09, 0.2) * extra.choice([-1, 1])
+                    parts = [(0.0, at, step), (at, 1.0, -step)]
                 blocks.append({
+                    "parts": parts,
                     "a": a, "b": b, "off": offset, "proud": proud, "kind": kind, "bed": k, "skew_a": skew_a, "skew_b": skew_b, "drop": drop, "rise": rise,
                     "open_a": is_open and j == 0, "open_b": nxt[2] and j == count - 1,
                     "jit": [rng.uniform(-0.05, 0.05) for _ in range(4)], "u": rng.random(), "v": rng.random(),
@@ -192,7 +221,32 @@ def design(seed=41):
                         "size": rng.uniform(0.9, 1.4) * (0.85 + 0.45 * smooth((k - 2) / 7.0)), "count": rng.randint(4, 7), "seed": rng.randrange(1 << 30),
                         "kind": 0, "where": "seam",
                     })
-        plan["beds"].append({"k": k, "kind": kind, "blocks": blocks})
+        # a cheek shows only where a block stands proud of its neighbour, or beside an open fissure
+        for i, block in enumerate(blocks):
+            for key, near, is_open in (("cheek_a", blocks[i - 1], block["open_a"]), ("cheek_b", blocks[(i + 1) % len(blocks)], block["open_b"])):
+                block[key] = bool(is_open or near["off"] < block["off"] - 0.04 or block["drop"] or block["rise"] or block["parts"] or near["parts"])
+        plan["beds"].append({"k": k, "kind": bed_kind, "blocks": blocks, "over": []})
+    # ---- buttresses: a column of proud blocks, one to a bed, each a little narrower and less proud than the one above;
+    #      they break the beds' rings from top to bottom and give the outline its lumps
+    for number, degrees in enumerate(PILLARS + LOW_PILLARS):
+        theta = math.radians(degrees + extra.uniform(-4, 4))
+        low = number >= len(PILLARS)
+        first = extra.choice([6, 6, 7]) if low else extra.choice([2, 3, 3, 4, 5])
+        last = min(first + extra.choice([1, 1, 2]), 9 if low else 8)
+        width, proud_by = (extra.uniform(1.3, 2.2), extra.uniform(0.5, 0.8)) if low else (extra.uniform(1.7, 3.0), extra.uniform(0.6, 0.95))
+        kind = "warm" if extra.random() < 0.7 else "slate"
+        for index, k in enumerate(range(first, last + 1)):
+            r_mid = S.base((DEPTHS[k] + DEPTHS[k + 1]) / 2)
+            span = width * (1 - 0.2 * index) * extra.uniform(0.9, 1.1) / r_mid
+            centre = theta + extra.uniform(-0.15, 0.15) * index / r_mid
+            taper = extra.uniform(0.04, 0.14) / r_mid
+            next(bed for bed in plan["beds"] if bed["k"] == k)["over"].append({
+                "parts": None, "cheek_a": True, "cheek_b": True, "pillar": True,
+                "a": centre - span / 2, "b": centre + span / 2, "off": proud_by - 0.1 * index + extra.uniform(-0.08, 0.08), "proud": True, "kind": kind, "bed": k,
+                "skew_a": -taper, "skew_b": taper, "drop": extra.uniform(0.35, 0.7) if k == last else 0.05, "rise": extra.uniform(0.1, 0.3) if index == 0 else 0.0,
+                "open_a": False, "open_b": False, "jit": [extra.uniform(-0.05, 0.05) for _ in range(4)], "u": extra.random(), "v": extra.random(),
+                "tone": extra.uniform(0.8, 1.1), "kink": extra.uniform(0.06, 0.14), "seed": extra.randrange(1 << 30), "lean": extra.uniform(-0.04, 0.2),
+            })
     # a lip of rock under each of the page's two thin falls
     for azimuth, depth in SPOUTS:
         k = max(i for i in range(2, len(KINDS)) if DEPTHS[i] <= depth)
@@ -201,45 +255,53 @@ def design(seed=41):
         block["off"] = max(block["off"], 0.62)
         block["proud"] = True
 
-    # ---- shards hanging under the ledges, and the claw at the bottom
+    # ---- shards hanging under the ledges, and the claw at the bottom. They come in clusters, one large piece with a
+    #      few small ones beside it, and stretches of ledge are bare; size, rock and tint differ from piece to piece
+    hues = {"warm": [(1.0, 1.0, 1.0)] * 5 + [(1.14, 0.98, 0.8)] * 2 + [(0.9, 0.97, 1.1)] * 2 + [(0.6, 0.6, 0.64)],
+            "slate": [(1.0, 1.0, 1.0)] * 5 + [(0.86, 0.95, 1.12)] * 2 + [(1.25, 1.1, 0.95)] + [(0.62, 0.62, 0.66)] * 2}
+
+    def shard(theta, bed, inset, length, width, kind, off, rank, mass=False):
+        if extra.random() < 0.18:
+            kind = other[kind]
+        return {
+            "theta": theta, "bed": bed, "inset": inset, "length": length, "width": width, "lean": (extra.uniform(-0.22, 0.22), extra.uniform(-0.22, 0.22)),
+            "sides": extra.choice([4, 5, 5]), "turn": extra.uniform(0, TAU), "kink": extra.uniform(0.35, 0.65), "bend": (extra.uniform(-0.3, 0.3), extra.uniform(-0.3, 0.3)),
+            "tone": extra.uniform(0.7, 1.16), "hue": extra.choice(hues[kind]), "blunt": extra.random() < 0.3, "rank": rank,
+            "kind": kind, "off": off, "big": False, "mass": mass,
+        }
+
+    def cluster(theta, bed, inset, size, kind, off, radius, mass=False):
+        width = min(0.8, max(0.14, size * extra.uniform(0.24, 0.4)))
+        plan["shards"].append(shard(theta, bed, inset, size, width, kind, off, 0, mass))
+        for index in range(extra.choice([0, 1, 1, 2, 2, 3, 4]) if size > 0.5 else extra.choice([0, 0, 1])):
+            length = size * extra.uniform(0.22, 0.6)
+            plan["shards"].append(shard(theta + extra.choice([-1, 1]) * width * extra.uniform(0.8, 2.0) / radius, bed, max(0.08, inset + extra.uniform(-0.25, 0.25)),
+                                        length, max(0.1, length * extra.uniform(0.28, 0.45)), kind, off, 1 + index, mass))
+
     for bed in plan["beds"]:
-        for block in bed["blocks"]:
-            chance = 0.75 if block["proud"] else (0.34 if block["kind"] == "warm" else 0.16)
-            if rng.random() < chance:
-                for _ in range(rng.randint(1, 3 if block["proud"] else 2)):
-                    plan["shards"].append({
-                        "theta": block["a"] + (block["b"] - block["a"]) * rng.uniform(0.15, 0.85), "bed": bed["k"], "inset": rng.uniform(0.12, 0.5),
-                        "length": rng.uniform(0.5, 1.45) * (1.3 if block["proud"] else 1.0), "width": rng.uniform(0.2, 0.42),
-                        "lean": (rng.uniform(-0.2, 0.2), rng.uniform(-0.2, 0.2)), "sides": rng.choice([4, 5, 5]), "turn": rng.uniform(0, TAU),
-                        "kink": rng.uniform(0.35, 0.65), "bend": (rng.uniform(-0.3, 0.3), rng.uniform(-0.3, 0.3)), "tone": rng.uniform(0.8, 1.08),
-                        "kind": block["kind"], "off": block["off"], "big": False,
-                    })
+        radius = S.base(DEPTHS[bed["k"] + 1])
+        for block in bed["blocks"] + bed["over"]:
+            hangs = block.get("pillar") and block["drop"] > 0.2
+            chance = 0.85 if block["proud"] else (0.30 if block["kind"] == "warm" else 0.10)
+            if block.get("pillar") and not hangs:
+                continue
+            if extra.random() < chance:
+                size = min(2.6, 0.45 * math.exp(extra.gauss(0.35, 0.55))) * (1.35 if block["proud"] else 1.0)
+                cluster(block["a"] + (block["b"] - block["a"]) * extra.uniform(0.2, 0.8), bed["k"], extra.uniform(0.12, 0.5), size, block["kind"], block["off"], radius)
     for i in range(7):
         plan["shards"].append({
             "theta": i / 7 * TAU + rng.uniform(-0.25, 0.25), "bed": None, "radius": rng.uniform(1.3, 2.1), "top": rng.uniform(11.0, 11.5),
             "length": rng.uniform(2.6, 3.7) if i % 2 else rng.uniform(1.6, 2.5), "width": rng.uniform(0.7, 1.12),
             "lean": (0.0, 0.0), "sides": 5, "turn": rng.uniform(0, TAU), "kink": rng.uniform(0.4, 0.6), "bend": (rng.uniform(-0.2, 0.2), rng.uniform(-0.2, 0.2)),
             "tone": rng.uniform(0.82, 1.0), "kind": "slate" if i % 3 else "warm", "off": 0.0, "big": True, "curl": rng.uniform(0.25, 0.6),
+            "hue": (1.0, 1.0, 1.0), "blunt": False, "rank": 0, "mass": False,
         })
-    for i in range(8):  # masses of rock hanging under the middle beds: one long shard and two or three beside it
-        theta = i / 8 * TAU + rng.uniform(-0.3, 0.3)
+    for i in range(8):  # masses of rock hanging under the middle beds: one long shard and a few beside it
         bed = rng.choice([4, 5, 6, 7])
-        inset = rng.uniform(0.45, 0.8)
-        for j in range(rng.randint(3, 4)):
-            main = j == 0
-            plan["shards"].append({
-                "theta": theta + (0.0 if main else rng.uniform(-0.09, 0.09)), "bed": bed, "inset": inset + (0.0 if main else rng.uniform(-0.3, 0.3)),
-                "length": rng.uniform(1.9, 3.1) if main else rng.uniform(0.8, 1.6), "width": rng.uniform(0.6, 0.95) if main else rng.uniform(0.3, 0.5),
-                "lean": (rng.uniform(-0.15, 0.15), rng.uniform(-0.15, 0.15)), "sides": 5, "turn": rng.uniform(0, TAU), "kink": rng.uniform(0.35, 0.6),
-                "bend": (rng.uniform(-0.3, 0.3), rng.uniform(-0.3, 0.3)), "tone": rng.uniform(0.82, 1.05), "kind": KINDS[bed], "off": 0.0, "big": False, "mass": True,
-            })
-    for _ in range(26):  # loose shards on the lower half, where the beds are small
-        plan["shards"].append({
-            "theta": rng.uniform(0, TAU), "bed": rng.choice([6, 7, 8, 9]), "inset": rng.uniform(0.15, 0.6),
-            "length": rng.uniform(0.6, 1.7), "width": rng.uniform(0.18, 0.38), "lean": (rng.uniform(-0.25, 0.25), rng.uniform(-0.25, 0.25)),
-            "sides": rng.choice([4, 5]), "turn": rng.uniform(0, TAU), "kink": rng.uniform(0.35, 0.65), "bend": (rng.uniform(-0.3, 0.3), rng.uniform(-0.3, 0.3)),
-            "tone": rng.uniform(0.8, 1.05), "kind": rng.choice(["warm", "slate"]), "off": 0.0, "big": False,
-        })
+        cluster(i / 8 * TAU + rng.uniform(-0.3, 0.3), bed, rng.uniform(0.45, 0.8), rng.uniform(1.9, 3.1), KINDS[bed], 0.0, S.base(DEPTHS[bed + 1]), mass=True)
+    for _ in range(9):  # loose clusters on the lower half, where the beds are small
+        bed = extra.choice([6, 7, 8, 9])
+        cluster(extra.uniform(0, TAU), bed, extra.uniform(0.15, 0.6), extra.uniform(0.6, 1.7), extra.choice(["warm", "slate"]), 0.0, S.base(DEPTHS[bed + 1]))
 
     # ---- roots: out of the soil, down the wall, then free
     for i in range(13):
@@ -346,6 +408,39 @@ class Under:
                         continue
                     store["tri"].append((t0, t2, t1) if flip else (t0, t1, t2))
 
+    def mesh(self, points, uvs, tints, tris, hint, flat=False):
+        """A small patch given as triangles over its own points. Every triangle is wound to face along the hint;
+        normals are smoothed inside the patch (flat: one normal for all of it)."""
+        points = np.asarray(points, dtype=float)
+        tints = np.asarray(tints, dtype=float)
+        if tints.ndim == 1:
+            tints = np.ones((len(points), 3)) * tints
+        hint = np.asarray(hint, dtype=float)
+        normals = np.zeros((len(points), 3))
+        wound = []
+        for i, j, k in tris:
+            face = np.cross(points[j] - points[i], points[k] - points[i])
+            if np.linalg.norm(face) < 1e-10:
+                continue
+            if face @ hint < 0:
+                j, k, face = k, j, -face
+            wound.append((i, j, k))
+            for index in (i, j, k):
+                normals[index] += face
+        if flat:
+            normals[:] = normals.sum(axis=0)
+        normals = normals / np.maximum(np.linalg.norm(normals, axis=1, keepdims=True), 1e-12)
+        store = self.parts[self.band]
+        base = len(store["p"])
+        for index in range(len(points)):
+            store["p"].append(points[index])
+            store["n"].append(normals[index])
+            store["uv"].append(np.asarray(uvs[index], dtype=float))
+            store["c"].append(tints[index])
+            store["ao"].append(self.ao)
+        for i, j, k in wound:
+            store["tri"].append((base + i, base + j, base + k))
+
     def quad(self, pts, strip, tint, hint, u0=0.0, ulen=None, v0=0.0, v1=1.0):
         """pts: two along the bottom, then two along the top (bottom-left, bottom-right, top-right, top-left)."""
         p = [np.asarray(q, dtype=float) for q in pts]
@@ -439,22 +534,35 @@ def soil_skin(S, theta, depth):
 
 
 def surface_radius(plan, theta, depth):
-    """Radius of the outer face at an azimuth and depth (the blocks as flat facets)."""
+    """Radius of the outer face at an azimuth and depth: the proudest block that stands there (a block may reach up
+    into the bed above or hang into the one below, and a buttress stands in front of the bed's own blocks), else the
+    soil's skin or the bare body."""
     S = plan["shape"]
-    if depth < S.boundary(2, theta):
-        return soil_skin(S, theta, depth)
+    best = None
     for bed in plan["beds"]:
         k = bed["k"]
-        if depth <= S.boundary(k + 1, theta) or k == len(KINDS) - 1:
-            d_mid = (DEPTHS[k] + DEPTHS[k + 1]) / 2
-            for block in bed["blocks"]:
-                if (theta - block["a"]) % TAU <= block["b"] - block["a"]:
-                    ra = S.body(block["a"], d_mid) + block["off"]
-                    rb = S.body(block["b"], d_mid) + block["off"]
-                    t = ((theta - block["a"]) % TAU) / max(block["b"] - block["a"], 1e-6)
-                    return (ra + (rb - ra) * t) * S.body(theta, depth) / S.body(theta, d_mid) - 0.03
-            return S.body(theta, depth) - 0.4
-    return S.body(theta, depth)
+        if not S.boundary(k, theta) - 0.6 <= depth <= S.boundary(k + 1, theta) + 0.8:
+            continue
+        d_mid = (DEPTHS[k] + DEPTHS[k + 1]) / 2
+        for block in bed["over"] + bed["blocks"]:
+            if (theta - block["a"]) % TAU > block["b"] - block["a"]:
+                continue
+            top, foot = S.boundary(k, theta) - block["rise"] - 0.05, S.boundary(k + 1, theta) + block["drop"] + 0.05
+            if not top <= depth <= foot:
+                continue
+            ra = S.body(block["a"], d_mid) + block["off"]
+            rb = S.body(block["b"], d_mid) + block["off"]
+            t = ((theta - block["a"]) % TAU) / max(block["b"] - block["a"], 1e-6)
+            # down the block: its face leans, and a block of two stones steps in or out
+            s = min(1.0, max(0.0, (depth - top) / max(foot - top, 1e-6)))
+            step = next((part[2] for part in block["parts"] if part[0] <= s <= part[1]), 0.0) if block["parts"] else 0.0
+            radius = (ra + (rb - ra) * t) * S.body(theta, depth) / S.body(theta, d_mid) + block["lean"] * (1 - 2 * s) + step + 0.02
+            best = radius if best is None else max(best, radius)
+    if depth < S.boundary(2, theta):
+        return max(soil_skin(S, theta, depth), best or 0.0)
+    if best is not None:
+        return best
+    return S.body(theta, depth) - (0.4 if depth <= S.boundary(len(KINDS), theta) else 0.0)
 
 
 def build(plan, lod, layout):
@@ -534,7 +642,7 @@ def build(plan, lod, layout):
     for bed in plan["beds"]:
         k = bed["k"]
         d_mid = (DEPTHS[k] + DEPTHS[k + 1]) / 2
-        for block in bed["blocks"]:
+        for block in bed["blocks"] + bed["over"]:
             emit_block(b, S, block, k, d_mid, tints, facet, lod)
 
     # ---- the seam of crystal at the back of each open fissure
@@ -562,10 +670,10 @@ def build(plan, lod, layout):
     # ---- shards
     b.ao = 1.0
     for index, shard in enumerate(plan["shards"]):
-        keep = shard["big"] or shard.get("mass")
-        if lod == 2 and not keep and index % 3:
+        # the middle level drops every other small piece of a cluster; the far one keeps the claw, the masses and the long pieces
+        if lod == 1 and not shard["big"] and (shard["rank"] % 2 == 0 and shard["rank"] > 0 or shard["length"] < 0.4):
             continue
-        if lod == 1 and not keep and index % 4 == 3:
+        if lod == 2 and not shard["big"] and (shard["rank"] > 0 or shard["length"] < (1.5 if shard["mass"] else 1.0)):
             continue
         emit_shard(b, S, shard, plan, facet, lod, surface)
 
@@ -584,9 +692,11 @@ def build(plan, lod, layout):
                 continue
             k = moss["bed"]
             theta = moss["theta"]
+            if any((theta - block["a"]) % TAU <= block["b"] - block["a"] for bed in plan["beds"] if bed["k"] in (k - 1, k) for block in bed["over"]):
+                continue
             depth = S.boundary(k, theta) + 0.02
-            radius = surface(theta, depth + 0.3) - moss["in"]
-            blob(b, S.point(theta, radius, depth), moss["size"], (1.3, 0.3, 1.05), "leaf", moss_tint * moss["tone"], rings=4 if lod == 0 else 2, segs=7 if lod == 0 else 5, seed=index, lump=0.1)
+            radius = S.body(theta, depth) + moss["off"] - 0.2 - moss["in"]
+            blob(b, S.point(theta, radius, depth), moss["size"], (1.3, 0.3, 1.05), "leaf", moss_tint * moss["tone"], rings=3 if lod == 0 else 2, segs=6 if lod == 0 else 5, seed=index, lump=0.1)
 
     # ---- roots
     sides = (6, 4, 3)[lod]
@@ -625,7 +735,7 @@ def build(plan, lod, layout):
         tube(b, pts, radii, sides, "bark", shade, u0=index * 0.37)
         if lod == 2:
             continue
-        for twig in root["twigs"][: (4 if lod == 0 else 2)]:
+        for twig in root["twigs"][: (4 if lod == 0 else 1)]:
             at = int(twig["at"] * (len(pts) - 2))
             origin = pts[at]
             width = radii[at] * 0.55
@@ -658,7 +768,7 @@ def build(plan, lod, layout):
                 point = point + heading * rootlet["length"] / 4
                 pts.append(point)
                 radii.append(0.022 * (1 - i / 4) + 0.006)
-            tube(b, pts, radii, 3, "bark", bark * rootlet["tone"] * 1.15, u0=index * 0.13)
+            tube(b, pts[::2], radii[::2], 3, "bark", bark * rootlet["tone"] * 1.15, u0=index * 0.13)  # hair roots: two segments are enough
 
     # ---- vines with leaves; blossoms at the last tier
     leaf_tint = tone("leaf", "#4f6b2c", 0.8)
@@ -670,35 +780,60 @@ def build(plan, lod, layout):
         b.ao = 0.5
         theta = vine["theta"]
         steps = 10 if lod == 0 else 5
-        pts, radii = [], []
+        pts, radii, hang = [], [], []
         for i in range(steps + 1):
             t = i / steps
             depth = 0.02 + vine["length"] * t
             hug = surface(theta, min(depth, 1.3)) + 0.05
             drift = 0.06 * vine["jit"][i % 16] * t
             radius = hug + 0.1 * t + (0.12 * (depth - 1.3) if depth > 1.3 else 0.0) * 0.3
-            pts.append(S.point(theta + drift / 12.0, radius, depth))
+            # the vine lies over whatever stands out below the soil; it never runs through a block
+            hang.append((theta + drift / 12.0, max(radius, surface(theta + drift / 12.0, depth) + 0.07), depth))
             radii.append(0.024 * (1 - 0.6 * t))
+        reach = [radius for _, radius, _ in hang]
+        for i in range(len(reach) - 2, -1, -1):  # it leaves the wall before a ledge
+            reach[i] = max(reach[i], reach[i + 1] - 0.12)
+        for i in range(1, len(reach)):  # and swings back under it slowly
+            reach[i] = max(reach[i], reach[i - 1] - 0.16)
+        pts = [S.point(angle, reach[i], depth) for i, (angle, _, depth) in enumerate(hang)]
         tube(b, pts, radii, 3, "leaf", stem_tint, u0=index * 0.31)
         leaf_count = len(vine["leaves"]) if lod == 0 else 12
+        down = np.array([0.0, -1.0, 0.0])
         for n in range(leaf_count):
             turn, size, tilt, shade = vine["leaves"][n]
-            t = (n + 0.6) / leaf_count
-            at = t * (len(pts) - 1)
+            # leaves stand in pairs at the nodes, one to each side; towards the growing end they are smaller and paler,
+            # and now and then one is an old big leaf
+            t = (n // 2 + 0.7) / (leaf_count / 2)
+            turn += math.pi * (n % 2)
+            size *= (0.66 + 0.5 * (1 - t)) * (1.5 if n % 7 == 3 else 1.0)
+            at = min(t, 0.999) * (len(pts) - 1)
             i = min(int(at), len(pts) - 2)
             origin = pts[i] + (pts[i + 1] - pts[i]) * (at - i)
             out = S.out(theta)
             tangent = np.cross(out, np.array([0.0, 1.0, 0.0]))
             direction = out * (0.55 + 0.3 * math.cos(turn)) + tangent * math.sin(turn) * 0.9 + np.array([0.0, -0.75 + tilt * 0.4, 0.0])
             direction = direction / np.linalg.norm(direction)
-            length = (0.15 if lod == 0 else 0.23) * size
+            length = (0.2 if lod == 0 else 0.28) * size
             across = np.cross(direction, out)
-            across = across / max(np.linalg.norm(across), 1e-9) * length * 0.3
-            tip = origin + direction * length
-            mid = origin + direction * length * 0.36 + out * 0.02
+            across = across / max(np.linalg.norm(across), 1e-9)
+            normal = np.cross(across, direction)
+            if normal @ out < 0:
+                normal = -normal
+            half = length * 0.36
+            # a heart: the midrib stands up as a ridge, the two halves fall away from it, and the point droops
+            rib = origin + direction * length * 0.45 + normal * length * 0.07
+            tip = origin + direction * length + down * length * 0.24 - normal * length * 0.04
+            left = origin + direction * length * 0.32 - across * half - normal * half * 0.45
+            right = origin + direction * length * 0.32 + across * half - normal * half * 0.45
+            young = np.array([1.0 + 0.16 * t, 1.0 + 0.12 * t, 1.0 - 0.1 * t])
+            dark, mid, light = (leaf_tint * shade * young * gain for gain in (0.7, 1.0, 1.28))
             u = n * 0.173
-            b.grid([[origin, mid - across], [mid + across, tip]], [[(u, b.vmap("leaf", 0.1)), (u + 0.02, b.vmap("leaf", 0.5))], [(u + 0.02, b.vmap("leaf", 0.5)), (u + 0.04, b.vmap("leaf", 0.9))]],
-                   leaf_tint * shade, hint=out + np.array([0.0, -0.4, 0.0]))
+            low, centre, high = b.vmap("leaf", 0.1), b.vmap("leaf", 0.5), b.vmap("leaf", 0.9)
+            if lod == 0:
+                b.grid([[origin, left], [rib, tip]], [[(u, low), (u + 0.02, centre)], [(u + 0.02, centre), (u + 0.04, high)]], [[dark, mid], [mid, light]], hint=normal - across * 0.5)
+                b.grid([[origin, rib], [right, tip]], [[(u, low), (u + 0.02, centre)], [(u + 0.02, centre), (u + 0.04, high)]], [[dark, mid], [mid * 0.86, light * 0.86]], hint=normal + across * 0.5)
+            else:
+                b.grid([[origin, left], [right, tip]], [[(u, low), (u + 0.02, centre)], [(u + 0.02, centre), (u + 0.04, high)]], [[dark, mid], [mid, light]], hint=normal)
         b.band = "3+"
         b.ao = 0.0
         for where, turn, size in vine["blossoms"][: (5 if lod == 0 else 3)]:
@@ -726,6 +861,8 @@ def ensure_outward(b, first):
 
 
 def emit_block(b, S, block, k, d_mid, tints, facet, lod):
+    """A block of a bed as a stone with a body: a face that bulges a little towards one or two high points, a
+    chamfer all round it, corners broken off now and then, and the sides that show (underside, top, cheeks)."""
     kind = block["kind"]
     a, c = block["a"], block["b"]
     jit = block["jit"]
@@ -745,13 +882,16 @@ def emit_block(b, S, block, k, d_mid, tints, facet, lod):
         return S.point(theta, radius, depth)
 
     arc = (c - a) * S.base(d_mid)
-    height = DEPTHS[k + 1] - DEPTHS[k] + block["drop"] + block["rise"]
-    v_span = min(0.96, height / STRIP_HEIGHT[kind])
+    full_height = DEPTHS[k + 1] - DEPTHS[k] + block["drop"] + block["rise"]
+    v_span = min(0.96, full_height / STRIP_HEIGHT[kind])
     v0 = block["v"] * (1.0 - v_span)
     u0 = a / TAU * 8 + block["u"] * 0.2
     tint = tints[kind] * block["tone"] * shade
     out = S.out((a + c) / 2)
     soil_wash = np.array([0.74, 0.64, 0.54])
+    side_tint = facet[kind] * block["tone"] * shade
+    mossy = tone("facet", "#4b4a2a", 0.8)
+    fu = block["u"] * 0.7
 
     def stain(s):
         """Soil washes down the face of the first bed under it."""
@@ -760,60 +900,118 @@ def emit_block(b, S, block, k, d_mid, tints, facet, lod):
         return soil_wash + (1 - soil_wash) * smooth(s * 1.25)
 
     b.ao = 1.0
-    if lod == 0:
-        bevel = 0.1
-        edge_t = min(0.14, 0.24 / max(arc, 0.4))
-        ts = [0.0, edge_t, 0.5, 1.0 - edge_t, 1.0]
-        ss = [0.0, 0.12, 0.88, 1.0]
-        points, uvs = [], []
-        for si, s in enumerate(ss):
-            row, row_uv = [], []
-            for ti, t in enumerate(ts):
-                theta = a + (c - a) * t
-                top = corner(0, False) * (1 - t) + corner(1, False) * t
-                bottom = corner(0, True) * (1 - t) + corner(1, True) * t
-                p = top * (1 - s) + bottom * s
-                if si in (0, len(ss) - 1) or ti in (0, len(ts) - 1):
-                    p = p - S.out(theta) * bevel
-                if ti == 2:
-                    p = p + S.out(theta) * block["kink"]
-                row.append(p)
-                row_uv.append((u0 + t * arc / TILE, b.vmap(kind, v0 + v_span * (1 - s))))
-            points.append(row)
-            uvs.append(row_uv)
-        b.grid(points, uvs, [[tint * stain(s)] * len(ts) for s in ss], hint=out)
-        face_in = bevel
-    else:
+    if lod == 2:
         a_uv, c_uv = u0, u0 + arc / TILE
         low, high = b.vmap(kind, v0), b.vmap(kind, v0 + v_span)
         b.grid([[corner(0, True), corner(1, True)], [corner(0, False), corner(1, False)]], [[(a_uv, low), (c_uv, low)], [(a_uv, high), (c_uv, high)]], [[tint * stain(1.0)] * 2, [tint * stain(0.0)] * 2], hint=out)
-        face_in = 0.0
-    side_tint = facet[kind] * block["tone"] * shade
-    mossy = tone("facet", "#4b4a2a", 0.8)
-    fu = block["u"] * 0.7
-    # underside and top
-    for bottom in (True, False):
-        if lod == 2 and not bottom and not block["proud"]:
-            continue
-        ledge_tint = side_tint * 0.86 if bottom else (mossy * block["tone"] if k == 2 else side_tint * 1.05)
-        b.quad([corner(0, bottom, reach_in), corner(1, bottom, reach_in), corner(1, bottom, face_in), corner(0, bottom, face_in)], "facet",
-               ledge_tint, (0.0, -1.0, 0.0) if bottom else (0.0, 1.0, 0.0), u0=fu, v0=0.05, v1=min(0.95, 0.05 + reach_in / STRIP_HEIGHT["facet"]))
-    # cheeks (at the far level only those beside an open fissure)
-    for side, is_open, sign in ((0, block["open_a"], -1), (1, block["open_b"], 1)):
-        if lod == 2 and not is_open:
-            continue
-        theta = c if side else a
-        tangent = np.array([-math.sin(theta), 0.0, math.cos(theta)]) * sign
-        top_out, bottom_out = corner(side, False, face_in), corner(side, True, face_in)
-        top_in, bottom_in = corner(side, False, reach_in), corner(side, True, reach_in)
-        if is_open:
+        for bottom in (True, False):
+            if not bottom and not block["proud"]:
+                continue
+            ledge_tint = side_tint * 0.86 if bottom else (mossy * block["tone"] if k == 2 else side_tint * 1.05)
+            b.quad([corner(0, bottom, reach_in), corner(1, bottom, reach_in), corner(1, bottom), corner(0, bottom)], "facet",
+                   ledge_tint, (0.0, -1.0, 0.0) if bottom else (0.0, 1.0, 0.0), u0=fu, v0=0.05, v1=min(0.95, 0.05 + reach_in / STRIP_HEIGHT["facet"]))
+        for side, is_open, sign in ((0, block["open_a"], -1), (1, block["open_b"], 1)):
+            if not is_open:
+                continue
+            theta = c if side else a
+            tangent = np.array([-math.sin(theta), 0.0, math.cos(theta)]) * sign
             b.ao = 0.7
             outer, inner = b.vmap("glow", 0.02), b.vmap("glow", 0.4)
             deep_in, mouth = np.array([0.6, 0.6, 0.6]), np.array([0.07, 0.07, 0.07])
-            b.grid([[bottom_in, bottom_out], [top_in, top_out]], [[(fu, inner), (fu, outer)], [(fu + height / TILE, inner), (fu + height / TILE, outer)]], [[deep_in, mouth], [deep_in, mouth]], hint=tangent, flat=True)
+            b.grid([[corner(side, True, reach_in), corner(side, True)], [corner(side, False, reach_in), corner(side, False)]],
+                   [[(fu, inner), (fu, outer)], [(fu + full_height / TILE, inner), (fu + full_height / TILE, outer)]], [[deep_in, mouth], [deep_in, mouth]], hint=tangent, flat=True)
             b.ao = 1.0
+        return
+
+    corners = {(side, bottom): corner(side, bottom) for side in (0, 1) for bottom in (False, True)}
+    rng = random.Random(block["seed"])
+    parts = block["parts"] or [(0.0, 1.0, 0.0)]
+    for index, (s_low, s_high, step) in enumerate(parts):
+        height = full_height * (s_high - s_low)
+        small = min(arc, height)
+
+        def at(t, s, w=0.0):
+            """A point of the stone: t across it, s down it, w out of its face."""
+            s = s_low + (s_high - s_low) * s
+            top = corners[0, False] * (1 - t) + corners[1, False] * t
+            foot = corners[0, True] * (1 - t) + corners[1, True] * t
+            return top * (1 - s) + foot * s + S.out(a + (c - a) * t) * (w + step)
+
+        def face_uv(t, s):
+            return (u0 + t * arc / TILE, b.vmap(kind, v0 + v_span * (1 - (s_low + (s_high - s_low) * s))))
+
+        # everything random is drawn the same way at every level
+        bevel = min(0.19, 0.2 * small) * rng.uniform(0.8, 1.25)
+        depth = bevel * rng.uniform(0.75, 1.05)
+        broken = [(rng.uniform(0.2, 0.45), rng.uniform(0.2, 0.45)) if rng.random() < 0.3 and small > 0.85 else None for _ in range(4)]
+        crease = rng.uniform(0.34, 0.66)  # the high points of a wide face lie on a line that slants a little across it
+        peaks = [(rng.uniform(0.24, 0.42), crease), (rng.uniform(0.58, 0.76), crease + rng.uniform(-0.14, 0.14))] if arc > 1.25 else [(rng.uniform(0.38, 0.62), crease)]
+        bulge = (0.08 + 1.3 * abs(block["kink"])) * min(1.0, small / 1.1)
+        shades = [rng.uniform(0.93, 1.07) for _ in range(8)]
+        if lod == 1:
+            broken, peaks = [None] * 4, []
+        # the outline of the stone's sides, round from the top left: (t, s) and the side each edge belongs to
+        ring = []
+        for number, (t, s) in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))):
+            cut = broken[number]
+            if cut is None:
+                ring.append((float(t), float(s)))
+                continue
+            dt, ds = cut[0] * min(arc, 1.7) / arc, cut[1] * min(height, 1.7) / height
+            first, second = (t, s + (ds if s == 0 else -ds)), (t + (dt if t == 0 else -dt), s)
+            ring.extend([first, second] if number in (0, 2) else [second, first])
+        ti, si = bevel / arc, bevel / height
+        front = []
+        for t, s in ring:
+            on_cut_t, on_cut_s = 0 < t < 1, 0 < s < 1
+            front.append((min(max(t + (0.4 * ti * (1 if t < 0.5 else -1) if on_cut_t else 0.0), ti), 1 - ti), min(max(s + (0.4 * si * (1 if s < 0.5 else -1) if on_cut_s else 0.0), si), 1 - si)))
+        count = len(ring)
+        back_points = [at(t, s, -depth) for t, s in ring]
+        front_points = [at(t, s) for t, s in front]
+        middle = at(0.5, 0.5, -0.4)
+        # the face
+        face_points = front_points + [at(t, s, bulge) for t, s in peaks]
+        face_uvs = [face_uv(t, s) for t, s in front] + [face_uv(t, s) for t, s in peaks]
+        face_tints = [tint * stain(s_low + (s_high - s_low) * s) for _, s in front] + [tint * stain(s_low + (s_high - s_low) * s) * 1.05 for _, s in peaks]
+        if not peaks:
+            triangles = [(0, 1, 2), (0, 2, 3)]
         else:
-            b.quad([bottom_in, bottom_out, top_out, top_in], "facet", side_tint * 0.92, tangent, u0=fu + 0.3, v0=0.05, v1=min(0.95, 0.05 + height / STRIP_HEIGHT["facet"]))
+            owner = [0 if len(peaks) == 1 or (front[i][0] + front[(i + 1) % count][0]) / 2 < 0.5 else 1 for i in range(count)]
+            triangles = [(i, (i + 1) % count, count + owner[i]) for i in range(count)]
+            triangles += [(i, count + owner[i], count + owner[i - 1]) for i in range(count) if owner[i] != owner[i - 1]]
+        b.mesh(face_points, face_uvs, face_tints, triangles, out)
+        # the chamfer: lit along the top, worn pale at the sides, dark underneath
+        for i in range(count):
+            j = (i + 1) % count
+            (t0, s0), (t1, s1) = ring[i], ring[j]
+            edge = "top" if s0 == 0 and s1 == 0 else "bottom" if s0 == 1 and s1 == 1 else "left" if t0 == 0 and t1 == 0 else "right" if t0 == 1 and t1 == 1 else "cut"
+            gain = {"top": 1.24, "bottom": 0.78, "left": 1.08, "right": 1.08, "cut": 1.12}[edge] * shades[i]
+            shown = edge not in ("left", "right") or (block["cheek_a"] if edge == "left" else block["cheek_b"])
+            quad_points = [back_points[i], back_points[j], front_points[j], front_points[i]]
+            quad_uvs = [face_uv(*ring[i]), face_uv(*ring[j]), face_uv(*front[j]), face_uv(*front[i])]
+            wash = [stain(s_low + (s_high - s_low) * s) for s in (s0, s1, front[j][1], front[i][1])]
+            away = (back_points[i] + back_points[j]) / 2 - middle
+            if lod == 0 or shown:  # at the middle level a chamfer against a neighbour that stands as proud is left out
+                b.mesh(quad_points, quad_uvs, [tint * gain * w for w in wash], [(0, 1, 2), (0, 2, 3)], away + out * np.linalg.norm(away), flat=True)
+            # the side behind this edge
+            if edge in ("left", "right"):
+                is_open = block["open_a"] if edge == "left" else block["open_b"]
+                if not shown:
+                    continue
+                if is_open:
+                    b.ao = 0.7
+                    outer, inner = b.vmap("glow", 0.02), b.vmap("glow", 0.4)
+                    deep_in, mouth = np.array([0.6, 0.6, 0.6]), np.array([0.07, 0.07, 0.07])
+                    b.grid([[at(t0, s0, -reach_in), back_points[i]], [at(t1, s1, -reach_in), back_points[j]]],
+                           [[(fu, inner), (fu, outer)], [(fu + height / TILE, inner), (fu + height / TILE, outer)]], [[deep_in, mouth], [deep_in, mouth]], hint=away, flat=True)
+                    b.ao = 1.0
+                    continue
+            if lod == 1 and edge == "top" and block["off"] + step < 0.0 and not block["rise"]:
+                continue  # a block set back under the bed above shows no top at this distance
+            inward = reach_in if edge != "cut" else min(reach_in, 0.7)
+            side_gain = {"top": 1.05, "bottom": 0.86, "left": 0.92, "right": 0.92, "cut": 0.98}[edge]
+            colour = mossy * block["tone"] if edge == "top" and k == 2 and index == 0 else side_tint * side_gain
+            b.quad([at(t0, s0, -inward), at(t1, s1, -inward), back_points[j], back_points[i]], "facet", colour, away, u0=fu + 0.11 * i, v0=0.05, v1=min(0.95, 0.05 + inward / STRIP_HEIGHT["facet"]))
 
 
 def emit_shard(b, S, shard, plan, facet, lod, surface):
@@ -836,14 +1034,23 @@ def emit_shard(b, S, shard, plan, facet, lod, surface):
     side = np.cross(axis, helper)
     side /= np.linalg.norm(side)
     other = np.cross(axis, side)
-    sides = shard["sides"] if lod == 0 else (4 if lod == 1 else 3)
     length, width = shard["length"], shard["width"]
+    sides = shard["sides"] if lod == 0 else (4 if lod == 1 and (length >= 0.8 or shard["big"]) else 3)
     middle = top + axis * length * shard["kink"] + (side * shard["bend"][0] + other * shard["bend"][1]) * width + curl * length * 0.25
     tip = top + axis * length + (side * shard["bend"][0] + other * shard["bend"][1]) * width * 1.8 + curl * length
-    levels = [(top - axis * 0.25, width * 1.08), (top + axis * 0.02, width), (middle, width * 0.62), (tip, 0.012)] if lod < 2 else [(top - axis * 0.2, width), (middle, width * 0.62), (tip, 0.012)]
+    if lod == 2 or (lod == 1 and length < 0.8 and not shard["big"]):
+        levels = [(top - axis * 0.2, width), (middle, width * 0.62), (tip, 0.012)]
+    elif shard["blunt"] and lod == 0:
+        # a piece that has broken off short: a slanting stump instead of a point
+        stump = top + (tip - top) * 0.8
+        levels = [(top - axis * 0.25, width * 1.08), (top + axis * 0.02, width), (middle, width * 0.7), (stump, width * 0.42), (stump + axis * length * 0.07 + side * width * 0.12, 0.02)]
+    else:
+        levels = [(top - axis * 0.25, width * 1.08), (top + axis * 0.02, width), (middle, width * 0.62), (tip, 0.012)]
     rng = random.Random(int(shard["turn"] * 1e6))
     u0 = rng.random()
-    tint = facet[shard["kind"]] * shard["tone"] * 1.12 * depth_shade(-top[1])
+    tint = np.minimum(facet[shard["kind"]] * shard["tone"] * 1.12 * depth_shade(-top[1]) * np.asarray(shard["hue"]), TINT_MAX)
+    # dark where it hangs from the ledge, paler towards its end
+    fade = [0.8 + 0.42 * i / (len(levels) - 1) for i in range(len(levels))]
     wobble = [1 + rng.uniform(-0.22, 0.22) for _ in range(sides)]
     points, uvs = [], []
     for i, (centre, radius) in enumerate(levels):
@@ -859,7 +1066,8 @@ def emit_shard(b, S, shard, plan, facet, lod, surface):
         strip_points = [[row[j], row[j + 1]] for row in points]
         strip_uvs = [[row[j], row[j + 1]] for row in uvs]
         centre_line = (levels[0][0] + levels[-1][0]) / 2
-        b.grid(strip_points, strip_uvs, tint * (0.9 + 0.2 * ((j * 7) % 3) / 2), hint=("from", centre_line))
+        gain = 0.86 + 0.28 * ((j * 7) % 3) / 2
+        b.grid(strip_points, strip_uvs, [[np.minimum(tint * gain * f, TINT_MAX)] * 2 for f in fade], hint=("from", centre_line))
 
 
 def emit_blossom(b, origin, out, size, turn):
