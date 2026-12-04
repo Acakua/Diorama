@@ -1,0 +1,128 @@
+[
+ {
+  "go": "http://localhost:8771/production/qa/evidence/L4d/A1/tools/README.md",
+  "ready": "true",
+  "settle": 200
+ },
+ {
+  "eval": "(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('dao')) localStorage.removeItem(k); return Object.keys(localStorage) })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { localStorage.setItem('dao.perf', JSON.stringify({ q: 'low', f: 'auto' })); return localStorage.getItem('dao.perf') })()",
+  "quiet": true
+ },
+ {
+  "go": "http://localhost:8771/production/qa/evidence/L4d/A1/stage/before.html?farm=before"
+ },
+ {
+  "wait": 8000
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1/tools/setup.js",
+  "quiet": true
+ },
+ {
+  "eval": "window.__dao.perf.setQ('low')",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 1500
+ },
+ {
+  "eval": "(() => { window.__dao.setHour(12); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.anchor = false; window.__zt = {}; for (const z of ['coop', 'garden', 'wood', 'yard', 'house', 'stones', 'dock', 'mill', 'meadow']) { D.setView([-32.6, 29.5, 36.3], [0, 1, 0]); const v = D.viewTest(z); if (v) window.__zt[z] = v.target; } return JSON.stringify(window.__zt) })()",
+  "quiet": true
+ },
+ {
+  "wait": 5000
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1/tools/closeview.js",
+  "args": {
+   "zone": "garden",
+   "d": 6.0,
+   "dir": [
+    -0.5,
+    0.62,
+    0.6
+   ]
+  },
+  "quiet": true
+ },
+ {
+  "wait": 900
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 300
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1/stage/garden-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1/tools/closeview.js",
+  "args": {
+   "zone": "wood",
+   "d": 5.0,
+   "dir": [
+    0.1,
+    0.6,
+    0.8
+   ]
+  },
+  "quiet": true
+ },
+ {
+  "wait": 900
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 300
+ },
+ {
+  "eval": "(() => { const D = window.__dao, L = D.dbg.LodFade; D.perf.drive(1e-6); for (let i = 0; i < 60 && L && L.live.length; i++) D.bench(1); window.__t0 = D.dbg.U.time.value; for (let i = 0; i < 3; i++) { D.dbg.U.time.value = window.__t0; D.bench(1); } return +D.dbg.U.snow.value.toFixed(2) })()",
+  "quiet": true
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1/stage/wood-before-low.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { window.__dao.perf.drive(0); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "JSON.stringify(window.__log)",
+  "label": "log"
+ }
+]

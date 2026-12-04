@@ -1,0 +1,59 @@
+{
+ "after": {
+  "max low": {
+   "calls": 117,
+   "tris": 367842
+  },
+  "split": {
+   "shadow": 19,
+   "scene": 97,
+   "other": 1
+  },
+  "22h": {
+   "calls": 116,
+   "tris": 363510,
+   "ms": 5.94
+  },
+  "log": []
+ },
+ "before": {
+  "max low": {
+   "calls": 117,
+   "tris": 368254
+  },
+  "split": {
+   "shadow": 19,
+   "scene": 97,
+   "other": 1
+  },
+  "22h": {
+   "calls": 116,
+   "tris": 363922,
+   "ms": 4.75
+  },
+  "log": []
+ },
+ "after part 2": {
+  "max low": {
+   "calls": 117,
+   "tris": 367884
+  },
+  "props tris by level": {
+   "crops": [
+    6910,
+    3614,
+    1008
+   ],
+   "garden": [
+    8247,
+    3117,
+    728
+   ],
+   "wood": [
+    2408,
+    1546,
+    532
+   ]
+  }
+ }
+}

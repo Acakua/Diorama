@@ -1,0 +1,191 @@
+[
+ {
+  "go": "http://localhost:8771/production/qa/evidence/L4d/A1/tools/README.md",
+  "ready": "true",
+  "settle": 200
+ },
+ {
+  "eval": "(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('dao')) localStorage.removeItem(k); return Object.keys(localStorage) })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { localStorage.setItem('dao.perf', JSON.stringify({ q: 'high', f: 'auto' })); return localStorage.getItem('dao.perf') })()",
+  "quiet": true
+ },
+ {
+  "go": "http://localhost:8771/dao-coi-nuoc.html?under=after"
+ },
+ {
+  "wait": 8000
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1/tools/setup.js",
+  "quiet": true
+ },
+ {
+  "eval": "window.__dao.perf.setQ('high')",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 1500
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.perf.setQ('high'); D.W.wxWant = 'clear'; D.W.seaWant = 2; D.setHour(18); D.anchor = false; D.setView([-27, 1.5, 31], [0, -3.5, 0]); return 1; })()",
+  "quiet": true
+ },
+ {
+  "wait": 1300
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.setHour(18); D.setView([-27, 1.5, 31], [0, -3.5, 0]); return D.perf.stats.level + ' under L' + D.deep.rock.l; })()",
+  "quiet": true
+ },
+ {
+  "wait": 500
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1/stage/under-after-side-high-18h.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.perf.setQ('high'); D.W.wxWant = 'clear'; D.W.seaWant = 2; D.setHour(22); D.anchor = false; D.setView([-27, 1.5, 31], [0, -3.5, 0]); return 1; })()",
+  "quiet": true
+ },
+ {
+  "wait": 1300
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.setHour(22); D.setView([-27, 1.5, 31], [0, -3.5, 0]); return D.perf.stats.level + ' under L' + D.deep.rock.l; })()",
+  "quiet": true
+ },
+ {
+  "wait": 500
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1/stage/under-after-side-high-22h.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.perf.setQ('high'); D.W.wxWant = 'clear'; D.W.seaWant = 2; D.setHour(18); D.anchor = false; D.setView([-22, -24, 30], [0.5, -6, 0]); return 1; })()",
+  "quiet": true
+ },
+ {
+  "wait": 1300
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.setHour(18); D.setView([-22, -24, 30], [0.5, -6, 0]); return D.perf.stats.level + ' under L' + D.deep.rock.l; })()",
+  "quiet": true
+ },
+ {
+  "wait": 500
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1/stage/under-after-below-far-high-18h.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.perf.setQ('high'); D.W.wxWant = 'clear'; D.W.seaWant = 2; D.setHour(22); D.anchor = false; D.setView([-22, -24, 30], [0.5, -6, 0]); return 1; })()",
+  "quiet": true
+ },
+ {
+  "wait": 1300
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.setHour(22); D.setView([-22, -24, 30], [0.5, -6, 0]); return D.perf.stats.level + ' under L' + D.deep.rock.l; })()",
+  "quiet": true
+ },
+ {
+  "wait": 500
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1/stage/under-after-below-far-high-22h.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.perf.setQ('low'); D.W.wxWant = 'clear'; D.W.seaWant = 2; D.setHour(18); D.anchor = false; D.setView([-27, 1.5, 31], [0, -3.5, 0]); return 1; })()",
+  "quiet": true
+ },
+ {
+  "wait": 1300
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.setHour(18); D.setView([-27, 1.5, 31], [0, -3.5, 0]); return D.perf.stats.level + ' under L' + D.deep.rock.l; })()",
+  "quiet": true
+ },
+ {
+  "wait": 500
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1/stage/under-after-side-low-18h.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.perf.setQ('low'); D.W.wxWant = 'clear'; D.W.seaWant = 2; D.setHour(22); D.anchor = false; D.setView([-27, 1.5, 31], [0, -3.5, 0]); return 1; })()",
+  "quiet": true
+ },
+ {
+  "wait": 1300
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.setHour(22); D.setView([-27, 1.5, 31], [0, -3.5, 0]); return D.perf.stats.level + ' under L' + D.deep.rock.l; })()",
+  "quiet": true
+ },
+ {
+  "wait": 500
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1/stage/under-after-side-low-22h.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.perf.setQ('low'); D.W.wxWant = 'clear'; D.W.seaWant = 2; D.setHour(18); D.anchor = false; D.setView([-22, -24, 30], [0.5, -6, 0]); return 1; })()",
+  "quiet": true
+ },
+ {
+  "wait": 1300
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.setHour(18); D.setView([-22, -24, 30], [0.5, -6, 0]); return D.perf.stats.level + ' under L' + D.deep.rock.l; })()",
+  "quiet": true
+ },
+ {
+  "wait": 500
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1/stage/under-after-below-far-low-18h.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.perf.setQ('low'); D.W.wxWant = 'clear'; D.W.seaWant = 2; D.setHour(22); D.anchor = false; D.setView([-22, -24, 30], [0.5, -6, 0]); return 1; })()",
+  "quiet": true
+ },
+ {
+  "wait": 1300
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.setHour(22); D.setView([-22, -24, 30], [0.5, -6, 0]); return D.perf.stats.level + ' under L' + D.deep.rock.l; })()",
+  "quiet": true
+ },
+ {
+  "wait": 500
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1/stage/under-after-below-far-low-22h.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.W.seaWant = -1; D.W.wxWant = null; return JSON.stringify(window.__log) })()",
+  "label": "log"
+ }
+]

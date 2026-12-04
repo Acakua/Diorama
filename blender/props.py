@@ -759,6 +759,16 @@ def stalk(b, x, z, height, colour, leaves, cob=None, tassel=None, lean=None):
         b.blob((x + lean[0] * 0.5, height * 0.52, z + lean[1] * 0.5), height * 0.24, green, (1.0, 1.5, 1.0))
 
 
+# A1: the plants of a row are not all one size. Along the eight places of a row they come in clumps of two or three, about 15 % larger
+# or smaller than the row's measure, and each row starts the pattern at another place, so two rows never rise and fall together.
+# The places themselves do not move: the rows can still be counted.
+CLUMP = (1.13, 1.10, 0.90, 0.86, 1.02, 1.15, 0.93, 0.88)
+
+
+def clump(i, row):
+    return CLUMP[(i + (0, 3, 5)[row]) % len(CLUMP)]
+
+
 def build_crops(b):
     lod = b.lod
     back, mid, front = ROW_Z[0], ROW_Z[1], ROW_Z[3]
@@ -779,8 +789,8 @@ def build_crops(b):
     # ---- spring: seedlings in every row, pea sticks with the first shoots, blossom on the vine
     b.at("0-1")
     for i, x in enumerate(ROW_X):
-        tuft(b, x, back, 0.09, "#86ad58", 4 if lod < 2 else 3)
-        tuft(b, x, mid, 0.07, "#9bc06a", 3)
+        tuft(b, x, back, 0.09 * clump(i, 0), "#86ad58", 4 if lod < 2 else 3)
+        tuft(b, x, mid, 0.07 * clump(i, 1), "#9bc06a", 3)
         height = b.rand(0.42, 0.5)
         stalk(b, x, front, height, "#a08a5a", 0)
         if lod < 2:
@@ -794,11 +804,11 @@ def build_crops(b):
     # ---- summer: full heads of cabbage, feathery carrot tops, beans in flower on their poles, broad vine leaves
     b.at("1-2")
     for i, x in enumerate(ROW_X):
-        cabbage(b, x, back, b.rand(0.125, 0.15), ("#5f8f3c", "#93c25e"))
-        tuft(b, x, mid, 0.2, "#4f8a3a", 6 if lod == 0 else 4 if lod == 1 else 3, spread=0.8)
+        cabbage(b, x, back, b.rand(0.125, 0.15) * clump(i, 0), ("#5f8f3c", "#93c25e"))
+        tuft(b, x, mid, 0.2 * clump(i, 1), "#4f8a3a", 6 if lod == 0 else 4 if lod == 1 else 3, spread=0.8)
         if lod < 2:
             b.blob((x, 0.012, mid), 0.022, tone("paint", "#e07a2a"), (1.0, 0.8, 1.0))
-        height = b.rand(0.58, 0.72)
+        height = b.rand(0.58, 0.72) * clump(i, 2)
         stalk(b, x, front, height, "#5d8a3c", 5 if lod == 0 else 3)
         if lod < 2:
             for k in range(3):
@@ -808,11 +818,11 @@ def build_crops(b):
     # ---- autumn: maize gone gold with ripe cobs, the cabbages tight and blue-green, turnip tops, the vine yellowing
     b.at("2-3")
     for i, x in enumerate(ROW_X):
-        cabbage(b, x, back, b.rand(0.13, 0.155), ("#5d8a4c", "#a3c880"))
-        tuft(b, x, mid, 0.16, "#6f9a44", 5 if lod == 0 else 4 if lod == 1 else 3, spread=0.9)
+        cabbage(b, x, back, b.rand(0.13, 0.155) * clump(i, 0), ("#5d8a4c", "#a3c880"))
+        tuft(b, x, mid, 0.16 * clump(i, 1), "#6f9a44", 5 if lod == 0 else 4 if lod == 1 else 3, spread=0.9)
         if lod < 2:
             b.blob((x, 0.02, mid), 0.034, tone("paint", "#c9a0c0"), (1.0, 0.75, 1.0))
-        stalk(b, x, front, b.rand(0.6, 0.78), "#b3a548", 5 if lod == 0 else 3, cob="#e3b93c", tassel="#c98f3a")
+        stalk(b, x, front, b.rand(0.6, 0.78) * clump(i, 2), "#b3a548", 5 if lod == 0 else 3, cob="#e3b93c", tassel="#c98f3a")
     pumpkin_vine("#8a8f3a", 3 if lod == 0 else 2)
 
     # ---- winter: straw mulch on the beds, kale standing through the snow, bound maize shocks, the vine cut back
@@ -1301,7 +1311,7 @@ def log(b, a, c, radius, bark=None, segs=None):
     side /= np.linalg.norm(side)
     up = np.cross(axis, side)
     spin = b.rand(0, 6.28)
-    end_wood = tone("plank", b.rng.choice(LOG_ENDS)) * b.jit(0.06)
+    end_wood = tone("plank", b.rng.choice(LOG_ENDS)) * b.jit(0.06) * 1.22     # A1: the cut ends a clear step lighter than the bark, so a stack reads from its ends
     for end, sign in ((a, -1.0), (c, 1.0)):
         ring = [end + (side * math.cos(spin + 2 * math.pi * k / segs) + up * math.sin(spin + 2 * math.pi * k / segs)) * radius * 0.94 for k in range(segs)]
         if sign < 0:
@@ -1384,7 +1394,8 @@ def build_wood(b):
             b.beam((sx, 0.55, -0.44), (sx, 0.55, 0.44), 0.04, 0.06, dark_wood(b, 1.2), chamfer=0, caps=False)
     for sz, y in ((-0.44, 1.5), (0.44, 1.12)):
         b.beam((left - 0.06, y, sz), (right + 0.06, y, sz), 0.07, 0.07, dark_wood(b, 1.15), chamfer=0.01 if lod == 0 else 0)
-    mono_roof(b, left - 0.14, right + 0.12, 1.62, -0.6, 0.66, 1.14, 5, 77)
+    # A1: the front eave stands back by about one log's end (it reached 0.66), so the ends of the front rows show from above
+    mono_roof(b, left - 0.14, right + 0.12, 1.62, -0.6, 0.52, 1.19, 5, 77)
     for sd in (-1, 1):  # a second rack between the first pile and the right posts, and more on top of the first
         for row in range(3):
             for i in range(2):

@@ -10,6 +10,8 @@ Level 0: every bough is a short fan that divides into two or three narrow sprays
 a point; a dark keel and underside), in two layers per tier; the leader is a slim bud with two whorls of upswept shoots.
 Level 1: each tier is two skirts, as the two layers of boughs: their rims follow the tips of some of the same boughs;
 a small skirt for the crown and a slim spire for the leader. Its triangle count is held at MIDDLE_BUDGET (the low quality level).
+Two tiers of it are open on one side (A1): where the full level leaves boughs out, both skirts of the tier stop for about a
+quarter of the way round, on two different sides of the tree, so that from below it does not read as a stack of pointed roofs.
 Level 2: every other tip, no middle ring, a stout cone for the top.
 Vertex colour: needle or bark colour times occlusion ray-cast against the tree itself (inner tiers dark, upper rims light).
 UV: u = how much the point sways in the wind, v = how much snow it holds (the upper faces of the boughs).
@@ -357,16 +359,48 @@ def add_leader(tree, spec, sides, rings, stout=0):
         tree.tri(a, b, tip, tree.co[a] + tree.co[b] - 2 * axis(spec, 0.97))
 
 
-def add_skirt(tree, spec, boughs, count, middle, rng, turn=0.0, layers=(0, 2), hang=1.0, snow=(0.08, 0.22)):
+def within(angle, centre, half):
+    """Whether an angle lies in the sector of half-width half about centre."""
+    return abs((angle - centre + math.pi) % math.tau - math.pi) < half
+
+
+def tier_gap(spec, index):
+    """The direction of the boughs a tier leaves out (the same phase as tier_boughs draws), or None."""
+    tier = spec["tiers"][index]
+    if not tier["skip"]:
+        return None
+    phase = random.Random(spec["seed"] * 101 + index).uniform(0, math.tau)
+    return (phase + math.tau * sum(tier["skip"]) / len(tier["skip"]) / tier["n"]) % math.tau
+
+
+def open_tiers(spec):
+    """The two tiers that stand open at the middle level, {tier index: direction}: the lowest tier with boughs left out,
+    and of the others the one whose gap looks most nearly the other way."""
+    gaps = [(index, tier_gap(spec, index)) for index in range(len(spec["tiers"]))]
+    gaps = [(index, angle) for index, angle in gaps if angle is not None]
+    if not gaps:
+        return {}
+    first = gaps[0]
+    rest = sorted(gaps[1:], key=lambda g: -abs((g[1] - first[1] + math.pi) % math.tau - math.pi))
+    return dict([first] + rest[:1])
+
+
+def add_skirt(tree, spec, boughs, count, middle, rng, turn=0.0, layers=(0, 2), hang=1.0, snow=(0.08, 0.22), open_at=None):
     """One layer of a tier as a single skirt: an apex on the trunk, (a middle ring,) a rim of tips and notches, a dark
     underside. count: how many of the layer's boughs become the skirt's tips. hang: the tips' droop, scaled.
-    snow: how much snow the tips and the notches hold (a skirt without a middle ring is white only as far as these say)."""
+    snow: how much snow the tips and the notches hold (a skirt without a middle ring is white only as far as these say).
+    open_at: (direction, half-width) of a sector the skirt leaves open: no tip stands in it and no face spans it."""
     lower = sorted((dict(b, droop=b["droop"] * hang) for b in boughs if b["layer"] in layers), key=lambda b: b["angle"])
     if not lower:
         return
     count = max(3, min(len(lower), count))
     first = int(turn * len(lower)) % len(lower)
     lobes = [lower[(first + int(i * len(lower) / count)) % len(lower)] for i in range(count)]
+    if open_at is not None:
+        lobes = [b for b in lobes if not within(b["angle"], *open_at)]
+        count = len(lobes)
+        if count < 3:
+            return
     lobes.sort(key=lambda b: b["angle"])
     t = sum(b["t"] for b in lobes) / len(lobes)
     tone = tier_tone(spec, t, rng)
@@ -381,6 +415,7 @@ def add_skirt(tree, spec, boughs, count, middle, rng, turn=0.0, layers=(0, 2), h
     for i, bough in enumerate(lobes):
         nxt = lobes[(i + 1) % count]
         gap = (nxt["angle"] - bough["angle"]) % math.tau
+        hole = open_at is not None and (open_at[0] - bough["angle"]) % math.tau < gap     # the stretch from this tip to the next spans the opening
         out = Vector((math.cos(bough["angle"]), math.sin(bough["angle"]), 0))
         sway = min(1.0, 0.12 * t * t + (0.45 + 0.55 * t))
         tips.append(tree.vert(bough_point(spec, bough, 0.97), tint(tip_colour.lerp(NEEDLE_TIP, 0.3 if over else 0.0), tone) * rng.uniform(0.92, 1.06), "top", snow[0], sway,
@@ -388,6 +423,9 @@ def add_skirt(tree, spec, boughs, count, middle, rng, turn=0.0, layers=(0, 2), h
         if middle:
             mids.append(tree.vert(bough_point(spec, bough, 0.52, 0.0, -0.07 * bough["reach"]), tint(NEEDLE_BASE, tone) * rng.uniform(0.94, 1.06), "top", 1.0, sway * 0.5,
                                   (up + out * 0.4).normalized()))
+        if hole:
+            notches.append(None)
+            continue
         # the notch between two tips: deep where a bough is missing, so the trunk shows as it does at level 0
         wide = gap > math.tau / count * 1.45
         middle_angle = bough["angle"] + gap / 2
@@ -397,6 +435,8 @@ def add_skirt(tree, spec, boughs, count, middle, rng, turn=0.0, layers=(0, 2), h
                                  (up * 0.7 + Vector((math.cos(middle_angle), math.sin(middle_angle), 0)) * 0.6).normalized()))
     for i in range(count):
         j = (i + 1) % count
+        if notches[i] is None:
+            continue
         out = Vector((math.cos(lobes[i]["angle"]), math.sin(lobes[i]["angle"]), 0))
         face = up + out * 0.35
         if middle:
@@ -413,6 +453,7 @@ def add_skirt(tree, spec, boughs, count, middle, rng, turn=0.0, layers=(0, 2), h
 
 # the middle level's budget: what dao-pines.js held before this pass (the low quality level must not grow)
 MIDDLE_BUDGET = {"A": 317, "B": 275, "C": 275}
+OPEN_HALF = 46      # degrees either side of the direction a tier stands open at the middle level
 
 
 def middle_counts(spec, budget):
@@ -447,9 +488,11 @@ def grow(spec, level, name="A"):
     elif level == 1:
         # two skirts a tier, as the two layers of boughs at the full level: long hanging tips under shorter, flatter ones
         add_trunk(tree, spec, rings=3, sides=4, top=0.86)
+        opened = open_tiers(spec)
         for index, (boughs, (long, short)) in enumerate(zip(tiers, middle_counts(spec, MIDDLE_BUDGET[name]))):
-            add_skirt(tree, spec, boughs, long, middle=False, rng=rng, turn=0.37 * index, snow=(0.2, 0.55))
-            add_skirt(tree, spec, boughs, short, middle=False, rng=rng, turn=0.61 * index, layers=(1,), snow=(0.2, 0.55))
+            wide = (opened[index], math.radians(OPEN_HALF)) if index in opened else None
+            add_skirt(tree, spec, boughs, long, middle=False, rng=rng, turn=0.37 * index, snow=(0.2, 0.55), open_at=wide)
+            add_skirt(tree, spec, boughs, short, middle=False, rng=rng, turn=0.61 * index, layers=(1,), snow=(0.2, 0.55), open_at=wide)
         add_skirt(tree, spec, crown, 4, middle=False, rng=rng, hang=2.2, snow=(0.2, 0.55))
         add_leader(tree, spec, sides=4, rings=2, stout=1)
     else:

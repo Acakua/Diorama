@@ -1,0 +1,119 @@
+[
+ {
+  "go": "http://localhost:8771/production/qa/evidence/L4d/A1/tools/README.md",
+  "ready": "true",
+  "settle": 200
+ },
+ {
+  "eval": "(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('dao')) localStorage.removeItem(k); return Object.keys(localStorage) })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { localStorage.setItem('dao.perf', JSON.stringify({ q: 'low', f: 'auto' })); return localStorage.getItem('dao.perf') })()",
+  "quiet": true
+ },
+ {
+  "go": "http://localhost:8771/dao-coi-nuoc.html?pines=after"
+ },
+ {
+  "wait": 8000
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1/tools/setup.js",
+  "quiet": true
+ },
+ {
+  "eval": "window.__dao.perf.setQ('low')",
+  "quiet": true
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "file": "production/qa/evidence/L4d/A1/tools/tiers.js",
+  "quiet": true
+ },
+ {
+  "wait": 1500
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.perf.setQ('low'); D.W.wxWant = 'clear'; D.W.seaWant = 2; D.setHour(12); D.anchor = false; D.setView([-4.5, 3.2, 4.5], [-8.5, 4.4, -8]); return 1; })()",
+  "quiet": true
+ },
+ {
+  "wait": 1300
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.setHour(12); D.setView([-4.5, 3.2, 4.5], [-8.5, 4.4, -8]); return D.perf.stats.level + ' under L' + D.deep.rock.l; })()",
+  "quiet": true
+ },
+ {
+  "wait": 500
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1/stage/pines-lowangle-after-low.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.perf.setQ('low'); D.W.wxWant = 'clear'; D.W.seaWant = 2; D.setHour(12); D.anchor = false; D.setView([-2, 12, 12], [-8, 3.6, -8]); return 1; })()",
+  "quiet": true
+ },
+ {
+  "wait": 1300
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.setHour(12); D.setView([-2, 12, 12], [-8, 3.6, -8]); return D.perf.stats.level + ' under L' + D.deep.rock.l; })()",
+  "quiet": true
+ },
+ {
+  "wait": 500
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1/stage/pines-close-after-low.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.perf.setQ('high'); D.W.wxWant = 'clear'; D.W.seaWant = 2; D.setHour(12); D.anchor = false; D.setView([-4.5, 3.2, 4.5], [-8.5, 4.4, -8]); return 1; })()",
+  "quiet": true
+ },
+ {
+  "wait": 1300
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.setHour(12); D.setView([-4.5, 3.2, 4.5], [-8.5, 4.4, -8]); return D.perf.stats.level + ' under L' + D.deep.rock.l; })()",
+  "quiet": true
+ },
+ {
+  "wait": 500
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1/stage/pines-lowangle-after-high.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.perf.setQ('high'); D.W.wxWant = 'clear'; D.W.seaWant = 2; D.setHour(12); D.anchor = false; D.setView([-2, 12, 12], [-8, 3.6, -8]); return 1; })()",
+  "quiet": true
+ },
+ {
+  "wait": 1300
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.setHour(12); D.setView([-2, 12, 12], [-8, 3.6, -8]); return D.perf.stats.level + ' under L' + D.deep.rock.l; })()",
+  "quiet": true
+ },
+ {
+  "wait": 500
+ },
+ {
+  "shot": "production/qa/evidence/L4d/A1/stage/pines-close-after-high.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "(() => { const D = window.__dao; const r = JSON.stringify({log: window.__log, pine: D.anim.pineArt && D.anim.pineArt.l}); D.W.seaWant = -1; D.W.wxWant = null; return r })()",
+  "label": "log"
+ }
+]

@@ -1,0 +1,374 @@
+{
+ "pass": true,
+ "fail": [],
+ "notes": {
+  "box": {
+   "unbuilt": {
+    "eggs": 0,
+    "fish": 0,
+    "stock": 0
+   },
+   "rate": {
+    "wood": 7.5,
+    "capWood": 15
+   },
+   "stops": {
+    "wood": 15,
+    "potions": 2,
+    "eggs": 4,
+    "fish": 4.8,
+    "stock": 4.8
+   },
+   "speed30": {
+    "wood": 0.006277083333333333,
+    "fish": 0.0010043333333333332
+   },
+   "take": {
+    "got": 5,
+    "wood": 5,
+    "left": 0.6,
+    "p": 0
+   },
+   "average": {
+    "cap": 4.8,
+    "tenFills": 48
+   },
+   "fullStore": {
+    "part": 3,
+    "wood": 18,
+    "max": 18,
+    "left": 5,
+    "avail": 5
+   },
+   "focus": {
+    "plain": 4.8,
+    "switched": 4.8,
+    "kept": 7.199999999999999
+   },
+   "crop": {
+    "early": 0,
+    "ripe": 8,
+    "capG": 8.4,
+    "refuse": "Thu bí chín trước rồi mới gieo giống khác.",
+    "picked": 8,
+    "again": {
+     "p": 0,
+     "avail": 0
+    },
+    "quick": 2,
+    "capQ": 2.4
+   },
+   "firstBuild": {
+    "eggs": 4,
+    "cap": 4
+   },
+   "kitchen": {
+    "mins": 15,
+    "before": 0,
+    "after": 1,
+    "stockLeft": 0
+   },
+   "pins": [
+    "Thu 5 khúc củi ở đống củi",
+    "Thu 4 quả trứng ở chuồng gà, đã đầy"
+   ]
+  },
+  "dawn": {
+   "mist": {
+    "same": true,
+    "next": false,
+    "left": 7200000,
+    "late": false,
+    "gathered": true,
+    "leftAfter": 7200000
+   },
+   "fell": {
+    "sound": 4,
+    "half": 3,
+    "weak": 2,
+    "broke": 1
+   },
+   "rim": {
+    "second": 2,
+    "third": 0,
+    "lying": 6,
+    "cap": 1,
+    "slots": "012345"
+   },
+   "take": {
+    "got": 5,
+    "again": 0,
+    "cry": 5,
+    "lying": 5
+   },
+   "chip": {
+    "early": 0,
+    "easy": 0,
+    "hard": 16,
+    "stacked": 0,
+    "tw": [
+     1,
+     0.8
+    ],
+    "dome": 1
+   },
+   "mend": {
+    "why": "Sửa tháp 2 cần 4 khúc củi, kho mới có 3.",
+    "kept": true,
+    "ok": "",
+    "wood": 5,
+    "chip": null
+   },
+   "mendDome": {
+    "whyP": "Sửa vòm cần 1 chai thuốc, kho mới có 0.",
+    "potions": 1,
+    "dome": 1
+   },
+   "note": [
+    "Vòm giữ trọn đêm, lúc bình minh còn 45%. 33 ma sương tan.",
+    "3 mảnh tinh thể rơi ở mép đảo, mỗi mảnh 5 tinh thể: bấm vào dấu để nhặt.",
+    "Tháp 1 sứt một góc, bắn yếu đi 20%. Sửa tốn 4 khúc củi.",
+    "Tomori ăn súp bí trước khi lên vòm, bắn Cầu lửa suốt đêm và ném một chai thuốc lúc vòm yếu."
+   ],
+   "marks": [
+    "Nhặt mảnh tinh thể: +5 tinh thể",
+    "Nhặt mảnh tinh thể: +5 tinh thể",
+    "Nhặt mảnh tinh thể: +5 tinh thể",
+    "Sửa tháp 1: tốn 4 khúc củi"
+   ],
+   "clean": {
+    "at": 0,
+    "id": 0,
+    "shards": [
+     {
+      "i": 1,
+      "n": 1
+     }
+    ],
+    "chip": null,
+    "news": null
+   }
+  },
+  "guest": {
+   "before": {
+    "here": "",
+    "next": 0
+   },
+   "first": {
+    "wait": 28.3,
+    "order": [
+     "drift",
+     "boat",
+     "crane"
+    ],
+    "afterLeave": ""
+   },
+   "times": {
+    "stayMin": 2.52,
+    "stayMax": 3.43,
+    "gapMin": 1.5,
+    "gapMax": 2.98
+   },
+   "longAway": {
+    "here": "",
+    "n": 139,
+    "nextInH": 0.65,
+    "leftH": 0
+   },
+   "sell": {
+    "want": {
+     "k": "wood",
+     "n": 8,
+     "pay": 2
+    },
+    "tooMany": "Lái buôn chỉ cần thêm 8 khúc củi.",
+    "sold": "",
+    "more": "Lái buôn chỉ cần thêm 0 khúc củi.",
+    "coins": 116,
+    "wood": 4
+   },
+   "buy": {
+    "id": "compass",
+    "poor": "Còn thiếu 1 xu.",
+    "still": true,
+    "ok": "",
+    "again": "Lái buôn không còn món lạ nào.",
+    "coins": 7,
+    "own": [
+     "compass"
+    ],
+    "room": [
+     0,
+     3
+    ]
+   },
+   "chest": {
+    "c1": "",
+    "c2": "",
+    "c3": "Lái buôn đã hết rương tinh thể.",
+    "coins": 320,
+    "cry": 50
+   },
+   "nextItem": "chime",
+   "crane": {
+    "need": {
+     "wood": 8
+    },
+    "gift": "feather",
+    "short": "Còn thiếu 5 khúc củi.",
+    "kept": true,
+    "done": "",
+    "twice": "Hạc đã nhận hàng rồi.",
+    "wood": 2,
+    "own": [
+     "compass",
+     "feather"
+    ],
+    "leavesInS": 90
+   },
+   "drift": {
+    "box": {
+     "coins": 25
+    },
+    "empty": null,
+    "coins": 35,
+    "here": ""
+   },
+   "late": {
+    "late": "Lái buôn đã đi.",
+    "wood": 9
+   },
+   "mark": [
+    "Lái buôn thuyền mây: ở lại thêm 2 giờ 52 phút"
+   ],
+   "clean": {
+    "k": "",
+    "from": 0,
+    "till": 0,
+    "next": 0,
+    "n": 0,
+    "seen": 0,
+    "own": [
+     "compass"
+    ],
+    "want": null,
+    "item": "",
+    "chests": 0,
+    "need": null,
+    "cry": 0,
+    "who": 0,
+    "box": null,
+    "done": 0
+   }
+  },
+  "audit.t0": {
+   "maxWalk": 39.875,
+   "log": [
+    "campSleep -> campTidy at 5.75",
+    "campTidy -> campEat at 6.75",
+    "campEat -> gather at 7.60",
+    "gather -> read at 8.75",
+    "read -> chop at 9.75",
+    "chop -> campEat at 11.75",
+    "campEat -> read at 12.75",
+    "read -> chop at 14.50",
+    "chop -> read at 15.85",
+    "read -> fly at 17.40",
+    "fly -> sunset at 18.20",
+    "sunset -> campCook at 18.90",
+    "campCook -> campEat at 19.75",
+    "campEat -> wards at 20.50",
+    "wards -> campSleep at 22.00"
+   ]
+  },
+  "audit.tmax": {
+   "maxWalk": 36,
+   "log": [
+    "sleep -> wash at 5.75",
+    "wash -> breakfast at 6.75",
+    "breakfast -> water at 7.60",
+    "water -> eggs at 8.75",
+    "eggs -> chop at 9.75",
+    "chop -> lunch at 11.75",
+    "lunch -> read at 12.75",
+    "read -> chop at 14.50",
+    "chop -> play at 15.85",
+    "play -> feed at 16.75",
+    "feed -> fly at 17.40",
+    "fly -> sunset at 18.20",
+    "sunset -> cook at 18.90",
+    "cook -> dinner at 19.75",
+    "dinner -> wards at 20.50",
+    "wards -> sleep at 22.00"
+   ]
+  },
+  "layout": {
+   "far": [],
+   "nodesWater": [],
+   "edgeWater": [],
+   "edgeHouse": [],
+   "edgeGarden": [],
+   "edgeTrees": [],
+   "unreach": [],
+   "timing": {
+    "worst": 0.65,
+    "worstAt": "gather -> read (26.1s / 40.0s)",
+    "pairs": 11588
+   }
+  },
+  "view.house": true,
+  "view.wheel": true,
+  "view.garden": true,
+  "view.wood": true,
+  "view.coop": true,
+  "view.dock": true,
+  "view.mill": true,
+  "view.bridge": true,
+  "view.yard": true,
+  "view.paths": true,
+  "admire.house": true,
+  "admire.wheel": true,
+  "admire.garden": true,
+  "admire.wood": true,
+  "admire.coop": true,
+  "admire.dock": true,
+  "admire.mill": true,
+  "admire.bridge": true,
+  "admire.yard": true,
+  "admire.paths": true,
+  "crane": {
+   "flying": true,
+   "t": 0,
+   "duration": 5
+  },
+  "ledgerAsideDuringCrane": true,
+  "quality.low": {
+   "leaves": 66,
+   "shadow": true
+  },
+  "quality.mid": {
+   "leaves": 66,
+   "shadow": true
+  },
+  "quality.high": {
+   "leaves": 66,
+   "shadow": true
+  },
+  "quality.max": {
+   "leaves": 66,
+   "shadow": true
+  },
+  "run30": {
+   "day0": 1,
+   "day1": 2,
+   "coins": 10,
+   "wood": 6,
+   "store0": {
+    "wood": 6,
+    "stock": 0
+   }
+  },
+  "badNumbers": []
+ },
+ "errors": 0
+}
