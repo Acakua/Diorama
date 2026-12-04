@@ -225,3 +225,33 @@ xấu đi).
 
 ## B8 kết quả (2026-12-04)
 Vector tự chấm: mây 6.5→7.5, khói 5→7.5, mưa 6→7, DOF cận 6→7.5, sương sáng mới 7; đồ vải sheen→Standard không đổi hình; refreshEnv 131→70 lần/ngày. Khí quyển 27–37 → 1–2 lượt vẽ. Cả khung Thấp: save mới 153→126, dựng hết 233→202. Claude soát ảnh: đồng ý. Smoke PASS. P2: lá/tia lửa không nhận bóng, bóng tím chân mây 18h mỏng, vành sương gầm đảo đều, Thấp vẫn 2 600 thẻ mưa.
+
+## Vòng B9: LOD mặt đất + đồ vải (phiên 1)
+Song song: phiên 2 đang làm P2a trong Blender (`blender/under.py`, `blender/pines.py`, `dao-under.js`, `dao-pines.js`). Không
+đụng các file đó; nếu cần Blender thì chạy nền `D:\Blender\blender.exe -b --factory-startup -P ...`, không dùng cửa sổ Blender
+đang mở. Playtest dùng `PT_PORT=9380`.
+1. **Mặt đất ở mức Cao:** lưới đảo/cỏ/đất dùng LOD theo khoảng cách (vòng ngoài thưa hơn, hoặc chia ô có 2–3 bậc), cỏ ở xa giảm
+   mật độ; mép đảo không nứt hở giữa các bậc. Đích: tam giác cả khung ở Cao, góc mặc định, đảo dựng hết giảm rõ (hiện ~1,2M).
+2. **Đồ vải (`dao-soft.js`):** đo lưới hiện tại, làm LOD0/LOD1 (dựng lại hoặc decimate trong Blender chạy nền), Thấp lùi một bậc,
+   không mất dáng mềm; vật nhỏ không đổ bóng ở Thấp.
+3. **Nếu còn thời gian:** liệt kê 20 owner tốn lượt vẽ nhất ở mức Thấp, đảo dựng hết, góc mặc định (`drawReport`), và đề xuất cách
+   đưa cả khung về ≤ 150 lượt vẽ (gộp gì, bỏ gì); chưa làm, chỉ ghi đề xuất.
+Ảnh trước/sau: góc mặc định Cao/Thấp (dựng hết, save mới), cận mép đảo (Cao), cận đồ vải trong nhà (Cao, Thấp). Số: `drawReport`
+và `perfReport(['low','high'])`. Ghi vào `production/qa/evidence/L4d/B9/` (perf.md + self-review.md + đề xuất ngân sách).
+
+## Vòng P2b: đánh bóng chỉ bằng Blender (phiên song song)
+Song song với phiên đang làm B9 (phiên đó là người duy nhất sửa `dao-coi-nuoc.html`). Luật: không sửa `dao-coi-nuoc.html`,
+không commit, giữ nguyên định dạng file asset (trang nạp được không cần đổi code), playtest `PT_PORT=9390`; nếu bắt buộc phải
+đổi code thì ghi patch vào `code-notes.md`.
+Phạm vi (P2 trong các `self-review.md` cùng tên vòng):
+- B4 (`blender/small.py` → `dao-small.js`): ba trụ phòng thủ rune giống hệt (khắc 2–3 bộ rune khác nhau nếu định dạng cho
+  phép, không thì đổi mặt quay), rune ở Thấp không thành tam giác; chân cột nhà thuyền có đá kê + rêu; bao thóc chuồng gà
+  không giống củ hành; vải lều có nếp gấp và đúng `#c9b48a`; mái cầu nóc võng nhẹ như nhà B1; dây leo cột cầu mềm hơn.
+- B6 (`blender/critters.py` → `dao-critters.js`): đệm rêu mossling bớt khối; đốm ngực cú bớt lục giác; ria mèo ở L1.
+- B7 (`blender/props.py` → `dao-props.js`): đá đổ vòng đá bậc 0–1 không giống phiến dẹt; mái kho củi không che đống củi động;
+  ván sàn đài sao cùng tông lan can; giảm cỡ `dao-props.js` (1,27 MB) bằng dùng chung đỉnh nếu được.
+Ảnh trước/sau từng mục (Cao, Thấp), tự chấm khắt khe; ghi vào `production/qa/evidence/L4d/P2b/` (perf.md + self-review.md
++ code-notes.md nếu có), báo STATUS khi xong.
+
+## B9 kết quả (2026-12-04)
+Vòng LOD: mặt đất Cao chia 170 ô 3 bước, đồ vải LOD0/1/2 (`dao-soft.js` −60%). Cả khung Cao dựng hết 1,22M → 0,88M tam giác (−28%); Thấp gần như không đổi (198 lượt vẽ). Hình không đổi (cỏ xa Cao −0,2). Smoke PASS. Đề xuất ngân sách ≤150 lượt vẽ ở `L4d/B9/budget.md`.

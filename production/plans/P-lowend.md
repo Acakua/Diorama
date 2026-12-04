@@ -132,3 +132,4 @@ LOD), không theo asset gốc. Skill Blender §3/§4 sửa theo (LOD chain, impo
 - 2026-12-04 B8 mây/khói/sương/hạt gộp 1–2 lượt vẽ + sheen→Standard, DOF cận, refreshEnv theo ngưỡng: dựng hết Thấp 233→202 lượt vẽ, smoke PASS. Evidence `L4d/B8/`. Từ đây Vector chạy 2 phiên song song.
 - 2026-12-04 P2a (phiên 2, chỉ Blender): đáy đảo 7.0→7.6 (khối vát, lớp đứt, mảnh treo khác cỡ, lá gập), thông Cao 7.0→7.5 / Thấp 6.0→6.8 (chùm lá kim, chồi ngọn). Claude soát ảnh: đồng ý. Evidence `L4d/P2a/`.
 - 2026-12-04 P2b (phiên 4, chỉ Blender): trụ rune 3 bộ (cần xoay trụ trong trang, patch ở `L4d/P2b/code-notes.md`), chân cột nhà thuyền, bao thóc, vải lều, mái cầu võng, dây leo, ụ rêu mossling, đốm cú, ria mèo L1, đá đổ vòng đá, kho củi hẹp, sàn đài sao; `dao-props.js` −7%. Claude soát ảnh: đồng ý.
+- 2026-12-04 B9 LOD mặt đất Cao + đồ vải: Cao dựng hết −28% tam giác, smoke PASS. Đề xuất ngân sách `L4d/B9/budget.md`.

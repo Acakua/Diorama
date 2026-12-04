@@ -1,0 +1,195 @@
+{
+ "sweep": {
+  "high": {
+   "frames": 120,
+   "fills": 107,
+   "stepMs": 0.2692,
+   "stepMax": 0.6,
+   "fillMs": 0.173,
+   "fillMax": 0.5,
+   "trisMin": 74586,
+   "trisMax": 189492,
+   "sentAvgKB": 1109.2,
+   "sentMaxKB": 2075.9,
+   "cache": 2748
+  },
+  "mid": {
+   "frames": 120,
+   "fills": 89,
+   "stepMs": 0.1608,
+   "stepMax": 0.4,
+   "fillMs": 0.07,
+   "fillMax": 0.2,
+   "trisMin": 37218,
+   "trisMax": 64600,
+   "sentAvgKB": 309.9,
+   "sentMaxKB": 654.7,
+   "cache": 2795
+  },
+  "low": {
+   "frames": 121,
+   "fills": 1,
+   "stepMs": 0.0033,
+   "stepMax": 0.2,
+   "fillMs": 0.1,
+   "fillMax": 0.1,
+   "trisMin": 16830,
+   "trisMax": 16830,
+   "sentAvgKB": 197.2,
+   "sentMaxKB": 197.2,
+   "cache": 2797
+  }
+ },
+ "initCostBeforeTheLoopWasRewritten": {
+  "errMs": 69.4,
+  "cutAllLevelsMs": 12.9,
+  "indexMB": 3.74,
+  "verts": 163881,
+  "tilesE1": [
+   0.0133,
+   0.0133,
+   0.0133,
+   0.0133,
+   0.0133,
+   0.0133,
+   0.0133,
+   0.0133,
+   0.0229,
+   0.0335
+  ],
+  "cacheEntries": 326
+ },
+ "crackWalk": {
+  "poses": 600,
+  "bad": [],
+  "minTris": 16830,
+  "maxTris": 245814,
+  "levels": 282,
+  "lipEdges": [
+   180,
+   380,
+   340,
+   170,
+   310,
+   360,
+   290,
+   210,
+   230,
+   370,
+   260,
+   300,
+   280,
+   470,
+   200,
+   320,
+   390,
+   350,
+   190,
+   270,
+   330,
+   250,
+   400,
+   220,
+   410,
+   430,
+   620,
+   440,
+   460,
+   590,
+   420,
+   240,
+   480
+  ],
+  "fills": 602
+ },
+ "levelsAtDefault": {
+  "high": [
+   {
+    "tris": 76402,
+    "full": 327080,
+    "fills": 2,
+    "levels": [
+     17,
+     127,
+     26
+    ],
+    "seen": 170
+   },
+   [
+    70680,
+    0,
+    6
+   ],
+   [
+    1584,
+    805
+   ]
+  ],
+  "mid": [
+   {
+    "tris": 55388,
+    "full": 327080,
+    "fills": 3,
+    "levels": [
+     0,
+     144,
+     26
+    ],
+    "seen": 170
+   },
+   [
+    38000,
+    0,
+    9
+   ],
+   [
+    1584,
+    805
+   ]
+  ],
+  "low": [
+   {
+    "tris": 16830,
+    "full": 327080,
+    "fills": 3,
+    "levels": [
+     0,
+     0,
+     170
+    ],
+    "seen": 0
+   },
+   [
+    22800,
+    9,
+    6
+   ],
+   [
+    1584,
+    805
+   ]
+  ],
+  "max": [
+   {
+    "tris": 112436,
+    "full": 327080,
+    "fills": 3,
+    "levels": [
+     40,
+     130,
+     0
+    ],
+    "seen": 170
+   },
+   [
+    76000,
+    0,
+    9
+   ],
+   [
+    1584,
+    805
+   ]
+  ]
+ }
+}

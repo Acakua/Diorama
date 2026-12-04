@@ -608,9 +608,80 @@ function terrainGeo(rings,segs){
   for(let i=0;i<rings;i++)for(let j=0;j<segs;j++){const a=1+i*segs+j,b=1+i*segs+(j+1)%segs,d=a+segs,e=b+segs;idx.push(a,b,d,b,e,d)}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(colr,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return g;
 }
+/* ---------- ground LOD ----------
+   The ground is one mesh, one draw and one vertex buffer: the full grid of 240 rings by 680 spokes that terrainGeo makes. It is cut into tiles of 24 rings
+   by 40 spokes, and each tile is drawn at one of three steps (every vertex, every 2nd, every 4th), so the coarser shapes are made of the same vertices as
+   the fine one and keep its colours and normals. Towards the middle the spokes crowd together, so the inner bands also skip spokes (pf) until an arc
+   there is about as long as one on the rim. A tile takes the coarsest step whose error stays small on screen: the height it loses (95th percentile over
+   the tile, so that the stream's banks stay sharp longer than a meadow) and the size of its cells, both in pixels at the tile's distance. Tiles outside the view
+   are drawn at the coarsest step and never left out, so nothing is missing when the camera turns faster than the tiles follow.
+   Where two tiles meet at different steps the coarser one takes the finer one's vertices along that edge (a fan round the cell's middle vertex, or a zip
+   where the cell is one ring thick), so the surface has no T-joints and cannot crack; the dark lip under the rim is cut at the rim tile's own step.
+   Vừa never goes finer than step 2 and Thấp than step 4, which are the grids those levels had before. */
+const Ground={RN:240,SN:680,TR:24,TS:40,PX:[0,18,13],ERR:1.25,tiles:[],sig:new Float64Array(10),frustum:new THREE.Frustum(),pm:new THREE.Matrix4(),ball:new THREE.Sphere(),
+  vi(i,j){return i?1+(i-1)*680+((j%680)+680)%680:0}, // the vertex on ring i (0 is the middle, 241 the lip) and spoke j
+  init(g){this.g=g;const{RN,SN,TR,TS,vi:V}=this,nb=this.nb=RN/TR,ns=this.ns=SN/TS,P=g.attributes.position.array,Y=(i,j)=>i?P[(1+(i-1)*SN+(j<SN?j:j-SN))*3+1]:P[1],arc=6.2832*R/SN,pt=new V3(),lost=new Float32Array((TR+1)*(TS+1));
+    for(let b=0;b<nb;b++)for(let s=0;s<ns;s++){const i0=b*TR,i1=i0+TR,j0=s*TS,j1=j0+TS,pf=Math.min(8,2**Math.floor(Math.log2(Math.pow(nb/(b+1),.8)))),box=new THREE.Box3(),E=[0,0,0];
+      for(let i=i0;i<=i1;i+=4)for(let j=j0;j<=j1;j+=4){const v=V(i,j)*3;box.expandByPoint(pt.set(P[v],P[v+1],P[v+2]))}
+      // what a coarser step loses in height: every vertex of the tile against the triangle that stands in for it
+      for(let L=1;L<3;L++){const sr=1<<L,sa=Math.min(8,sr*pf);let n=0;
+        for(let ci=i0;ci<i1;ci+=sr)for(let cj=j0;cj<j1;cj+=sa){const a=Y(ci,cj),q=Y(ci,cj+sa),d=Y(ci+sr,cj),e=Y(ci+sr,cj+sa);
+          for(let u=ci>i0?1:0;u<=sr;u++)for(let v=cj>j0?1:0;v<=sa;v++){const fi=u/sr,fj=v/sa;lost[n++]=Math.abs(Y(ci+u,cj+v)-(fi+fj<=1?a+fj*(q-a)+fi*(d-a):e+(1-fj)*(d-e)+(1-fi)*(q-e)))}}
+        lost.sort();E[L]=Math.max(E[L-1],lost[Math.floor(n*.95)]/this.ERR,arc*sr/this.PX[L])} // world units that one pixel may span before this step is allowed
+      // fifteen points spread over the tile (three rings by five spokes), each standing for the ground within pr of it: a tile is long and thin, so these say what is in view and how near far better than one ball round it
+      const pts=[];for(const i of[i0,i0+TR/2,i1])for(let j=j0;j<=j1;j+=TS/4){const v=V(i,j)*3;pts.push(new V3(P[v],P[v+1],P[v+2]))}
+      const pr=.72*Math.max(pts[1].distanceTo(pts[6]),pts[5].distanceTo(pts[6]),pts[10].distanceTo(pts[11]),pts[5].distanceTo(pts[10]));
+      const c=box.getCenter(new V3());this.tiles.push({b,s,i0,i1,j0,j1,pf,c,rad:box.min.distanceTo(box.max)/2,pts,pr,E,w:2,l:2,seen:false,key:-1,idx:null,cache:new Map()})}
+    const ix=new THREE.BufferAttribute(new Uint32Array(g.index.count),1);this.full=g.index.count/3;g.setIndex(ix);this.ix=ix;this.fill()},
+  // the triangles of one tile at step L; ei, eo, el, er are the steps along its inner arc, outer arc and its two spokes (its own step or a finer neighbour's)
+  cut(T,L,ei,eo,el,er){const{vi:V,RN}=this,{i0,i1,j0,j1}=T,sr=1<<L,sa=Math.min(8,sr*T.pf),out=[];
+    for(let ci=i0;ci<i1;ci+=sr)for(let cj=j0;cj<j1;cj+=sa){const ti=ci+sr,tj=cj+sa;
+      if(!ci){out.push(0,V(ti,tj),V(ti,cj));continue} // the middle of the island: a fan
+      const sb=ci==i0&&ei<sa?ei:sa,st=ti==i1&&eo<sa?eo:sa,sl=cj==j0&&el<sr?el:sr,sq=tj==j1&&er<sr?er:sr;
+      if(sb==sa&&st==sa&&sl==sr&&sq==sr){const a=V(ci,cj),b=V(ci,tj),d=V(ti,cj),e=V(ti,tj);out.push(a,b,d,b,e,d);continue}
+      if(sr==1){let p=cj,q=cj;while(p<tj||q<tj){if(q>=tj||(p<tj&&p+sb<=q+st)){out.push(V(ci,p),V(ci,p+sb),V(ti,q));p+=sb}else{out.push(V(ci,p),V(ti,q+st),V(ti,q));q+=st}}continue}
+      const ring=[],mid=V(ci+sr/2,cj+sa/2);
+      for(let j=cj;j<tj;j+=sb)ring.push(V(ci,j));for(let i=ci;i<ti;i+=sq)ring.push(V(i,tj));for(let j=tj;j>cj;j-=st)ring.push(V(ti,j));for(let i=ti;i>ci;i-=sl)ring.push(V(i,cj));
+      for(let k=0;k<ring.length;k++)out.push(mid,ring[k],ring[(k+1)%ring.length])}
+    if(i1==RN)for(let j=j0;j<j1;j+=sa){const a=V(RN,j),b=V(RN,j+sa),d=V(RN+1,j),e=V(RN+1,j+sa);out.push(a,b,d,b,e,d)} // the lip
+    return new Uint32Array(out)},
+  // write the index again from the tiles' steps. A tile is cut anew only for a combination of steps it has not had lately, and the tiles before the first one
+  // that changed keep their place in the buffer, so only the rest is copied and sent to the GPU (the renderer sends the ranges asked for since its last draw, then forgets them)
+  fill(){const{tiles,nb,ns}=this,A=this.ix.array,at=(b,s)=>tiles[b*ns+(s+ns)%ns],sa=T=>Math.min(8,(1<<T.l)*T.pf);let n=0,from=-1;
+    for(const T of tiles){const own=sa(T),sr=1<<T.l,ei=T.b?Math.min(own,sa(at(T.b-1,T.s))):own,eo=T.b<nb-1?Math.min(own,sa(at(T.b+1,T.s))):own,el=Math.min(sr,1<<at(T.b,T.s-1).l),er=Math.min(sr,1<<at(T.b,T.s+1).l),
+        key=T.l|ei<<2|eo<<6|el<<10|er<<13;
+      if(key!==T.key){T.key=key;T.idx=T.cache.get(key);if(!T.idx){if(T.cache.size>=24)T.cache.clear();T.cache.set(key,T.idx=this.cut(T,T.l,ei,eo,el,er))}if(from<0)from=n}
+      if(from>=0||T.at!==n){if(from<0)from=n;A.set(T.idx,n);T.at=n}n+=T.idx.length}
+    if(from<0)from=n;if(n>from){this.ix.addUpdateRange(from,n-from);this.ix.needsUpdate=true}this.g.setDrawRange(0,n);this.tris=n/3;this.fills=(this.fills||0)+1;this.sent=n-from},
+  step(){if(!this.g)return;const floor=Q.ground=='low'?2:Q.ground=='mid'?1:0,{tiles,ball}=this,S=this.sig;
+    if(floor>1){if(this.coarse)return;for(const T of tiles){T.w=T.l=2;T.seen=false}this.coarse=true;S[0]=NaN;this.fill();return} // Thấp: every tile at its coarsest step, and nothing to follow from frame to frame
+    this.coarse=false;camera.updateMatrixWorld();const p=camera.position,q=camera.quaternion,k=rtScene.height/(2*Math.tan(camera.fov*Math.PI/360))*(Q.lod||1),now=[p.x,p.y,p.z,q.x,q.y,q.z,q.w,camera.aspect,floor,k];
+    let same=true;for(let i=0;i<10;i++)if(S[i]!==now[i]){same=false;S[i]=now[i]}if(same)return; // nothing moved: the steps stand
+    this.frustum.setFromProjectionMatrix(this.pm.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));let changed=false,l0=2;const F=this.frustum.planes,o=island.position;
+    for(const T of tiles){const pad=T.seen?1.2:.4;let near=1e18,seen=false,m=1e9;ball.center.copy(T.c).add(o);for(let i=0;i<6;i++)m=Math.min(m,F[i].distanceToPoint(ball.center)); // a tile leaves the view a little later than it enters it
+      if(m>-(T.rad+pad)){const whole=m>=T.rad;ball.radius=T.pr+pad; // whole: the ball round the tile lies inside the view, so its points need no test of their own
+        for(const c of T.pts){ball.center.copy(c).add(o);if(whole||this.frustum.intersectsSphere(ball)){seen=true;near=Math.min(near,p.distanceToSquared(ball.center))}}}
+      T.seen=seen;const d=Math.max(.5,Math.sqrt(near)-T.pr)/k;let w=2; // d: world units to a pixel at the nearest part of the tile that is in view; a step is left a little later than it is taken, so a tile on the line does not flicker
+      if(seen)w=d<T.E[1]*(T.w?.94:1.06)?0:d<T.E[2]*(T.w>1?.94:1.06)?1:2;
+      T.w=w;T.want=Math.max(w,floor);if(!T.b)l0=Math.min(l0,T.want)}
+    for(const T of tiles){const l=T.b?T.want:l0;if(l!==T.l){T.l=l;changed=true}} // the innermost band shares one step, so its spokes to the middle need no stitching
+    if(changed)this.fill()}};
+function groundLod(){Ground.step()}
+// Grass by distance. A level may draw less of it from afar (Q.grassFar, the share of the tufts left at the far end). The measure is the distance from the camera
+// to the nearest ground, counted in the pixels the picture really has (2339: a picture 1080 high), so a larger picture keeps its grass longer. As it grows,
+// fewer and fewer tufts keep their third blade, the tufts themselves are drawn a little fewer, and what stays grows wider so the meadows keep their cover.
+// The tufts lie in the buffer in random order, so drawing the first part of them thins every meadow evenly; the last ones before a cut, as many as were left
+// out, stand part-grown, so blades rise and sink as the camera moves instead of appearing. Up close it is one draw of three blades a tuft, far off one draw of
+// two; in between the third blades are a second draw over the same buffers (anim.grass3) that covers only the tufts that still have one.
+// uGL: the cut of the tufts and one over the width of its part-grown band, then the same two for the third blades; uGW: the widening.
+// Where a level does not thin (grassFar 1), nothing changes.
+function grassLod(){const g=anim.grass,g3=anim.grass3;if(!g)return;const p=camera.position,far=Q.grassFar||1,full=anim.grassMax*Q.grass;
+  if(far>=1){g.count=Math.floor(full);if(g3)g3.visible=false;U.grassLod.value.set(1e9,1e3,1e9,1e3);U.grassWide.value=1;return}
+  const k=rtScene.height/(2*Math.tan(camera.fov*Math.PI/360)),d=Math.hypot(Math.max(0,Math.hypot(p.x,p.z)-R),p.y-.5)*2339/k,t=sstep(GRASS_FAR[0],GRASS_FAR[1],d),cut=full*lerp(1,far,t),cut3=cut*(1-t);
+  g.count=Math.floor(cut);g.geometry.setDrawRange(0,t>0?6:9);g3.visible=t>0&&t<1;g3.count=Math.ceil(cut3);
+  U.grassLod.value.set(cut,1/Math.max(1e-3,full-cut),t>0?cut3:1e9,1/Math.max(1e-3,Math.min(cut-cut3,cut3*.5)));U.grassWide.value=lerp(1,GRASS_FAR_WIDE,t)}
 function buildTerrain(T){
-  anim.terrainGeo={high:terrainGeo(240,680),mid:terrainGeo(120,340),low:terrainGeo(60,170)};
-  const g=anim.terrainGeo.high;
+  const g=terrainGeo(240,680);anim.terrainGeo={high:g};anim.ground=Ground;Ground.init(g);
   const mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.96,map:T.ground,bumpMap:T.ground,bumpScale:1.3});
   terrain=new THREE.Mesh(g,mat);terrain.receiveShadow=true;terrain.castShadow=false;island.add(terrain);
   camera.layers.enable(1);
@@ -1351,7 +1422,7 @@ const isBlocked=(x,z,m=0)=>{const[lx,lz]=hinv(x,z),mm=m/HS;
   if(Math.hypot(x-(CAMP.fx+CAMP.tx)/2,z-(CAMP.fz+CAMP.tz)/2)<1.5+m)return true;
   if(Math.abs(x-CAMP.tx)<.8+m&&Math.abs(z-CAMP.tz)<.65+m)return true;return false};
 // A tuft is three blades. The low level draws two, so the geometry also holds those two again, GRASS_WIDE times as wide at the foot, and that level draws these instead (index 9 on).
-const GRASS_WIDE=1.2;
+const GRASS_WIDE=1.2,GRASS_FAR_WIDE=1.25,GRASS_FAR=[30,70]; // and seen from afar a level that thins its grass widens what stays by up to this much, between these two distances (grassLod)
 // where a small structure's floor, roof or yard is, or the porch steps and the foot of the waterwheel, no blade stands. The blade is still made (at no size), so the island's random numbers keep their order.
 const artBare=(()=>{let B=null;const box=(ox,oz,ry,lx,lz,hx,hz)=>{const c=Math.cos(ry),s=Math.sin(ry),cx=ox+lx*c+lz*s,cz=oz-lx*s+lz*c;return(x,z)=>{const dx=x-cx,dz=z-cz;return Math.abs(dx*c-dz*s)<hx&&Math.abs(dx*s+dz*c)<hz}};
   return(x,z)=>{if(!B){const da=N.dbank,db=N.dockEnd,dx=db[0]-da[0],dz=db[1]-da[1];
@@ -1361,14 +1432,15 @@ function buildGrass(){
   const blade=(ox,oz,w,h,lean,rot)=>{const c=Math.cos(rot),s=Math.sin(rot),P=[[-w*1.25,0],[w*1.25,0],[0,1]];return P.map(p=>[ox+p[0]*c+p[1]*lean*s,p[1]*h,oz+p[0]*s-p[1]*lean*c,p[1]])};
   const pos=[],uv=[],nor=[],idx=[];let b=0;for(const[o,z,w,h,l,r]of[[0,0,.032,1,.2,0],[.05,.03,.028,.78,.17,2.1],[-.05,.02,.026,.86,.22,4.2],[0,0,.032*GRASS_WIDE,1,.2,0],[.05,.03,.028*GRASS_WIDE,.78,.17,2.1]]){for(const v of blade(o,z,w,h,l,r)){pos.push(v[0],v[1],v[2]);uv.push(0,v[3]);nor.push(0,1,0)}idx.push(b,b+1,b+2);b+=3}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setIndex(idx);
-  const m=new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:.85});
-  m.onBeforeCompile=s=>{s.uniforms.uGH=U.grassH;s.uniforms.uClr=U.clear;s.uniforms.uCamp=U.camp;s.uniforms.uCampK=U.campK;s.uniforms.uYard=U.yard;s.uniforms.uYardE=U.yardE;s.uniforms.uGT=U.grassT;s.uniforms.uSnow=U.snow;s.uniforms.uTime=U.time;s.uniforms.uWind=U.wind;s.uniforms.uTrans=U.trans;
-    s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>\nuniform float uTime,uWind,uGH,uCampK;uniform vec4 uClr,uCamp,uYard;uniform vec3 uYardE;attribute float aBald;varying float vH;`)
+  const m=new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:.85});U.grassLod={value:new THREE.Vector4(1e9,1e3,1e9,1e3)};U.grassWide={value:1}; // see grassLod
+  m.onBeforeCompile=s=>{s.uniforms.uGH=U.grassH;s.uniforms.uClr=U.clear;s.uniforms.uCamp=U.camp;s.uniforms.uCampK=U.campK;s.uniforms.uYard=U.yard;s.uniforms.uYardE=U.yardE;s.uniforms.uGT=U.grassT;s.uniforms.uSnow=U.snow;s.uniforms.uTime=U.time;s.uniforms.uWind=U.wind;s.uniforms.uTrans=U.trans;s.uniforms.uGL=U.grassLod;s.uniforms.uGW=U.grassWide;
+    s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>\nuniform float uTime,uWind,uGH,uCampK,uGW;uniform vec4 uClr,uCamp,uYard;uniform vec3 uYardE;uniform vec4 uGL;attribute float aBald;varying float vH;`)
      .replace('#include <defaultnormal_vertex>','vec3 transformedNormal=normalMatrix*vec3(0.,1.,0.);vH=uv.y;')
      .replace('#include <project_vertex>',`float gcl=uClr.w*(1.-smoothstep(uClr.z*.55,uClr.z,length(instanceMatrix[3].xz-uClr.xy)));vec2 cq=instanceMatrix[3].xz-uCamp.xy,cd=uCamp.zw-uCamp.xy,yq=instanceMatrix[3].xz-uYard.xy,yl=vec2(yq.x*uYard.z-yq.y*uYard.w,yq.x*uYard.w+yq.y*uYard.z);
        float gone=max(uCampK*(1.-smoothstep(.95,1.5,length(cq-cd*clamp(dot(cq,cd)/dot(cd,cd),0.,1.)))),uYardE.z*(1.-smoothstep(-.12,.1,max(abs(yl.x)-uYardE.x,abs(yl.y)-uYardE.y))));
        gone=max(gone,aBald);
-       vec4 wp=instanceMatrix*vec4(transformed*vec3(1.,uGH*(1.-.92*gcl),1.)*(1.-gone),1.);float k=uv.y*uv.y;
+       float vid=float(gl_VertexID);vec2 cut=mix(uGL.xy,uGL.zw,step(5.5,vid)*step(vid,8.5));float thin=clamp((cut.x-float(gl_InstanceID))*cut.y,0.,1.);thin*=thin*(3.-2.*thin);
+       vec4 wp=instanceMatrix*vec4(transformed*vec3(uGW,uGH*(1.-.92*gcl)*thin,uGW)*(1.-gone),1.);float k=uv.y*uv.y;
        float wv=sin(uTime*1.7+wp.x*1.4+wp.z*1.1)+.5*sin(uTime*3.7+wp.x*3.+wp.z*2.6);wp.x+=wv*uWind*.055*k;wp.z+=wv*uWind*.035*k;
        vec4 mvPosition=modelViewMatrix*wp;gl_Position=projectionMatrix*mvPosition;`);
     s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying float vH;uniform vec3 uTrans,uGT;uniform float uSnow;`)
@@ -1385,6 +1457,9 @@ function buildGrass(){
     const h=(.14+.8*sstep(.42,.72,dens)*.72+.08)*(w<.5?1.35:1)*rand(.7,1.3);const near=Math.min(rectD(x,z,GARDEN),Math.hypot(x-CAMP.fx,z-CAMP.fz)-1.2,Math.hypot(x-CAMP.tx,z-CAMP.tz)-1.4,Math.hypot(x-COOP[0],z-COOP[1])-1.1,Math.hypot(x-HENS[0],z-HENS[1])-1.45,Math.hypot(x-DECK[0],z-DECK[1])-1.3,Math.hypot(x-CHOP[0],z-CHOP[1])-1),work=.58+.42*sstep(0,1.8,near);o.position.set(x,hAt(x,z)-.01,z);o.rotation.set(0,rand(6.28),0);o.scale.set(rand(.85,1.3),h*work,rand(.85,1.3));if(artBare(x,z))o.scale.setScalar(0);o.updateMatrix();inst.setMatrixAt(n,o.matrix);
     groundCol(x,z,c);c.multiplyScalar(lerp(1.12,rand(.95,1.35),work));inst.setColorAt(n,c);if(gp>=.45&&!(Math.abs(x-BRX)<1.15&&Math.abs(z-BRZ)<.45))n++} // a blade within the paved width of a path, or on the bridge, is overwritten by the next one
   inst.count=n;inst.receiveShadow=true;inst.frustumCulled=false;island.add(inst);anim.grass=inst;anim.grassMax=n;
+  // the third blade of every tuft once more, as a draw of its own over the same buffers (grassLod): from afar only the first tufts keep theirs, and this draw is how many
+  {const g3=new THREE.BufferGeometry();for(const k in g.attributes)g3.setAttribute(k,g.attributes[k]);g3.setIndex(g.index);g3.setDrawRange(6,3);const third=new THREE.InstancedMesh(g3,m,0);
+    third.instanceMatrix=inst.instanceMatrix;third.instanceColor=inst.instanceColor;third.visible=false;third.receiveShadow=true;third.frustumCulled=false;island.add(third);anim.grass3=third}
   // wildflowers
   const fg=new THREE.IcosahedronGeometry(.026,0),fi=new THREE.InstancedMesh(fg,new THREE.MeshStandardMaterial({roughness:.7,flatShading:true}),560),stem=new Batch(plainMat);const cols=['#f3ead0','#f2c63f','#b98bd6','#e8704a','#fff6e6'];
   for(let i=0,k=0;i<560&&k<40000;k++){const a=rand(6.283),r=(R-.5)*Math.sqrt(rand()),x=Math.cos(a)*r,z=Math.sin(a)*r;if(fbm2(x*.5+70,z*.5,3)<.52||Math.hypot(x+2.6,z-3.3)<1.2||Math.hypot(x-7.1,z-7.6)<1.0||Math.hypot(x+4.6,z-3.95)<.8||samp(GW,x,z)<.12||samp(GP,x,z)<.3||isBlocked(x,z)||rectD(x,z,GARDEN)<.1)continue;const y=hAt(x,z)+rand(.2,.38);o.position.set(x,y,z);o.rotation.set(rand(3),rand(3),0);o.scale.set(1,.7,1);o.updateMatrix();fi.setMatrixAt(i,o.matrix);fi.setColorAt(i,col(pick(cols)));i++}
@@ -2113,14 +2188,27 @@ async function loadSoft(){try{window.__daoSoft=null;await loadScript('dao-soft.j
   const mats={Quilt:new THREE.MeshStandardMaterial({map:T.quilt,roughness:.92,side:THREE.DoubleSide}),Pillow:new THREE.MeshStandardMaterial({map:T.linen,roughness:.95}),Blanket:new THREE.MeshStandardMaterial({map:T.knit,roughness:1}),
     Runner:new THREE.MeshStandardMaterial({map:T.runner,roughness:.9,side:THREE.DoubleSide}),Upholstery:new THREE.MeshStandardMaterial({map:T.velvet,roughness:.85}),Wood:new THREE.MeshStandardMaterial({color:'#4d3221',roughness:.6}),
     Curtain:new THREE.MeshStandardMaterial({map:T.curtain,roughness:.9,side:THREE.DoubleSide}),Cushion:new THREE.MeshStandardMaterial({map:T.plaid,roughness:.95})};
+  // every piece comes in three shapes (blender/soft_lod.py): "Quilt", "Quilt_L1", "Quilt_L2". The piece keeps its one mesh and softLod swaps the geometry;
+  // the lighter shapes' own nodes are taken out again. A part is matched by its material's name in the file. A file without the lighter shapes still works.
+  const lods=[];for(const o of[...gltf.scene.children]){if(/_L[12]$/.test(o.name))continue;const far=[1,2].map(l=>gltf.scene.getObjectByName(o.name+'_L'+l));
+    o.traverse(m=>{if(!m.isMesh)return;const g=[m.geometry];for(const f of far){let hit=null;if(f)f.traverse(q=>{if(q.isMesh&&q.material.name===m.material.name)hit=q.geometry});g.push(hit||g[g.length-1])}
+      for(const q of g)q.computeBoundingSphere();lods.push({o:m,g,w:2})})}
+  for(const o of[...gltf.scene.children])if(/_L[12]$/.test(o.name))gltf.scene.remove(o);anim.softLod=lods;
   gltf.scene.traverse(o=>{if(!o.isMesh)return;o.userData.owner='loadSoft';o.castShadow=o.receiveShadow=true;const set=m=>mats[m.name]||m;o.material=Array.isArray(o.material)?o.material.map(set):set(o.material)});
   const ch=gltf.scene.getObjectByName('Armchair');if(ch){ch.position.set(1.98,.3,.08);ch.rotation.set(0,-Math.PI/2,0)}
   anim.houseG.add(gltf.scene);anim.soft=gltf.scene;Inner.scan();
   const IB=anim.innerBands,qd=gltf.scene.getObjectByName('Quilt'),qn=gltf.scene.getObjectByName('QuiltSleep'),bl=gltf.scene.getObjectByName('Blanket');
   for(const n of['Quilt','QuiltSleep','Blanket','Pillow1','Pillow2','ChairCushion','CatCushion','Runner','Curtains']){const o=gltf.scene.getObjectByName(n);if(o)IB.homely.grp.attach(o)}
-  if(ch){const gc=ch.clone();gc.position.set(2.15,.3,.92);gc.rotation.set(0,-Math.PI/2,0);IB.guest.grp.add(gc)}
+  if(ch){const gc=ch.clone();gc.position.set(2.15,.3,.92);gc.rotation.set(0,-Math.PI/2,0);IB.guest.grp.add(gc);const from=[],to=[];ch.traverse(m=>{if(m.isMesh)from.push(m)});gc.traverse(m=>{if(m.isMesh)to.push(m)});
+    for(const s of[...lods]){const i=from.indexOf(s.o);if(i>=0)lods.push({o:to[i],g:s.g,w:2})}}
+  if(Inner.g)Inner.g.add(gltf.scene); // what is left of the file's scene is the first armchair alone. Its back touches the east wall, so the scan above leaves it out; it stands inside all the same, and now waits behind the walls with the other furniture instead of being drawn under the closed roof
   anim.quiltDay=qd;anim.quiltNight=qn;anim.blanket=bl;if(anim.quiltNight){anim.quiltNight.visible=!!anim.tucked;anim.quiltDay.visible=anim.blanket.visible=!anim.tucked}
   if(anim.houseApplied)GrowArt.apply('house')}catch(e){console.warn('soft furnishings unavailable',e)}}
+// The soft furnishings by distance: the near shape within about 8 units of the camera, the middle one to about 22, the far one beyond (measured to the piece's near side);
+// Thấp takes the next lighter shape. They stand inside the walls, so nothing is done while the inside is not drawn.
+function softLod(){const L=anim.softLod;if(!L||!Inner.g||!Inner.g.visible)return;const lite=Q.lite?1:0;
+  for(const s of L){const b=s.g[0].boundingSphere,d=tmpV.copy(b.center).applyMatrix4(s.o.matrixWorld).distanceTo(camera.position)-b.radius*s.o.matrixWorld.getMaxScaleOnAxis();
+    s.w=d<8+(s.w===0?.6:-.6)?0:d<22+(s.w<=1?.8:-.8)?1:2;const g=s.g[Math.min(2,s.w+lite)];if(s.o.geometry!==g)s.o.geometry=g}}
 // The cobbled paths baked in Blender (blender/paths.py, blender/pack_paths.py -> dao-paths.js) take the place of the 2 715 loose pebbles:
 // a thin ribbon that follows every path over the ground and fades into it through the strip's soft alpha (blended, so it lies in the ground instead of on it);
 // the flowers, the mushrooms' stems and their glowing caps as one opaque mesh; and loose stones as one InstancedMesh with a near and a far shape.
@@ -5751,7 +5839,8 @@ controls.addEventListener('change',()=>{Pace.idle=0});
 // quality levels, measured at 1080p on a GTX 1660 SUPER with the Windows GPU counters at 30 frames a second:
 // Tối đa (the old look: 4096 shadow map redrawn every frame) ~11 ms of GPU a frame, Cao ~10, Vừa ~6, Thấp ~3.5. The shadow map is redrawn about shadowHz times a second.
 // mp: the most megapixels a level draws; a large window is drawn smaller and stretched back with a light sharpen, so a 1440p screen costs about what 1080p does
-const QUAL={low:{ground:'low',scale:.75,mp:1.0,msaa:0,ao:0,dof:0,bloom:0,shafts:0,shadow:1024,shadowHz:6,soft:0,cards:0,lite:1,blades:2,grass:.3,leaf:.25},mid:{ground:'mid',scale:.9,mp:1.6,msaa:0,ao:1,dof:1,bloom:1,shafts:12,shadow:2048,shadowHz:15,soft:1,cards:1,lite:0,blades:3,grass:.5,leaf:.5},high:{ground:'high',scale:1,mp:2.4,msaa:4,ao:1,dof:1,bloom:1,shafts:18,shadow:2048,shadowHz:24,soft:1,cards:1,lite:0,blades:3,grass:1,leaf:1},max:{ground:'high',scale:1,mp:0,msaa:4,ao:1,dof:1,bloom:1,shafts:18,shadow:4096,shadowHz:1e3,soft:1,cards:1,lite:0,blades:3,grass:1,leaf:1}};
+// grassFar: the share of the grass tufts still drawn from afar (grassLod); lod: how many times farther than usual the ground keeps its finer steps (Ground). Every level names both: applyQ only overwrites what a level names
+const QUAL={low:{ground:'low',scale:.75,mp:1.0,msaa:0,ao:0,dof:0,bloom:0,shafts:0,shadow:1024,shadowHz:6,soft:0,cards:0,lite:1,blades:2,grass:.3,leaf:.25,grassFar:1,lod:1},mid:{ground:'mid',scale:.9,mp:1.6,msaa:0,ao:1,dof:1,bloom:1,shafts:12,shadow:2048,shadowHz:15,soft:1,cards:1,lite:0,blades:3,grass:.5,leaf:.5,grassFar:1,lod:1},high:{ground:'high',scale:1,mp:2.4,msaa:4,ao:1,dof:1,bloom:1,shafts:18,shadow:2048,shadowHz:24,soft:1,cards:1,lite:0,blades:3,grass:1,leaf:1,grassFar:.93,lod:1},max:{ground:'high',scale:1,mp:0,msaa:4,ao:1,dof:1,bloom:1,shafts:18,shadow:4096,shadowHz:1e3,soft:1,cards:1,lite:0,blades:3,grass:1,leaf:1,grassFar:1,lod:2}};
 const QNAME={low:'Thấp',mid:'Vừa',high:'Cao',max:'Tối đa'},STAGE={sceneS:'Cảnh + vẽ lại bóng đổ',scene:'Cảnh (dùng lại bóng)',ao:'Đổ bóng góc (AO)',dof:'Độ sâu trường ảnh',bloom:'Phát sáng',shafts:'Tia nắng',final:'Chỉnh màu cuối'};
 let qWant='auto',qLevel='high',dyn=1,shadowN=99;const Q={...QUAL.high,shadowEvery:1};
 // At the low level only things that are large and stand on the island cast shadows: not what is smaller than half a unit, flat on the ground (paving, low fences) or below the rim (the rocks and roots under the island, which shade nothing that is seen).
@@ -5766,7 +5855,7 @@ function casterSweep(){const lite=!!Q.lite;scene.traverse(o=>{if(!o.isMesh)retur
       if(hers?u.span*o.matrixWorld.getMaxScaleOnAxis()>=.7:big>=.5&&casterMid.y+casterSize.y/2>=.3&&casterSize.y>=.35&&!(casterSize.y<1&&wide>4))return}
     o.castShadow=false;u.castLow=1})}
 let casterT=0;
-function applyQ(o){Object.assign(Q,o);if(terrain&&anim.terrainGeo&&terrain.geometry!==anim.terrainGeo[Q.ground])terrain.geometry=anim.terrainGeo[Q.ground];const b=Math.min(devicePixelRatio||1,1.5),nat=innerWidth*innerHeight*b*b;pr=b*Math.min(Q.scale,Q.mp?Math.sqrt(Q.mp*1e6/nat):1)*dyn;
+function applyQ(o){Object.assign(Q,o);const b=Math.min(devicePixelRatio||1,1.5),nat=innerWidth*innerHeight*b*b;pr=b*Math.min(Q.scale,Q.mp?Math.sqrt(Q.mp*1e6/nat):1)*dyn;
   if(rtScene.samples!==Q.msaa){rtScene.samples=Q.msaa;rtScene.dispose()}
   useAO=!!Q.ao;prepQ.material.uniforms.useAO.value=useAO?1:0;useDof=!!Q.dof;useBloom=!!Q.bloom;finalQ.material.uniforms.shN.value=Q.shafts;
   if(sun.shadow.mapSize.x!==Q.shadow){sun.shadow.mapSize.set(Q.shadow,Q.shadow);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}
@@ -6127,7 +6216,7 @@ function frame(now,manual){if(!manual){requestAnimationFrame(frame);if(Bench.on|
   // the shadow map is redrawn only every few frames on the lighter levels
   Q.shadowEvery=Q.shadowHz>0?Math.max(1,Math.round(Pace.fps()/Q.shadowHz)):1e9;
   const shd=++shadowN>=Q.shadowEvery||(manual&&!Bench.on);if(shd){shadowN=0;renderer.shadowMap.needsUpdate=true;if(Q.lite&&++casterT>=24){casterT=0;casterSweep()}}
-  underLod();underCull();houseLod();pathLod();pineLod();smallLod();propLod();critSync();Perf.begin(shd?'sceneS':'scene');renderer.setRenderTarget(rtScene);renderer.render(scene,camera);Perf.end();
+  underLod();underCull();groundLod();grassLod();softLod();houseLod();pathLod();pineLod();smallLod();propLod();critSync();Perf.begin(shd?'sceneS':'scene');renderer.setRenderTarget(rtScene);renderer.render(scene,camera);Perf.end();
   if(useAO){Perf.begin('ao');renderer.setRenderTarget(rtAO);aoQ.render(renderer);Perf.end()}
   // with AO, depth of field and bloom all off there is nothing to composite: the shafts and the final pass read the scene target directly (set every frame, so it never depends on an earlier applyQ)
   const direct=!useAO&&!useDof&&!useBloom,postSrc=direct?rtScene.texture:rtDof.texture;finalQ.material.uniforms.t.value=postSrc;shQ.material.uniforms.t.value=postSrc;

@@ -1,0 +1,1 @@
+(()=>{const A=window.__dao.anim,g=A.grass,h=A.grass3,U=window.__dao.dbg.U;return JSON.stringify({tufts:g.count,range:[g.geometry.drawRange.start,g.geometry.drawRange.count],third:h.visible?h.count:0,uGL:U.grassLod.value.toArray().map(v=>+v.toFixed(5)),wide:+U.grassWide.value.toFixed(3)})})()
