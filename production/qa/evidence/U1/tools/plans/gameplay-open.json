@@ -1,0 +1,19 @@
+[
+ {
+  "size": [
+   1600,
+   900
+  ]
+ },
+ {
+  "go": "http://127.0.0.1:8785/dao-coi-nuoc.html?u1=1",
+  "ready": "game",
+  "settle": 3000
+ },
+ {
+  "eval": "JSON.stringify(Object.keys(window.__dao))"
+ },
+ {
+  "eval": "JSON.stringify({guest: Object.keys(window.__dao.guest || {}).join(' '), dawn: Object.keys(window.__dao.dawn || {}).join(' '), extra: window.__dao.W._extra, day: window.__dao.W.day})"
+ }
+]

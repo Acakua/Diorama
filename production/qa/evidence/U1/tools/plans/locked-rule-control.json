@@ -1,0 +1,39 @@
+[
+ {
+  "size": [
+   1600,
+   900
+  ]
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=ledger-trade&shot=1&v=b7a861",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\layout-audit.js",
+  "label": "ledger-trade"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=ledger-trade-sent&shot=1&v=c1d7f7",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\layout-audit.js",
+  "label": "ledger-trade-sent"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=ledger-trade&shot=1&v=e952f0",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "eval": "(() => {\n  for (const b of document.querySelectorAll('[data-closed] button:disabled')) { b.disabled = false; b.className = 'ink'; }\n  document.querySelector('[data-closed]').removeAttribute('data-closed');\n  return 'round-2 state recreated in the page';\n})()",
+  "label": "mutate"
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\layout-audit.js",
+  "label": "control: ledger-trade as drawn in round 2"
+ }
+]

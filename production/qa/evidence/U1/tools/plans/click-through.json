@@ -1,0 +1,51 @@
+[
+ {
+  "size": [
+   1600,
+   900
+  ]
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=ledger-trade&v=9037e0",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 400
+ },
+ {
+  "eval": "[...document.querySelectorAll('.lBody button')].filter(b => b.textContent.trim() === 'Nhận đơn').map(b => b.disabled ? 'khóa' : b.className)",
+  "label": "3/3 offers"
+ },
+ {
+  "click": "#ledger .order button.go"
+ },
+ {
+  "eval": "document.querySelector('#dev a.on').dataset.s",
+  "label": "scene after «Gửi hàng»"
+ },
+ {
+  "eval": "[...document.querySelectorAll('.lBody button')].filter(b => b.textContent.trim() === 'Nhận đơn').map(b => b.disabled ? 'khóa' : b.className)",
+  "label": "2/3 offers"
+ },
+ {
+  "eval": "document.querySelector('#ledger h3 .count').textContent",
+  "label": "count"
+ },
+ {
+  "click": ".lTab[data-tab='today']"
+ },
+ {
+  "eval": "document.querySelector('#dev a.on').dataset.s",
+  "label": "scene after tab"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=hud&v=9af8f8",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 400
+ },
+ {
+  "click": ".sign[data-i='0']"
+ },
+ {
+  "eval": "document.querySelector('#dev a.on').dataset.s + ' | ' + document.querySelector('#spot p.state').innerText",
+  "label": "spot card"
+ }
+]

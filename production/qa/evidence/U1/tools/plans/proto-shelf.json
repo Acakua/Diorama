@@ -1,0 +1,44 @@
+[
+ {
+  "size": [
+   1600,
+   900
+  ]
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=ledger-shelf&shot=1&v=b52820",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "eval": "(() => { const b = document.querySelector('.lBody'); b.scrollTop = b.scrollHeight; return b.scrollTop })()"
+ },
+ {
+  "wait": 300
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\ledger-shelf-scrolled-1600.jpg",
+  "quality": 92
+ },
+ {
+  "size": [
+   412,
+   860
+  ]
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=ledger-shelf&shot=1&v=a13ff4",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "eval": "(() => { const b = document.querySelector('.lBody'); b.scrollTop = b.scrollHeight; return b.scrollTop })()"
+ },
+ {
+  "wait": 300
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\ledger-shelf-scrolled-412.jpg",
+  "quality": 92
+ }
+]

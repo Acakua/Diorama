@@ -1,0 +1,131 @@
+[
+ {
+  "size": [
+   1600,
+   900
+  ]
+ },
+ {
+  "eval": "(() => {\n  for (const [panel, button] of [['ledger', 'bLedger'], ['journal', 'bJournal'], ['perf', 'bPerf'], ['wxp', 'bWx']]) {\n    if (!document.getElementById(panel).hidden) document.getElementById(button).click();\n  }\n  for (const [pop, button] of [['menu', 'bMenu'], ['help', 'bHelp']]) {\n    if (!document.getElementById(pop).hidden) document.getElementById(button).click();\n  }\n  window.__dao.card.hide();\n  return true;\n})()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { for (const d of document.querySelectorAll('#toasts .toast')) { d.hidden = true; d.classList.remove('on'); } return true })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => {\n  const D = window.__dao; D.pins.sync(); D.pins.place();\n  const out = {};\n  for (const b of document.querySelectorAll('#pins .pin')) {\n    if (b.hidden) continue;\n    const r = b.getBoundingClientRect();\n    out[b.dataset.k] = [+(r.left / innerWidth * 100).toFixed(2), +(r.top / innerHeight * 100).toFixed(2), b.innerText.replace(/\\s+/g, ' ')];\n  }\n  return JSON.stringify(out);\n})()",
+  "label": "pins-night-1600"
+ },
+ {
+  "eval": "(() => { let s = document.getElementById('u1-hide'); if (!s) { s = document.createElement('style'); s.id = 'u1-hide'; document.head.appendChild(s); } s.textContent = 'body>*:not(canvas){visibility:hidden!important}'; return true })()",
+  "quiet": true
+ },
+ {
+  "wait": 600
+ },
+ {
+  "shot": "prototypes\\u1-farm-ui\\img\\plate-night-1600.jpg",
+  "quality": 86
+ },
+ {
+  "eval": "(() => { const s = document.getElementById('u1-hide'); if (s) s.textContent = ''; return true })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.setHour(10.5); D.settle(25); return document.getElementById('clock').textContent })()"
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "eval": "window.dispatchEvent(new PointerEvent('pointermove', {clientX: 500, clientY: 500})); document.getElementById('hud').classList.remove('off'); document.body.classList.remove('idle'); true",
+  "quiet": true
+ },
+ {
+  "eval": "(() => {\n  const D = window.__dao; D.pins.sync(); D.pins.place();\n  const out = {};\n  for (const b of document.querySelectorAll('#pins .pin')) {\n    if (b.hidden) continue;\n    const r = b.getBoundingClientRect();\n    out[b.dataset.k] = [+(r.left / innerWidth * 100).toFixed(2), +(r.top / innerHeight * 100).toFixed(2), b.innerText.replace(/\\s+/g, ' ')];\n  }\n  return JSON.stringify(out);\n})()",
+  "label": "pins-day-1600"
+ },
+ {
+  "eval": "(() => { let s = document.getElementById('u1-hide'); if (!s) { s = document.createElement('style'); s.id = 'u1-hide'; document.head.appendChild(s); } s.textContent = 'body>*:not(canvas){visibility:hidden!important}'; return true })()",
+  "quiet": true
+ },
+ {
+  "wait": 600
+ },
+ {
+  "shot": "prototypes\\u1-farm-ui\\img\\plate-day-1600.jpg",
+  "quality": 86
+ },
+ {
+  "eval": "(() => { const s = document.getElementById('u1-hide'); if (s) s.textContent = ''; return true })()",
+  "quiet": true
+ },
+ {
+  "size": [
+   412,
+   915
+  ]
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "eval": "window.dispatchEvent(new PointerEvent('pointermove', {clientX: 500, clientY: 500})); document.getElementById('hud').classList.remove('off'); document.body.classList.remove('idle'); true",
+  "quiet": true
+ },
+ {
+  "shot": "production\\qa\\evidence\\U1\\before\\b14-hud-412.jpg"
+ },
+ {
+  "eval": "(() => {\n  const D = window.__dao; D.pins.sync(); D.pins.place();\n  const out = {};\n  for (const b of document.querySelectorAll('#pins .pin')) {\n    if (b.hidden) continue;\n    const r = b.getBoundingClientRect();\n    out[b.dataset.k] = [+(r.left / innerWidth * 100).toFixed(2), +(r.top / innerHeight * 100).toFixed(2), b.innerText.replace(/\\s+/g, ' ')];\n  }\n  return JSON.stringify(out);\n})()",
+  "label": "pins-day-412"
+ },
+ {
+  "click": "#bLedger"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "shot": "production\\qa\\evidence\\U1\\before\\b15-ledger-today-412.jpg"
+ },
+ {
+  "click": "#lTab-trade"
+ },
+ {
+  "wait": 500
+ },
+ {
+  "shot": "production\\qa\\evidence\\U1\\before\\b16-ledger-trade-412.jpg"
+ },
+ {
+  "eval": "(() => {\n  for (const [panel, button] of [['ledger', 'bLedger'], ['journal', 'bJournal'], ['perf', 'bPerf'], ['wxp', 'bWx']]) {\n    if (!document.getElementById(panel).hidden) document.getElementById(button).click();\n  }\n  for (const [pop, button] of [['menu', 'bMenu'], ['help', 'bHelp']]) {\n    if (!document.getElementById(pop).hidden) document.getElementById(button).click();\n  }\n  window.__dao.card.hide();\n  return true;\n})()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { let s = document.getElementById('u1-hide'); if (!s) { s = document.createElement('style'); s.id = 'u1-hide'; document.head.appendChild(s); } s.textContent = 'body>*:not(canvas){visibility:hidden!important}'; return true })()",
+  "quiet": true
+ },
+ {
+  "wait": 600
+ },
+ {
+  "shot": "prototypes\\u1-farm-ui\\img\\plate-day-412.jpg",
+  "quality": 86
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.setHour(22.4); D.settle(25); return document.getElementById('clock').textContent })()"
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "shot": "prototypes\\u1-farm-ui\\img\\plate-night-412.jpg",
+  "quality": 86
+ },
+ {
+  "eval": "(() => { const s = document.getElementById('u1-hide'); if (s) s.textContent = ''; return true })()",
+  "quiet": true
+ }
+]

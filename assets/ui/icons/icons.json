@@ -1,0 +1,530 @@
+[
+ {
+  "name": "coin",
+  "label": "xu",
+  "group": "kho",
+  "mode": "color"
+ },
+ {
+  "name": "crystal",
+  "label": "tinh thể",
+  "group": "kho",
+  "mode": "color"
+ },
+ {
+  "name": "core",
+  "label": "lõi sương",
+  "group": "kho",
+  "mode": "color"
+ },
+ {
+  "name": "shard",
+  "label": "mảnh tinh thể",
+  "group": "kho",
+  "mode": "color"
+ },
+ {
+  "name": "wood",
+  "label": "củi",
+  "group": "kho",
+  "mode": "color"
+ },
+ {
+  "name": "pumpkin",
+  "label": "bí",
+  "group": "kho",
+  "mode": "color"
+ },
+ {
+  "name": "fish",
+  "label": "cá",
+  "group": "kho",
+  "mode": "color"
+ },
+ {
+  "name": "egg",
+  "label": "trứng",
+  "group": "kho",
+  "mode": "color"
+ },
+ {
+  "name": "potion",
+  "label": "thuốc",
+  "group": "kho",
+  "mode": "color"
+ },
+ {
+  "name": "seed",
+  "label": "hạt giống",
+  "group": "kho",
+  "mode": "color"
+ },
+ {
+  "name": "dish",
+  "label": "món nấu",
+  "group": "kho",
+  "mode": "color"
+ },
+ {
+  "name": "soup",
+  "label": "súp bí",
+  "group": "kho",
+  "mode": "color"
+ },
+ {
+  "name": "pie",
+  "label": "bánh cá",
+  "group": "kho",
+  "mode": "color"
+ },
+ {
+  "name": "omelet",
+  "label": "trứng chiên thảo mộc",
+  "group": "kho",
+  "mode": "color"
+ },
+ {
+  "name": "tea",
+  "label": "trà sương",
+  "group": "kho",
+  "mode": "color"
+ },
+ {
+  "name": "basket",
+  "label": "giỏ chờ thu",
+  "group": "kho",
+  "mode": "color"
+ },
+ {
+  "name": "level",
+  "label": "cấp đảo",
+  "group": "dao",
+  "mode": "color"
+ },
+ {
+  "name": "ward",
+  "label": "vòm cổ ngữ",
+  "group": "dao",
+  "mode": "color"
+ },
+ {
+  "name": "tower",
+  "label": "tháp phép",
+  "group": "dao",
+  "mode": "color"
+ },
+ {
+  "name": "house",
+  "label": "nhà cối nước",
+  "group": "dao",
+  "mode": "color"
+ },
+ {
+  "name": "shield",
+  "label": "phòng thủ",
+  "group": "dao",
+  "mode": "color"
+ },
+ {
+  "name": "hammer",
+  "label": "xây đảo",
+  "group": "dao",
+  "mode": "color"
+ },
+ {
+  "name": "leaf",
+  "label": "sản lượng",
+  "group": "dao",
+  "mode": "color"
+ },
+ {
+  "name": "crate",
+  "label": "kho và chỗ",
+  "group": "dao",
+  "mode": "color"
+ },
+ {
+  "name": "cauldron",
+  "label": "vạc thuốc",
+  "group": "dao",
+  "mode": "color"
+ },
+ {
+  "name": "hen",
+  "label": "gà lửa",
+  "group": "dao",
+  "mode": "color"
+ },
+ {
+  "name": "rod",
+  "label": "bến câu",
+  "group": "dao",
+  "mode": "color"
+ },
+ {
+  "name": "ghost",
+  "label": "ma sương",
+  "group": "dao",
+  "mode": "color"
+ },
+ {
+  "name": "fire",
+  "label": "cầu lửa",
+  "group": "dao",
+  "mode": "color"
+ },
+ {
+  "name": "starfall",
+  "label": "mưa sao",
+  "group": "dao",
+  "mode": "color"
+ },
+ {
+  "name": "frost",
+  "label": "sương giá",
+  "group": "dao",
+  "mode": "color"
+ },
+ {
+  "name": "boat",
+  "label": "lái buôn thuyền mây",
+  "group": "khach",
+  "mode": "color"
+ },
+ {
+  "name": "crane",
+  "label": "hạc giấy",
+  "group": "khach",
+  "mode": "color"
+ },
+ {
+  "name": "chest",
+  "label": "rương lạ",
+  "group": "khach",
+  "mode": "color"
+ },
+ {
+  "name": "guest",
+  "label": "khách",
+  "group": "khach",
+  "mode": "color"
+ },
+ {
+  "name": "order",
+  "label": "đơn hàng",
+  "group": "khach",
+  "mode": "color"
+ },
+ {
+  "name": "gift",
+  "label": "quà",
+  "group": "khach",
+  "mode": "color"
+ },
+ {
+  "name": "compass",
+  "label": "la bàn mây",
+  "group": "khach",
+  "mode": "color"
+ },
+ {
+  "name": "feather",
+  "label": "lông vũ xanh",
+  "group": "khach",
+  "mode": "color"
+ },
+ {
+  "name": "chime",
+  "label": "chuông gió bạc",
+  "group": "khach",
+  "mode": "color"
+ },
+ {
+  "name": "shelf",
+  "label": "kệ đồ lạ",
+  "group": "khach",
+  "mode": "color"
+ },
+ {
+  "name": "tomori",
+  "label": "Tomori",
+  "group": "nhanvat",
+  "mode": "color"
+ },
+ {
+  "name": "nao",
+  "label": "Nao",
+  "group": "nhanvat",
+  "mode": "color"
+ },
+ {
+  "name": "paw",
+  "label": "dấu chân Nao",
+  "group": "nhanvat",
+  "mode": "mono"
+ },
+ {
+  "name": "heart",
+  "label": "tâm trạng",
+  "group": "nhanvat",
+  "mode": "color"
+ },
+ {
+  "name": "ledger",
+  "label": "Sổ của Nao",
+  "group": "so",
+  "mode": "color"
+ },
+ {
+  "name": "journal",
+  "label": "Nhật ký của Tomori",
+  "group": "so",
+  "mode": "color"
+ },
+ {
+  "name": "news",
+  "label": "bản tin sáng",
+  "group": "so",
+  "mode": "color"
+ },
+ {
+  "name": "today",
+  "label": "hôm nay",
+  "group": "so",
+  "mode": "color"
+ },
+ {
+  "name": "stall",
+  "label": "buôn bán",
+  "group": "so",
+  "mode": "color"
+ },
+ {
+  "name": "pot",
+  "label": "bếp",
+  "group": "so",
+  "mode": "color"
+ },
+ {
+  "name": "flag",
+  "label": "mục tiêu",
+  "group": "so",
+  "mode": "color"
+ },
+ {
+  "name": "sun",
+  "label": "nắng · mùa hạ",
+  "group": "troi",
+  "mode": "color"
+ },
+ {
+  "name": "moon",
+  "label": "đêm",
+  "group": "troi",
+  "mode": "color"
+ },
+ {
+  "name": "cloud",
+  "label": "nhiều mây",
+  "group": "troi",
+  "mode": "color"
+ },
+ {
+  "name": "rain",
+  "label": "mưa",
+  "group": "troi",
+  "mode": "color"
+ },
+ {
+  "name": "storm",
+  "label": "giông",
+  "group": "troi",
+  "mode": "color"
+ },
+ {
+  "name": "snow",
+  "label": "tuyết · mùa đông",
+  "group": "troi",
+  "mode": "mono"
+ },
+ {
+  "name": "fog",
+  "label": "sương mù",
+  "group": "troi",
+  "mode": "mono"
+ },
+ {
+  "name": "spring",
+  "label": "mùa xuân",
+  "group": "troi",
+  "mode": "color"
+ },
+ {
+  "name": "autumn",
+  "label": "mùa thu",
+  "group": "troi",
+  "mode": "color"
+ },
+ {
+  "name": "clock",
+  "label": "thời gian chờ",
+  "group": "troi",
+  "mode": "color"
+ },
+ {
+  "name": "camera",
+  "label": "góc phim",
+  "group": "lenh",
+  "mode": "mono"
+ },
+ {
+  "name": "overview",
+  "label": "về toàn đảo",
+  "group": "lenh",
+  "mode": "mono"
+ },
+ {
+  "name": "settings",
+  "label": "cài đặt",
+  "group": "lenh",
+  "mode": "mono"
+ },
+ {
+  "name": "help",
+  "label": "trợ giúp",
+  "group": "lenh",
+  "mode": "mono"
+ },
+ {
+  "name": "info",
+  "label": "ghi chú",
+  "group": "lenh",
+  "mode": "mono"
+ },
+ {
+  "name": "warn",
+  "label": "lưu ý",
+  "group": "lenh",
+  "mode": "mono"
+ },
+ {
+  "name": "close",
+  "label": "đóng",
+  "group": "lenh",
+  "mode": "mono"
+ },
+ {
+  "name": "check",
+  "label": "xong",
+  "group": "lenh",
+  "mode": "mono"
+ },
+ {
+  "name": "plus",
+  "label": "thêm",
+  "group": "lenh",
+  "mode": "mono"
+ },
+ {
+  "name": "minus",
+  "label": "bớt",
+  "group": "lenh",
+  "mode": "mono"
+ },
+ {
+  "name": "arrow",
+  "label": "tới",
+  "group": "lenh",
+  "mode": "mono"
+ },
+ {
+  "name": "chevron",
+  "label": "mở ra",
+  "group": "lenh",
+  "mode": "mono"
+ },
+ {
+  "name": "more",
+  "label": "thêm lệnh",
+  "group": "lenh",
+  "mode": "mono"
+ },
+ {
+  "name": "pause",
+  "label": "dừng",
+  "group": "lenh",
+  "mode": "mono"
+ },
+ {
+  "name": "play",
+  "label": "chạy 1×",
+  "group": "lenh",
+  "mode": "mono"
+ },
+ {
+  "name": "fast",
+  "label": "chạy nhanh",
+  "group": "lenh",
+  "mode": "mono"
+ },
+ {
+  "name": "lock",
+  "label": "chưa mở",
+  "group": "lenh",
+  "mode": "mono"
+ },
+ {
+  "name": "bell",
+  "label": "thông báo",
+  "group": "lenh",
+  "mode": "mono"
+ },
+ {
+  "name": "sound",
+  "label": "âm thanh",
+  "group": "lenh",
+  "mode": "mono"
+ },
+ {
+  "name": "roof",
+  "label": "mở mái nhà",
+  "group": "lenh",
+  "mode": "mono"
+ },
+ {
+  "name": "eye",
+  "label": "chế độ ngắm",
+  "group": "lenh",
+  "mode": "mono"
+ },
+ {
+  "name": "gauge",
+  "label": "hiệu năng",
+  "group": "lenh",
+  "mode": "mono"
+ },
+ {
+  "name": "weather",
+  "label": "mùa và thời tiết",
+  "group": "lenh",
+  "mode": "mono"
+ },
+ {
+  "name": "cloudsave",
+  "label": "lưu trên mây",
+  "group": "lenh",
+  "mode": "mono"
+ },
+ {
+  "name": "reset",
+  "label": "chơi lại từ đầu",
+  "group": "lenh",
+  "mode": "mono"
+ },
+ {
+  "name": "figure",
+  "label": "mô hình nhân vật",
+  "group": "lenh",
+  "mode": "mono"
+ }
+]

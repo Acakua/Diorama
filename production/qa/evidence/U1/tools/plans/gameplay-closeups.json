@@ -1,0 +1,320 @@
+[
+ {
+  "size": [
+   1600,
+   900
+  ]
+ },
+ {
+  "file": "production\\qa\\evidence\\U1\\tools\\closeup.js",
+  "args": {
+   "kind": "boat",
+   "hour": 11.3,
+   "cam": [
+    -4.5,
+    1.6,
+    10.5
+   ],
+   "look": [
+    0,
+    1.0,
+    0
+   ],
+   "q": "high"
+  },
+  "label": "boat-sky-high"
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "file": "production\\qa\\evidence\\U1\\tools\\closeup.js",
+  "args": {
+   "kind": "boat",
+   "hour": 11.3,
+   "cam": [
+    -4.5,
+    1.6,
+    10.5
+   ],
+   "look": [
+    0,
+    1.0,
+    0
+   ],
+   "q": "high"
+  },
+  "quiet": true
+ },
+ {
+  "wait": 1500
+ },
+ {
+  "eval": "window.dispatchEvent(new PointerEvent('pointermove', {clientX: 500, clientY: 500})); document.getElementById('hud').classList.remove('off'); document.body.classList.remove('idle'); true",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { for (const d of document.querySelectorAll('#toasts .toast')) { d.hidden = true; d.classList.remove('on'); } return true })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => {\n  for (const [panel, button] of [['ledger', 'bLedger'], ['journal', 'bJournal'], ['perf', 'bPerf'], ['wxp', 'bWx']]) {\n    if (!document.getElementById(panel).hidden) document.getElementById(button).click();\n  }\n  for (const [pop, button] of [['menu', 'bMenu'], ['help', 'bHelp']]) {\n    if (!document.getElementById(pop).hidden) document.getElementById(button).click();\n  }\n  window.__dao.card.hide();\n  return true;\n})()",
+  "quiet": true
+ },
+ {
+  "wait": 300
+ },
+ {
+  "eval": "(() => { const b = [...document.querySelectorAll('#pins > .pin')].find(q => !q.dataset.k && q.innerText.trim() && !q.hidden); if (!b) return null; const r = b.getBoundingClientRect(); return JSON.stringify([Math.round(r.left + r.width / 2), Math.round(r.top), b.innerText.replace(/\\s+/g, ' ')]) })()",
+  "label": "mark-boat-sky-high"
+ },
+ {
+  "eval": "(() => { let s = document.getElementById('u1-hide'); if (!s) { s = document.createElement('style'); s.id = 'u1-hide'; document.head.appendChild(s); } s.textContent = 'body>*:not(canvas){visibility:hidden!important}'; return true })()",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "shot": "prototypes\\u1-farm-ui\\img\\plate-boat-sky-high.jpg",
+  "quality": 86
+ },
+ {
+  "eval": "(() => { const s = document.getElementById('u1-hide'); if (s) s.textContent = ''; return true })()",
+  "quiet": true
+ },
+ {
+  "file": "production\\qa\\evidence\\U1\\tools\\closeup.js",
+  "args": {
+   "kind": "boat",
+   "hour": 11.3,
+   "cam": [
+    -4.5,
+    1.6,
+    10.5
+   ],
+   "look": [
+    0,
+    1.0,
+    0
+   ],
+   "q": "low"
+  },
+  "label": "boat-sky-low"
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "file": "production\\qa\\evidence\\U1\\tools\\closeup.js",
+  "args": {
+   "kind": "boat",
+   "hour": 11.3,
+   "cam": [
+    -4.5,
+    1.6,
+    10.5
+   ],
+   "look": [
+    0,
+    1.0,
+    0
+   ],
+   "q": "low"
+  },
+  "quiet": true
+ },
+ {
+  "wait": 1500
+ },
+ {
+  "eval": "window.dispatchEvent(new PointerEvent('pointermove', {clientX: 500, clientY: 500})); document.getElementById('hud').classList.remove('off'); document.body.classList.remove('idle'); true",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { for (const d of document.querySelectorAll('#toasts .toast')) { d.hidden = true; d.classList.remove('on'); } return true })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => {\n  for (const [panel, button] of [['ledger', 'bLedger'], ['journal', 'bJournal'], ['perf', 'bPerf'], ['wxp', 'bWx']]) {\n    if (!document.getElementById(panel).hidden) document.getElementById(button).click();\n  }\n  for (const [pop, button] of [['menu', 'bMenu'], ['help', 'bHelp']]) {\n    if (!document.getElementById(pop).hidden) document.getElementById(button).click();\n  }\n  window.__dao.card.hide();\n  return true;\n})()",
+  "quiet": true
+ },
+ {
+  "wait": 300
+ },
+ {
+  "eval": "(() => { const b = [...document.querySelectorAll('#pins > .pin')].find(q => !q.dataset.k && q.innerText.trim() && !q.hidden); if (!b) return null; const r = b.getBoundingClientRect(); return JSON.stringify([Math.round(r.left + r.width / 2), Math.round(r.top), b.innerText.replace(/\\s+/g, ' ')]) })()",
+  "label": "mark-boat-sky-low"
+ },
+ {
+  "eval": "(() => { let s = document.getElementById('u1-hide'); if (!s) { s = document.createElement('style'); s.id = 'u1-hide'; document.head.appendChild(s); } s.textContent = 'body>*:not(canvas){visibility:hidden!important}'; return true })()",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "shot": "prototypes\\u1-farm-ui\\img\\plate-boat-sky-low.jpg",
+  "quality": 86
+ },
+ {
+  "eval": "(() => { const s = document.getElementById('u1-hide'); if (s) s.textContent = ''; return true })()",
+  "quiet": true
+ },
+ {
+  "file": "production\\qa\\evidence\\U1\\tools\\closeup.js",
+  "args": {
+   "kind": "crane",
+   "hour": 12.5,
+   "cam": [
+    -6.5,
+    3.2,
+    5.5
+   ],
+   "look": [
+    0,
+    0.3,
+    0
+   ],
+   "q": "high"
+  },
+  "label": "crane-leaves-high"
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "file": "production\\qa\\evidence\\U1\\tools\\closeup.js",
+  "args": {
+   "kind": "crane",
+   "hour": 12.5,
+   "cam": [
+    -6.5,
+    3.2,
+    5.5
+   ],
+   "look": [
+    0,
+    0.3,
+    0
+   ],
+   "q": "high"
+  },
+  "quiet": true
+ },
+ {
+  "wait": 1500
+ },
+ {
+  "eval": "window.dispatchEvent(new PointerEvent('pointermove', {clientX: 500, clientY: 500})); document.getElementById('hud').classList.remove('off'); document.body.classList.remove('idle'); true",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { for (const d of document.querySelectorAll('#toasts .toast')) { d.hidden = true; d.classList.remove('on'); } return true })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => {\n  for (const [panel, button] of [['ledger', 'bLedger'], ['journal', 'bJournal'], ['perf', 'bPerf'], ['wxp', 'bWx']]) {\n    if (!document.getElementById(panel).hidden) document.getElementById(button).click();\n  }\n  for (const [pop, button] of [['menu', 'bMenu'], ['help', 'bHelp']]) {\n    if (!document.getElementById(pop).hidden) document.getElementById(button).click();\n  }\n  window.__dao.card.hide();\n  return true;\n})()",
+  "quiet": true
+ },
+ {
+  "wait": 300
+ },
+ {
+  "eval": "(() => { const b = [...document.querySelectorAll('#pins > .pin')].find(q => !q.dataset.k && q.innerText.trim() && !q.hidden); if (!b) return null; const r = b.getBoundingClientRect(); return JSON.stringify([Math.round(r.left + r.width / 2), Math.round(r.top), b.innerText.replace(/\\s+/g, ' ')]) })()",
+  "label": "mark-crane-leaves-high"
+ },
+ {
+  "eval": "(() => { let s = document.getElementById('u1-hide'); if (!s) { s = document.createElement('style'); s.id = 'u1-hide'; document.head.appendChild(s); } s.textContent = 'body>*:not(canvas){visibility:hidden!important}'; return true })()",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "shot": "prototypes\\u1-farm-ui\\img\\plate-crane-leaves-high.jpg",
+  "quality": 86
+ },
+ {
+  "eval": "(() => { const s = document.getElementById('u1-hide'); if (s) s.textContent = ''; return true })()",
+  "quiet": true
+ },
+ {
+  "file": "production\\qa\\evidence\\U1\\tools\\closeup.js",
+  "args": {
+   "kind": "crane",
+   "hour": 12.5,
+   "cam": [
+    -6.5,
+    3.2,
+    5.5
+   ],
+   "look": [
+    0,
+    0.3,
+    0
+   ],
+   "q": "low"
+  },
+  "label": "crane-leaves-low"
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "file": "production\\qa\\evidence\\U1\\tools\\closeup.js",
+  "args": {
+   "kind": "crane",
+   "hour": 12.5,
+   "cam": [
+    -6.5,
+    3.2,
+    5.5
+   ],
+   "look": [
+    0,
+    0.3,
+    0
+   ],
+   "q": "low"
+  },
+  "quiet": true
+ },
+ {
+  "wait": 1500
+ },
+ {
+  "eval": "window.dispatchEvent(new PointerEvent('pointermove', {clientX: 500, clientY: 500})); document.getElementById('hud').classList.remove('off'); document.body.classList.remove('idle'); true",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { for (const d of document.querySelectorAll('#toasts .toast')) { d.hidden = true; d.classList.remove('on'); } return true })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => {\n  for (const [panel, button] of [['ledger', 'bLedger'], ['journal', 'bJournal'], ['perf', 'bPerf'], ['wxp', 'bWx']]) {\n    if (!document.getElementById(panel).hidden) document.getElementById(button).click();\n  }\n  for (const [pop, button] of [['menu', 'bMenu'], ['help', 'bHelp']]) {\n    if (!document.getElementById(pop).hidden) document.getElementById(button).click();\n  }\n  window.__dao.card.hide();\n  return true;\n})()",
+  "quiet": true
+ },
+ {
+  "wait": 300
+ },
+ {
+  "eval": "(() => { const b = [...document.querySelectorAll('#pins > .pin')].find(q => !q.dataset.k && q.innerText.trim() && !q.hidden); if (!b) return null; const r = b.getBoundingClientRect(); return JSON.stringify([Math.round(r.left + r.width / 2), Math.round(r.top), b.innerText.replace(/\\s+/g, ' ')]) })()",
+  "label": "mark-crane-leaves-low"
+ },
+ {
+  "eval": "(() => { let s = document.getElementById('u1-hide'); if (!s) { s = document.createElement('style'); s.id = 'u1-hide'; document.head.appendChild(s); } s.textContent = 'body>*:not(canvas){visibility:hidden!important}'; return true })()",
+  "quiet": true
+ },
+ {
+  "wait": 400
+ },
+ {
+  "shot": "prototypes\\u1-farm-ui\\img\\plate-crane-leaves-low.jpg",
+  "quality": 86
+ },
+ {
+  "eval": "(() => { const s = document.getElementById('u1-hide'); if (s) s.textContent = ''; return true })()",
+  "quiet": true
+ }
+]

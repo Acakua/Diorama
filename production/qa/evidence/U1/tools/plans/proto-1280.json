@@ -1,0 +1,134 @@
+[
+ {
+  "size": [
+   1280,
+   720
+  ]
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=collect&shot=1&v=ba1ec4",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\collect-1280.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=collect-full&shot=1&v=582e1f",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\collect-full-1280.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=crane&shot=1&v=d23402",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\crane-1280.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=hud&shot=1&v=615a4d",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\hud-1280.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=ledger-shelf&shot=1&v=721ab1",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\ledger-shelf-1280.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=ledger-trade&shot=1&v=17d577",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\ledger-trade-1280.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=merchant&shot=1&v=514634",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\merchant-1280.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=merchant-sold&shot=1&v=1ea3ae",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\merchant-sold-1280.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=night&shot=1&v=80c8e8",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\night-1280.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=perf&shot=1&v=11fb24",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\perf-1280.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=return&shot=1&v=313c6b",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\return-1280.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=ledger-trade-sent&shot=1&v=16a61f",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\ledger-trade-sent-1280.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=spot&shot=1&v=5d826b",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\spot-1280.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=spot-held&shot=1&v=bdd3a6",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\spot-held-1280.jpg",
+  "quality": 92
+ }
+]

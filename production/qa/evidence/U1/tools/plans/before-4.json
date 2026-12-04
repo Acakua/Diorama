@@ -1,0 +1,115 @@
+[
+ {
+  "size": [
+   1600,
+   900
+  ]
+ },
+ {
+  "eval": "(() => {\n  for (const [panel, button] of [['ledger', 'bLedger'], ['journal', 'bJournal'], ['perf', 'bPerf'], ['wxp', 'bWx']]) {\n    if (!document.getElementById(panel).hidden) document.getElementById(button).click();\n  }\n  for (const [pop, button] of [['menu', 'bMenu'], ['help', 'bHelp']]) {\n    if (!document.getElementById(pop).hidden) document.getElementById(button).click();\n  }\n  window.__dao.card.hide();\n  return true;\n})()",
+  "quiet": true
+ },
+ {
+  "eval": "window.dispatchEvent(new PointerEvent('pointermove', {clientX: 500, clientY: 500})); document.getElementById('hud').classList.remove('off'); document.body.classList.remove('idle'); true",
+  "quiet": true
+ },
+ {
+  "click": "#bMenu"
+ },
+ {
+  "wait": 300
+ },
+ {
+  "shot": "production\\qa\\evidence\\U1\\before\\b07-settings-menu-1600.jpg"
+ },
+ {
+  "click": "#bMenu"
+ },
+ {
+  "click": "#bHelp"
+ },
+ {
+  "wait": 300
+ },
+ {
+  "shot": "production\\qa\\evidence\\U1\\before\\b08-help-1600.jpg"
+ },
+ {
+  "click": "#bHelp"
+ },
+ {
+  "click": "#bPerf"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "shot": "production\\qa\\evidence\\U1\\before\\b09-perf-panel-1600.jpg"
+ },
+ {
+  "eval": "(() => {\n  for (const [panel, button] of [['ledger', 'bLedger'], ['journal', 'bJournal'], ['perf', 'bPerf'], ['wxp', 'bWx']]) {\n    if (!document.getElementById(panel).hidden) document.getElementById(button).click();\n  }\n  for (const [pop, button] of [['menu', 'bMenu'], ['help', 'bHelp']]) {\n    if (!document.getElementById(pop).hidden) document.getElementById(button).click();\n  }\n  window.__dao.card.hide();\n  return true;\n})()",
+  "quiet": true
+ },
+ {
+  "click": "#bWx"
+ },
+ {
+  "wait": 400
+ },
+ {
+  "shot": "production\\qa\\evidence\\U1\\before\\b10-weather-panel-1600.jpg"
+ },
+ {
+  "eval": "(() => {\n  for (const [panel, button] of [['ledger', 'bLedger'], ['journal', 'bJournal'], ['perf', 'bPerf'], ['wxp', 'bWx']]) {\n    if (!document.getElementById(panel).hidden) document.getElementById(button).click();\n  }\n  for (const [pop, button] of [['menu', 'bMenu'], ['help', 'bHelp']]) {\n    if (!document.getElementById(pop).hidden) document.getElementById(button).click();\n  }\n  window.__dao.card.hide();\n  return true;\n})()",
+  "quiet": true
+ },
+ {
+  "click": "#bJournal"
+ },
+ {
+  "wait": 400
+ },
+ {
+  "shot": "production\\qa\\evidence\\U1\\before\\b11-journal-1600.jpg"
+ },
+ {
+  "eval": "(() => {\n  for (const [panel, button] of [['ledger', 'bLedger'], ['journal', 'bJournal'], ['perf', 'bPerf'], ['wxp', 'bWx']]) {\n    if (!document.getElementById(panel).hidden) document.getElementById(button).click();\n  }\n  for (const [pop, button] of [['menu', 'bMenu'], ['help', 'bHelp']]) {\n    if (!document.getElementById(pop).hidden) document.getElementById(button).click();\n  }\n  window.__dao.card.hide();\n  return true;\n})()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { const D = window.__dao; const s = D.spots.find(q => q.k === 'wood') || D.spots[0]; try { D.card.show(s, 760, 330); return Object.keys(s).join(',') } catch (e) { return String(e) } })()"
+ },
+ {
+  "wait": 400
+ },
+ {
+  "eval": "window.dispatchEvent(new PointerEvent('pointermove', {clientX: 500, clientY: 500})); document.getElementById('hud').classList.remove('off'); document.body.classList.remove('idle'); true",
+  "quiet": true
+ },
+ {
+  "shot": "production\\qa\\evidence\\U1\\before\\b12-spot-card-1600.jpg"
+ },
+ {
+  "eval": "(() => {\n  for (const [panel, button] of [['ledger', 'bLedger'], ['journal', 'bJournal'], ['perf', 'bPerf'], ['wxp', 'bWx']]) {\n    if (!document.getElementById(panel).hidden) document.getElementById(button).click();\n  }\n  for (const [pop, button] of [['menu', 'bMenu'], ['help', 'bHelp']]) {\n    if (!document.getElementById(pop).hidden) document.getElementById(button).click();\n  }\n  window.__dao.card.hide();\n  return true;\n})()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.setHour(22.4); D.settle(25); return JSON.stringify({on: D.def.on, wave: D.def.wave, hud: !document.getElementById('nightHud').hidden}) })()"
+ },
+ {
+  "wait": 2500
+ },
+ {
+  "eval": "window.dispatchEvent(new PointerEvent('pointermove', {clientX: 500, clientY: 500})); document.getElementById('hud').classList.remove('off'); document.body.classList.remove('idle'); true",
+  "quiet": true
+ },
+ {
+  "eval": "(() => {\n  // injected text in the page's own .toast nodes (Toast is not on __dao); the wording is copied from the page's code\n  const nodes = [...document.querySelectorAll('#toasts .toast')];\n  const lines = [['Đã gửi đơn của Bà Sáu đảo Mây Thấp · +15 xu', 'gold'], ['Bếp nấu xong 1 bát súp bí', 'info'], ['Đêm 12 bắt đầu · ma sương đang leo lên mép đảo', 'violet']];\n  nodes.forEach((d, i) => { if (!lines[i]) return; d.dataset.kind = lines[i][1]; d.textContent = lines[i][0]; d.hidden = false; d.classList.add('on'); });\n  return nodes.length;\n})()"
+ },
+ {
+  "wait": 500
+ },
+ {
+  "shot": "production\\qa\\evidence\\U1\\before\\b13-night-hud-toasts-1600.jpg"
+ }
+]

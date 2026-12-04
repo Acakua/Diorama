@@ -1,0 +1,60 @@
+{
+ "ledger-trade": {
+  "locked": {
+   "shut": 3,
+   "closedLists": [
+    "ledger-full"
+   ],
+   "open": [],
+   "unexplained": [],
+   "pass": true
+  },
+  "primary": {
+   "n": 1,
+   "which": [
+    "button.go «Gửi hàng»"
+   ],
+   "pass": true
+  },
+  "pass": true
+ },
+ "ledger-trade-sent": {
+  "locked": {
+   "shut": 1,
+   "closedLists": [],
+   "open": [],
+   "unexplained": [],
+   "pass": true
+  },
+  "primary": {
+   "n": 1,
+   "which": [
+    "button.go «Gửi hàng»"
+   ],
+   "pass": true
+  },
+  "pass": true
+ },
+ "control: ledger-trade as drawn in round 2": {
+  "locked": {
+   "shut": 1,
+   "closedLists": [],
+   "open": [
+    "button.ink «Nhận đơn» is open in a shut row",
+    "button.ink «Nhận đơn» is open in a shut row",
+    "button.ink «Nhận đơn» is open under the note «Sổ đang nhận đủ 3 đơn. Gửi hoặc bỏ»",
+    "button.ink «Nhận đơn» is open under the note «Sổ đang nhận đủ 3 đơn. Gửi hoặc bỏ»"
+   ],
+   "unexplained": [],
+   "pass": false
+  },
+  "primary": {
+   "n": 1,
+   "which": [
+    "button.go «Gửi hàng»"
+   ],
+   "pass": true
+  },
+  "pass": false
+ }
+}

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đảo Cối Nước · bộ icon nông trại (U1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..600;1,7..72,400..600&display=swap">
+<link rel="stylesheet" href="farm-ui.css">
+<style>
+  /* the sheet's own layout; the icons themselves use only farm-ui.css */
+  html,body{height:auto;overflow:auto;background:#2a3a3b}
+  main{max-width:1560px;margin:0 auto;padding:20px;display:flex;flex-direction:column;gap:16px}
+  h1{font:italic 500 24px/1.2 var(--display);margin:0;color:var(--ink)}
+  h1 small{font:400 14px/1.4 var(--ui);font-style:normal;color:var(--ink-dim);margin-left:10px}
+  section{padding:14px 16px}
+  section>h2{font:italic 500 18px/1.3 var(--display);margin-bottom:2px}
+  section>p{font:400 13px/1.5 var(--ui);margin-bottom:10px;max-width:none}
+  .paper>p{color:var(--pen-dim)} .glass>p{color:var(--ink-dim)}
+  .bare{display:grid;grid-template-columns:repeat(22,1fr);gap:10px 6px;align-items:center;justify-items:center}
+  .sizes{display:grid;grid-template-columns:auto 1fr;gap:12px 14px;align-items:center}
+  .sizes>b{font:500 13px/1 var(--ui);white-space:nowrap}
+  .woodbox{background:var(--wood);color:var(--wood-ink);border:1px solid var(--wood-lo);border-radius:3px;--ic-in:var(--wood-lo)}
+  .woodbox>p{color:var(--wood-dim)}
+  .named{display:grid;grid-template-columns:repeat(11,1fr);gap:8px}
+  .named figure{margin:0;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--paper-hi);border:1px solid var(--pen-faint);border-radius:3px;text-align:center}
+  .named .big{width:48px;height:48px}
+  .named figcaption{font:400 12.5px/1.3 var(--ui);color:var(--pen)}
+  .named figcaption code{display:block;font:400 11.5px/1.3 ui-monospace,Consolas,monospace;color:var(--pen-dim)}
+  .named .small{display:flex;gap:6px;align-items:center}
+  .group{grid-column:1/-1;font:italic 500 15px/1.3 var(--display);margin-top:6px}
+  .pairs{display:flex;flex-wrap:wrap;gap:8px 22px}
+  .pairs span{display:inline-flex;align-items:center;gap:8px;font:400 13px/1 var(--ui)}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .four{display:flex;align-items:center;gap:28px;padding:10px 0 2px}
+  .four span{display:inline-flex;align-items:center;gap:14px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Bộ icon nông trại <small id="count"></small></h1>
+
+  <div class="cols">
+    <section class="paper">
+      <h2>Một màu, không nhãn, trên giấy</h2>
+      <p>Cả bộ ở 16, 20 và 24 px, chỉ có nét. Mỗi hình phải nhận ra được trước khi có màu.</p>
+      <div class="sizes" id="monoPaper"></div>
+    </section>
+    <section class="glass">
+      <h2>Một màu, không nhãn, trên kính</h2>
+      <p>Cùng bộ đó trên nền kính tối của HUD.</p>
+      <div class="sizes" id="monoGlass"></div>
+    </section>
+  </div>
+
+  <div class="cols">
+    <section class="paper">
+      <h2>Có màu, trên giấy</h2>
+      <p>Màu chỉ thêm vào dưới nét. Viền là màu mực của giấy.</p>
+      <div class="sizes" id="colorPaper"></div>
+    </section>
+    <section class="glass">
+      <h2>Có màu, trên kính</h2>
+      <p>Viền lấy màu chữ kem; nét nằm trên mảng màu lấy màu kính để không lẫn vào mảng sáng.</p>
+      <div class="sizes" id="colorGlass"></div>
+    </section>
+  </div>
+
+  <div class="cols">
+    <section class="woodbox">
+      <h2>Có màu, trên biển gỗ</h2>
+      <p>Những hình xuất hiện trên biển cắm ở đảo.</p>
+      <div class="sizes" id="colorWood"></div>
+    </section>
+    <section class="paper">
+      <h2>Các cặp dễ lẫn, đặt cạnh nhau ở 16 px và 20 px, một màu</h2>
+      <p>Sổ và nhật ký, hạc và đơn, nồi, bát và vạc, xu và lõi sương, tinh thể và mảnh tinh thể, vòm và đồng hồ đo, rương và thùng kho.</p>
+      <div class="pairs" id="pairs"></div>
+    </section>
+  </div>
+
+  <div class="cols" id="fourRow">
+    <section class="paper">
+      <h2>Hai cặp của đợt 2 ở 16 px thật, trên giấy</h2>
+      <p>Vòm cổ ngữ và hiệu năng; xu và lõi sương. Một màu rồi có màu, không nhãn.</p>
+      <div class="four" id="fourPaper"></div>
+    </section>
+    <section class="glass">
+      <h2>Hai cặp của đợt 2 ở 16 px thật, trên kính</h2>
+      <p>Cùng bốn hình trên nền kính tối của HUD.</p>
+      <div class="four" id="fourGlass"></div>
+    </section>
+  </div>
+
+  <section class="paper">
+    <h2>Tên và nghĩa</h2>
+    <p>48 px có màu, kèm bản 20 px có màu và bản 16 px một màu. Tên file ở <code>assets/ui/icons/svg/</code> và <code>line/</code>.</p>
+    <div class="named" id="named"></div>
+  </section>
+</main>
+<script src="../../assets/ui/icons/icons.js"></script>
+<script>
+  const GROUPS = { kho: 'Kho: thứ đảo làm ra và Nao đếm', dao: 'Đảo: chỗ làm, công trình, đêm giữ đảo', khach: 'Khách và đồ lạ', nhanvat: 'Nhân vật', so: 'Sổ sách của Nao', troi: 'Trời: giờ, mùa, thời tiết', lenh: 'Lệnh (mặc định một màu)' };
+  const all = FARM_ICONS.map(i => i.name);
+  const strip = (names, cls) => `<div class="bare">${names.map(n => farmIcon(n, cls)).join('')}</div>`;
+  const sizes = (names, mono) => [16, 20, 24].map(px => `<b>${px} px</b>${strip(names, `s${px === 20 ? '20' : px}${mono ? ' mono' : ''}`)}`).join('');
+  document.getElementById('count').textContent = `${all.length} hình · lưới 24 px · vùng vẽ 20 px · nét 1,8 px, đầu tròn`;
+  document.getElementById('monoPaper').innerHTML = sizes(all, true);
+  document.getElementById('monoGlass').innerHTML = sizes(all, true);
+  const coloured = FARM_ICONS.filter(i => i.mode === 'color').map(i => i.name);
+  document.getElementById('colorPaper').innerHTML = sizes(coloured, false);
+  document.getElementById('colorGlass').innerHTML = sizes(coloured, false);
+  const onWood = ['wood', 'pumpkin', 'fish', 'egg', 'potion', 'shard', 'crystal', 'chest', 'boat', 'crane', 'guest', 'hammer', 'tower', 'ward'];
+  document.getElementById('colorWood').innerHTML = sizes(onWood, false).replaceAll('repeat(22,1fr)', '');
+  for (const el of document.querySelectorAll('#colorWood .bare')) el.style.gridTemplateColumns = 'repeat(14,1fr)';
+  const pairs = [['ledger', 'journal', 'news', 'order', 'today'], ['crane', 'order'], ['pot', 'dish', 'soup', 'tea', 'cauldron'], ['coin', 'core', 'compass', 'clock'], ['crystal', 'shard', 'frost'], ['ward', 'gauge'], ['chest', 'crate', 'basket'], ['tower', 'house'], ['egg', 'seed', 'pumpkin'], ['sun', 'settings'], ['help', 'info'], ['guest', 'figure', 'tomori']];
+  document.getElementById('pairs').innerHTML = pairs.map(p => `<span>${p.map(n => farmIcon(n, 's16 mono')).join('')}<i style="width:6px"></i>${p.map(n => farmIcon(n, 'mono')).join('')}</span>`).join('');
+  // review of round 1: these two pairs read alike at 16 px; here they stand at true size, unlabelled
+  const four = [['ward', 'gauge'], ['coin', 'core']];
+  const fourHtml = ['s16 mono', 's16'].map(cls => four.map(p => `<span>${p.map(n => farmIcon(n, cls)).join('')}</span>`).join('')).join('');
+  document.getElementById('fourPaper').innerHTML = fourHtml;
+  document.getElementById('fourGlass').innerHTML = fourHtml;
+  let html = '';
+  for (const [key, title] of Object.entries(GROUPS)) {
+    html += `<div class="group">${title}</div>`;
+    for (const i of FARM_ICONS.filter(q => q.group === key)) {
+      html += `<figure>${farmIcon(i.name, 'big')}<div class="small">${farmIcon(i.name, '')}${farmIcon(i.name, 's16 mono')}</div><figcaption>${i.label}<code>${i.name}</code></figcaption></figure>`;
+    }
+  }
+  document.getElementById('named').innerHTML = html;
+</script>
+</body>
+</html>

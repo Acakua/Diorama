@@ -1,0 +1,6842 @@
+{
+ "return@1600": {
+  "scene": "return",
+  "view": [
+   1600,
+   900
+  ],
+  "night": false,
+  "runs": 18,
+  "least": {
+   "surface": "giấy",
+   "text": "Kho củi còn 5 chỗ.",
+   "fg": "#655443",
+   "bg": "#e4d8bf",
+   "px": 13,
+   "ratio": 5.12,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "Kho củi còn 5 chỗ.",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "còn 2 giờ",
+    "fg": "#d4c6b2",
+    "bg": "#5b3f2c",
+    "px": 13,
+    "ratio": 5.71,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "13",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "Rương lạ",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 14,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Tư · ngày 3 · mùa thu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "0",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 17,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "news@1600": {
+  "scene": "news",
+  "view": [
+   1600,
+   900
+  ],
+  "night": false,
+  "runs": 17,
+  "least": {
+   "surface": "giấy",
+   "text": "ngày 3",
+   "fg": "#655443",
+   "bg": "#e4d8bf",
+   "px": 13,
+   "ratio": 5.12,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "ngày 3",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "còn 2 giờ",
+    "fg": "#d4c6b2",
+    "bg": "#5b3f2c",
+    "px": 13,
+    "ratio": 5.71,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "13",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "Rương lạ",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 14,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Tư · ngày 3 · mùa thu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "0",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 17,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "collect@1600": {
+  "scene": "collect",
+  "view": [
+   1600,
+   900
+  ],
+  "night": false,
+  "runs": 21,
+  "least": {
+   "surface": "giấy",
+   "text": "Trôi đi sau 2 giờ 37 phút.",
+   "fg": "#655443",
+   "bg": "#e4d8bf",
+   "px": 13,
+   "ratio": 5.12,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "Trôi đi sau 2 giờ 37 phút.",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "kho đầy",
+    "fg": "#d4c6b2",
+    "bg": "#5b3f2c",
+    "px": 13,
+    "ratio": 5.71,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Kho củi đã đầy 18/18.",
+    "fg": "#655443",
+    "bg": "#efe6d0",
+    "px": 13,
+    "ratio": 5.82,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "8",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "Rương lạ",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 14,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Tư · ngày 3 · mùa thu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "collect-full@1600": {
+  "scene": "collect-full",
+  "view": [
+   1600,
+   900
+  ],
+  "night": false,
+  "runs": 18,
+  "least": {
+   "surface": "giấy",
+   "text": "Kho củi đã đầy 18/18",
+   "fg": "#9a3d28",
+   "bg": "#e4d8bf",
+   "px": 13,
+   "ratio": 4.84,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "Kho củi đã đầy 18/18",
+    "fg": "#9a3d28",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 4.84,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Bán hoặc dùng bớt củi thì ",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Thu củi",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 14,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": true,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "kho đầy",
+    "fg": "#d4c6b2",
+    "bg": "#5b3f2c",
+    "px": 13,
+    "ratio": 5.71,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "8",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Tư · ngày 3 · mùa thu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "chest@1600": {
+  "scene": "chest",
+  "view": [
+   1600,
+   900
+  ],
+  "night": false,
+  "runs": 16,
+  "least": {
+   "surface": "biển gỗ",
+   "text": "kho đầy",
+   "fg": "#d4c6b2",
+   "bg": "#5b3f2c",
+   "px": 13,
+   "ratio": 5.71,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "biển gỗ",
+    "text": "kho đầy",
+    "fg": "#d4c6b2",
+    "bg": "#5b3f2c",
+    "px": 13,
+    "ratio": 5.71,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "+10",
+    "fg": "#b79bff",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 7.16,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "8",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "Rương lạ",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 14,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Tư · ngày 3 · mùa thu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "0",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 17,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "merchant-closed@1600": {
+  "scene": "merchant-closed",
+  "view": [
+   1600,
+   900
+  ],
+  "night": false,
+  "runs": 13,
+  "least": {
+   "surface": "biển gỗ",
+   "text": "còn 3 giờ",
+   "fg": "#d4c6b2",
+   "bg": "#5b3f2c",
+   "px": 13,
+   "ratio": 5.71,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "biển gỗ",
+    "text": "còn 3 giờ",
+    "fg": "#d4c6b2",
+    "bg": "#5b3f2c",
+    "px": 13,
+    "ratio": 5.71,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "13",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "Lái buôn",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 14,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Năm · ngày 4 · mùa thu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "0",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 17,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "6×",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 14,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "merchant@1600": {
+  "scene": "merchant",
+  "view": [
+   1600,
+   900
+  ],
+  "night": false,
+  "runs": 21,
+  "least": {
+   "surface": "giấy",
+   "text": "Còn thiếu 32 xu",
+   "fg": "#9a3d28",
+   "bg": "#e4d8bf",
+   "px": 13,
+   "ratio": 4.84,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "Còn thiếu 32 xu",
+    "fg": "#9a3d28",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 4.84,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Neo ở bến khách thêm 3 giờ",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Mua",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 14,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": true,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "còn 3 giờ",
+    "fg": "#d4c6b2",
+    "bg": "#5b3f2c",
+    "px": 13,
+    "ratio": 5.71,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "13",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "Lái buôn",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 14,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "merchant-sold@1600": {
+  "scene": "merchant-sold",
+  "view": [
+   1600,
+   900
+  ],
+  "night": false,
+  "runs": 22,
+  "least": {
+   "surface": "giấy",
+   "text": "Còn thiếu 16 xu",
+   "fg": "#9a3d28",
+   "bg": "#e4d8bf",
+   "px": 13,
+   "ratio": 4.84,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "Còn thiếu 16 xu",
+    "fg": "#9a3d28",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 4.84,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Neo ở bến khách thêm 3 giờ",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Mua",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 14,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": true,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "còn 3 giờ",
+    "fg": "#d4c6b2",
+    "bg": "#5b3f2c",
+    "px": 13,
+    "ratio": 5.71,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "13",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "Lái buôn",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 14,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "merchant-leaving@1600": {
+  "scene": "merchant-leaving",
+  "view": [
+   1600,
+   900
+  ],
+  "night": false,
+  "runs": 13,
+  "least": {
+   "surface": "biển gỗ",
+   "text": "còn 1 phút",
+   "fg": "#d4c6b2",
+   "bg": "#5b3f2c",
+   "px": 13,
+   "ratio": 5.71,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "biển gỗ",
+    "text": "còn 1 phút",
+    "fg": "#d4c6b2",
+    "bg": "#5b3f2c",
+    "px": 13,
+    "ratio": 5.71,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "13",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "Lái buôn",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 14,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Năm · ngày 4 · mùa thu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "0",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 17,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "6×",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 14,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "journal-day4@1600": {
+  "scene": "journal-day4",
+  "view": [
+   1600,
+   900
+  ],
+  "night": false,
+  "runs": 16,
+  "least": {
+   "surface": "giấy",
+   "text": "Ngày 4 · mùa thu",
+   "fg": "#655443",
+   "bg": "#e4d8bf",
+   "px": 13,
+   "ratio": 5.12,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "Ngày 4 · mùa thu",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "còn 3 giờ",
+    "fg": "#d4c6b2",
+    "bg": "#5b3f2c",
+    "px": 13,
+    "ratio": 5.71,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "13",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "Lái buôn",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 14,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Năm · ngày 4 · mùa thu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "0",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 17,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "crane-arriving@1600": {
+  "scene": "crane-arriving",
+  "view": [
+   1600,
+   900
+  ],
+  "night": false,
+  "runs": 10,
+  "least": {
+   "surface": "kính",
+   "text": "Thứ Sáu · ngày 5 · mùa thu",
+   "fg": "#babab0",
+   "bg": "#152221",
+   "px": 13,
+   "ratio": 8.38,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "kính",
+    "text": "Thứ Sáu · ngày 5 · mùa thu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "0",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 17,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "6×",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 14,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "cảnh",
+    "text": "10:12",
+    "fg": "#f4efe2",
+    "bg": "#1a2a2c",
+    "px": 44,
+    "ratio": 12.96,
+    "need": 3,
+    "disabled": false,
+    "shadow": true
+   },
+   {
+    "surface": "cảnh",
+    "text": "Tomori đang khuấy nồi cháo",
+    "fg": "#f4efe2",
+    "bg": "#1a2a2c",
+    "px": 18,
+    "ratio": 12.96,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": true
+   },
+   {
+    "surface": "kính",
+    "text": "1",
+    "fg": "#f4efe2",
+    "bg": "#152221",
+    "px": 19,
+    "ratio": 14.33,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "crane@1600": {
+  "scene": "crane",
+  "view": [
+   1600,
+   900
+  ],
+  "night": false,
+  "runs": 17,
+  "least": {
+   "surface": "giấy",
+   "text": "Thư của Tiệm bánh đảo Cối.",
+   "fg": "#655443",
+   "bg": "#e4d8bf",
+   "px": 13,
+   "ratio": 5.12,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "Thư của Tiệm bánh đảo Cối.",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "còn 3 giờ",
+    "fg": "#d4c6b2",
+    "bg": "#5b3f2c",
+    "px": 13,
+    "ratio": 5.71,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "Hạc thư",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 14,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Sáu · ngày 5 · mùa thu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "0",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 17,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "6×",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 14,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "crane-done@1600": {
+  "scene": "crane-done",
+  "view": [
+   1600,
+   900
+  ],
+  "night": false,
+  "runs": 16,
+  "least": {
+   "surface": "giấy",
+   "text": "Hạc đã nhận hàng, 89 giây ",
+   "fg": "#655443",
+   "bg": "#e4d8bf",
+   "px": 13,
+   "ratio": 5.12,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "Hạc đã nhận hàng, 89 giây ",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "sắp bay",
+    "fg": "#d4c6b2",
+    "bg": "#5b3f2c",
+    "px": 13,
+    "ratio": 5.71,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "Hạc thư",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 14,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Sáu · ngày 5 · mùa thu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "0",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 17,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "6×",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 14,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "ledger-shelf@1600": {
+  "scene": "ledger-shelf",
+  "view": [
+   1600,
+   900
+  ],
+  "night": false,
+  "runs": 21,
+  "least": {
+   "surface": "giấy",
+   "text": "Thiếu 2 thuốc · vạc có thê",
+   "fg": "#9a3d28",
+   "bg": "#e4d8bf",
+   "px": 13,
+   "ratio": 4.84,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "Thiếu 2 thuốc · vạc có thê",
+    "fg": "#9a3d28",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 4.84,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Bỏ đơn",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Gửi hàng",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 14,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": true,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "0/2",
+    "fg": "#9a3d28",
+    "bg": "#efe6d0",
+    "px": 17,
+    "ratio": 5.5,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "sắp bay",
+    "fg": "#d4c6b2",
+    "bg": "#5b3f2c",
+    "px": 13,
+    "ratio": 5.71,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Hôm nay",
+    "fg": "#392d24",
+    "bg": "#d5c7a8",
+    "px": 14,
+    "ratio": 7.98,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "phone-merchant@1600": {
+  "scene": "phone-merchant",
+  "view": [
+   1600,
+   900
+  ],
+  "night": false,
+  "runs": 12,
+  "least": {
+   "surface": "biển gỗ",
+   "text": "còn 2 giờ",
+   "fg": "#d4c6b2",
+   "bg": "#5b3f2c",
+   "px": 13,
+   "ratio": 5.71,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "biển gỗ",
+    "text": "còn 2 giờ",
+    "fg": "#d4c6b2",
+    "bg": "#5b3f2c",
+    "px": 13,
+    "ratio": 5.71,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "Lái buôn",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 14,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Sáu · ngày 5 · mùa thu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "0",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 17,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "6×",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 14,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "cảnh",
+    "text": "13:38",
+    "fg": "#f4efe2",
+    "bg": "#1a2a2c",
+    "px": 44,
+    "ratio": 12.96,
+    "need": 3,
+    "disabled": false,
+    "shadow": true
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "phone-merchant-open@1600": {
+  "scene": "phone-merchant-open",
+  "view": [
+   1600,
+   900
+  ],
+  "night": false,
+  "runs": 19,
+  "least": {
+   "surface": "giấy",
+   "text": "Còn thiếu 199 xu",
+   "fg": "#9a3d28",
+   "bg": "#e4d8bf",
+   "px": 13,
+   "ratio": 4.84,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "Còn thiếu 199 xu",
+    "fg": "#9a3d28",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 4.84,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Neo ở bến khách thêm 2 giờ",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Mua",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 14,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": true,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "còn 2 giờ",
+    "fg": "#d4c6b2",
+    "bg": "#5b3f2c",
+    "px": 13,
+    "ratio": 5.71,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "Lái buôn",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 14,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Sáu · ngày 5 · mùa thu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "hud@1600": {
+  "scene": "hud",
+  "view": [
+   1600,
+   900
+  ],
+  "night": false,
+  "runs": 11,
+  "least": {
+   "surface": "biển gỗ",
+   "text": "19",
+   "fg": "#f6ecd8",
+   "bg": "#5b3f2c",
+   "px": 18,
+   "ratio": 8.17,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "biển gỗ",
+    "text": "19",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Hai · ngày 15 · mùa xu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "6×",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 14,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "đầy",
+    "fg": "#1d1710",
+    "bg": "#e9b872",
+    "px": 13,
+    "ratio": 9.78,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "cảnh",
+    "text": "11:15",
+    "fg": "#f4efe2",
+    "bg": "#1a2a2c",
+    "px": 44,
+    "ratio": 12.96,
+    "need": 3,
+    "disabled": false,
+    "shadow": true
+   },
+   {
+    "surface": "cảnh",
+    "text": "Việc Nao nhờ: Tomori đang ",
+    "fg": "#f4efe2",
+    "bg": "#1a2a2c",
+    "px": 18,
+    "ratio": 12.96,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": true
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "spot@1600": {
+  "scene": "spot",
+  "view": [
+   1600,
+   900
+  ],
+  "night": false,
+  "runs": 17,
+  "least": {
+   "surface": "giấy",
+   "text": "Mỗi giỏ khoảng 20 khúc củi",
+   "fg": "#655443",
+   "bg": "#e4d8bf",
+   "px": 13,
+   "ratio": 5.12,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "Mỗi giỏ khoảng 20 khúc củi",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "19",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Hai · ngày 15 · mùa xu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "6×",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 14,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Đống củi",
+    "fg": "#392d24",
+    "bg": "#e4d8bf",
+    "px": 20,
+    "ratio": 9.44,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Tomori nghỉ tay tới khi Na",
+    "fg": "#392d24",
+    "bg": "#e4d8bf",
+    "px": 15,
+    "ratio": 9.44,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "spot-held@1600": {
+  "scene": "spot-held",
+  "view": [
+   1600,
+   900
+  ],
+  "night": false,
+  "runs": 18,
+  "least": {
+   "surface": "giấy",
+   "text": "Kho củi đã đầy 18/18",
+   "fg": "#9a3d28",
+   "bg": "#e4d8bf",
+   "px": 14,
+   "ratio": 4.84,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "Kho củi đã đầy 18/18",
+    "fg": "#9a3d28",
+    "bg": "#e4d8bf",
+    "px": 14,
+    "ratio": 4.84,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Thu củi",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 14,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": true,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Mỗi giỏ khoảng 20 khúc củi",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "kho đầy",
+    "fg": "#d4c6b2",
+    "bg": "#5b3f2c",
+    "px": 13,
+    "ratio": 5.71,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "8",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Tư · ngày 3 · mùa thu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "ledger-today@1600": {
+  "scene": "ledger-today",
+  "view": [
+   1600,
+   900
+  ],
+  "night": false,
+  "runs": 21,
+  "least": {
+   "surface": "giấy",
+   "text": "10/10",
+   "fg": "#3c6328",
+   "bg": "#e4d8bf",
+   "px": 13,
+   "ratio": 4.95,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "10/10",
+    "fg": "#3c6328",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 4.95,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Quà",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "40",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 17,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "30",
+    "fg": "#5d43ab",
+    "bg": "#e4d8bf",
+    "px": 17,
+    "ratio": 5.21,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Buôn bán",
+    "fg": "#392d24",
+    "bg": "#d5c7a8",
+    "px": 14,
+    "ratio": 7.98,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "19",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "ledger-trade@1600": {
+  "scene": "ledger-trade",
+  "view": [
+   1600,
+   900
+  ],
+  "night": false,
+  "runs": 23,
+  "least": {
+   "surface": "giấy",
+   "text": "Thiếu 1 thuốc · vạc có thê",
+   "fg": "#9a3d28",
+   "bg": "#e4d8bf",
+   "px": 13,
+   "ratio": 4.84,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "Thiếu 1 thuốc · vạc có thê",
+    "fg": "#9a3d28",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 4.84,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Bỏ đơn",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Gửi hàng",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 14,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": true,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "3/4",
+    "fg": "#9a3d28",
+    "bg": "#efe6d0",
+    "px": 17,
+    "ratio": 5.5,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Hôm nay",
+    "fg": "#392d24",
+    "bg": "#d5c7a8",
+    "px": 14,
+    "ratio": 7.98,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "19",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "ledger-trade-sent@1600": {
+  "scene": "ledger-trade-sent",
+  "view": [
+   1600,
+   900
+  ],
+  "night": false,
+  "runs": 24,
+  "least": {
+   "surface": "giấy",
+   "text": "Thiếu 1 thuốc · vạc có thê",
+   "fg": "#9a3d28",
+   "bg": "#e4d8bf",
+   "px": 13,
+   "ratio": 4.84,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "Thiếu 1 thuốc · vạc có thê",
+    "fg": "#9a3d28",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 4.84,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Bỏ đơn",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Gửi hàng",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 14,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": true,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "3/4",
+    "fg": "#9a3d28",
+    "bg": "#efe6d0",
+    "px": 17,
+    "ratio": 5.5,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Hôm nay",
+    "fg": "#392d24",
+    "bg": "#d5c7a8",
+    "px": 14,
+    "ratio": 7.98,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "19",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "ledger-kitchen@1600": {
+  "scene": "ledger-kitchen",
+  "view": [
+   1600,
+   900
+  ],
+  "night": false,
+  "runs": 23,
+  "least": {
+   "surface": "giấy",
+   "text": "còn 12 phút",
+   "fg": "#655443",
+   "bg": "#e4d8bf",
+   "px": 13,
+   "ratio": 5.12,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "còn 12 phút",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Súp bí",
+    "fg": "#655443",
+    "bg": "#efe6d0",
+    "px": 13,
+    "ratio": 5.82,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "0",
+    "fg": "#655443",
+    "bg": "#efe6d0",
+    "px": 20,
+    "ratio": 5.82,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "9/1",
+    "fg": "#655443",
+    "bg": "#efe6d0",
+    "px": 17,
+    "ratio": 5.82,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Hôm nay",
+    "fg": "#392d24",
+    "bg": "#d5c7a8",
+    "px": 14,
+    "ratio": 7.98,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "19",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "ledger-build@1600": {
+  "scene": "ledger-build",
+  "view": [
+   1600,
+   900
+  ],
+  "night": false,
+  "runs": 23,
+  "least": {
+   "surface": "giấy",
+   "text": "Còn thiếu 15 khúc củi",
+   "fg": "#9a3d28",
+   "bg": "#e4d8bf",
+   "px": 13,
+   "ratio": 4.84,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "Còn thiếu 15 khúc củi",
+    "fg": "#9a3d28",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 4.84,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "· đảo đã lên cấp cao nhất",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Dựng",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 14,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": true,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Còn 10 công trình khác mở ",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 15,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "5/20",
+    "fg": "#9a3d28",
+    "bg": "#efe6d0",
+    "px": 17,
+    "ratio": 5.5,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Hôm nay",
+    "fg": "#392d24",
+    "bg": "#d5c7a8",
+    "px": 14,
+    "ratio": 7.98,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "ledger-defence@1600": {
+  "scene": "ledger-defence",
+  "view": [
+   1600,
+   900
+  ],
+  "night": false,
+  "runs": 24,
+  "least": {
+   "surface": "giấy",
+   "text": "Còn thiếu 1 lõi sương",
+   "fg": "#9a3d28",
+   "bg": "#e4d8bf",
+   "px": 13,
+   "ratio": 4.84,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "Còn thiếu 1 lõi sương",
+    "fg": "#9a3d28",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 4.84,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "tinh thể",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Mở",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 14,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": true,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "135",
+    "fg": "#5d43ab",
+    "bg": "#e4d8bf",
+    "px": 17,
+    "ratio": 5.21,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "0/1",
+    "fg": "#9a3d28",
+    "bg": "#efe6d0",
+    "px": 17,
+    "ratio": 5.5,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Mưa sao",
+    "fg": "#655443",
+    "bg": "#efe6d0",
+    "px": 14,
+    "ratio": 5.82,
+    "need": 4.5,
+    "disabled": true,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "journal@1600": {
+  "scene": "journal",
+  "view": [
+   1600,
+   900
+  ],
+  "night": false,
+  "runs": 14,
+  "least": {
+   "surface": "giấy",
+   "text": "Ngày 15 · mùa xuân",
+   "fg": "#655443",
+   "bg": "#e4d8bf",
+   "px": 13,
+   "ratio": 5.12,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "Ngày 15 · mùa xuân",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "19",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Hai · ngày 15 · mùa xu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "6×",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 14,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "cảnh",
+    "text": "Nhật ký",
+    "fg": "#f4efe2",
+    "bg": "#344242",
+    "px": 14,
+    "ratio": 9.16,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Nhật ký của Tomori",
+    "fg": "#392d24",
+    "bg": "#e4d8bf",
+    "px": 20,
+    "ratio": 9.44,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "night@1600": {
+  "scene": "night",
+  "view": [
+   1600,
+   900
+  ],
+  "night": true,
+  "runs": 14,
+  "least": {
+   "surface": "biển gỗ",
+   "text": "19",
+   "fg": "#f6ecd8",
+   "bg": "#5b3f2c",
+   "px": 18,
+   "ratio": 8.17,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "biển gỗ",
+    "text": "19",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Hai · ngày 15 · mùa xu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "6×",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 14,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "đầy",
+    "fg": "#1d1710",
+    "bg": "#e9b872",
+    "px": 13,
+    "ratio": 9.78,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "cảnh",
+    "text": "22:28",
+    "fg": "#f4efe2",
+    "bg": "#1a2a2c",
+    "px": 44,
+    "ratio": 12.96,
+    "need": 3,
+    "disabled": false,
+    "shadow": true
+   },
+   {
+    "surface": "cảnh",
+    "text": "Tomori đang ngủ. Đốm sáng ",
+    "fg": "#f4efe2",
+    "bg": "#1a2a2c",
+    "px": 18,
+    "ratio": 12.96,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": true
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "night-ledger@1600": {
+  "scene": "night-ledger",
+  "view": [
+   1600,
+   900
+  ],
+  "night": true,
+  "runs": 27,
+  "least": {
+   "surface": "giấy",
+   "text": "135",
+   "fg": "#543b9f",
+   "bg": "#d3c5a6",
+   "px": 17,
+   "ratio": 4.92,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "135",
+    "fg": "#543b9f",
+    "bg": "#d3c5a6",
+    "px": 17,
+    "ratio": 4.92,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "tinh thể",
+    "fg": "#5a4a3b",
+    "bg": "#d3c5a6",
+    "px": 13,
+    "ratio": 4.97,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Mở",
+    "fg": "#5a4a3b",
+    "bg": "#d3c5a6",
+    "px": 14,
+    "ratio": 4.97,
+    "need": 4.5,
+    "disabled": true,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Còn thiếu 1 lõi sương",
+    "fg": "#862f1d",
+    "bg": "#d3c5a6",
+    "px": 13,
+    "ratio": 5.05,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Mưa sao",
+    "fg": "#5a4a3b",
+    "bg": "#dfd3b6",
+    "px": 14,
+    "ratio": 5.7,
+    "need": 4.5,
+    "disabled": true,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "0/1",
+    "fg": "#862f1d",
+    "bg": "#dfd3b6",
+    "px": 17,
+    "ratio": 5.8,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "dawn@1600": {
+  "scene": "dawn",
+  "view": [
+   1600,
+   900
+  ],
+  "night": false,
+  "runs": 14,
+  "least": {
+   "surface": "kính",
+   "text": "+51",
+   "fg": "#b79bff",
+   "bg": "#152221",
+   "px": 13,
+   "ratio": 7.16,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "kính",
+    "text": "+51",
+    "fg": "#b79bff",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 7.16,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "19",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Hai · ngày 15 · mùa xu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "6×",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 14,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Bình minh: vòm giữ vững · ",
+    "fg": "#392d24",
+    "bg": "#e4d8bf",
+    "px": 14,
+    "ratio": 9.44,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "+51",
+    "fg": "#392d24",
+    "bg": "#e4d8bf",
+    "px": 17,
+    "ratio": 9.44,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "menu@1600": {
+  "scene": "menu",
+  "view": [
+   1600,
+   900
+  ],
+  "night": false,
+  "runs": 11,
+  "least": {
+   "surface": "biển gỗ",
+   "text": "19",
+   "fg": "#f6ecd8",
+   "bg": "#5b3f2c",
+   "px": 18,
+   "ratio": 8.17,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "biển gỗ",
+    "text": "19",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Hai · ngày 15 · mùa xu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "6×",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 14,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "đầy",
+    "fg": "#1d1710",
+    "bg": "#e9b872",
+    "px": 13,
+    "ratio": 9.78,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "cảnh",
+    "text": "11:15",
+    "fg": "#f4efe2",
+    "bg": "#1a2a2c",
+    "px": 44,
+    "ratio": 12.96,
+    "need": 3,
+    "disabled": false,
+    "shadow": true
+   },
+   {
+    "surface": "cảnh",
+    "text": "Việc Nao nhờ: Tomori đang ",
+    "fg": "#f4efe2",
+    "bg": "#1a2a2c",
+    "px": 18,
+    "ratio": 12.96,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": true
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "menu-settings@1600": {
+  "scene": "menu-settings",
+  "view": [
+   1600,
+   900
+  ],
+  "night": false,
+  "runs": 11,
+  "least": {
+   "surface": "biển gỗ",
+   "text": "19",
+   "fg": "#f6ecd8",
+   "bg": "#5b3f2c",
+   "px": 18,
+   "ratio": 8.17,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "biển gỗ",
+    "text": "19",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Hai · ngày 15 · mùa xu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "6×",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 14,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "đầy",
+    "fg": "#1d1710",
+    "bg": "#e9b872",
+    "px": 13,
+    "ratio": 9.78,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "cảnh",
+    "text": "11:15",
+    "fg": "#f4efe2",
+    "bg": "#1a2a2c",
+    "px": 44,
+    "ratio": 12.96,
+    "need": 3,
+    "disabled": false,
+    "shadow": true
+   },
+   {
+    "surface": "cảnh",
+    "text": "Việc Nao nhờ: Tomori đang ",
+    "fg": "#f4efe2",
+    "bg": "#1a2a2c",
+    "px": 18,
+    "ratio": 12.96,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": true
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "help@1600": {
+  "scene": "help",
+  "view": [
+   1600,
+   900
+  ],
+  "night": false,
+  "runs": 13,
+  "least": {
+   "surface": "biển gỗ",
+   "text": "19",
+   "fg": "#f6ecd8",
+   "bg": "#5b3f2c",
+   "px": 18,
+   "ratio": 8.17,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "biển gỗ",
+    "text": "19",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Hai · ngày 15 · mùa xu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "6×",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 14,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "đầy",
+    "fg": "#1d1710",
+    "bg": "#e9b872",
+    "px": 13,
+    "ratio": 9.78,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "cảnh",
+    "text": "11:15",
+    "fg": "#f4efe2",
+    "bg": "#1a2a2c",
+    "px": 44,
+    "ratio": 12.96,
+    "need": 3,
+    "disabled": false,
+    "shadow": true
+   },
+   {
+    "surface": "cảnh",
+    "text": "Việc Nao nhờ: Tomori đang ",
+    "fg": "#f4efe2",
+    "bg": "#1a2a2c",
+    "px": 18,
+    "ratio": 12.96,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": true
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "weather@1600": {
+  "scene": "weather",
+  "view": [
+   1600,
+   900
+  ],
+  "night": false,
+  "runs": 14,
+  "least": {
+   "surface": "biển gỗ",
+   "text": "19",
+   "fg": "#f6ecd8",
+   "bg": "#5b3f2c",
+   "px": 18,
+   "ratio": 8.17,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "biển gỗ",
+    "text": "19",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Hai · ngày 15 · mùa xu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "6×",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 14,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "đầy",
+    "fg": "#1d1710",
+    "bg": "#e9b872",
+    "px": 13,
+    "ratio": 9.78,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Theo lịch",
+    "fg": "#f4efe2",
+    "bg": "#303a38",
+    "px": 14,
+    "ratio": 10.22,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "cảnh",
+    "text": "11:15",
+    "fg": "#f4efe2",
+    "bg": "#1a2a2c",
+    "px": 44,
+    "ratio": 12.96,
+    "need": 3,
+    "disabled": false,
+    "shadow": true
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "perf@1600": {
+  "scene": "perf",
+  "view": [
+   1600,
+   900
+  ],
+  "night": false,
+  "runs": 16,
+  "least": {
+   "surface": "biển gỗ",
+   "text": "19",
+   "fg": "#f6ecd8",
+   "bg": "#5b3f2c",
+   "px": 18,
+   "ratio": 8.17,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "biển gỗ",
+    "text": "19",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Hai · ngày 15 · mùa xu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "6×",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 14,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "đầy",
+    "fg": "#1d1710",
+    "bg": "#e9b872",
+    "px": 13,
+    "ratio": 9.78,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Tự động",
+    "fg": "#f4efe2",
+    "bg": "#303a38",
+    "px": 14,
+    "ratio": 10.22,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "cảnh",
+    "text": "11:15",
+    "fg": "#f4efe2",
+    "bg": "#1a2a2c",
+    "px": 44,
+    "ratio": 12.96,
+    "need": 3,
+    "disabled": false,
+    "shadow": true
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "sign-sky-high@1600": {
+  "scene": "sign-sky-high",
+  "view": [
+   1600,
+   900
+  ],
+  "night": false,
+  "runs": 12,
+  "least": {
+   "surface": "biển gỗ",
+   "text": "còn 3 giờ",
+   "fg": "#d4c6b2",
+   "bg": "#5b3f2c",
+   "px": 13,
+   "ratio": 5.71,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "biển gỗ",
+    "text": "còn 3 giờ",
+    "fg": "#d4c6b2",
+    "bg": "#5b3f2c",
+    "px": 13,
+    "ratio": 5.71,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "Lái buôn",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 14,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Năm · ngày 4 · mùa thu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "0",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 17,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "6×",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 14,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "cảnh",
+    "text": "08:12",
+    "fg": "#f4efe2",
+    "bg": "#1a2a2c",
+    "px": 44,
+    "ratio": 12.96,
+    "need": 3,
+    "disabled": false,
+    "shadow": true
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "sign-sky-low@1600": {
+  "scene": "sign-sky-low",
+  "view": [
+   1600,
+   900
+  ],
+  "night": false,
+  "runs": 12,
+  "least": {
+   "surface": "biển gỗ",
+   "text": "còn 3 giờ",
+   "fg": "#d4c6b2",
+   "bg": "#5b3f2c",
+   "px": 13,
+   "ratio": 5.71,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "biển gỗ",
+    "text": "còn 3 giờ",
+    "fg": "#d4c6b2",
+    "bg": "#5b3f2c",
+    "px": 13,
+    "ratio": 5.71,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "Lái buôn",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 14,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Năm · ngày 4 · mùa thu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "0",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 17,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "6×",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 14,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "cảnh",
+    "text": "08:12",
+    "fg": "#f4efe2",
+    "bg": "#1a2a2c",
+    "px": 44,
+    "ratio": 12.96,
+    "need": 3,
+    "disabled": false,
+    "shadow": true
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "sign-leaves-high@1600": {
+  "scene": "sign-leaves-high",
+  "view": [
+   1600,
+   900
+  ],
+  "night": false,
+  "runs": 12,
+  "least": {
+   "surface": "biển gỗ",
+   "text": "còn 3 giờ",
+   "fg": "#d4c6b2",
+   "bg": "#5b3f2c",
+   "px": 13,
+   "ratio": 5.71,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "biển gỗ",
+    "text": "còn 3 giờ",
+    "fg": "#d4c6b2",
+    "bg": "#5b3f2c",
+    "px": 13,
+    "ratio": 5.71,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "Hạc thư",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 14,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Sáu · ngày 5 · mùa thu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "0",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 17,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "6×",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 14,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "cảnh",
+    "text": "13:38",
+    "fg": "#f4efe2",
+    "bg": "#1a2a2c",
+    "px": 44,
+    "ratio": 12.96,
+    "need": 3,
+    "disabled": false,
+    "shadow": true
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "sign-leaves-low@1600": {
+  "scene": "sign-leaves-low",
+  "view": [
+   1600,
+   900
+  ],
+  "night": false,
+  "runs": 12,
+  "least": {
+   "surface": "biển gỗ",
+   "text": "còn 3 giờ",
+   "fg": "#d4c6b2",
+   "bg": "#5b3f2c",
+   "px": 13,
+   "ratio": 5.71,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "biển gỗ",
+    "text": "còn 3 giờ",
+    "fg": "#d4c6b2",
+    "bg": "#5b3f2c",
+    "px": 13,
+    "ratio": 5.71,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "Hạc thư",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 14,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Sáu · ngày 5 · mùa thu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "0",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 17,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "6×",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 14,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "cảnh",
+    "text": "13:38",
+    "fg": "#f4efe2",
+    "bg": "#1a2a2c",
+    "px": 44,
+    "ratio": 12.96,
+    "need": 3,
+    "disabled": false,
+    "shadow": true
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "return@412": {
+  "scene": "return",
+  "view": [
+   412,
+   860
+  ],
+  "night": false,
+  "runs": 17,
+  "least": {
+   "surface": "giấy",
+   "text": "Kho củi còn 5 chỗ.",
+   "fg": "#655443",
+   "bg": "#e4d8bf",
+   "px": 13,
+   "ratio": 5.12,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "Kho củi còn 5 chỗ.",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "còn 2 giờ",
+    "fg": "#d4c6b2",
+    "bg": "#5b3f2c",
+    "px": 13,
+    "ratio": 5.71,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "13",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "Rương lạ",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 14,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Tư · ngày 3 · mùa thu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "6×",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 14,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "news@412": {
+  "scene": "news",
+  "view": [
+   412,
+   860
+  ],
+  "night": false,
+  "runs": 16,
+  "least": {
+   "surface": "giấy",
+   "text": "ngày 3",
+   "fg": "#655443",
+   "bg": "#e4d8bf",
+   "px": 13,
+   "ratio": 5.12,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "ngày 3",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "còn 2 giờ",
+    "fg": "#d4c6b2",
+    "bg": "#5b3f2c",
+    "px": 13,
+    "ratio": 5.71,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "13",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "Rương lạ",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 14,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Tư · ngày 3 · mùa thu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "6×",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 14,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "collect@412": {
+  "scene": "collect",
+  "view": [
+   412,
+   860
+  ],
+  "night": false,
+  "runs": 20,
+  "least": {
+   "surface": "giấy",
+   "text": "Trôi đi sau 2 giờ 37 phút.",
+   "fg": "#655443",
+   "bg": "#e4d8bf",
+   "px": 13,
+   "ratio": 5.12,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "Trôi đi sau 2 giờ 37 phút.",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "kho đầy",
+    "fg": "#d4c6b2",
+    "bg": "#5b3f2c",
+    "px": 13,
+    "ratio": 5.71,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Kho củi đã đầy 18/18.",
+    "fg": "#655443",
+    "bg": "#efe6d0",
+    "px": 13,
+    "ratio": 5.82,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "8",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "Rương lạ",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 14,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Tư · ngày 3 · mùa thu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "collect-full@412": {
+  "scene": "collect-full",
+  "view": [
+   412,
+   860
+  ],
+  "night": false,
+  "runs": 17,
+  "least": {
+   "surface": "giấy",
+   "text": "Kho củi đã đầy 18/18",
+   "fg": "#9a3d28",
+   "bg": "#e4d8bf",
+   "px": 13,
+   "ratio": 4.84,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "Kho củi đã đầy 18/18",
+    "fg": "#9a3d28",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 4.84,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Bán hoặc dùng bớt củi thì ",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Thu củi",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 14,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": true,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "kho đầy",
+    "fg": "#d4c6b2",
+    "bg": "#5b3f2c",
+    "px": 13,
+    "ratio": 5.71,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "8",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Tư · ngày 3 · mùa thu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "chest@412": {
+  "scene": "chest",
+  "view": [
+   412,
+   860
+  ],
+  "night": false,
+  "runs": 15,
+  "least": {
+   "surface": "biển gỗ",
+   "text": "kho đầy",
+   "fg": "#d4c6b2",
+   "bg": "#5b3f2c",
+   "px": 13,
+   "ratio": 5.71,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "biển gỗ",
+    "text": "kho đầy",
+    "fg": "#d4c6b2",
+    "bg": "#5b3f2c",
+    "px": 13,
+    "ratio": 5.71,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "+10",
+    "fg": "#b79bff",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 7.16,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "8",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "Rương lạ",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 14,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Tư · ngày 3 · mùa thu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "6×",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 14,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "merchant-closed@412": {
+  "scene": "merchant-closed",
+  "view": [
+   412,
+   860
+  ],
+  "night": false,
+  "runs": 12,
+  "least": {
+   "surface": "biển gỗ",
+   "text": "còn 3 giờ",
+   "fg": "#d4c6b2",
+   "bg": "#5b3f2c",
+   "px": 13,
+   "ratio": 5.71,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "biển gỗ",
+    "text": "còn 3 giờ",
+    "fg": "#d4c6b2",
+    "bg": "#5b3f2c",
+    "px": 13,
+    "ratio": 5.71,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "13",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "Lái buôn",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 14,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Năm · ngày 4 · mùa thu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "6×",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 14,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "cảnh",
+    "text": "08:12",
+    "fg": "#f4efe2",
+    "bg": "#1a2a2c",
+    "px": 34,
+    "ratio": 12.96,
+    "need": 3,
+    "disabled": false,
+    "shadow": true
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "merchant@412": {
+  "scene": "merchant",
+  "view": [
+   412,
+   860
+  ],
+  "night": false,
+  "runs": 15,
+  "least": {
+   "surface": "giấy",
+   "text": "Còn thiếu 32 xu",
+   "fg": "#9a3d28",
+   "bg": "#e4d8bf",
+   "px": 13,
+   "ratio": 4.84,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "Còn thiếu 32 xu",
+    "fg": "#9a3d28",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 4.84,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Neo ở bến khách thêm 3 giờ",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Mua",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 14,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": true,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "13",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Năm · ngày 4 · mùa thu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Lái buôn thuyền mây",
+    "fg": "#392d24",
+    "bg": "#e4d8bf",
+    "px": 20,
+    "ratio": 9.44,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "merchant-sold@412": {
+  "scene": "merchant-sold",
+  "view": [
+   412,
+   860
+  ],
+  "night": false,
+  "runs": 16,
+  "least": {
+   "surface": "giấy",
+   "text": "Còn thiếu 16 xu",
+   "fg": "#9a3d28",
+   "bg": "#e4d8bf",
+   "px": 13,
+   "ratio": 4.84,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "Còn thiếu 16 xu",
+    "fg": "#9a3d28",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 4.84,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Neo ở bến khách thêm 3 giờ",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Mua",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 14,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": true,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "13",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Năm · ngày 4 · mùa thu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "+16",
+    "fg": "#e9b872",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 9.06,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "merchant-leaving@412": {
+  "scene": "merchant-leaving",
+  "view": [
+   412,
+   860
+  ],
+  "night": false,
+  "runs": 12,
+  "least": {
+   "surface": "biển gỗ",
+   "text": "còn 1 phút",
+   "fg": "#d4c6b2",
+   "bg": "#5b3f2c",
+   "px": 13,
+   "ratio": 5.71,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "biển gỗ",
+    "text": "còn 1 phút",
+    "fg": "#d4c6b2",
+    "bg": "#5b3f2c",
+    "px": 13,
+    "ratio": 5.71,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "13",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "Lái buôn",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 14,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Năm · ngày 4 · mùa thu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "6×",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 14,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "cảnh",
+    "text": "08:57",
+    "fg": "#f4efe2",
+    "bg": "#1a2a2c",
+    "px": 34,
+    "ratio": 12.96,
+    "need": 3,
+    "disabled": false,
+    "shadow": true
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "journal-day4@412": {
+  "scene": "journal-day4",
+  "view": [
+   412,
+   860
+  ],
+  "night": false,
+  "runs": 9,
+  "least": {
+   "surface": "giấy",
+   "text": "Ngày 4 · mùa thu",
+   "fg": "#655443",
+   "bg": "#e4d8bf",
+   "px": 13,
+   "ratio": 5.12,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "Ngày 4 · mùa thu",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "13",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Năm · ngày 4 · mùa thu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Nhật ký của Tomori",
+    "fg": "#392d24",
+    "bg": "#e4d8bf",
+    "px": 20,
+    "ratio": 9.44,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Đảo lên cấp 3. Bạn mới: Bư",
+    "fg": "#392d24",
+    "bg": "#e4d8bf",
+    "px": 15,
+    "ratio": 9.44,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "118",
+    "fg": "#f4efe2",
+    "bg": "#152221",
+    "px": 19,
+    "ratio": 14.33,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "crane-arriving@412": {
+  "scene": "crane-arriving",
+  "view": [
+   412,
+   860
+  ],
+  "night": false,
+  "runs": 11,
+  "least": {
+   "surface": "biển gỗ",
+   "text": "còn 3 giờ",
+   "fg": "#d4c6b2",
+   "bg": "#5b3f2c",
+   "px": 13,
+   "ratio": 5.71,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "biển gỗ",
+    "text": "còn 3 giờ",
+    "fg": "#d4c6b2",
+    "bg": "#5b3f2c",
+    "px": 13,
+    "ratio": 5.71,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "Hạc thư",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 14,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Sáu · ngày 5 · mùa thu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "6×",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 14,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "cảnh",
+    "text": "10:12",
+    "fg": "#f4efe2",
+    "bg": "#1a2a2c",
+    "px": 34,
+    "ratio": 12.96,
+    "need": 3,
+    "disabled": false,
+    "shadow": true
+   },
+   {
+    "surface": "cảnh",
+    "text": "Tomori đang khuấy nồi cháo",
+    "fg": "#f4efe2",
+    "bg": "#1a2a2c",
+    "px": 16,
+    "ratio": 12.96,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": true
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "crane@412": {
+  "scene": "crane",
+  "view": [
+   412,
+   860
+  ],
+  "night": false,
+  "runs": 11,
+  "least": {
+   "surface": "giấy",
+   "text": "Thư của Tiệm bánh đảo Cối.",
+   "fg": "#655443",
+   "bg": "#e4d8bf",
+   "px": 13,
+   "ratio": 5.12,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "Thư của Tiệm bánh đảo Cối.",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Sáu · ngày 5 · mùa thu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Hạc đưa thư đường xa",
+    "fg": "#392d24",
+    "bg": "#e4d8bf",
+    "px": 20,
+    "ratio": 9.44,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Lông vũ xanh",
+    "fg": "#392d24",
+    "bg": "#e4d8bf",
+    "px": 16,
+    "ratio": 9.44,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Đổi 8 củi",
+    "fg": "#1d1710",
+    "bg": "#e9b872",
+    "px": 14,
+    "ratio": 9.78,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "8/8",
+    "fg": "#392d24",
+    "bg": "#efe6d0",
+    "px": 17,
+    "ratio": 10.73,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "crane-done@412": {
+  "scene": "crane-done",
+  "view": [
+   412,
+   860
+  ],
+  "night": false,
+  "runs": 11,
+  "least": {
+   "surface": "giấy",
+   "text": "Hạc đã nhận hàng, 89 giây ",
+   "fg": "#655443",
+   "bg": "#e4d8bf",
+   "px": 13,
+   "ratio": 5.12,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "Hạc đã nhận hàng, 89 giây ",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Sáu · ngày 5 · mùa thu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "0",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 17,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Hạc đưa thư đường xa",
+    "fg": "#392d24",
+    "bg": "#e4d8bf",
+    "px": 20,
+    "ratio": 9.44,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Lông vũ xanh",
+    "fg": "#392d24",
+    "bg": "#e4d8bf",
+    "px": 16,
+    "ratio": 9.44,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Đã nhận Lông vũ xanh",
+    "fg": "#392d24",
+    "bg": "#efe6d0",
+    "px": 14,
+    "ratio": 10.73,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "ledger-shelf@412": {
+  "scene": "ledger-shelf",
+  "view": [
+   412,
+   860
+  ],
+  "night": false,
+  "runs": 15,
+  "least": {
+   "surface": "giấy",
+   "text": "Thiếu 2 thuốc · vạc có thê",
+   "fg": "#9a3d28",
+   "bg": "#e4d8bf",
+   "px": 13,
+   "ratio": 4.84,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "Thiếu 2 thuốc · vạc có thê",
+    "fg": "#9a3d28",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 4.84,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Bỏ đơn",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Gửi hàng",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 14,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": true,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "0/2",
+    "fg": "#9a3d28",
+    "bg": "#efe6d0",
+    "px": 17,
+    "ratio": 5.5,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Hôm nay",
+    "fg": "#392d24",
+    "bg": "#d5c7a8",
+    "px": 13,
+    "ratio": 7.98,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Sáu · ngày 5 · mùa thu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "phone-merchant@412": {
+  "scene": "phone-merchant",
+  "view": [
+   412,
+   860
+  ],
+  "night": false,
+  "runs": 12,
+  "least": {
+   "surface": "biển gỗ",
+   "text": "còn 2 giờ",
+   "fg": "#d4c6b2",
+   "bg": "#5b3f2c",
+   "px": 13,
+   "ratio": 5.71,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "biển gỗ",
+    "text": "còn 2 giờ",
+    "fg": "#d4c6b2",
+    "bg": "#5b3f2c",
+    "px": 13,
+    "ratio": 5.71,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "Lái buôn",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 14,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Sáu · ngày 5 · mùa thu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "0",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 17,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "6×",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 14,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "cảnh",
+    "text": "13:38",
+    "fg": "#f4efe2",
+    "bg": "#1a2a2c",
+    "px": 34,
+    "ratio": 12.96,
+    "need": 3,
+    "disabled": false,
+    "shadow": true
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "phone-merchant-open@412": {
+  "scene": "phone-merchant-open",
+  "view": [
+   412,
+   860
+  ],
+  "night": false,
+  "runs": 14,
+  "least": {
+   "surface": "giấy",
+   "text": "Còn thiếu 199 xu",
+   "fg": "#9a3d28",
+   "bg": "#e4d8bf",
+   "px": 13,
+   "ratio": 4.84,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "Còn thiếu 199 xu",
+    "fg": "#9a3d28",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 4.84,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Neo ở bến khách thêm 2 giờ",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Mua",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 14,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": true,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Sáu · ngày 5 · mùa thu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "0",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 17,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Lái buôn thuyền mây",
+    "fg": "#392d24",
+    "bg": "#e4d8bf",
+    "px": 20,
+    "ratio": 9.44,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "hud@412": {
+  "scene": "hud",
+  "view": [
+   412,
+   860
+  ],
+  "night": false,
+  "runs": 11,
+  "least": {
+   "surface": "biển gỗ",
+   "text": "19",
+   "fg": "#f6ecd8",
+   "bg": "#5b3f2c",
+   "px": 18,
+   "ratio": 8.17,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "biển gỗ",
+    "text": "19",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Hai · ngày 15 · mùa xu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "6×",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 14,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "đầy",
+    "fg": "#1d1710",
+    "bg": "#e9b872",
+    "px": 13,
+    "ratio": 9.78,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "cảnh",
+    "text": "11:15",
+    "fg": "#f4efe2",
+    "bg": "#1a2a2c",
+    "px": 34,
+    "ratio": 12.96,
+    "need": 3,
+    "disabled": false,
+    "shadow": true
+   },
+   {
+    "surface": "cảnh",
+    "text": "Việc Nao nhờ: Tomori đang ",
+    "fg": "#f4efe2",
+    "bg": "#1a2a2c",
+    "px": 16,
+    "ratio": 12.96,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": true
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "spot@412": {
+  "scene": "spot",
+  "view": [
+   412,
+   860
+  ],
+  "night": false,
+  "runs": 14,
+  "least": {
+   "surface": "giấy",
+   "text": "Mỗi giỏ khoảng 20 khúc củi",
+   "fg": "#655443",
+   "bg": "#e4d8bf",
+   "px": 13,
+   "ratio": 5.12,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "Mỗi giỏ khoảng 20 khúc củi",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "19",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Hai · ngày 15 · mùa xu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Đống củi",
+    "fg": "#392d24",
+    "bg": "#e4d8bf",
+    "px": 20,
+    "ratio": 9.44,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Tomori nghỉ tay tới khi Na",
+    "fg": "#392d24",
+    "bg": "#e4d8bf",
+    "px": 15,
+    "ratio": 9.44,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Giỏ đã đầy",
+    "fg": "#392d24",
+    "bg": "#e4d8bf",
+    "px": 14,
+    "ratio": 9.44,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "spot-held@412": {
+  "scene": "spot-held",
+  "view": [
+   412,
+   860
+  ],
+  "night": false,
+  "runs": 14,
+  "least": {
+   "surface": "giấy",
+   "text": "Kho củi đã đầy 18/18",
+   "fg": "#9a3d28",
+   "bg": "#e4d8bf",
+   "px": 14,
+   "ratio": 4.84,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "Kho củi đã đầy 18/18",
+    "fg": "#9a3d28",
+    "bg": "#e4d8bf",
+    "px": 14,
+    "ratio": 4.84,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Thu củi",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 14,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": true,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Mỗi giỏ khoảng 20 khúc củi",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "kho đầy",
+    "fg": "#d4c6b2",
+    "bg": "#5b3f2c",
+    "px": 13,
+    "ratio": 5.71,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "8",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Tư · ngày 3 · mùa thu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "ledger-today@412": {
+  "scene": "ledger-today",
+  "view": [
+   412,
+   860
+  ],
+  "night": false,
+  "runs": 18,
+  "least": {
+   "surface": "giấy",
+   "text": "10/10",
+   "fg": "#3c6328",
+   "bg": "#e4d8bf",
+   "px": 13,
+   "ratio": 4.95,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "10/10",
+    "fg": "#3c6328",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 4.95,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Quà",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "40",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 17,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "30",
+    "fg": "#5d43ab",
+    "bg": "#e4d8bf",
+    "px": 17,
+    "ratio": 5.21,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Buôn bán",
+    "fg": "#392d24",
+    "bg": "#d5c7a8",
+    "px": 13,
+    "ratio": 7.98,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "19",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "ledger-trade@412": {
+  "scene": "ledger-trade",
+  "view": [
+   412,
+   860
+  ],
+  "night": false,
+  "runs": 19,
+  "least": {
+   "surface": "giấy",
+   "text": "Thiếu 1 thuốc · vạc có thê",
+   "fg": "#9a3d28",
+   "bg": "#e4d8bf",
+   "px": 13,
+   "ratio": 4.84,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "Thiếu 1 thuốc · vạc có thê",
+    "fg": "#9a3d28",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 4.84,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Bỏ đơn",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Gửi hàng",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 14,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": true,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "3/4",
+    "fg": "#9a3d28",
+    "bg": "#efe6d0",
+    "px": 17,
+    "ratio": 5.5,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Hôm nay",
+    "fg": "#392d24",
+    "bg": "#d5c7a8",
+    "px": 13,
+    "ratio": 7.98,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "19",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "ledger-trade-sent@412": {
+  "scene": "ledger-trade-sent",
+  "view": [
+   412,
+   860
+  ],
+  "night": false,
+  "runs": 20,
+  "least": {
+   "surface": "giấy",
+   "text": "Thiếu 1 thuốc · vạc có thê",
+   "fg": "#9a3d28",
+   "bg": "#e4d8bf",
+   "px": 13,
+   "ratio": 4.84,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "Thiếu 1 thuốc · vạc có thê",
+    "fg": "#9a3d28",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 4.84,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Bỏ đơn",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Gửi hàng",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 14,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": true,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "3/4",
+    "fg": "#9a3d28",
+    "bg": "#efe6d0",
+    "px": 17,
+    "ratio": 5.5,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Hôm nay",
+    "fg": "#392d24",
+    "bg": "#d5c7a8",
+    "px": 13,
+    "ratio": 7.98,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "19",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "ledger-kitchen@412": {
+  "scene": "ledger-kitchen",
+  "view": [
+   412,
+   860
+  ],
+  "night": false,
+  "runs": 18,
+  "least": {
+   "surface": "giấy",
+   "text": "còn 12 phút",
+   "fg": "#655443",
+   "bg": "#e4d8bf",
+   "px": 13,
+   "ratio": 5.12,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "còn 12 phút",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Súp bí",
+    "fg": "#655443",
+    "bg": "#efe6d0",
+    "px": 13,
+    "ratio": 5.82,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "0",
+    "fg": "#655443",
+    "bg": "#efe6d0",
+    "px": 20,
+    "ratio": 5.82,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "9/1",
+    "fg": "#655443",
+    "bg": "#efe6d0",
+    "px": 17,
+    "ratio": 5.82,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Hôm nay",
+    "fg": "#392d24",
+    "bg": "#d5c7a8",
+    "px": 13,
+    "ratio": 7.98,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "19",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "ledger-build@412": {
+  "scene": "ledger-build",
+  "view": [
+   412,
+   860
+  ],
+  "night": false,
+  "runs": 19,
+  "least": {
+   "surface": "giấy",
+   "text": "Còn thiếu 15 khúc củi",
+   "fg": "#9a3d28",
+   "bg": "#e4d8bf",
+   "px": 13,
+   "ratio": 4.84,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "Còn thiếu 15 khúc củi",
+    "fg": "#9a3d28",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 4.84,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "· đảo đã lên cấp cao nhất",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Dựng",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 14,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": true,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "5/20",
+    "fg": "#9a3d28",
+    "bg": "#efe6d0",
+    "px": 17,
+    "ratio": 5.5,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Hôm nay",
+    "fg": "#392d24",
+    "bg": "#d5c7a8",
+    "px": 13,
+    "ratio": 7.98,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "19",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "ledger-defence@412": {
+  "scene": "ledger-defence",
+  "view": [
+   412,
+   860
+  ],
+  "night": false,
+  "runs": 16,
+  "least": {
+   "surface": "giấy",
+   "text": "tinh thể",
+   "fg": "#655443",
+   "bg": "#e4d8bf",
+   "px": 13,
+   "ratio": 5.12,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "tinh thể",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "135",
+    "fg": "#5d43ab",
+    "bg": "#e4d8bf",
+    "px": 17,
+    "ratio": 5.21,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Hôm nay",
+    "fg": "#392d24",
+    "bg": "#d5c7a8",
+    "px": 13,
+    "ratio": 7.98,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "19",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Hai · ngày 15 · mùa xu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Sổ của Nao",
+    "fg": "#392d24",
+    "bg": "#e4d8bf",
+    "px": 20,
+    "ratio": 9.44,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "journal@412": {
+  "scene": "journal",
+  "view": [
+   412,
+   860
+  ],
+  "night": false,
+  "runs": 10,
+  "least": {
+   "surface": "giấy",
+   "text": "Ngày 15 · mùa xuân",
+   "fg": "#655443",
+   "bg": "#e4d8bf",
+   "px": 13,
+   "ratio": 5.12,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "Ngày 15 · mùa xuân",
+    "fg": "#655443",
+    "bg": "#e4d8bf",
+    "px": 13,
+    "ratio": 5.12,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "19",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Hai · ngày 15 · mùa xu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Nhật ký của Tomori",
+    "fg": "#392d24",
+    "bg": "#e4d8bf",
+    "px": 20,
+    "ratio": 9.44,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Tomori đang ăn trưa. Bát c",
+    "fg": "#392d24",
+    "bg": "#e4d8bf",
+    "px": 15,
+    "ratio": 9.44,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "đầy",
+    "fg": "#1d1710",
+    "bg": "#e9b872",
+    "px": 13,
+    "ratio": 9.78,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "night@412": {
+  "scene": "night",
+  "view": [
+   412,
+   860
+  ],
+  "night": true,
+  "runs": 14,
+  "least": {
+   "surface": "biển gỗ",
+   "text": "19",
+   "fg": "#f6ecd8",
+   "bg": "#5b3f2c",
+   "px": 18,
+   "ratio": 8.17,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "biển gỗ",
+    "text": "19",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Hai · ngày 15 · mùa xu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "6×",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 14,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "đầy",
+    "fg": "#1d1710",
+    "bg": "#e9b872",
+    "px": 13,
+    "ratio": 9.78,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "cảnh",
+    "text": "22:28",
+    "fg": "#f4efe2",
+    "bg": "#1a2a2c",
+    "px": 34,
+    "ratio": 12.96,
+    "need": 3,
+    "disabled": false,
+    "shadow": true
+   },
+   {
+    "surface": "cảnh",
+    "text": "Tomori đang ngủ. Đốm sáng ",
+    "fg": "#f4efe2",
+    "bg": "#1a2a2c",
+    "px": 16,
+    "ratio": 12.96,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": true
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "night-ledger@412": {
+  "scene": "night-ledger",
+  "view": [
+   412,
+   860
+  ],
+  "night": true,
+  "runs": 19,
+  "least": {
+   "surface": "giấy",
+   "text": "135",
+   "fg": "#543b9f",
+   "bg": "#d3c5a6",
+   "px": 17,
+   "ratio": 4.92,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "giấy",
+    "text": "135",
+    "fg": "#543b9f",
+    "bg": "#d3c5a6",
+    "px": 17,
+    "ratio": 4.92,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "tinh thể",
+    "fg": "#5a4a3b",
+    "bg": "#d3c5a6",
+    "px": 13,
+    "ratio": 4.97,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Hôm nay",
+    "fg": "#392d24",
+    "bg": "#c2b392",
+    "px": 13,
+    "ratio": 6.45,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Sổ của Nao",
+    "fg": "#392d24",
+    "bg": "#d3c5a6",
+    "px": 20,
+    "ratio": 7.81,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "5/24",
+    "fg": "#392d24",
+    "bg": "#d3c5a6",
+    "px": 16,
+    "ratio": 7.81,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Phòng thủ",
+    "fg": "#392d24",
+    "bg": "#d3c5a6",
+    "px": 13,
+    "ratio": 7.81,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "dawn@412": {
+  "scene": "dawn",
+  "view": [
+   412,
+   860
+  ],
+  "night": false,
+  "runs": 14,
+  "least": {
+   "surface": "kính",
+   "text": "+51",
+   "fg": "#b79bff",
+   "bg": "#152221",
+   "px": 13,
+   "ratio": 7.16,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "kính",
+    "text": "+51",
+    "fg": "#b79bff",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 7.16,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "19",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Hai · ngày 15 · mùa xu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "6×",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 14,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "Bình minh: vòm giữ vững · ",
+    "fg": "#392d24",
+    "bg": "#e4d8bf",
+    "px": 14,
+    "ratio": 9.44,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "giấy",
+    "text": "+51",
+    "fg": "#392d24",
+    "bg": "#e4d8bf",
+    "px": 17,
+    "ratio": 9.44,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "menu@412": {
+  "scene": "menu",
+  "view": [
+   412,
+   860
+  ],
+  "night": false,
+  "runs": 8,
+  "least": {
+   "surface": "biển gỗ",
+   "text": "19",
+   "fg": "#f6ecd8",
+   "bg": "#5b3f2c",
+   "px": 18,
+   "ratio": 8.17,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "biển gỗ",
+    "text": "19",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Hai · ngày 15 · mùa xu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "đầy",
+    "fg": "#1d1710",
+    "bg": "#e9b872",
+    "px": 13,
+    "ratio": 9.78,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "462",
+    "fg": "#f4efe2",
+    "bg": "#152221",
+    "px": 19,
+    "ratio": 14.33,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Cấp 10",
+    "fg": "#f4efe2",
+    "bg": "#152221",
+    "px": 17,
+    "ratio": 14.33,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "cảnh",
+    "text": "Thêm",
+    "fg": "#f4efe2",
+    "bg": "#152221",
+    "px": 14,
+    "ratio": 14.33,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "menu-settings@412": {
+  "scene": "menu-settings",
+  "view": [
+   412,
+   860
+  ],
+  "night": false,
+  "runs": 9,
+  "least": {
+   "surface": "biển gỗ",
+   "text": "19",
+   "fg": "#f6ecd8",
+   "bg": "#5b3f2c",
+   "px": 18,
+   "ratio": 8.17,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "biển gỗ",
+    "text": "19",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Hai · ngày 15 · mùa xu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "đầy",
+    "fg": "#1d1710",
+    "bg": "#e9b872",
+    "px": 13,
+    "ratio": 9.78,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "462",
+    "fg": "#f4efe2",
+    "bg": "#152221",
+    "px": 19,
+    "ratio": 14.33,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Cấp 10",
+    "fg": "#f4efe2",
+    "bg": "#152221",
+    "px": 17,
+    "ratio": 14.33,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "cảnh",
+    "text": "Thêm",
+    "fg": "#f4efe2",
+    "bg": "#152221",
+    "px": 14,
+    "ratio": 14.33,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "help@412": {
+  "scene": "help",
+  "view": [
+   412,
+   860
+  ],
+  "night": false,
+  "runs": 10,
+  "least": {
+   "surface": "biển gỗ",
+   "text": "19",
+   "fg": "#f6ecd8",
+   "bg": "#5b3f2c",
+   "px": 18,
+   "ratio": 8.17,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "biển gỗ",
+    "text": "19",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Hai · ngày 15 · mùa xu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Kéo để xoay",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 14,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "đầy",
+    "fg": "#1d1710",
+    "bg": "#e9b872",
+    "px": 13,
+    "ratio": 9.78,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "462",
+    "fg": "#f4efe2",
+    "bg": "#152221",
+    "px": 19,
+    "ratio": 14.33,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Cấp 10",
+    "fg": "#f4efe2",
+    "bg": "#152221",
+    "px": 17,
+    "ratio": 14.33,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "weather@412": {
+  "scene": "weather",
+  "view": [
+   412,
+   860
+  ],
+  "night": false,
+  "runs": 10,
+  "least": {
+   "surface": "biển gỗ",
+   "text": "19",
+   "fg": "#f6ecd8",
+   "bg": "#5b3f2c",
+   "px": 18,
+   "ratio": 8.17,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "biển gỗ",
+    "text": "19",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Hai · ngày 15 · mùa xu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "đầy",
+    "fg": "#1d1710",
+    "bg": "#e9b872",
+    "px": 13,
+    "ratio": 9.78,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Theo lịch",
+    "fg": "#f4efe2",
+    "bg": "#303a38",
+    "px": 14,
+    "ratio": 10.22,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "462",
+    "fg": "#f4efe2",
+    "bg": "#152221",
+    "px": 19,
+    "ratio": 14.33,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Cấp 10",
+    "fg": "#f4efe2",
+    "bg": "#152221",
+    "px": 17,
+    "ratio": 14.33,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "perf@412": {
+  "scene": "perf",
+  "view": [
+   412,
+   860
+  ],
+  "night": false,
+  "runs": 12,
+  "least": {
+   "surface": "biển gỗ",
+   "text": "19",
+   "fg": "#f6ecd8",
+   "bg": "#5b3f2c",
+   "px": 18,
+   "ratio": 8.17,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "biển gỗ",
+    "text": "19",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 18,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Hai · ngày 15 · mùa xu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "đầy",
+    "fg": "#1d1710",
+    "bg": "#e9b872",
+    "px": 13,
+    "ratio": 9.78,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Tự động",
+    "fg": "#f4efe2",
+    "bg": "#303a38",
+    "px": 14,
+    "ratio": 10.22,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "462",
+    "fg": "#f4efe2",
+    "bg": "#152221",
+    "px": 19,
+    "ratio": 14.33,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Cấp 10",
+    "fg": "#f4efe2",
+    "bg": "#152221",
+    "px": 17,
+    "ratio": 14.33,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "sign-sky-high@412": {
+  "scene": "sign-sky-high",
+  "view": [
+   412,
+   860
+  ],
+  "night": false,
+  "runs": 11,
+  "least": {
+   "surface": "biển gỗ",
+   "text": "còn 3 giờ",
+   "fg": "#d4c6b2",
+   "bg": "#5b3f2c",
+   "px": 13,
+   "ratio": 5.71,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "biển gỗ",
+    "text": "còn 3 giờ",
+    "fg": "#d4c6b2",
+    "bg": "#5b3f2c",
+    "px": 13,
+    "ratio": 5.71,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "Lái buôn",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 14,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Năm · ngày 4 · mùa thu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "6×",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 14,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "cảnh",
+    "text": "08:12",
+    "fg": "#f4efe2",
+    "bg": "#1a2a2c",
+    "px": 34,
+    "ratio": 12.96,
+    "need": 3,
+    "disabled": false,
+    "shadow": true
+   },
+   {
+    "surface": "cảnh",
+    "text": "Tomori đang hái nấm và thả",
+    "fg": "#f4efe2",
+    "bg": "#1a2a2c",
+    "px": 16,
+    "ratio": 12.96,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": true
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "sign-sky-low@412": {
+  "scene": "sign-sky-low",
+  "view": [
+   412,
+   860
+  ],
+  "night": false,
+  "runs": 11,
+  "least": {
+   "surface": "biển gỗ",
+   "text": "còn 3 giờ",
+   "fg": "#d4c6b2",
+   "bg": "#5b3f2c",
+   "px": 13,
+   "ratio": 5.71,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "biển gỗ",
+    "text": "còn 3 giờ",
+    "fg": "#d4c6b2",
+    "bg": "#5b3f2c",
+    "px": 13,
+    "ratio": 5.71,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "Lái buôn",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 14,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Năm · ngày 4 · mùa thu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "6×",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 14,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "cảnh",
+    "text": "08:12",
+    "fg": "#f4efe2",
+    "bg": "#1a2a2c",
+    "px": 34,
+    "ratio": 12.96,
+    "need": 3,
+    "disabled": false,
+    "shadow": true
+   },
+   {
+    "surface": "cảnh",
+    "text": "Tomori đang hái nấm và thả",
+    "fg": "#f4efe2",
+    "bg": "#1a2a2c",
+    "px": 16,
+    "ratio": 12.96,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": true
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "sign-leaves-high@412": {
+  "scene": "sign-leaves-high",
+  "view": [
+   412,
+   860
+  ],
+  "night": false,
+  "runs": 12,
+  "least": {
+   "surface": "biển gỗ",
+   "text": "còn 3 giờ",
+   "fg": "#d4c6b2",
+   "bg": "#5b3f2c",
+   "px": 13,
+   "ratio": 5.71,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "biển gỗ",
+    "text": "còn 3 giờ",
+    "fg": "#d4c6b2",
+    "bg": "#5b3f2c",
+    "px": 13,
+    "ratio": 5.71,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "Hạc thư",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 14,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Sáu · ngày 5 · mùa thu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "0",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 17,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "6×",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 14,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "cảnh",
+    "text": "13:38",
+    "fg": "#f4efe2",
+    "bg": "#1a2a2c",
+    "px": 34,
+    "ratio": 12.96,
+    "need": 3,
+    "disabled": false,
+    "shadow": true
+   }
+  ],
+  "failing": [],
+  "pass": true
+ },
+ "sign-leaves-low@412": {
+  "scene": "sign-leaves-low",
+  "view": [
+   412,
+   860
+  ],
+  "night": false,
+  "runs": 12,
+  "least": {
+   "surface": "biển gỗ",
+   "text": "còn 3 giờ",
+   "fg": "#d4c6b2",
+   "bg": "#5b3f2c",
+   "px": 13,
+   "ratio": 5.71,
+   "need": 4.5,
+   "disabled": false,
+   "shadow": false
+  },
+  "lowest": [
+   {
+    "surface": "biển gỗ",
+    "text": "còn 3 giờ",
+    "fg": "#d4c6b2",
+    "bg": "#5b3f2c",
+    "px": 13,
+    "ratio": 5.71,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "biển gỗ",
+    "text": "Hạc thư",
+    "fg": "#f6ecd8",
+    "bg": "#5b3f2c",
+    "px": 14,
+    "ratio": 8.17,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "Thứ Sáu · ngày 5 · mùa thu",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 13,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "0",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 17,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "kính",
+    "text": "6×",
+    "fg": "#babab0",
+    "bg": "#152221",
+    "px": 14,
+    "ratio": 8.38,
+    "need": 4.5,
+    "disabled": false,
+    "shadow": false
+   },
+   {
+    "surface": "cảnh",
+    "text": "13:38",
+    "fg": "#f4efe2",
+    "bg": "#1a2a2c",
+    "px": 34,
+    "ratio": 12.96,
+    "need": 3,
+    "disabled": false,
+    "shadow": true
+   }
+  ],
+  "failing": [],
+  "pass": true
+ }
+}

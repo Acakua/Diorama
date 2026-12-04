@@ -1,0 +1,350 @@
+[
+ {
+  "size": [
+   412,
+   860
+  ]
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=return&shot=1&v=73d238",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\contrast-audit.js",
+  "label": "return@412"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=news&shot=1&v=e17bb4",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\contrast-audit.js",
+  "label": "news@412"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=collect&shot=1&v=79db13",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\contrast-audit.js",
+  "label": "collect@412"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=collect-full&shot=1&v=a792b2",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\contrast-audit.js",
+  "label": "collect-full@412"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=chest&shot=1&v=db4646",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\contrast-audit.js",
+  "label": "chest@412"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=merchant-closed&shot=1&v=ea05c3",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\contrast-audit.js",
+  "label": "merchant-closed@412"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=merchant&shot=1&v=ca1259",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\contrast-audit.js",
+  "label": "merchant@412"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=merchant-sold&shot=1&v=4f0d0b",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\contrast-audit.js",
+  "label": "merchant-sold@412"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=merchant-leaving&shot=1&v=af44ab",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\contrast-audit.js",
+  "label": "merchant-leaving@412"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=journal-day4&shot=1&v=7d9a3c",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\contrast-audit.js",
+  "label": "journal-day4@412"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=crane-arriving&shot=1&v=d3d4e9",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\contrast-audit.js",
+  "label": "crane-arriving@412"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=crane&shot=1&v=1a12da",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\contrast-audit.js",
+  "label": "crane@412"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=crane-done&shot=1&v=f72f9a",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\contrast-audit.js",
+  "label": "crane-done@412"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=ledger-shelf&shot=1&v=4e62a7",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\contrast-audit.js",
+  "label": "ledger-shelf@412"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=phone-merchant&shot=1&v=eed6ee",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\contrast-audit.js",
+  "label": "phone-merchant@412"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=phone-merchant-open&shot=1&v=7fe9bb",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\contrast-audit.js",
+  "label": "phone-merchant-open@412"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=hud&shot=1&v=0d7eee",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\contrast-audit.js",
+  "label": "hud@412"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=spot&shot=1&v=90af65",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\contrast-audit.js",
+  "label": "spot@412"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=spot-held&shot=1&v=7aefeb",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\contrast-audit.js",
+  "label": "spot-held@412"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=ledger-today&shot=1&v=ef5aa9",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\contrast-audit.js",
+  "label": "ledger-today@412"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=ledger-trade&shot=1&v=3f9c4d",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\contrast-audit.js",
+  "label": "ledger-trade@412"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=ledger-trade-sent&shot=1&v=775122",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\contrast-audit.js",
+  "label": "ledger-trade-sent@412"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=ledger-kitchen&shot=1&v=9b6905",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\contrast-audit.js",
+  "label": "ledger-kitchen@412"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=ledger-build&shot=1&v=23ebe1",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\contrast-audit.js",
+  "label": "ledger-build@412"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=ledger-defence&shot=1&v=81b215",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\contrast-audit.js",
+  "label": "ledger-defence@412"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=journal&shot=1&v=51e08e",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\contrast-audit.js",
+  "label": "journal@412"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=night&shot=1&v=9b133a",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\contrast-audit.js",
+  "label": "night@412"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=night-ledger&shot=1&v=92682d",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\contrast-audit.js",
+  "label": "night-ledger@412"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=dawn&shot=1&v=9b715f",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\contrast-audit.js",
+  "label": "dawn@412"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=menu&shot=1&v=eedffe",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\contrast-audit.js",
+  "label": "menu@412"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=menu-settings&shot=1&v=b3a315",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\contrast-audit.js",
+  "label": "menu-settings@412"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=help&shot=1&v=872c1c",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\contrast-audit.js",
+  "label": "help@412"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=weather&shot=1&v=4a9944",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\contrast-audit.js",
+  "label": "weather@412"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=perf&shot=1&v=d7d4d4",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\contrast-audit.js",
+  "label": "perf@412"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=sign-sky-high&shot=1&v=1b0c36",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\contrast-audit.js",
+  "label": "sign-sky-high@412"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=sign-sky-low&shot=1&v=ce2156",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\contrast-audit.js",
+  "label": "sign-sky-low@412"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=sign-leaves-high&shot=1&v=8e011e",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\contrast-audit.js",
+  "label": "sign-leaves-high@412"
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=sign-leaves-low&shot=1&v=0932ce",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 350
+ },
+ {
+  "file": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\tools\\contrast-audit.js",
+  "label": "sign-leaves-low@412"
+ }
+]

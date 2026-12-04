@@ -1,0 +1,305 @@
+[
+ {
+  "size": [
+   412,
+   860
+  ]
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=return&shot=1&v=d3d0c8",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\return-412.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=news&shot=1&v=8eb271",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\news-412.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=collect&shot=1&v=ba3a3c",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\collect-412.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=collect-full&shot=1&v=51727d",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\collect-full-412.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=chest&shot=1&v=33f5ec",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\chest-412.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=merchant-closed&shot=1&v=9c03b0",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\merchant-closed-412.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=merchant&shot=1&v=84813d",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\merchant-412.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=merchant-sold&shot=1&v=108536",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\merchant-sold-412.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=merchant-leaving&shot=1&v=6ade89",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\merchant-leaving-412.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=journal-day4&shot=1&v=24abbb",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\journal-day4-412.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=crane&shot=1&v=c43b72",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\crane-412.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=crane-done&shot=1&v=ecd595",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\crane-done-412.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=ledger-shelf&shot=1&v=0d53c8",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\ledger-shelf-412.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=phone-merchant&shot=1&v=73e8d7",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\phone-merchant-412.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=phone-merchant-open&shot=1&v=a43765",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\phone-merchant-open-412.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=hud&shot=1&v=6a0df5",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\hud-412.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=spot&shot=1&v=a20245",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\spot-412.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=spot-held&shot=1&v=a3ac5d",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\spot-held-412.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=ledger-today&shot=1&v=d97322",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\ledger-today-412.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=ledger-trade&shot=1&v=07911f",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\ledger-trade-412.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=ledger-trade-sent&shot=1&v=c2c007",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\ledger-trade-sent-412.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=ledger-kitchen&shot=1&v=11b898",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\ledger-kitchen-412.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=ledger-build&shot=1&v=b738a7",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\ledger-build-412.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=ledger-defence&shot=1&v=7c3c8a",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\ledger-defence-412.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=journal&shot=1&v=079912",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\journal-412.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=night&shot=1&v=4cb90d",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\night-412.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=night-ledger&shot=1&v=180f31",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\night-ledger-412.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=dawn&shot=1&v=cc3424",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\dawn-412.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=menu&shot=1&v=35f54c",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\menu-412.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=menu-settings&shot=1&v=6f5a99",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\menu-settings-412.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=help&shot=1&v=289a97",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\help-412.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=weather&shot=1&v=356387",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\weather-412.jpg",
+  "quality": 92
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=perf&shot=1&v=66e611",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\perf-412.jpg",
+  "quality": 92
+ }
+]

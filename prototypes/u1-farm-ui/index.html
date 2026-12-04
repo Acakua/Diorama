@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Đảo Cối Nước · thử giao diện nông trại (U1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..600;1,7..72,400..600&display=swap">
+<link rel="stylesheet" href="farm-ui.css">
+</head>
+<body>
+<!-- A still picture of the island stands in for the 3D scene. Everything else is the real markup and CSS proposed for the page. -->
+<div id="scene"><div id="plate"><div id="marks" role="group" aria-label="Chỗ đang chờ thu và khách ở mép đảo"></div></div></div>
+
+<div id="hud">
+  <div class="top">
+    <div class="left">
+      <section id="status" class="glass" aria-label="Trạng thái đảo">
+        <div id="stDay"></div>
+        <div id="stRes"></div>
+        <div id="stNext"></div>
+      </section>
+      <section id="slip" class="paper" aria-label="Phiếu của Nao" hidden></section>
+      <section id="news" class="paper" aria-label="Bản tin sáng" hidden></section>
+    </div>
+    <div id="centre" aria-live="polite">
+      <div id="nightHud" class="glass" hidden></div>
+      <div id="notice" class="paper notice" hidden></div>
+    </div>
+    <nav class="tools" aria-label="Sổ và góc nhìn">
+      <div class="trow">
+        <button id="bLedger" class="gbtn" aria-pressed="false"></button>
+        <button id="bJournal" class="gbtn" aria-pressed="false"></button>
+        <button id="bMore" class="gbtn" aria-haspopup="menu" aria-expanded="false"></button>
+      </div>
+      <div class="trow row2" id="toolRow"></div>
+    </nav>
+  </div>
+  <div class="bottom">
+    <div class="say"><div id="clock">08:00</div><div id="line"></div></div>
+    <div class="speed glass" role="group" aria-label="Tốc độ thời gian" id="speed"></div>
+  </div>
+</div>
+
+<aside id="ledger" class="paper" aria-label="Sổ của Nao" hidden></aside>
+<aside id="journal" class="paper" aria-label="Nhật ký của Tomori" hidden></aside>
+<div id="guest" class="paper card sheet" role="dialog" aria-labelledby="gName" hidden></div>
+<div id="spot" class="paper card sheet" role="dialog" aria-labelledby="sName" hidden></div>
+<div id="menu" class="glass panel" role="menu" aria-label="Cài đặt" hidden></div>
+<div id="help" class="glass panel" role="dialog" aria-label="Điều khiển" hidden></div>
+<aside id="wxp" class="glass panel" aria-label="Mùa và thời tiết" hidden></aside>
+<aside id="perf" class="glass panel" aria-label="Hiệu năng" hidden></aside>
+
+<nav id="dev" aria-label="Chọn màn thử"></nav>
+
+<script src="../../assets/ui/icons/icons.js"></script>
+<script src="farm-ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+[
+ {
+  "size": [
+   1600,
+   900
+  ]
+ },
+ {
+  "eval": "window.dispatchEvent(new PointerEvent('pointermove', {clientX: 500, clientY: 500})); document.getElementById('hud').classList.remove('off'); document.body.classList.remove('idle'); true",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { const l = document.getElementById('ledger'); if (!l.hidden) document.getElementById('bLedger').click(); return l.hidden })()"
+ },
+ {
+  "wait": 700
+ },
+ {
+  "shot": "production\\qa\\evidence\\U1\\before\\b01-hud-pins-1600.jpg"
+ },
+ {
+  "click": "#bLedger"
+ },
+ {
+  "wait": 700
+ },
+ {
+  "eval": "window.dispatchEvent(new PointerEvent('pointermove', {clientX: 500, clientY: 500})); document.getElementById('hud').classList.remove('off'); document.body.classList.remove('idle'); true",
+  "quiet": true
+ },
+ {
+  "click": "#lTab-today"
+ },
+ {
+  "wait": 500
+ },
+ {
+  "shot": "production\\qa\\evidence\\U1\\before\\b02-ledger-today-1600.jpg"
+ },
+ {
+  "eval": "window.dispatchEvent(new PointerEvent('pointermove', {clientX: 500, clientY: 500})); document.getElementById('hud').classList.remove('off'); document.body.classList.remove('idle'); true",
+  "quiet": true
+ },
+ {
+  "click": "#lTab-trade"
+ },
+ {
+  "wait": 500
+ },
+ {
+  "shot": "production\\qa\\evidence\\U1\\before\\b03-ledger-trade-1600.jpg"
+ },
+ {
+  "eval": "window.dispatchEvent(new PointerEvent('pointermove', {clientX: 500, clientY: 500})); document.getElementById('hud').classList.remove('off'); document.body.classList.remove('idle'); true",
+  "quiet": true
+ },
+ {
+  "click": "#lTab-kitchen"
+ },
+ {
+  "wait": 500
+ },
+ {
+  "shot": "production\\qa\\evidence\\U1\\before\\b04-ledger-kitchen-1600.jpg"
+ },
+ {
+  "eval": "window.dispatchEvent(new PointerEvent('pointermove', {clientX: 500, clientY: 500})); document.getElementById('hud').classList.remove('off'); document.body.classList.remove('idle'); true",
+  "quiet": true
+ },
+ {
+  "click": "#lTab-upg"
+ },
+ {
+  "wait": 500
+ },
+ {
+  "shot": "production\\qa\\evidence\\U1\\before\\b05-ledger-build-1600.jpg"
+ },
+ {
+  "eval": "window.dispatchEvent(new PointerEvent('pointermove', {clientX: 500, clientY: 500})); document.getElementById('hud').classList.remove('off'); document.body.classList.remove('idle'); true",
+  "quiet": true
+ },
+ {
+  "click": "#lTab-def"
+ },
+ {
+  "wait": 500
+ },
+ {
+  "shot": "production\\qa\\evidence\\U1\\before\\b06-ledger-defence-1600.jpg"
+ }
+]

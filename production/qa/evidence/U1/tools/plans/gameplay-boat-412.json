@@ -1,0 +1,80 @@
+[
+ {
+  "size": [
+   412,
+   860
+  ]
+ },
+ {
+  "go": "http://127.0.0.1:8785/dao-coi-nuoc.html?u1=860",
+  "ready": "game",
+  "settle": 3000
+ },
+ {
+  "eval": "(() => {\n  const D = window.__dao, W = D.W;\n  W.wxWant = 'clear';\n  W.day = 5; W.coins = 118; W.def.cry = 92; W.wood = 13;\n  const now = D.box.now();\n  W.box.wood = { n: 13, p: 0.8, at: now };\n  const st = D.guest.call('boat');\n  D.box.step(); D.pins.sync();\n  D.perf.setQ('high'); D.setHour(13.6); D.settle(20);\n  return JSON.stringify({ here: st.here, wx: W.wx && W.wx.t });\n})()"
+ },
+ {
+  "wait": 3500
+ },
+ {
+  "eval": "window.dispatchEvent(new PointerEvent('pointermove', {clientX: 500, clientY: 500})); document.getElementById('hud').classList.remove('off'); document.body.classList.remove('idle'); true",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { for (const d of document.querySelectorAll('#toasts .toast')) { d.hidden = true; d.classList.remove('on'); } return true })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => {\n  for (const [panel, button] of [['ledger', 'bLedger'], ['journal', 'bJournal'], ['perf', 'bPerf'], ['wxp', 'bWx']]) {\n    if (!document.getElementById(panel).hidden) document.getElementById(button).click();\n  }\n  for (const [pop, button] of [['menu', 'bMenu'], ['help', 'bHelp']]) {\n    if (!document.getElementById(pop).hidden) document.getElementById(button).click();\n  }\n  window.__dao.card.hide();\n  return true;\n})()",
+  "quiet": true
+ },
+ {
+  "wait": 600
+ },
+ {
+  "eval": "(() => {\n  const out = [];\n  for (const b of document.querySelectorAll('#pins > *')) {\n    if (b.hidden || b.classList.contains('pop')) continue;\n    const r = b.getBoundingClientRect();\n    if (r.width < 2) continue;\n    out.push([b.className, b.dataset.k || '', +(r.left / innerWidth * 100).toFixed(2), +(r.top / innerHeight * 100).toFixed(2), Math.round(r.width), Math.round(r.height), b.innerText.replace(/\\s+/g, ' ')]);\n  }\n  return JSON.stringify(out);\n})()",
+  "label": "marks-boat-412x860"
+ },
+ {
+  "shot": "production\\qa\\evidence\\U1\\before\\b19-i3-merchant-412.jpg"
+ },
+ {
+  "eval": "(() => { const D = window.__dao; const m = [...document.querySelectorAll('#pins > .pin')].find(b => !b.dataset.k); if (m) m.click(); return !!m })()"
+ },
+ {
+  "wait": 900
+ },
+ {
+  "shot": "production\\qa\\evidence\\U1\\before\\b20-i3-merchant-card-412.jpg"
+ },
+ {
+  "eval": "(() => {\n  for (const [panel, button] of [['ledger', 'bLedger'], ['journal', 'bJournal'], ['perf', 'bPerf'], ['wxp', 'bWx']]) {\n    if (!document.getElementById(panel).hidden) document.getElementById(button).click();\n  }\n  for (const [pop, button] of [['menu', 'bMenu'], ['help', 'bHelp']]) {\n    if (!document.getElementById(pop).hidden) document.getElementById(button).click();\n  }\n  window.__dao.card.hide();\n  return true;\n})()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { let s = document.getElementById('u1-hide'); if (!s) { s = document.createElement('style'); s.id = 'u1-hide'; document.head.appendChild(s); } s.textContent = 'body>*:not(canvas){visibility:hidden!important}'; return true })()",
+  "quiet": true
+ },
+ {
+  "wait": 500
+ },
+ {
+  "shot": "prototypes\\u1-farm-ui\\img\\plate-merchant-412.jpg",
+  "quality": 86
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.setHour(22.4); D.settle(25); return true })()",
+  "quiet": true
+ },
+ {
+  "wait": 3000
+ },
+ {
+  "shot": "prototypes\\u1-farm-ui\\img\\plate-autumn-night-412.jpg",
+  "quality": 86
+ },
+ {
+  "eval": "(() => { const s = document.getElementById('u1-hide'); if (s) s.textContent = ''; return true })()",
+  "quiet": true
+ }
+]

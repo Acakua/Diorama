@@ -1,0 +1,18 @@
+[
+ {
+  "size": [
+   1600,
+   1000,
+   1
+  ]
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/icons.html?v=763bf1",
+  "ready": "document.readyState==='complete' && document.fonts.status==='loaded' && !!document.querySelector('#fourGlass svg')",
+  "settle": 700
+ },
+ {
+  "eval": "(() => { const r = document.getElementById('fourRow').getBoundingClientRect(); return JSON.stringify([Math.round(r.left), Math.round(r.top + scrollY), Math.round(r.width), Math.round(r.height), document.documentElement.scrollHeight]) })()",
+  "label": "four"
+ }
+]

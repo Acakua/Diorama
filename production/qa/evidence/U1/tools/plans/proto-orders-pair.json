@@ -1,0 +1,90 @@
+[
+ {
+  "size": [
+   1600,
+   900
+  ]
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=ledger-trade&shot=1&v=da145b",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "eval": "(() => {\n      const body = document.querySelector('.lBody');\n      const list = [...body.querySelectorAll('ul')].find(u => [...u.querySelectorAll('button')].some(b => b.textContent.trim() === 'Nhận đơn'));\n      const head = list.previousElementSibling.previousElementSibling;   // h3, then the note, then the list\n      const b = body.getBoundingClientRect(), top = head.getBoundingClientRect().top, bottom = list.getBoundingClientRect().bottom;\n      body.scrollTop += (top + bottom) / 2 - (b.top + b.bottom) / 2;\n      const r = el => { const q = el.getBoundingClientRect(); return [Math.round(q.top), Math.round(q.bottom)]; };\n      return { scrollTop: Math.round(body.scrollTop), body: r(body), head: head.textContent.trim(), headBox: r(head), listBox: r(list),\n        buttons: [...list.querySelectorAll('button')].map(x => ({ text: x.textContent.trim(), disabled: x.disabled, cls: x.className, box: r(x) })) };\n    })()",
+  "label": "scroll ledger-trade@1600"
+ },
+ {
+  "wait": 300
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\ledger-trade-scrolled-1600.jpg",
+  "quality": 92
+ },
+ {
+  "size": [
+   1600,
+   900
+  ]
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=ledger-trade-sent&shot=1&v=f1429c",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "eval": "(() => {\n      const body = document.querySelector('.lBody');\n      const list = [...body.querySelectorAll('ul')].find(u => [...u.querySelectorAll('button')].some(b => b.textContent.trim() === 'Nhận đơn'));\n      const head = list.previousElementSibling.previousElementSibling;   // h3, then the note, then the list\n      const b = body.getBoundingClientRect(), top = head.getBoundingClientRect().top, bottom = list.getBoundingClientRect().bottom;\n      body.scrollTop += (top + bottom) / 2 - (b.top + b.bottom) / 2;\n      const r = el => { const q = el.getBoundingClientRect(); return [Math.round(q.top), Math.round(q.bottom)]; };\n      return { scrollTop: Math.round(body.scrollTop), body: r(body), head: head.textContent.trim(), headBox: r(head), listBox: r(list),\n        buttons: [...list.querySelectorAll('button')].map(x => ({ text: x.textContent.trim(), disabled: x.disabled, cls: x.className, box: r(x) })) };\n    })()",
+  "label": "scroll ledger-trade-sent@1600"
+ },
+ {
+  "wait": 300
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\ledger-trade-sent-scrolled-1600.jpg",
+  "quality": 92
+ },
+ {
+  "size": [
+   412,
+   860
+  ]
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=ledger-trade&shot=1&v=55c92a",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "eval": "(() => {\n      const body = document.querySelector('.lBody');\n      const list = [...body.querySelectorAll('ul')].find(u => [...u.querySelectorAll('button')].some(b => b.textContent.trim() === 'Nhận đơn'));\n      const head = list.previousElementSibling.previousElementSibling;   // h3, then the note, then the list\n      const b = body.getBoundingClientRect(), top = head.getBoundingClientRect().top, bottom = list.getBoundingClientRect().bottom;\n      body.scrollTop += (top + bottom) / 2 - (b.top + b.bottom) / 2;\n      const r = el => { const q = el.getBoundingClientRect(); return [Math.round(q.top), Math.round(q.bottom)]; };\n      return { scrollTop: Math.round(body.scrollTop), body: r(body), head: head.textContent.trim(), headBox: r(head), listBox: r(list),\n        buttons: [...list.querySelectorAll('button')].map(x => ({ text: x.textContent.trim(), disabled: x.disabled, cls: x.className, box: r(x) })) };\n    })()",
+  "label": "scroll ledger-trade@412"
+ },
+ {
+  "wait": 300
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\ledger-trade-scrolled-412.jpg",
+  "quality": 92
+ },
+ {
+  "size": [
+   412,
+   860
+  ]
+ },
+ {
+  "go": "http://localhost:8784/prototypes/u1-farm-ui/index.html?s=ledger-trade-sent&shot=1&v=ec277b",
+  "ready": "document.readyState==='complete' && !!window.farmIcon && document.fonts.status==='loaded'",
+  "settle": 700
+ },
+ {
+  "eval": "(() => {\n      const body = document.querySelector('.lBody');\n      const list = [...body.querySelectorAll('ul')].find(u => [...u.querySelectorAll('button')].some(b => b.textContent.trim() === 'Nhận đơn'));\n      const head = list.previousElementSibling.previousElementSibling;   // h3, then the note, then the list\n      const b = body.getBoundingClientRect(), top = head.getBoundingClientRect().top, bottom = list.getBoundingClientRect().bottom;\n      body.scrollTop += (top + bottom) / 2 - (b.top + b.bottom) / 2;\n      const r = el => { const q = el.getBoundingClientRect(); return [Math.round(q.top), Math.round(q.bottom)]; };\n      return { scrollTop: Math.round(body.scrollTop), body: r(body), head: head.textContent.trim(), headBox: r(head), listBox: r(list),\n        buttons: [...list.querySelectorAll('button')].map(x => ({ text: x.textContent.trim(), disabled: x.disabled, cls: x.className, box: r(x) })) };\n    })()",
+  "label": "scroll ledger-trade-sent@412"
+ },
+ {
+  "wait": 300
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\U1\\after\\ledger-trade-sent-scrolled-412.jpg",
+  "quality": 92
+ }
+]

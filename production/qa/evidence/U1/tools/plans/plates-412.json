@@ -1,0 +1,65 @@
+[
+ {
+  "size": [
+   412,
+   860
+  ]
+ },
+ {
+  "go": "http://localhost:8784/dao-coi-nuoc.html?u1plate=1",
+  "ready": "game",
+  "settle": 2500
+ },
+ {
+  "file": "production\\qa\\evidence\\U1\\tools\\played.js",
+  "label": "played"
+ },
+ {
+  "wait": 3000
+ },
+ {
+  "eval": "(() => {\n  const D = window.__dao; D.pins.sync(); D.pins.place();\n  const out = {};\n  for (const b of document.querySelectorAll('#pins .pin')) {\n    if (b.hidden) continue;\n    const r = b.getBoundingClientRect();\n    out[b.dataset.k] = [Math.round(r.left + r.width / 2), Math.round(r.bottom), b.innerText.replace(/\\s+/g, ' ')];\n  }\n  return JSON.stringify({ pins: out, view: [innerWidth, innerHeight], clock: document.getElementById('clock').textContent });\n})()",
+  "label": "pins-day-412"
+ },
+ {
+  "eval": "(() => { let s = document.getElementById('u1-hide'); if (!s) { s = document.createElement('style'); s.id = 'u1-hide'; document.head.appendChild(s); } s.textContent = 'body>*:not(canvas){visibility:hidden!important}'; return true })()",
+  "quiet": true
+ },
+ {
+  "wait": 700
+ },
+ {
+  "shot": "prototypes\\u1-farm-ui\\img\\plate-day-412.jpg",
+  "quality": 86
+ },
+ {
+  "eval": "(() => { const s = document.getElementById('u1-hide'); if (s) s.textContent = ''; return true })()",
+  "quiet": true
+ },
+ {
+  "eval": "(() => { const D = window.__dao; D.setHour(22.47); D.settle(25); return document.getElementById('clock').textContent })()",
+  "label": "night"
+ },
+ {
+  "wait": 3000
+ },
+ {
+  "eval": "(() => {\n  const D = window.__dao; D.pins.sync(); D.pins.place();\n  const out = {};\n  for (const b of document.querySelectorAll('#pins .pin')) {\n    if (b.hidden) continue;\n    const r = b.getBoundingClientRect();\n    out[b.dataset.k] = [Math.round(r.left + r.width / 2), Math.round(r.bottom), b.innerText.replace(/\\s+/g, ' ')];\n  }\n  return JSON.stringify({ pins: out, view: [innerWidth, innerHeight], clock: document.getElementById('clock').textContent });\n})()",
+  "label": "pins-night-412"
+ },
+ {
+  "eval": "(() => { let s = document.getElementById('u1-hide'); if (!s) { s = document.createElement('style'); s.id = 'u1-hide'; document.head.appendChild(s); } s.textContent = 'body>*:not(canvas){visibility:hidden!important}'; return true })()",
+  "quiet": true
+ },
+ {
+  "wait": 700
+ },
+ {
+  "shot": "prototypes\\u1-farm-ui\\img\\plate-night-412.jpg",
+  "quality": 86
+ },
+ {
+  "eval": "(() => { const s = document.getElementById('u1-hide'); if (s) s.textContent = ''; return true })()",
+  "quiet": true
+ }
+]
