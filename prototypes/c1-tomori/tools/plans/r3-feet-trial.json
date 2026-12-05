@@ -1,0 +1,115 @@
+[
+ {
+  "size": [
+   1600,
+   900
+  ]
+ },
+ {
+  "go": "http://localhost:8783/prototypes/c1-tomori/tools/shoot.mjs",
+  "ready": "true",
+  "settle": 200
+ },
+ {
+  "eval": "(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('dao')) localStorage.removeItem(k); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "localStorage.setItem('dao.perf', JSON.stringify({ q: 'high', f: 'auto' })); 1",
+  "quiet": true
+ },
+ {
+  "go": "http://localhost:8783/prototypes/c1-tomori/page.html",
+  "settle": 3000
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-save.js",
+  "args": {},
+  "label": "save"
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-setup.js",
+  "args": {
+   "q": "high",
+   "hour": 12,
+   "sea": 2,
+   "plan": {
+    "late": false,
+    "morning": "chop",
+    "a": "practice",
+    "b": "fish",
+    "c": "tea",
+    "fly": true,
+    "eve": "night"
+   }
+  },
+  "label": "setup"
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "time": 5.067,
+   "frames": 8,
+   "hour": 13.5,
+   "a": 0.5,
+   "d": 1.5,
+   "h": 0.16,
+   "ground": 0.12
+  },
+  "label": "practice-front"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3t-after-practice-front.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "time": 5.067,
+   "frames": 8,
+   "a": 3.14,
+   "d": 1.5,
+   "h": 0.16,
+   "ground": 0.12
+  },
+  "label": "practice-back"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3t-after-practice-back.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "time": 5.067,
+   "frames": 8,
+   "hour": 17.2,
+   "a": 1.3,
+   "d": 1.5,
+   "h": 0.16,
+   "ground": 0.12
+  },
+  "label": "feed-side"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3t-after-feed-side.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "time": 5.067,
+   "frames": 8,
+   "hour": 8.2,
+   "a": 0.4,
+   "d": 1.5,
+   "h": 0.16,
+   "ground": 0.12
+  },
+  "label": "water-front"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3t-after-water-front.jpg",
+  "quality": 92
+ }
+]

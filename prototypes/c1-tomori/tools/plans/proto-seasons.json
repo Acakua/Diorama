@@ -1,0 +1,84 @@
+[
+ {
+  "size": [
+   640,
+   860
+  ]
+ },
+ {
+  "eval": "__c1.set({\"hat\": true, \"lod\": 0}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.set({\"season\": 0, \"pose\": \"rest\", \"frozen\": 1, \"level\": 0}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 25, \"el\": 10, \"dist\": 3.3, \"y\": 0.62}); __c1.settle(0.8); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\proto-seasons-0.jpg"
+ },
+ {
+  "eval": "__c1.setView({\"az\": 205, \"el\": 14, \"dist\": 3.3, \"y\": 0.62}); __c1.settle(0.05); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\proto-seasons-1.jpg"
+ },
+ {
+  "eval": "__c1.set({\"season\": 1, \"pose\": \"rest\", \"frozen\": 1, \"level\": 0}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 25, \"el\": 10, \"dist\": 3.3, \"y\": 0.62}); __c1.settle(0.8); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\proto-seasons-2.jpg"
+ },
+ {
+  "eval": "__c1.setView({\"az\": 205, \"el\": 14, \"dist\": 3.3, \"y\": 0.62}); __c1.settle(0.05); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\proto-seasons-3.jpg"
+ },
+ {
+  "eval": "__c1.set({\"season\": 2, \"pose\": \"rest\", \"frozen\": 1, \"level\": 0}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 25, \"el\": 10, \"dist\": 3.3, \"y\": 0.62}); __c1.settle(0.8); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\proto-seasons-4.jpg"
+ },
+ {
+  "eval": "__c1.setView({\"az\": 205, \"el\": 14, \"dist\": 3.3, \"y\": 0.62}); __c1.settle(0.05); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\proto-seasons-5.jpg"
+ },
+ {
+  "eval": "__c1.set({\"season\": 3, \"pose\": \"rest\", \"frozen\": 1, \"level\": 0}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 25, \"el\": 10, \"dist\": 3.3, \"y\": 0.62}); __c1.settle(0.8); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\proto-seasons-6.jpg"
+ },
+ {
+  "eval": "__c1.setView({\"az\": 205, \"el\": 14, \"dist\": 3.3, \"y\": 0.62}); __c1.settle(0.05); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\proto-seasons-7.jpg"
+ }
+]

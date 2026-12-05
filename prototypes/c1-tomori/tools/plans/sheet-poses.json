@@ -1,0 +1,188 @@
+[
+ {
+  "size": [
+   640,
+   780
+  ]
+ },
+ {
+  "eval": "__c1.set({\"lod\": 0}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.set({\"pose\": \"walk\", \"frozen\": 0.26, \"season\": 0, \"level\": 5, \"hat\": true}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 30, \"el\": 12, \"dist\": 3.95, \"y\": 0.74}); __c1.settle(2.2); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-poses-0.jpg"
+ },
+ {
+  "eval": "__c1.set({\"pose\": \"walk\", \"frozen\": 0.26, \"season\": 0, \"level\": 5, \"hat\": true}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 115, \"el\": 12, \"dist\": 3.95, \"y\": 0.74}); __c1.settle(2.2); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-poses-1.jpg"
+ },
+ {
+  "eval": "__c1.set({\"pose\": \"cast\", \"frozen\": 1.0, \"season\": 0, \"level\": 5, \"hat\": true}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 30, \"el\": 12, \"dist\": 3.95, \"y\": 0.74}); __c1.settle(2.2); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-poses-2.jpg"
+ },
+ {
+  "eval": "__c1.set({\"pose\": \"cast\", \"frozen\": 1.0, \"season\": 0, \"level\": 5, \"hat\": true}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 115, \"el\": 12, \"dist\": 3.95, \"y\": 0.74}); __c1.settle(2.2); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-poses-3.jpg"
+ },
+ {
+  "eval": "__c1.set({\"pose\": \"sit\", \"frozen\": 1.0, \"season\": 0, \"level\": 5, \"hat\": true}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 30, \"el\": 12, \"dist\": 3.95, \"y\": 0.74}); __c1.settle(2.2); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-poses-4.jpg"
+ },
+ {
+  "eval": "__c1.set({\"pose\": \"sit\", \"frozen\": 1.0, \"season\": 0, \"level\": 5, \"hat\": true}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 115, \"el\": 12, \"dist\": 3.95, \"y\": 0.74}); __c1.settle(2.2); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-poses-5.jpg"
+ },
+ {
+  "eval": "__c1.set({\"pose\": \"kneel\", \"frozen\": 1.0, \"season\": 0, \"level\": 5, \"hat\": true}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 30, \"el\": 12, \"dist\": 3.95, \"y\": 0.74}); __c1.settle(2.2); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-poses-6.jpg"
+ },
+ {
+  "eval": "__c1.set({\"pose\": \"kneel\", \"frozen\": 1.0, \"season\": 0, \"level\": 5, \"hat\": true}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 115, \"el\": 12, \"dist\": 3.95, \"y\": 0.74}); __c1.settle(2.2); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-poses-7.jpg"
+ },
+ {
+  "eval": "__c1.set({\"pose\": \"wash\", \"frozen\": 1.0, \"season\": 0, \"level\": 5, \"hat\": true}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 30, \"el\": 12, \"dist\": 3.95, \"y\": 0.74}); __c1.settle(2.2); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-poses-8.jpg"
+ },
+ {
+  "eval": "__c1.set({\"pose\": \"wash\", \"frozen\": 1.0, \"season\": 0, \"level\": 5, \"hat\": true}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 115, \"el\": 12, \"dist\": 3.95, \"y\": 0.74}); __c1.settle(2.2); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-poses-9.jpg"
+ },
+ {
+  "eval": "__c1.set({\"pose\": \"broom\", \"frozen\": 1.0, \"season\": 0, \"level\": 5, \"hat\": true}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 30, \"el\": 12, \"dist\": 3.95, \"y\": 0.74}); __c1.settle(2.2); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-poses-10.jpg"
+ },
+ {
+  "eval": "__c1.set({\"pose\": \"broom\", \"frozen\": 1.0, \"season\": 0, \"level\": 5, \"hat\": true}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 115, \"el\": 12, \"dist\": 3.95, \"y\": 0.74}); __c1.settle(2.2); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-poses-11.jpg"
+ },
+ {
+  "eval": "__c1.set({\"pose\": \"feed\", \"frozen\": 1.0, \"season\": 0, \"level\": 5, \"hat\": true}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 30, \"el\": 12, \"dist\": 3.95, \"y\": 0.74}); __c1.settle(2.2); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-poses-12.jpg"
+ },
+ {
+  "eval": "__c1.set({\"pose\": \"feed\", \"frozen\": 1.0, \"season\": 0, \"level\": 5, \"hat\": true}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 115, \"el\": 12, \"dist\": 3.95, \"y\": 0.74}); __c1.settle(2.2); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-poses-13.jpg"
+ },
+ {
+  "eval": "__c1.set({\"pose\": \"startle\", \"frozen\": 1.0, \"season\": 0, \"level\": 5, \"hat\": true}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 30, \"el\": 12, \"dist\": 3.95, \"y\": 0.74}); __c1.settle(2.2); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-poses-14.jpg"
+ },
+ {
+  "eval": "__c1.set({\"pose\": \"startle\", \"frozen\": 1.0, \"season\": 0, \"level\": 5, \"hat\": true}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 115, \"el\": 12, \"dist\": 3.95, \"y\": 0.74}); __c1.settle(2.2); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-poses-15.jpg"
+ }
+]

@@ -1,0 +1,260 @@
+[
+ {
+  "size": [
+   1600,
+   900
+  ]
+ },
+ {
+  "go": "http://localhost:8783/prototypes/c1-tomori/tools/shoot.mjs",
+  "ready": "true",
+  "settle": 200
+ },
+ {
+  "eval": "(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('dao')) localStorage.removeItem(k); return Object.keys(localStorage) })()",
+  "quiet": true
+ },
+ {
+  "eval": "localStorage.setItem('dao.perf', JSON.stringify({ q: 'high', f: 'auto' })); 1",
+  "quiet": true
+ },
+ {
+  "go": "http://localhost:8783/prototypes/c1-tomori/page.html",
+  "settle": 3000
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-save.js",
+  "args": {},
+  "label": "save"
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-setup.js",
+  "args": {
+   "q": "high",
+   "hour": 12,
+   "sea": 2,
+   "plan": {
+    "late": false,
+    "morning": "chop",
+    "a": "practice",
+    "b": "fish",
+    "c": "tea",
+    "fly": true,
+    "eve": "night"
+   }
+  },
+  "label": "setup"
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": 0.6,
+   "d": 5,
+   "h": 0.22,
+   "hour": 13.5
+  },
+  "label": "practice0"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\survey-after-practice0.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": -0.6,
+   "d": 5,
+   "h": 0.22
+  },
+  "label": "practice1"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\survey-after-practice1.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": 2.2,
+   "d": 5,
+   "h": 0.22
+  },
+  "label": "practice2"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\survey-after-practice2.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": -2.2,
+   "d": 5,
+   "h": 0.22
+  },
+  "label": "practice3"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\survey-after-practice3.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": 0.6,
+   "d": 5,
+   "h": 0.22,
+   "hour": 15.0
+  },
+  "label": "fish0"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\survey-after-fish0.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": -0.6,
+   "d": 5,
+   "h": 0.22
+  },
+  "label": "fish1"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\survey-after-fish1.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": 2.2,
+   "d": 5,
+   "h": 0.22
+  },
+  "label": "fish2"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\survey-after-fish2.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": -2.2,
+   "d": 5,
+   "h": 0.22
+  },
+  "label": "fish3"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\survey-after-fish3.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": 0.6,
+   "d": 5,
+   "h": 0.22,
+   "hour": 17.8
+  },
+  "label": "fly0"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\survey-after-fly0.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": -0.6,
+   "d": 5,
+   "h": 0.22
+  },
+  "label": "fly1"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\survey-after-fly1.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": 2.2,
+   "d": 5,
+   "h": 0.22
+  },
+  "label": "fly2"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\survey-after-fly2.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": -2.2,
+   "d": 5,
+   "h": 0.22
+  },
+  "label": "fly3"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\survey-after-fly3.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": 0.6,
+   "d": 5,
+   "h": 0.22,
+   "hour": 16.2
+  },
+  "label": "tea0"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\survey-after-tea0.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": -0.6,
+   "d": 5,
+   "h": 0.22
+  },
+  "label": "tea1"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\survey-after-tea1.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": 2.2,
+   "d": 5,
+   "h": 0.22
+  },
+  "label": "tea2"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\survey-after-tea2.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": -2.2,
+   "d": 5,
+   "h": 0.22
+  },
+  "label": "tea3"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\survey-after-tea3.jpg",
+  "quality": 92
+ }
+]

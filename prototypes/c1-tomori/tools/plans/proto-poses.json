@@ -1,0 +1,149 @@
+[
+ {
+  "size": [
+   700,
+   800
+  ]
+ },
+ {
+  "go": "http://localhost:8783/prototypes/c1-tomori/index.html?ui=0&model=after",
+  "ready": "!!(window.__c1 && (window.__c1.ready || window.__c1.error))",
+  "settle": 300
+ },
+ {
+  "eval": "__c1.set({\"season\": 0, \"level\": 0, \"hat\": true, \"lod\": 0}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.set({\"pose\": \"rest\", \"frozen\": 1.0}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 30, \"el\": 12, \"dist\": 3.5, \"y\": 0.62}); __c1.settle(2.0); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\proto-poses-0.jpg"
+ },
+ {
+  "eval": "__c1.set({\"pose\": \"rest\", \"frozen\": 1.0}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 110, \"el\": 12, \"dist\": 3.5, \"y\": 0.62}); __c1.settle(2.0); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\proto-poses-1.jpg"
+ },
+ {
+  "eval": "__c1.set({\"pose\": \"walk\", \"frozen\": 0.26}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 30, \"el\": 12, \"dist\": 3.5, \"y\": 0.62}); __c1.settle(2.0); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\proto-poses-2.jpg"
+ },
+ {
+  "eval": "__c1.set({\"pose\": \"walk\", \"frozen\": 0.26}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 110, \"el\": 12, \"dist\": 3.5, \"y\": 0.62}); __c1.settle(2.0); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\proto-poses-3.jpg"
+ },
+ {
+  "eval": "__c1.set({\"pose\": \"sit\", \"frozen\": 1.0}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 30, \"el\": 12, \"dist\": 3.5, \"y\": 0.62}); __c1.settle(2.0); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\proto-poses-4.jpg"
+ },
+ {
+  "eval": "__c1.set({\"pose\": \"sit\", \"frozen\": 1.0}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 110, \"el\": 12, \"dist\": 3.5, \"y\": 0.62}); __c1.settle(2.0); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\proto-poses-5.jpg"
+ },
+ {
+  "eval": "__c1.set({\"pose\": \"kneel\", \"frozen\": 1.0}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 30, \"el\": 12, \"dist\": 3.5, \"y\": 0.62}); __c1.settle(2.0); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\proto-poses-6.jpg"
+ },
+ {
+  "eval": "__c1.set({\"pose\": \"kneel\", \"frozen\": 1.0}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 110, \"el\": 12, \"dist\": 3.5, \"y\": 0.62}); __c1.settle(2.0); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\proto-poses-7.jpg"
+ },
+ {
+  "eval": "__c1.set({\"pose\": \"broom\", \"frozen\": 1.0}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 30, \"el\": 12, \"dist\": 3.5, \"y\": 0.62}); __c1.settle(2.0); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\proto-poses-8.jpg"
+ },
+ {
+  "eval": "__c1.set({\"pose\": \"broom\", \"frozen\": 1.0}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 110, \"el\": 12, \"dist\": 3.5, \"y\": 0.62}); __c1.settle(2.0); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\proto-poses-9.jpg"
+ },
+ {
+  "eval": "__c1.set({\"pose\": \"wash\", \"frozen\": 1.0}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 30, \"el\": 12, \"dist\": 3.5, \"y\": 0.62}); __c1.settle(2.0); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\proto-poses-10.jpg"
+ },
+ {
+  "eval": "__c1.set({\"pose\": \"wash\", \"frozen\": 1.0}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 110, \"el\": 12, \"dist\": 3.5, \"y\": 0.62}); __c1.settle(2.0); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\proto-poses-11.jpg"
+ }
+]

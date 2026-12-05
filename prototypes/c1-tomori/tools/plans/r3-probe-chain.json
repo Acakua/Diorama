@@ -1,0 +1,6 @@
+[
+ {
+  "eval": "\n(async () => {\n  const D = window.__dao, AG = D.agent;\n  let top = D.P.root; while (top.parent) top = top.parent;\n  const out = { at: [AG.x, AG.y, AG.z].map(v => +v.toFixed(3)), rootWorldY: +D.P.root.matrixWorld.elements[13].toFixed(3), chain: [] };\n  for (let p = D.P.root.parent; p; p = p.parent) out.chain.push([p.name || p.type, +p.position.y.toFixed(3), +p.scale.y.toFixed(3)]);\n  top.traverse(o => { if (o.name === 'path ribbon') { out.island = []; for (let p = o.parent; p; p = p.parent) out.island.push([p.name || p.type, +p.position.y.toFixed(3), +p.scale.y.toFixed(3), +p.rotation.x.toFixed(3)]); } });\n  return JSON.stringify(out);\n})()\n",
+  "label": "chain"
+ }
+]

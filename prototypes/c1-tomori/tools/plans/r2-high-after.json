@@ -1,0 +1,516 @@
+[
+ {
+  "size": [
+   1600,
+   900
+  ]
+ },
+ {
+  "go": "http://localhost:8783/prototypes/c1-tomori/tools/shoot.mjs",
+  "ready": "true",
+  "settle": 200
+ },
+ {
+  "eval": "(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('dao')) localStorage.removeItem(k); return Object.keys(localStorage) })()",
+  "quiet": true
+ },
+ {
+  "eval": "localStorage.setItem('dao.perf', JSON.stringify({ q: 'high', f: 'auto' })); 1",
+  "quiet": true
+ },
+ {
+  "go": "http://localhost:8783/prototypes/c1-tomori/page.html",
+  "settle": 3000
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-save.js",
+  "args": {},
+  "label": "save"
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-setup.js",
+  "args": {
+   "q": "high",
+   "hour": 12,
+   "sea": 2,
+   "plan": {
+    "late": false,
+    "morning": "chop",
+    "a": "practice",
+    "b": "fish",
+    "c": "tea",
+    "fly": true,
+    "eve": "night"
+   }
+  },
+  "label": "setup"
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "hour": 8.2,
+   "a": 0.0,
+   "d": 3.0,
+   "h": 0.3,
+   "drop": 0.45,
+   "frames": 40
+  },
+  "label": "water-front"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r2-high-after-water-front.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": -0.9,
+   "d": 3.0,
+   "h": 0.3,
+   "drop": 0.45,
+   "frames": 6
+  },
+  "label": "water-quarter"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r2-high-after-water-quarter.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": 2.3,
+   "d": 3.0,
+   "h": 0.3,
+   "drop": 0.45,
+   "frames": 6
+  },
+  "label": "water-back"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r2-high-after-water-back.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": -0.9,
+   "d": 6,
+   "h": 0.25,
+   "frames": 6
+  },
+  "label": "water-mid"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r2-high-after-water-mid.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "hero": true,
+   "frames": 3
+  },
+  "label": "hero-water"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r2-high-after-hero-water.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "hero": true,
+   "d": 67,
+   "frames": 3
+  },
+  "label": "hero-water-67"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r2-high-after-hero-water-67.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "hour": 13.5,
+   "a": 0.5,
+   "d": 2.6,
+   "h": 0.12,
+   "drop": 0.42,
+   "frames": 40
+  },
+  "label": "practice-front"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r2-high-after-practice-front.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": 1.57,
+   "d": 3.0,
+   "h": 0.3,
+   "drop": 0.45,
+   "frames": 6
+  },
+  "label": "practice-side"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r2-high-after-practice-side.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": 3.14,
+   "d": 3.0,
+   "h": 0.3,
+   "drop": 0.45,
+   "frames": 6
+  },
+  "label": "practice-back"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r2-high-after-practice-back.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": -2.3,
+   "d": 3.0,
+   "h": 0.3,
+   "drop": 0.45,
+   "frames": 6
+  },
+  "label": "practice-back-quarter"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r2-high-after-practice-back-quarter.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": 0.35,
+   "d": 1.3,
+   "h": 0.1,
+   "drop": 0.12,
+   "frames": 6
+  },
+  "label": "practice-face"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r2-high-after-practice-face.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": 0.6,
+   "d": 6,
+   "h": 0.22,
+   "frames": 6
+  },
+  "label": "practice-mid"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r2-high-after-practice-mid.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "hero": true,
+   "frames": 3
+  },
+  "label": "hero-practice"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r2-high-after-hero-practice.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "act": "fish",
+   "focus": "fish",
+   "steps": 46,
+   "a": -0.9,
+   "d": 3.0,
+   "h": 0.15,
+   "drop": 0.42,
+   "frames": 12
+  },
+  "label": "walk"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r2-high-after-walk.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "hero": true,
+   "frames": 3
+  },
+  "label": "hero-walk"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r2-high-after-hero-walk.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "hero": true,
+   "d": 67,
+   "frames": 3
+  },
+  "label": "hero-walk-67"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r2-high-after-hero-walk-67.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "hero": true,
+   "d": 25,
+   "frames": 3
+  },
+  "label": "hero-walk-25"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r2-high-after-hero-walk-25.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "focus": "wood",
+   "hour": 9.2,
+   "a": 2.2,
+   "d": 2.8,
+   "h": 0.25,
+   "drop": 0.35,
+   "frames": 40
+  },
+  "label": "eggs-kneel"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r2-high-after-eggs-kneel.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "hour": 10.5,
+   "a": 0.6,
+   "d": 3.2,
+   "h": 0.18,
+   "drop": 0.4,
+   "frames": 40
+  },
+  "label": "chop"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r2-high-after-chop.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "focus": "fish",
+   "hour": 15.0,
+   "a": 0.6,
+   "d": 2.4,
+   "h": 0.1,
+   "drop": 0.35,
+   "frames": 40
+  },
+  "label": "fish-sit-front"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r2-high-after-fish-sit-front.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": 1.57,
+   "d": 2.6,
+   "h": 0.1,
+   "drop": 0.35,
+   "frames": 6
+  },
+  "label": "fish-sit-side"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r2-high-after-fish-sit-side.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "hero": true,
+   "frames": 3
+  },
+  "label": "hero-fish"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r2-high-after-hero-fish.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "focus": "wood",
+   "hour": 17.0,
+   "a": -2.2,
+   "d": 3.4,
+   "h": 0.2,
+   "drop": 0.4,
+   "frames": 40
+  },
+  "label": "feed"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r2-high-after-feed.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "hour": 17.8,
+   "a": 2.2,
+   "d": 2.8,
+   "h": 0.1,
+   "drop": 0.3,
+   "frames": 3
+  },
+  "label": "fly"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r2-high-after-fly.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "hour": 18.5,
+   "a": -0.6,
+   "d": 2.6,
+   "h": 0.5,
+   "drop": 0.35,
+   "frames": 40
+  },
+  "label": "sunset-sit"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r2-high-after-sunset-sit.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "hour": 7.2,
+   "roof": true,
+   "a": 0.7,
+   "d": 3.0,
+   "h": 0.45,
+   "drop": 0.3,
+   "frames": 40
+  },
+  "label": "breakfast-in"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r2-high-after-breakfast-in.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "hour": 23.0,
+   "a": 1.2,
+   "d": 3.4,
+   "h": 0.8,
+   "drop": 0.2,
+   "frames": 40
+  },
+  "label": "sleep-in"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r2-high-after-sleep-in.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "roof": false,
+   "sea": 0,
+   "hour": 13.5,
+   "a": 0.5,
+   "d": 3.0,
+   "h": 0.12,
+   "drop": 0.42,
+   "frames": 40
+  },
+  "label": "spring"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r2-high-after-spring.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "sea": 1,
+   "hour": 13.5,
+   "a": 0.5,
+   "d": 3.0,
+   "h": 0.12,
+   "drop": 0.42,
+   "frames": 40
+  },
+  "label": "summer"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r2-high-after-summer.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "sea": 3,
+   "hour": 13.5,
+   "a": 0.5,
+   "d": 3.0,
+   "h": 0.12,
+   "drop": 0.42,
+   "frames": 40
+  },
+  "label": "winter"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r2-high-after-winter.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": 0.6,
+   "d": 6,
+   "h": 0.22,
+   "frames": 6
+  },
+  "label": "winter-mid"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r2-high-after-winter-mid.jpg",
+  "quality": 92
+ }
+]

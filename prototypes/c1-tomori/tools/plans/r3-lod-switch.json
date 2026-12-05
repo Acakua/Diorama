@@ -1,0 +1,194 @@
+[
+ {
+  "size": [
+   1600,
+   900
+  ]
+ },
+ {
+  "go": "http://localhost:8783/prototypes/c1-tomori/tools/shoot.mjs",
+  "ready": "true",
+  "settle": 200
+ },
+ {
+  "eval": "(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('dao')) localStorage.removeItem(k); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "localStorage.setItem('dao.perf', JSON.stringify({ q: 'high', f: 'auto' })); 1",
+  "quiet": true
+ },
+ {
+  "go": "http://localhost:8783/prototypes/c1-tomori/page.html",
+  "settle": 3000
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-save.js",
+  "args": {},
+  "label": "save"
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-setup.js",
+  "args": {
+   "q": "high",
+   "hour": 12,
+   "sea": 2,
+   "plan": {
+    "late": false,
+    "morning": "chop",
+    "a": "practice",
+    "b": "fish",
+    "c": "tea",
+    "fly": true,
+    "eve": "night"
+   }
+  },
+  "label": "setup"
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": 0.5,
+   "d": 20,
+   "h": 0.5,
+   "drop": 0.45,
+   "frames": 6,
+   "force": true,
+   "hour": 13.5,
+   "time": 0.0
+  },
+  "label": "switch-20-near"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3-switch-20-near.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": 0.5,
+   "d": 20,
+   "h": 0.5,
+   "drop": 0.45,
+   "frames": 6,
+   "force": false
+  },
+  "label": "switch-20-far"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3-switch-20-far.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": 0.5,
+   "d": 20,
+   "h": 0.5,
+   "drop": 0.45,
+   "frames": 6,
+   "force": null
+  },
+  "label": "switch-20-auto"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3-switch-20-auto.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": 0.5,
+   "d": 24,
+   "h": 0.5,
+   "drop": 0.45,
+   "frames": 6,
+   "force": true
+  },
+  "label": "switch-24-near"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3-switch-24-near.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": 0.5,
+   "d": 24,
+   "h": 0.5,
+   "drop": 0.45,
+   "frames": 6,
+   "force": false
+  },
+  "label": "switch-24-far"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3-switch-24-far.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": 0.5,
+   "d": 24,
+   "h": 0.5,
+   "drop": 0.45,
+   "frames": 6,
+   "force": null
+  },
+  "label": "switch-24-auto"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3-switch-24-auto.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": 0.5,
+   "d": 30,
+   "h": 0.5,
+   "drop": 0.45,
+   "frames": 6,
+   "force": true
+  },
+  "label": "switch-30-near"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3-switch-30-near.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": 0.5,
+   "d": 30,
+   "h": 0.5,
+   "drop": 0.45,
+   "frames": 6,
+   "force": false
+  },
+  "label": "switch-30-far"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3-switch-30-far.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": 0.5,
+   "d": 30,
+   "h": 0.5,
+   "drop": 0.45,
+   "frames": 6,
+   "force": null
+  },
+  "label": "switch-30-auto"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3-switch-30-auto.jpg",
+  "quality": 92
+ }
+]

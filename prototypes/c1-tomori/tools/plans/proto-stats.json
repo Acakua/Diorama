@@ -1,0 +1,31 @@
+[
+ {
+  "eval": "__c1.set({pose:'rest', frozen:1, season:0, level:9, lod:0, outline:true, hat:true}); __c1.setView({az:25, el:10, dist:3.4, y:.64}); JSON.stringify(__c1.stats())",
+  "label": "after-lod0-outline"
+ },
+ {
+  "eval": "__c1.set({lod:1, outline:false}); JSON.stringify(__c1.stats())",
+  "label": "after-lod1-no-outline"
+ },
+ {
+  "eval": "__c1.set({lod:0, outline:true, level:0}); JSON.stringify(__c1.stats())",
+  "label": "after-lod0-level0"
+ },
+ {
+  "eval": "__c1.set({lod:0, outline:true, level:9, season:3}); JSON.stringify(__c1.stats())",
+  "label": "after-lod0-winter"
+ },
+ {
+  "go": "http://localhost:8783/prototypes/c1-tomori/index.html?ui=0&model=before",
+  "ready": "!!(window.__c1 && (window.__c1.ready || window.__c1.error))",
+  "settle": 300
+ },
+ {
+  "eval": "__c1.set({pose:'rest', frozen:1, outline:true}); __c1.setView({az:25, el:10, dist:3.4, y:.64}); JSON.stringify(__c1.stats())",
+  "label": "before-bare-outline"
+ },
+ {
+  "eval": "__c1.set({outline:false}); JSON.stringify(__c1.stats())",
+  "label": "before-bare-no-outline"
+ }
+]

@@ -1,0 +1,33 @@
+[
+ {
+  "size": [
+   1600,
+   900
+  ]
+ },
+ {
+  "go": "http://localhost:8783/prototypes/c1-tomori/index.html?model=after&ui=0",
+  "ready": "!!(window.__c1 && (window.__c1.ready || window.__c1.error))",
+  "settle": 800
+ },
+ {
+  "eval": "__c1.set({\"lod\": 0, \"outline\": true, \"season\": 2, \"level\": 9, \"hat\": true, \"pose\": \"rest\", \"frozen\": 1}); __c1.setView({az: 25, el: 10, dist: 3.9, y: 0.76}); __c1.settle(0.3); JSON.stringify(Object.assign(__c1.stats(), {textures: __c1.renderer.info.memory.textures}))",
+  "label": "after-lod0-outline"
+ },
+ {
+  "eval": "__c1.set({\"lod\": 1, \"outline\": false, \"season\": 2, \"level\": 9, \"hat\": true, \"pose\": \"rest\", \"frozen\": 1}); __c1.setView({az: 25, el: 10, dist: 3.9, y: 0.76}); __c1.settle(0.3); JSON.stringify(Object.assign(__c1.stats(), {textures: __c1.renderer.info.memory.textures}))",
+  "label": "after-lod1-no-outline"
+ },
+ {
+  "eval": "__c1.set({\"lod\": 0, \"outline\": true, \"season\": 2, \"level\": 0, \"hat\": true, \"pose\": \"rest\", \"frozen\": 1}); __c1.setView({az: 25, el: 10, dist: 3.9, y: 0.76}); __c1.settle(0.3); JSON.stringify(Object.assign(__c1.stats(), {textures: __c1.renderer.info.memory.textures}))",
+  "label": "after-lod0-level0"
+ },
+ {
+  "eval": "__c1.set({\"lod\": 0, \"outline\": true, \"season\": 3, \"level\": 9, \"hat\": true, \"pose\": \"rest\", \"frozen\": 1}); __c1.setView({az: 25, el: 10, dist: 3.9, y: 0.76}); __c1.settle(0.3); JSON.stringify(Object.assign(__c1.stats(), {textures: __c1.renderer.info.memory.textures}))",
+  "label": "after-lod0-winter"
+ },
+ {
+  "eval": "__c1.set({\"lod\": 1, \"outline\": false, \"season\": 3, \"level\": 9, \"hat\": true, \"pose\": \"rest\", \"frozen\": 1}); __c1.setView({az: 25, el: 10, dist: 3.9, y: 0.76}); __c1.settle(0.3); JSON.stringify(Object.assign(__c1.stats(), {textures: __c1.renderer.info.memory.textures}))",
+  "label": "after-lod1-winter-no-outline"
+ }
+]

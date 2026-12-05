@@ -1,0 +1,77 @@
+[
+ {
+  "size": [
+   300,
+   380
+  ]
+ },
+ {
+  "go": "http://localhost:8783/prototypes/c1-tomori/index.html?model=after&ui=0",
+  "ready": "!!(window.__c1 && (window.__c1.ready || window.__c1.error))",
+  "settle": 600
+ },
+ {
+  "eval": "__c1.set({\"hat\": true, \"pose\": \"walk\", \"frozen\": 1.2, \"season\": 2, \"level\": 9, \"lod\": 1, \"outline\": false}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 90, \"el\": 29, \"dist\": 6.0, \"y\": 0.62}); __c1.settle(0.6); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r4-turn-r4-lod1-90.png"
+ },
+ {
+  "eval": "__c1.setView({\"az\": 135, \"el\": 29, \"dist\": 6.0, \"y\": 0.62}); __c1.settle(0.6); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r4-turn-r4-lod1-135.png"
+ },
+ {
+  "eval": "__c1.setView({\"az\": 180, \"el\": 29, \"dist\": 6.0, \"y\": 0.62}); __c1.settle(0.6); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r4-turn-r4-lod1-180.png"
+ },
+ {
+  "eval": "__c1.setView({\"az\": 200, \"el\": 29, \"dist\": 6.0, \"y\": 0.62}); __c1.settle(0.6); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r4-turn-r4-lod1-200.png"
+ },
+ {
+  "eval": "__c1.setView({\"az\": 225, \"el\": 29, \"dist\": 6.0, \"y\": 0.62}); __c1.settle(0.6); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r4-turn-r4-lod1-225.png"
+ },
+ {
+  "eval": "__c1.setView({\"az\": 270, \"el\": 29, \"dist\": 6.0, \"y\": 0.62}); __c1.settle(0.6); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r4-turn-r4-lod1-270.png"
+ },
+ {
+  "eval": "__c1.setView({\"az\": 315, \"el\": 29, \"dist\": 6.0, \"y\": 0.62}); __c1.settle(0.6); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r4-turn-r4-lod1-315.png"
+ },
+ {
+  "eval": "__c1.setView({\"az\": 0, \"el\": 29, \"dist\": 6.0, \"y\": 0.62}); __c1.settle(0.6); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r4-turn-r4-lod1-0.png"
+ },
+ {
+  "eval": "JSON.stringify(__c1.stats())",
+  "label": "stats"
+ }
+]

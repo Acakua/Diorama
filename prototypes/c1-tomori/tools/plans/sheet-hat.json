@@ -1,0 +1,88 @@
+[
+ {
+  "size": [
+   760,
+   760
+  ]
+ },
+ {
+  "eval": "__c1.set({\"lod\": 0}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.set({\"pose\": \"rest\", \"frozen\": 1, \"level\": 0, \"season\": 0, \"hat\": true}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 25, \"el\": 12, \"dist\": 2.0, \"y\": 1.13}); __c1.settle(1.2); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-hat-0.jpg"
+ },
+ {
+  "eval": "__c1.setView({\"az\": 150, \"el\": 28, \"dist\": 2.2, \"y\": 1.16}); __c1.settle(0.05); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-hat-1.jpg"
+ },
+ {
+  "eval": "__c1.set({\"level\": 5}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 25, \"el\": 12, \"dist\": 2.0, \"y\": 1.13}); __c1.settle(0.05); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-hat-2.jpg"
+ },
+ {
+  "eval": "__c1.setView({\"az\": 150, \"el\": 28, \"dist\": 2.2, \"y\": 1.16}); __c1.settle(0.05); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-hat-3.jpg"
+ },
+ {
+  "eval": "__c1.set({\"level\": 9}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 25, \"el\": 12, \"dist\": 2.0, \"y\": 1.13}); __c1.settle(0.05); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-hat-4.jpg"
+ },
+ {
+  "eval": "__c1.setView({\"az\": 150, \"el\": 28, \"dist\": 2.2, \"y\": 1.16}); __c1.settle(0.05); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-hat-5.jpg"
+ },
+ {
+  "eval": "__c1.set({\"level\": 9, \"season\": 2}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 25, \"el\": 12, \"dist\": 2.0, \"y\": 1.13}); __c1.settle(0.05); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-hat-6.jpg"
+ },
+ {
+  "eval": "__c1.set({\"hat\": false, \"season\": 0}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 25, \"el\": 12, \"dist\": 2.0, \"y\": 1.13}); __c1.settle(0.05); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-hat-7.jpg"
+ }
+]

@@ -1,0 +1,290 @@
+[
+ {
+  "size": [
+   1600,
+   900
+  ]
+ },
+ {
+  "go": "http://localhost:8783/prototypes/c1-tomori/tools/shoot.mjs",
+  "ready": "true",
+  "settle": 200
+ },
+ {
+  "eval": "(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('dao')) localStorage.removeItem(k); return Object.keys(localStorage) })()",
+  "quiet": true
+ },
+ {
+  "eval": "localStorage.setItem('dao.perf', JSON.stringify({ q: 'high', f: 'auto' })); 1",
+  "quiet": true
+ },
+ {
+  "go": "http://localhost:8783/prototypes/c1-tomori/page.html",
+  "settle": 3000
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-save.js",
+  "args": {},
+  "label": "save"
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-setup.js",
+  "args": {
+   "q": "high",
+   "hour": 12,
+   "sea": 2,
+   "plan": {
+    "late": false,
+    "morning": "chop",
+    "a": "practice",
+    "b": "fish",
+    "c": "tea",
+    "fly": true,
+    "eve": "night"
+   }
+  },
+  "label": "setup"
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": 0.0,
+   "d": 3.0,
+   "h": 0.3,
+   "drop": 0.45,
+   "frames": 40,
+   "hour": 13.5
+  },
+  "label": "practice-a0"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\angles-practice-a0.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": 0.9,
+   "d": 3.0,
+   "h": 0.3,
+   "drop": 0.45,
+   "frames": 6
+  },
+  "label": "practice-a1"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\angles-practice-a1.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": 1.57,
+   "d": 3.0,
+   "h": 0.3,
+   "drop": 0.45,
+   "frames": 6
+  },
+  "label": "practice-a2"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\angles-practice-a2.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": 2.3,
+   "d": 3.0,
+   "h": 0.3,
+   "drop": 0.45,
+   "frames": 6
+  },
+  "label": "practice-a3"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\angles-practice-a3.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": 3.14,
+   "d": 3.0,
+   "h": 0.3,
+   "drop": 0.45,
+   "frames": 6
+  },
+  "label": "practice-a4"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\angles-practice-a4.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": -2.3,
+   "d": 3.0,
+   "h": 0.3,
+   "drop": 0.45,
+   "frames": 6
+  },
+  "label": "practice-a5"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\angles-practice-a5.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": -1.57,
+   "d": 3.0,
+   "h": 0.3,
+   "drop": 0.45,
+   "frames": 6
+  },
+  "label": "practice-a6"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\angles-practice-a6.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": -0.9,
+   "d": 3.0,
+   "h": 0.3,
+   "drop": 0.45,
+   "frames": 6
+  },
+  "label": "practice-a7"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\angles-practice-a7.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": 0.0,
+   "d": 3.0,
+   "h": 0.3,
+   "drop": 0.45,
+   "frames": 40,
+   "hour": 8.2
+  },
+  "label": "water-a0"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\angles-water-a0.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": 0.9,
+   "d": 3.0,
+   "h": 0.3,
+   "drop": 0.45,
+   "frames": 6
+  },
+  "label": "water-a1"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\angles-water-a1.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": 1.57,
+   "d": 3.0,
+   "h": 0.3,
+   "drop": 0.45,
+   "frames": 6
+  },
+  "label": "water-a2"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\angles-water-a2.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": 2.3,
+   "d": 3.0,
+   "h": 0.3,
+   "drop": 0.45,
+   "frames": 6
+  },
+  "label": "water-a3"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\angles-water-a3.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": 3.14,
+   "d": 3.0,
+   "h": 0.3,
+   "drop": 0.45,
+   "frames": 6
+  },
+  "label": "water-a4"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\angles-water-a4.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": -2.3,
+   "d": 3.0,
+   "h": 0.3,
+   "drop": 0.45,
+   "frames": 6
+  },
+  "label": "water-a5"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\angles-water-a5.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": -1.57,
+   "d": 3.0,
+   "h": 0.3,
+   "drop": 0.45,
+   "frames": 6
+  },
+  "label": "water-a6"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\angles-water-a6.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": -0.9,
+   "d": 3.0,
+   "h": 0.3,
+   "drop": 0.45,
+   "frames": 6
+  },
+  "label": "water-a7"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\angles-water-a7.jpg",
+  "quality": 92
+ }
+]

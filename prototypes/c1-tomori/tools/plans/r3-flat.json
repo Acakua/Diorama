@@ -1,0 +1,53 @@
+[
+ {
+  "size": [
+   1600,
+   900
+  ]
+ },
+ {
+  "go": "http://localhost:8783/prototypes/c1-tomori/index.html?model=after&ui=0",
+  "ready": "!!(window.__c1 && window.__c1.ready)",
+  "settle": 1500
+ },
+ {
+  "eval": "JSON.stringify(Object.keys(window.__c1))",
+  "label": "api"
+ },
+ {
+  "eval": "__c1.set({\"lod\": 0, \"pose\": \"cast\", \"frozen\": 1.0, \"season\": 2, \"level\": 10, \"hat\": true, \"heading\": 0}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": -46, \"el\": 8, \"dist\": 2.2, \"y\": 0.16}); __c1.settle(2.0); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3-flat-stand.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "__c1.set({\"lod\": 0, \"pose\": \"walk\", \"frozen\": 0.03333333333333333, \"season\": 2, \"level\": 10, \"hat\": true, \"heading\": 0}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": -46, \"el\": 8, \"dist\": 2.2, \"y\": 0.16}); __c1.settle(2.0); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3-flat-walk-a.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "__c1.set({\"lod\": 0, \"pose\": \"walk\", \"frozen\": 0.22833333333333336, \"season\": 2, \"level\": 10, \"hat\": true, \"heading\": 0}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": -46, \"el\": 8, \"dist\": 2.2, \"y\": 0.16}); __c1.settle(2.0); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3-flat-walk-b.jpg",
+  "quality": 92
+ }
+]

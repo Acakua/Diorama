@@ -1,0 +1,6 @@
+[
+ {
+  "eval": "JSON.stringify({log: window.__log, fit: !!__dao.V.fit, parts: Object.keys(__dao.V.fit.part), mats: __dao.V.fit.mats.map(m => m.name + (m.isOutline ? ' (outline)' : '')), outline: __dao.V.outline.length, springs: __dao.V.vrm.springBoneManager.joints.size})",
+  "label": "log"
+ }
+]

@@ -1,0 +1,141 @@
+[
+ {
+  "size": [
+   700,
+   800
+  ]
+ },
+ {
+  "go": "http://localhost:8783/prototypes/c1-tomori/index.html?model=after&ui=0",
+  "ready": "!!(window.__c1 && (window.__c1.ready || window.__c1.error))",
+  "settle": 600
+ },
+ {
+  "eval": "__c1.set({\"hat\": true, \"pose\": \"rest\", \"frozen\": 1, \"season\": 2, \"level\": 9, \"lod\": 0}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 25, \"el\": 10, \"dist\": 3.9, \"y\": 0.76}); __c1.settle(0.6); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3-sheet-lod-thu-near-0.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "JSON.stringify(__c1.stats())",
+  "label": "r3-sheet-lod-thu-near-0"
+ },
+ {
+  "eval": "__c1.set({\"hat\": true, \"pose\": \"rest\", \"frozen\": 1, \"season\": 2, \"level\": 9, \"lod\": 1}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 25, \"el\": 10, \"dist\": 3.9, \"y\": 0.76}); __c1.settle(0.6); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3-sheet-lod-thu-near-1.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "JSON.stringify(__c1.stats())",
+  "label": "r3-sheet-lod-thu-near-1"
+ },
+ {
+  "eval": "__c1.set({\"hat\": true, \"pose\": \"rest\", \"frozen\": 1, \"season\": 2, \"level\": 9, \"lod\": 0}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 40, \"el\": 31, \"dist\": 26, \"y\": 0.6}); __c1.settle(0.6); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3-sheet-lod-thu-far-0.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "JSON.stringify(__c1.stats())",
+  "label": "r3-sheet-lod-thu-far-0"
+ },
+ {
+  "eval": "__c1.set({\"hat\": true, \"pose\": \"rest\", \"frozen\": 1, \"season\": 2, \"level\": 9, \"lod\": 1}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 40, \"el\": 31, \"dist\": 26, \"y\": 0.6}); __c1.settle(0.6); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3-sheet-lod-thu-far-1.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "JSON.stringify(__c1.stats())",
+  "label": "r3-sheet-lod-thu-far-1"
+ },
+ {
+  "eval": "__c1.set({\"hat\": true, \"pose\": \"rest\", \"frozen\": 1, \"season\": 3, \"level\": 9, \"lod\": 0}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 25, \"el\": 10, \"dist\": 3.9, \"y\": 0.76}); __c1.settle(0.6); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3-sheet-lod-dong-near-0.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "JSON.stringify(__c1.stats())",
+  "label": "r3-sheet-lod-dong-near-0"
+ },
+ {
+  "eval": "__c1.set({\"hat\": true, \"pose\": \"rest\", \"frozen\": 1, \"season\": 3, \"level\": 9, \"lod\": 1}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 25, \"el\": 10, \"dist\": 3.9, \"y\": 0.76}); __c1.settle(0.6); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3-sheet-lod-dong-near-1.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "JSON.stringify(__c1.stats())",
+  "label": "r3-sheet-lod-dong-near-1"
+ },
+ {
+  "eval": "__c1.set({\"hat\": true, \"pose\": \"rest\", \"frozen\": 1, \"season\": 3, \"level\": 9, \"lod\": 0}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 40, \"el\": 31, \"dist\": 26, \"y\": 0.6}); __c1.settle(0.6); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3-sheet-lod-dong-far-0.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "JSON.stringify(__c1.stats())",
+  "label": "r3-sheet-lod-dong-far-0"
+ },
+ {
+  "eval": "__c1.set({\"hat\": true, \"pose\": \"rest\", \"frozen\": 1, \"season\": 3, \"level\": 9, \"lod\": 1}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 40, \"el\": 31, \"dist\": 26, \"y\": 0.6}); __c1.settle(0.6); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3-sheet-lod-dong-far-1.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "JSON.stringify(__c1.stats())",
+  "label": "r3-sheet-lod-dong-far-1"
+ }
+]

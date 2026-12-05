@@ -1,0 +1,85 @@
+[
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "hour": 8.3,
+   "a": 0.6,
+   "d": 6,
+   "h": 0.2
+  },
+  "label": "water-a"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\page-a-water-a.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": -0.7,
+   "d": 6,
+   "h": 0.2
+  },
+  "label": "water-b"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\page-a-water-b.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "hour": 9.3,
+   "a": 0.6,
+   "d": 6,
+   "h": 0.2
+  },
+  "label": "eggs-a"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\page-a-eggs-a.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "hour": 13.3,
+   "a": 0.5,
+   "d": 6,
+   "h": 0.2
+  },
+  "label": "practice-a"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\page-a-practice-a.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "hour": 18.0,
+   "a": 0.6,
+   "d": 6,
+   "h": 0.2
+  },
+  "label": "sunset-a"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\page-a-sunset-a.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "hour": 17.2,
+   "a": 0.6,
+   "d": 6,
+   "h": 0.2
+  },
+  "label": "feed-a"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\page-a-feed-a.jpg",
+  "quality": 92
+ }
+]

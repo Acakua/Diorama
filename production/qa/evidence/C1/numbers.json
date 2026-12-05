@@ -1,0 +1,1755 @@
+{
+ "round": 3,
+ "machine": "ANGLE D3D11, NVIDIA GeForce GTX 1660 SUPER, headless Chrome 1600x900 (not the owner's Iris Xe laptop)",
+ "page_state": "island level 10 save, autumn unless a view says otherwise, clear weather, frame held with perf.drive; the scene clock (island bob) set where a view says so",
+ "units": "island units; Tomori's model is drawn at 0.739 island units to the metre (V.s 0.5686 x HS 1.3), so 0.01 unit is 1.35 cm of her",
+ "files": {
+  "source_vrm_bytes": 21047556,
+  "derived_vrm_bytes": 18728880,
+  "round2_derived_vrm_bytes": 18745684,
+  "atlas_png_bytes": 2614233,
+  "before_js_bytes": 28063540,
+  "after_js_bytes": 24971930
+ },
+ "outfit_triangles": {
+  "C1_Base": 3220,
+  "C1_Skirt": 2318,
+  "C1_Hat": 1380,
+  "C1_HatWorn": 402,
+  "C1_HatRibbon": 428,
+  "C1_HatFeather": 16,
+  "C1_Winter": 938,
+  "C1_Base_L1": 1424,
+  "C1_Skirt_L1": 792,
+  "C1_Hat_L1": 436,
+  "C1_HatWorn_L1": 210,
+  "C1_HatRibbon_L1": 216,
+  "C1_HatFeather_L1": 16,
+  "C1_Winter_L1": 438
+ },
+ "skin_triangles": {
+  "before": 10022,
+  "after": 6856
+ },
+ "springs": {
+  "before": 22,
+  "after": 14
+ },
+ "model_alone_test_page": {
+  "before-bare-outline": {
+   "draw_calls": 29,
+   "triangles": 67344,
+   "gpu_textures": 41
+  },
+  "after-lod0-outline": {
+   "draw_calls": 30,
+   "triangles": 64216,
+   "gpu_textures": 38
+  },
+  "after-lod1-no-outline": {
+   "draw_calls": 19,
+   "triangles": 29662,
+   "gpu_textures": 38
+  },
+  "after-lod0-level0": {
+   "draw_calls": 29,
+   "triangles": 64148,
+   "gpu_textures": 38
+  },
+  "after-lod0-winter": {
+   "draw_calls": 32,
+   "triangles": 66092,
+   "gpu_textures": 38
+  },
+  "after-lod1-winter-no-outline": {
+   "draw_calls": 20,
+   "triangles": 30100,
+   "gpu_textures": 38
+  },
+  "note": "gpu_textures counted on the test page in this round's session for both models (round 2 reported 41 and 40 from another session)"
+ },
+ "page_same_hour_default_view": {
+  "what": "draw calls of the whole page in the default view at 57 and 67 units; the running page, round 2 and round 3 loaded one after another in the same hour with the same camera and clock",
+  "views": {
+   "high:walkA-57": {
+    "before": 206,
+    "r2": 207,
+    "r3": 190
+   },
+   "high:walkA-67": {
+    "before": 205,
+    "r2": 189,
+    "r3": 189
+   },
+   "high:walkB-57": {
+    "before": 208,
+    "r2": 192,
+    "r3": 192
+   },
+   "high:walkB-67": {
+    "before": 208,
+    "r2": 192,
+    "r3": 192
+   },
+   "high:waterA-57": {
+    "before": 211,
+    "r2": 195,
+    "r3": 195
+   },
+   "high:waterA-67": {
+    "before": 211,
+    "r2": 195,
+    "r3": 195
+   },
+   "high:walkC-57": {
+    "before": 208,
+    "r2": 192,
+    "r3": 192
+   },
+   "high:walkC-67": {
+    "before": 208,
+    "r2": 192,
+    "r3": 192
+   },
+   "high:waterB-57": {
+    "before": 211,
+    "r2": 195,
+    "r3": 195
+   },
+   "high:waterB-67": {
+    "before": 211,
+    "r2": 195,
+    "r3": 195
+   },
+   "low:walkA-57": {
+    "before": 142,
+    "r2": 147,
+    "r3": 135
+   },
+   "low:walkA-67": {
+    "before": 141,
+    "r2": 134,
+    "r3": 134
+   },
+   "low:walkB-57": {
+    "before": 143,
+    "r2": 136,
+    "r3": 136
+   },
+   "low:walkB-67": {
+    "before": 143,
+    "r2": 136,
+    "r3": 136
+   },
+   "low:waterA-57": {
+    "before": 146,
+    "r2": 139,
+    "r3": 139
+   },
+   "low:waterA-67": {
+    "before": 146,
+    "r2": 139,
+    "r3": 139
+   },
+   "low:walkC-57": {
+    "before": 143,
+    "r2": 136,
+    "r3": 136
+   },
+   "low:walkC-67": {
+    "before": 143,
+    "r2": 136,
+    "r3": 136
+   },
+   "low:waterB-57": {
+    "before": 146,
+    "r2": 139,
+    "r3": 139
+   },
+   "low:waterB-67": {
+    "before": 146,
+    "r2": 139,
+    "r3": 139
+   }
+  }
+ },
+ "page_views_round2_list": {
+  "what": "the round-2 list of views re-shot with the round-3 page; calls_before and triangles_before are the round-2 session's (the running page has been edited since: about one call more everywhere), so the deltas are indicative only",
+  "summary": {
+   "high": {
+    "views": 31,
+    "calls_delta_min": -65,
+    "calls_delta_mean": -15.7,
+    "calls_delta_max": -8,
+    "triangles_delta_min": -251295,
+    "triangles_delta_mean": -30963,
+    "triangles_delta_max": -19450,
+    "calls_after_max": 209
+   },
+   "low": {
+    "views": 11,
+    "calls_delta_min": -6,
+    "calls_delta_mean": -4.9,
+    "calls_delta_max": -3,
+    "triangles_delta_min": -22279,
+    "triangles_delta_mean": -17429,
+    "triangles_delta_max": -13773,
+    "calls_after_max": 138
+   }
+  },
+  "views": {
+   "high:water-front": {
+    "calls_before": 188,
+    "calls_after": 175,
+    "triangles_before": 1102765,
+    "triangles_after": 1078089,
+    "outline_on": true,
+    "comparable": true
+   },
+   "high:water-quarter": {
+    "calls_before": 183,
+    "calls_after": 170,
+    "triangles_before": 1031587,
+    "triangles_after": 1006815,
+    "outline_on": true,
+    "comparable": true
+   },
+   "high:water-back": {
+    "calls_before": 141,
+    "calls_after": 184,
+    "triangles_before": 903163,
+    "triangles_after": 1112991,
+    "outline_on": true,
+    "comparable": false
+   },
+   "high:water-mid": {
+    "calls_before": 197,
+    "calls_after": 182,
+    "triangles_before": 1082616,
+    "triangles_after": 1059704,
+    "outline_on": true,
+    "comparable": true
+   },
+   "high:hero-water": {
+    "calls_before": 224,
+    "calls_after": 209,
+    "triangles_before": 988448,
+    "triangles_after": 958566,
+    "outline_on": false,
+    "comparable": true
+   },
+   "high:hero-water-67": {
+    "calls_before": 224,
+    "calls_after": 159,
+    "triangles_before": 921809,
+    "triangles_after": 670514,
+    "outline_on": false,
+    "comparable": false,
+    "note": "the round-3 frame drew 159 calls against 208-209 in every other default-view frame: it differs in more than the model, not used"
+   },
+   "high:practice-front": {
+    "calls_before": 176,
+    "calls_after": 162,
+    "triangles_before": 992461,
+    "triangles_after": 968421,
+    "outline_on": true,
+    "comparable": true
+   },
+   "high:practice-side": {
+    "calls_before": 176,
+    "calls_after": 162,
+    "triangles_before": 991571,
+    "triangles_after": 967531,
+    "outline_on": true,
+    "comparable": true
+   },
+   "high:practice-back": {
+    "calls_before": 182,
+    "calls_after": 170,
+    "triangles_before": 1084721,
+    "triangles_after": 1065271,
+    "outline_on": true,
+    "comparable": true
+   },
+   "high:practice-back-quarter": {
+    "calls_before": 201,
+    "calls_after": 189,
+    "triangles_before": 1195515,
+    "triangles_after": 1173261,
+    "outline_on": true,
+    "comparable": true
+   },
+   "high:practice-face": {
+    "calls_before": 176,
+    "calls_after": 162,
+    "triangles_before": 984359,
+    "triangles_after": 960319,
+    "outline_on": true,
+    "comparable": true
+   },
+   "high:practice-mid": {
+    "calls_before": 181,
+    "calls_after": 166,
+    "triangles_before": 1026273,
+    "triangles_after": 1002465,
+    "outline_on": true,
+    "comparable": true
+   },
+   "high:hero-practice": {
+    "calls_before": 221,
+    "calls_after": 205,
+    "triangles_before": 987575,
+    "triangles_after": 957029,
+    "outline_on": false,
+    "comparable": true
+   },
+   "high:walk": {
+    "calls_before": 182,
+    "calls_after": 169,
+    "triangles_before": 1053135,
+    "triangles_after": 1033363,
+    "outline_on": true,
+    "comparable": true
+   },
+   "high:hero-walk": {
+    "calls_before": 220,
+    "calls_after": 204,
+    "triangles_before": 949483,
+    "triangles_after": 921997,
+    "outline_on": false,
+    "comparable": true
+   },
+   "high:hero-walk-67": {
+    "calls_before": 220,
+    "calls_after": 204,
+    "triangles_before": 920934,
+    "triangles_after": 893448,
+    "outline_on": false,
+    "comparable": true
+   },
+   "high:hero-walk-25": {
+    "calls_before": 222,
+    "calls_after": 206,
+    "triangles_before": 1155791,
+    "triangles_after": 1135667,
+    "outline_on": true,
+    "comparable": true
+   },
+   "high:eggs-kneel": {
+    "calls_before": 191,
+    "calls_after": 176,
+    "triangles_before": 1045037,
+    "triangles_after": 1021439,
+    "outline_on": true,
+    "comparable": true
+   },
+   "high:chop": {
+    "calls_before": 185,
+    "calls_after": 171,
+    "triangles_before": 1087973,
+    "triangles_after": 1065135,
+    "outline_on": true,
+    "comparable": true
+   },
+   "high:fish-sit-front": {
+    "calls_before": 194,
+    "calls_after": 180,
+    "triangles_before": 1106732,
+    "triangles_after": 1083174,
+    "outline_on": true,
+    "comparable": true
+   },
+   "high:fish-sit-side": {
+    "calls_before": 194,
+    "calls_after": 180,
+    "triangles_before": 1164856,
+    "triangles_after": 1141690,
+    "outline_on": true,
+    "comparable": true
+   },
+   "high:hero-fish": {
+    "calls_before": 223,
+    "calls_after": 207,
+    "triangles_before": 990587,
+    "triangles_after": 960041,
+    "outline_on": false,
+    "comparable": true
+   },
+   "high:feed": {
+    "calls_before": 193,
+    "calls_after": 177,
+    "triangles_before": 1091673,
+    "triangles_after": 1069007,
+    "outline_on": true,
+    "comparable": true
+   },
+   "high:fly": {
+    "calls_before": 198,
+    "calls_after": 181,
+    "triangles_before": 1119277,
+    "triangles_after": 1095787,
+    "outline_on": true,
+    "comparable": true
+   },
+   "high:sunset-sit": {
+    "calls_before": 177,
+    "calls_after": 162,
+    "triangles_before": 1062201,
+    "triangles_after": 1040865,
+    "outline_on": true,
+    "comparable": true
+   },
+   "high:breakfast-in": {
+    "calls_before": 214,
+    "calls_after": 206,
+    "triangles_before": 1274694,
+    "triangles_after": 1253812,
+    "outline_on": true,
+    "comparable": true
+   },
+   "high:sleep-in": {
+    "calls_before": 215,
+    "calls_after": 207,
+    "triangles_before": 1241979,
+    "triangles_after": 1222181,
+    "outline_on": true,
+    "comparable": true
+   },
+   "high:spring": {
+    "calls_before": 178,
+    "calls_after": 165,
+    "triangles_before": 988028,
+    "triangles_after": 966272,
+    "outline_on": true,
+    "comparable": true
+   },
+   "high:summer": {
+    "calls_before": 176,
+    "calls_after": 163,
+    "triangles_before": 990340,
+    "triangles_after": 968584,
+    "outline_on": true,
+    "comparable": true
+   },
+   "low:water-front": {
+    "calls_before": 118,
+    "calls_after": 114,
+    "triangles_before": 443349,
+    "triangles_after": 428184,
+    "outline_on": true,
+    "comparable": true
+   },
+   "low:hero-water": {
+    "calls_before": 144,
+    "calls_after": 138,
+    "triangles_before": 386297,
+    "triangles_after": 364226,
+    "outline_on": false,
+    "comparable": true
+   },
+   "low:hero-water-67": {
+    "calls_before": 144,
+    "calls_after": 138,
+    "triangles_before": 383637,
+    "triangles_after": 361634,
+    "outline_on": false,
+    "comparable": true
+   },
+   "low:practice-front": {
+    "calls_before": 112,
+    "calls_after": 107,
+    "triangles_before": 440613,
+    "triangles_after": 425200,
+    "outline_on": true,
+    "comparable": true
+   },
+   "low:practice-back": {
+    "calls_before": 114,
+    "calls_after": 111,
+    "triangles_before": 443765,
+    "triangles_after": 428740,
+    "outline_on": true,
+    "comparable": true
+   },
+   "low:practice-mid": {
+    "calls_before": 115,
+    "calls_after": 109,
+    "triangles_before": 441899,
+    "triangles_after": 427676,
+    "outline_on": true,
+    "comparable": true
+   },
+   "low:walk": {
+    "calls_before": 113,
+    "calls_after": 109,
+    "triangles_before": 442743,
+    "triangles_after": 428538,
+    "outline_on": true,
+    "comparable": true
+   },
+   "low:hero-walk": {
+    "calls_before": 140,
+    "calls_after": 134,
+    "triangles_before": 384967,
+    "triangles_after": 362688,
+    "outline_on": false,
+    "comparable": true
+   },
+   "low:hero-walk-25": {
+    "calls_before": 134,
+    "calls_after": 128,
+    "triangles_before": 414405,
+    "triangles_after": 392234,
+    "outline_on": false,
+    "comparable": true
+   },
+   "low:fish-sit-front": {
+    "calls_before": 121,
+    "calls_after": 118,
+    "triangles_before": 442787,
+    "triangles_after": 429014,
+    "outline_on": true,
+    "comparable": true
+   },
+   "low:sunset-sit": {
+    "calls_before": 111,
+    "calls_after": 106,
+    "triangles_before": 442839,
+    "triangles_after": 427450,
+    "outline_on": true,
+    "comparable": true
+   },
+   "high:winter": {
+    "calls_before": 178,
+    "calls_after": 163,
+    "triangles_before": 981396,
+    "triangles_after": 958692,
+    "outline_on": true,
+    "comparable": true
+   },
+   "high:winter-b": {
+    "calls_before": 181,
+    "calls_after": 166,
+    "triangles_before": 1074880,
+    "triangles_after": 1052176,
+    "outline_on": true,
+    "comparable": true
+   },
+   "high:winter-mid": {
+    "calls_before": 183,
+    "calls_after": 167,
+    "triangles_before": 1016930,
+    "triangles_after": 994460,
+    "outline_on": true,
+    "comparable": true
+   }
+  }
+ },
+ "soles": {
+  "what": "tools/page-soles.js: each sole point (ankle and toe joints less their rest heights) against the first drawn surface under it; negative = under the ground. r2 = round 2 (model and seven replacements), r3 = round 3",
+  "table": {
+   "high:r2:stand-side-top": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0,
+    "lowest_sole_above_drawn_surface": -0.112,
+    "left_ankle": [
+     -0.112,
+     "path ribbon"
+    ],
+    "left_toe": [
+     -0.109,
+     "path ribbon"
+    ],
+    "right_ankle": [
+     -0.096,
+     "path ribbon"
+    ],
+    "right_toe": [
+     -0.096,
+     "path ribbon"
+    ]
+   },
+   "high:r2:stand-front-top": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0,
+    "lowest_sole_above_drawn_surface": -0.112,
+    "left_ankle": [
+     -0.112,
+     "path ribbon"
+    ],
+    "left_toe": [
+     -0.109,
+     "path ribbon"
+    ],
+    "right_ankle": [
+     -0.096,
+     "path ribbon"
+    ],
+    "right_toe": [
+     -0.096,
+     "path ribbon"
+    ]
+   },
+   "high:r2:stand-back-top": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0,
+    "lowest_sole_above_drawn_surface": -0.112,
+    "left_ankle": [
+     -0.112,
+     "path ribbon"
+    ],
+    "left_toe": [
+     -0.109,
+     "path ribbon"
+    ],
+    "right_ankle": [
+     -0.096,
+     "path ribbon"
+    ],
+    "right_toe": [
+     -0.096,
+     "path ribbon"
+    ]
+   },
+   "high:r2:stand-backq-top": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0,
+    "lowest_sole_above_drawn_surface": -0.112,
+    "left_ankle": [
+     -0.112,
+     "path ribbon"
+    ],
+    "left_toe": [
+     -0.109,
+     "path ribbon"
+    ],
+    "right_ankle": [
+     -0.096,
+     "path ribbon"
+    ],
+    "right_toe": [
+     -0.096,
+     "path ribbon"
+    ]
+   },
+   "high:r2:stand-side-bottom": {
+    "island_bob": -0.06,
+    "root_above_agent_ground": 0,
+    "lowest_sole_above_drawn_surface": 0.008,
+    "left_ankle": [
+     0.008,
+     "path ribbon"
+    ],
+    "left_toe": [
+     0.011,
+     "path ribbon"
+    ],
+    "right_ankle": [
+     0.024,
+     "path ribbon"
+    ],
+    "right_toe": [
+     0.024,
+     "path ribbon"
+    ]
+   },
+   "high:r2:feed-top": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0,
+    "lowest_sole_above_drawn_surface": -0.095,
+    "left_ankle": [
+     -0.093,
+     "path ribbon"
+    ],
+    "left_toe": [
+     -0.091,
+     "path ribbon"
+    ],
+    "right_ankle": [
+     -0.095,
+     "path ribbon"
+    ],
+    "right_toe": [
+     -0.093,
+     "path ribbon"
+    ]
+   },
+   "high:r2:water-top": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0,
+    "lowest_sole_above_drawn_surface": -0.061,
+    "left_ankle": [
+     -0.061,
+     "buildTerrain"
+    ],
+    "left_toe": [
+     -0.059,
+     "buildTerrain"
+    ],
+    "right_ankle": [
+     -0.057,
+     "buildTerrain"
+    ],
+    "right_toe": [
+     -0.058,
+     "buildTerrain"
+    ]
+   },
+   "high:r2:walk-n7": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0,
+    "lowest_sole_above_drawn_surface": -0.078,
+    "left_ankle": [
+     0.037,
+     "fold 3"
+    ],
+    "left_toe": [
+     0.019,
+     "fold 3"
+    ],
+    "right_ankle": [
+     -0.078,
+     "path stones"
+    ],
+    "right_toe": [
+     -0.048,
+     "path ribbon"
+    ]
+   },
+   "high:r2:walk-n8": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0,
+    "lowest_sole_above_drawn_surface": -0.049,
+    "left_ankle": [
+     -0.049,
+     "path ribbon"
+    ],
+    "left_toe": [
+     -0.031,
+     "fold 3"
+    ],
+    "right_ankle": [
+     0.036,
+     "fold 3"
+    ],
+    "right_toe": [
+     0.017,
+     "fold 3"
+    ]
+   },
+   "high:r2:walk-n9": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0,
+    "lowest_sole_above_drawn_surface": -0.099,
+    "left_ankle": [
+     0.019,
+     "fold 3"
+    ],
+    "left_toe": [
+     -0.004,
+     "prop pebble"
+    ],
+    "right_ankle": [
+     -0.099,
+     "prop pebble"
+    ],
+    "right_toe": [
+     -0.082,
+     "prop pebble"
+    ]
+   },
+   "high:r2:walk-n10": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0,
+    "lowest_sole_above_drawn_surface": -0.103,
+    "left_ankle": [
+     -0.103,
+     "path stones"
+    ],
+    "left_toe": [
+     -0.1,
+     "path stones"
+    ],
+    "right_ankle": [
+     -0.057,
+     "prop pebble"
+    ],
+    "right_toe": [
+     -0.077,
+     "prop pebble"
+    ]
+   },
+   "high:r3:stand-side-top": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0.133,
+    "lowest_sole_above_drawn_surface": 0.006,
+    "left_ankle": [
+     0.021,
+     "path ribbon"
+    ],
+    "left_toe": [
+     0.024,
+     "path ribbon"
+    ],
+    "right_ankle": [
+     0.006,
+     "path stones"
+    ],
+    "right_toe": [
+     0.037,
+     "path ribbon"
+    ]
+   },
+   "high:r3:stand-front-top": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0.133,
+    "lowest_sole_above_drawn_surface": 0.006,
+    "left_ankle": [
+     0.021,
+     "path ribbon"
+    ],
+    "left_toe": [
+     0.024,
+     "path ribbon"
+    ],
+    "right_ankle": [
+     0.006,
+     "path stones"
+    ],
+    "right_toe": [
+     0.037,
+     "path ribbon"
+    ]
+   },
+   "high:r3:stand-back-top": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0.133,
+    "lowest_sole_above_drawn_surface": 0.006,
+    "left_ankle": [
+     0.021,
+     "path ribbon"
+    ],
+    "left_toe": [
+     0.024,
+     "path ribbon"
+    ],
+    "right_ankle": [
+     0.006,
+     "path stones"
+    ],
+    "right_toe": [
+     0.037,
+     "path ribbon"
+    ]
+   },
+   "high:r3:stand-backq-top": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0.133,
+    "lowest_sole_above_drawn_surface": 0.006,
+    "left_ankle": [
+     0.021,
+     "path ribbon"
+    ],
+    "left_toe": [
+     0.024,
+     "path ribbon"
+    ],
+    "right_ankle": [
+     0.006,
+     "path stones"
+    ],
+    "right_toe": [
+     0.037,
+     "path ribbon"
+    ]
+   },
+   "high:r3:stand-side-bottom": {
+    "island_bob": -0.06,
+    "root_above_agent_ground": 0.013,
+    "lowest_sole_above_drawn_surface": 0.006,
+    "left_ankle": [
+     0.021,
+     "path ribbon"
+    ],
+    "left_toe": [
+     0.024,
+     "path ribbon"
+    ],
+    "right_ankle": [
+     0.006,
+     "path stones"
+    ],
+    "right_toe": [
+     0.037,
+     "path ribbon"
+    ]
+   },
+   "high:r3:feed-top": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0.094,
+    "lowest_sole_above_drawn_surface": -0.001,
+    "left_ankle": [
+     0.001,
+     "path ribbon"
+    ],
+    "left_toe": [
+     0.003,
+     "path ribbon"
+    ],
+    "right_ankle": [
+     -0.001,
+     "path ribbon"
+    ],
+    "right_toe": [
+     0.001,
+     "path ribbon"
+    ]
+   },
+   "high:r3:water-top": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0.06,
+    "lowest_sole_above_drawn_surface": 0,
+    "left_ankle": [
+     0,
+     "buildTerrain"
+    ],
+    "left_toe": [
+     0.001,
+     "buildTerrain"
+    ],
+    "right_ankle": [
+     0.004,
+     "buildTerrain"
+    ],
+    "right_toe": [
+     0.002,
+     "buildTerrain"
+    ]
+   },
+   "high:r3:walk-n7": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0.066,
+    "lowest_sole_above_drawn_surface": 0.006,
+    "left_ankle": [
+     0.1,
+     "fold 3"
+    ],
+    "left_toe": [
+     0.082,
+     "fold 3"
+    ],
+    "right_ankle": [
+     0.006,
+     "path ribbon"
+    ],
+    "right_toe": [
+     0.023,
+     "path ribbon"
+    ]
+   },
+   "high:r3:walk-n8": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0.068,
+    "lowest_sole_above_drawn_surface": 0.024,
+    "left_ankle": [
+     0.024,
+     "path ribbon"
+    ],
+    "left_toe": [
+     0.04,
+     "fold 3"
+    ],
+    "right_ankle": [
+     0.106,
+     "fold 3"
+    ],
+    "right_toe": [
+     0.084,
+     "fold 3"
+    ]
+   },
+   "high:r3:walk-n9": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0.077,
+    "lowest_sole_above_drawn_surface": -0.014,
+    "left_ankle": [
+     0.103,
+     "fold 3"
+    ],
+    "left_toe": [
+     0.081,
+     "prop pebble"
+    ],
+    "right_ankle": [
+     -0.014,
+     "prop pebble"
+    ],
+    "right_toe": [
+     0.005,
+     "prop pebble"
+    ]
+   },
+   "high:r3:walk-n10": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0.086,
+    "lowest_sole_above_drawn_surface": -0.016,
+    "left_ankle": [
+     -0.016,
+     "path stones"
+    ],
+    "left_toe": [
+     0.002,
+     "prop pebble"
+    ],
+    "right_ankle": [
+     0.032,
+     "prop pebble"
+    ],
+    "right_toe": [
+     0.023,
+     "prop pebble"
+    ]
+   },
+   "low:r2:stand-side-top": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0,
+    "lowest_sole_above_drawn_surface": -0.112,
+    "left_ankle": [
+     -0.112,
+     "path ribbon"
+    ],
+    "left_toe": [
+     -0.109,
+     "path ribbon"
+    ],
+    "right_ankle": [
+     -0.096,
+     "path ribbon"
+    ],
+    "right_toe": [
+     -0.096,
+     "path ribbon"
+    ]
+   },
+   "low:r2:stand-front-top": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0,
+    "lowest_sole_above_drawn_surface": -0.112,
+    "left_ankle": [
+     -0.112,
+     "path ribbon"
+    ],
+    "left_toe": [
+     -0.109,
+     "path ribbon"
+    ],
+    "right_ankle": [
+     -0.096,
+     "path ribbon"
+    ],
+    "right_toe": [
+     -0.096,
+     "path ribbon"
+    ]
+   },
+   "low:r2:stand-back-top": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0,
+    "lowest_sole_above_drawn_surface": -0.112,
+    "left_ankle": [
+     -0.112,
+     "path ribbon"
+    ],
+    "left_toe": [
+     -0.109,
+     "path ribbon"
+    ],
+    "right_ankle": [
+     -0.096,
+     "path ribbon"
+    ],
+    "right_toe": [
+     -0.096,
+     "path ribbon"
+    ]
+   },
+   "low:r2:stand-backq-top": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0,
+    "lowest_sole_above_drawn_surface": -0.112,
+    "left_ankle": [
+     -0.112,
+     "path ribbon"
+    ],
+    "left_toe": [
+     -0.109,
+     "path ribbon"
+    ],
+    "right_ankle": [
+     -0.096,
+     "path ribbon"
+    ],
+    "right_toe": [
+     -0.096,
+     "path ribbon"
+    ]
+   },
+   "low:r2:stand-side-bottom": {
+    "island_bob": -0.06,
+    "root_above_agent_ground": 0,
+    "lowest_sole_above_drawn_surface": 0.008,
+    "left_ankle": [
+     0.008,
+     "path ribbon"
+    ],
+    "left_toe": [
+     0.011,
+     "path ribbon"
+    ],
+    "right_ankle": [
+     0.024,
+     "path ribbon"
+    ],
+    "right_toe": [
+     0.024,
+     "path ribbon"
+    ]
+   },
+   "low:r2:feed-top": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0,
+    "lowest_sole_above_drawn_surface": -0.095,
+    "left_ankle": [
+     -0.093,
+     "path ribbon"
+    ],
+    "left_toe": [
+     -0.091,
+     "path ribbon"
+    ],
+    "right_ankle": [
+     -0.095,
+     "path ribbon"
+    ],
+    "right_toe": [
+     -0.093,
+     "path ribbon"
+    ]
+   },
+   "low:r2:water-top": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0,
+    "lowest_sole_above_drawn_surface": -0.061,
+    "left_ankle": [
+     -0.061,
+     "buildTerrain"
+    ],
+    "left_toe": [
+     -0.059,
+     "buildTerrain"
+    ],
+    "right_ankle": [
+     -0.057,
+     "buildTerrain"
+    ],
+    "right_toe": [
+     -0.058,
+     "buildTerrain"
+    ]
+   },
+   "low:r2:walk-n7": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0,
+    "lowest_sole_above_drawn_surface": -0.08,
+    "left_ankle": [
+     0.04,
+     "fold 4"
+    ],
+    "left_toe": [
+     0.016,
+     "fold 4"
+    ],
+    "right_ankle": [
+     -0.08,
+     "path ribbon"
+    ],
+    "right_toe": [
+     -0.067,
+     "path ribbon"
+    ]
+   },
+   "low:r2:walk-n8": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0,
+    "lowest_sole_above_drawn_surface": -0.094,
+    "left_ankle": [
+     -0.094,
+     "path stones"
+    ],
+    "left_toe": [
+     -0.053,
+     "path ribbon"
+    ],
+    "right_ankle": [
+     0.032,
+     "path ribbon"
+    ],
+    "right_toe": [
+     0.007,
+     "fold 4"
+    ]
+   },
+   "low:r2:walk-n9": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0,
+    "lowest_sole_above_drawn_surface": -0.106,
+    "left_ankle": [
+     -0.031,
+     "path stones"
+    ],
+    "left_toe": [
+     -0.049,
+     "path stones fa"
+    ],
+    "right_ankle": [
+     -0.106,
+     "prop pebble"
+    ],
+    "right_toe": [
+     -0.092,
+     "prop pebble"
+    ]
+   },
+   "low:r2:walk-n10": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0,
+    "lowest_sole_above_drawn_surface": -0.108,
+    "left_ankle": [
+     -0.079,
+     "path stones"
+    ],
+    "left_toe": [
+     -0.108,
+     "path stones"
+    ],
+    "right_ankle": [
+     -0.081,
+     "prop pebble"
+    ],
+    "right_toe": [
+     -0.089,
+     "path stones"
+    ]
+   },
+   "low:r3:stand-side-top": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0.138,
+    "lowest_sole_above_drawn_surface": 0.006,
+    "left_ankle": [
+     0.013,
+     "path stones fa"
+    ],
+    "left_toe": [
+     0.029,
+     "path ribbon"
+    ],
+    "right_ankle": [
+     0.006,
+     "path stones"
+    ],
+    "right_toe": [
+     0.041,
+     "path ribbon"
+    ]
+   },
+   "low:r3:stand-front-top": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0.138,
+    "lowest_sole_above_drawn_surface": 0.006,
+    "left_ankle": [
+     0.013,
+     "path stones fa"
+    ],
+    "left_toe": [
+     0.029,
+     "path ribbon"
+    ],
+    "right_ankle": [
+     0.006,
+     "path stones"
+    ],
+    "right_toe": [
+     0.041,
+     "path ribbon"
+    ]
+   },
+   "low:r3:stand-back-top": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0.138,
+    "lowest_sole_above_drawn_surface": 0.006,
+    "left_ankle": [
+     0.013,
+     "path stones fa"
+    ],
+    "left_toe": [
+     0.029,
+     "path ribbon"
+    ],
+    "right_ankle": [
+     0.006,
+     "path stones"
+    ],
+    "right_toe": [
+     0.041,
+     "path ribbon"
+    ]
+   },
+   "low:r3:stand-backq-top": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0.138,
+    "lowest_sole_above_drawn_surface": 0.006,
+    "left_ankle": [
+     0.013,
+     "path stones fa"
+    ],
+    "left_toe": [
+     0.029,
+     "path ribbon"
+    ],
+    "right_ankle": [
+     0.006,
+     "path stones"
+    ],
+    "right_toe": [
+     0.041,
+     "path ribbon"
+    ]
+   },
+   "low:r3:stand-side-bottom": {
+    "island_bob": -0.06,
+    "root_above_agent_ground": 0.018,
+    "lowest_sole_above_drawn_surface": 0.006,
+    "left_ankle": [
+     0.013,
+     "path stones fa"
+    ],
+    "left_toe": [
+     0.029,
+     "path ribbon"
+    ],
+    "right_ankle": [
+     0.006,
+     "path stones"
+    ],
+    "right_toe": [
+     0.041,
+     "path ribbon"
+    ]
+   },
+   "low:r3:feed-top": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0.094,
+    "lowest_sole_above_drawn_surface": -0.001,
+    "left_ankle": [
+     0.001,
+     "path ribbon"
+    ],
+    "left_toe": [
+     0.003,
+     "path ribbon"
+    ],
+    "right_ankle": [
+     -0.001,
+     "path ribbon"
+    ],
+    "right_toe": [
+     0.001,
+     "path ribbon"
+    ]
+   },
+   "low:r3:water-top": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0.06,
+    "lowest_sole_above_drawn_surface": 0,
+    "left_ankle": [
+     0,
+     "buildTerrain"
+    ],
+    "left_toe": [
+     0.001,
+     "buildTerrain"
+    ],
+    "right_ankle": [
+     0.004,
+     "buildTerrain"
+    ],
+    "right_toe": [
+     0.002,
+     "buildTerrain"
+    ]
+   },
+   "low:r3:walk-n7": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0.077,
+    "lowest_sole_above_drawn_surface": -0.003,
+    "left_ankle": [
+     0.117,
+     "fold 4"
+    ],
+    "left_toe": [
+     0.093,
+     "fold 4"
+    ],
+    "right_ankle": [
+     -0.003,
+     "path ribbon"
+    ],
+    "right_toe": [
+     0.01,
+     "path ribbon"
+    ]
+   },
+   "low:r3:walk-n8": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0.078,
+    "lowest_sole_above_drawn_surface": 0.012,
+    "left_ankle": [
+     0.012,
+     "path ribbon"
+    ],
+    "left_toe": [
+     0.025,
+     "path ribbon"
+    ],
+    "right_ankle": [
+     0.11,
+     "path ribbon"
+    ],
+    "right_toe": [
+     0.085,
+     "fold 4"
+    ]
+   },
+   "low:r3:walk-n9": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0.077,
+    "lowest_sole_above_drawn_surface": -0.029,
+    "left_ankle": [
+     0.06,
+     "prop pebble"
+    ],
+    "left_toe": [
+     0.055,
+     "prop pebble"
+    ],
+    "right_ankle": [
+     -0.029,
+     "prop pebble"
+    ],
+    "right_toe": [
+     -0.015,
+     "prop pebble"
+    ]
+   },
+   "low:r3:walk-n10": {
+    "island_bob": 0.06,
+    "root_above_agent_ground": 0.077,
+    "lowest_sole_above_drawn_surface": -0.018,
+    "left_ankle": [
+     -0.002,
+     "prop pebble"
+    ],
+    "left_toe": [
+     -0.018,
+     "path stones fa"
+    ],
+    "right_ankle": [
+     -0.004,
+     "prop pebble"
+    ],
+    "right_toe": [
+     0.018,
+     "path ribbon"
+    ]
+   }
+  }
+ },
+ "tread_cost": {
+  "stone_raycast_ms": 0.053,
+  "ribbon_raycast_ms_not_used": 0.61,
+  "note": "measured from the devtools context on the GTX 1660 SUPER machine's CPU; at most four stone casts a frame, only for a sole point that moved more than 0.004 since its last cast and stands on a path while the stones are drawn; the ribbon is a formula, not a cast"
+ },
+ "not_measured": [
+  "milliseconds per frame on the Iris Xe laptop",
+  "milliseconds per frame of treadPlant in the running page (only the cast above)"
+ ],
+ "round4": {
+  "what": "round 4: only the far copy of the skirt part (C1_Skirt_L1) changed - the apron's right wing goes on round to 162 degrees from her front at every height and ends square; nothing else in the model, atlas or page",
+  "files": {
+   "derived_vrm_bytes": 18729672,
+   "round3_derived_vrm_bytes": 18728880,
+   "after_js_bytes": 24972986,
+   "outfit_glb_bytes": 560376,
+   "atlas_png_bytes_unchanged": 2614233
+  },
+  "outfit_triangles": {
+   "C1_Skirt_L1": 812,
+   "C1_Skirt_L1_round3": 792,
+   "every_other_part": "identical to round 3 (vertices, faces and UVs compared in Blender before and after the rebuild)"
+  },
+  "model_alone_test_page": {
+   "r3-lod1-no-outline": {
+    "draw_calls": 19,
+    "triangles": 29662
+   },
+   "r4-lod1-no-outline": {
+    "draw_calls": 19,
+    "triangles": 29682
+   },
+   "r3-lod0-outline": {
+    "draw_calls": 30,
+    "triangles": 64216
+   },
+   "r4-lod0-outline": {
+    "draw_calls": 30,
+    "triangles": 64216
+   }
+  },
+  "page_default_view": {
+   "what": "draw calls of the whole trial page (page-r3.html = round-3 model, page.html = round-4 model; the same page code) in the default view; each model loaded once per quality, same script, stride phase set to 0 after setup",
+   "views": {
+    "high:walkA-57": {
+     "r3": 203,
+     "r4": 197,
+     "camera_round_her_from_her_front_deg": -31,
+     "camera_above_horizon_deg": 33,
+     "stride_phase": [
+      5.51,
+      5.51
+     ],
+     "head_px": [
+      602,
+      504
+     ]
+    },
+    "high:walkA-67": {
+     "r3": 189,
+     "r4": 189,
+     "camera_round_her_from_her_front_deg": 10,
+     "camera_above_horizon_deg": 33,
+     "stride_phase": [
+      5.83,
+      5.83
+     ],
+     "head_px": [
+      632,
+      496
+     ]
+    },
+    "high:waterA-57": {
+     "r3": 196,
+     "r4": 195,
+     "camera_round_her_from_her_front_deg": -49,
+     "camera_above_horizon_deg": 29,
+     "stride_phase": [
+      4.74,
+      4.74
+     ],
+     "head_px": [
+      1012,
+      356
+     ]
+    },
+    "high:waterA-67": {
+     "r3": 195,
+     "r4": 195,
+     "camera_round_her_from_her_front_deg": -48,
+     "camera_above_horizon_deg": 29,
+     "stride_phase": [
+      4.74,
+      4.74
+     ],
+     "head_px": [
+      982,
+      369
+     ]
+    },
+    "high:walkC-57": {
+     "r3": 192,
+     "r4": 192,
+     "camera_round_her_from_her_front_deg": -140,
+     "camera_above_horizon_deg": 29,
+     "stride_phase": [
+      3.31,
+      3.31
+     ],
+     "head_px": [
+      1031,
+      348
+     ]
+    },
+    "high:walkC-67": {
+     "r3": 192,
+     "r4": 192,
+     "camera_round_her_from_her_front_deg": -139,
+     "camera_above_horizon_deg": 29,
+     "stride_phase": [
+      3.64,
+      3.64
+     ],
+     "head_px": [
+      999,
+      362
+     ]
+    },
+    "low:walkA-57": {
+     "r3": 142,
+     "r4": 141,
+     "camera_round_her_from_her_front_deg": -31,
+     "camera_above_horizon_deg": 33,
+     "stride_phase": [
+      5.51,
+      5.51
+     ],
+     "head_px": [
+      602,
+      504
+     ]
+    },
+    "low:walkA-67": {
+     "r3": 134,
+     "r4": 135,
+     "camera_round_her_from_her_front_deg": 10,
+     "camera_above_horizon_deg": 33,
+     "stride_phase": [
+      5.83,
+      5.83
+     ],
+     "head_px": [
+      632,
+      496
+     ]
+    },
+    "low:waterA-57": {
+     "r3": 139,
+     "r4": 140,
+     "camera_round_her_from_her_front_deg": -49,
+     "camera_above_horizon_deg": 29,
+     "stride_phase": [
+      4.74,
+      4.74
+     ],
+     "head_px": [
+      1012,
+      356
+     ]
+    },
+    "low:waterA-67": {
+     "r3": 139,
+     "r4": 139,
+     "camera_round_her_from_her_front_deg": -48,
+     "camera_above_horizon_deg": 29,
+     "stride_phase": [
+      4.74,
+      4.74
+     ],
+     "head_px": [
+      982,
+      369
+     ]
+    },
+    "low:walkC-57": {
+     "r3": 136,
+     "r4": 136,
+     "camera_round_her_from_her_front_deg": -140,
+     "camera_above_horizon_deg": 29,
+     "stride_phase": [
+      3.31,
+      3.31
+     ],
+     "head_px": [
+      1031,
+      348
+     ]
+    },
+    "low:walkC-67": {
+     "r3": 136,
+     "r4": 136,
+     "camera_round_her_from_her_front_deg": -139,
+     "camera_above_horizon_deg": 29,
+     "stride_phase": [
+      3.64,
+      3.64
+     ],
+     "head_px": [
+      999,
+      362
+     ]
+    }
+   },
+   "second_load_low": {
+    "walkA-57": {
+     "r3": 145,
+     "r4": 135
+    },
+    "walkA-67": {
+     "r3": 134,
+     "r4": 134
+    },
+    "waterA-57": {
+     "r3": 139,
+     "r4": 139
+    },
+    "waterA-67": {
+     "r3": 139,
+     "r4": 139
+    },
+    "walkC-57": {
+     "r3": 136,
+     "r4": 136
+    },
+    "walkC-67": {
+     "r3": 121,
+     "r4": 121
+    }
+   },
+   "note": "counts move by a few calls from one load of the page to the next with either model (things in the scene come and go); the model itself draws the same 19 calls far and 30 near in both rounds"
+  },
+  "walkC_pixels": {
+   "what": "a 20 x 16 pixel window under her head in the unscaled 1600x900 frame: pixels whose luma rose (or fell) by 30 or more from the round-3 model to the round-4 model, and the longest unbroken run of light pixels (luma >= 130) in any one row of the window's lower half. Not measured for waterA and walkA: water drops and sparks move in that window between loads.",
+   "views": {
+    "walkC-57-high": {
+     "lighter_by_30": 27,
+     "darker_by_30": 0,
+     "widest_light_run_r3": 7,
+     "widest_light_run_r4": 9
+    },
+    "walkC-57-low": {
+     "lighter_by_30": 27,
+     "darker_by_30": 4,
+     "widest_light_run_r3": 5,
+     "widest_light_run_r4": 10
+    },
+    "walkC-67-high": {
+     "lighter_by_30": 18,
+     "darker_by_30": 2,
+     "widest_light_run_r3": 6,
+     "widest_light_run_r4": 9
+    },
+    "walkC-67-low": {
+     "lighter_by_30": 18,
+     "darker_by_30": 0,
+     "widest_light_run_r3": 5,
+     "widest_light_run_r4": 9
+    }
+   }
+  },
+  "live_page_check": "all 11 replacements of make_page.py still match dao-coi-nuoc.html exactly once each (read only, 2026-12-05); page.html itself was not regenerated this round",
+  "not_measured": [
+   "milliseconds per frame",
+   "anything on the Iris Xe laptop",
+   "the far copy in spring, summer and winter at 57-67 units",
+   "the change of copy at 20-24 units in motion"
+  ]
+ }
+}

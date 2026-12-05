@@ -1,0 +1,31 @@
+[
+ {
+  "size": [
+   1600,
+   900
+  ]
+ },
+ {
+  "go": "http://localhost:8783/prototypes/c1-tomori/index.html?ui=0",
+  "ready": "!!(window.__c1 && (window.__c1.ready || window.__c1.error))",
+  "settle": 500
+ },
+ {
+  "eval": "window.__c1.error || 'ok'",
+  "label": "error"
+ },
+ {
+  "eval": "__c1.set({pose:'rest', frozen: 1}); __c1.setView({az: 20, el: 8, dist: 6.2, y: .62}); __c1.settle(1); JSON.stringify(__c1.stats())",
+  "label": "stats"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\proto-first-front.jpg"
+ },
+ {
+  "eval": "__c1.setView({az: 200, el: 12, dist: 6.2, y: .62}); __c1.settle(.2); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\proto-first-back.jpg"
+ }
+]

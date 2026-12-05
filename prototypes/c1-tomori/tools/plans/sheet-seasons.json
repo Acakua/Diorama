@@ -1,0 +1,145 @@
+[
+ {
+  "size": [
+   600,
+   860
+  ]
+ },
+ {
+  "go": "http://localhost:8783/prototypes/c1-tomori/index.html?ui=0&model=after",
+  "ready": "!!(window.__c1 && (window.__c1.ready || window.__c1.error))",
+  "settle": 300
+ },
+ {
+  "eval": "__c1.set({\"hat\": true, \"lod\": 0}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.set({\"season\": 0, \"pose\": \"rest\", \"frozen\": 1, \"level\": 0, \"lod\": 0}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 25, \"el\": 10, \"dist\": 3.95, \"y\": 0.76}); __c1.settle(1.0); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-seasons-0.jpg"
+ },
+ {
+  "eval": "__c1.setView({\"az\": 115, \"el\": 10, \"dist\": 3.95, \"y\": 0.76}); __c1.settle(0.05); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-seasons-1.jpg"
+ },
+ {
+  "eval": "__c1.setView({\"az\": 205, \"el\": 10, \"dist\": 3.95, \"y\": 0.76}); __c1.settle(0.05); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-seasons-2.jpg"
+ },
+ {
+  "eval": "__c1.setView({\"az\": 295, \"el\": 10, \"dist\": 3.95, \"y\": 0.76}); __c1.settle(0.05); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-seasons-3.jpg"
+ },
+ {
+  "eval": "__c1.set({\"season\": 1, \"pose\": \"rest\", \"frozen\": 1, \"level\": 0, \"lod\": 0}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 25, \"el\": 10, \"dist\": 3.95, \"y\": 0.76}); __c1.settle(1.0); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-seasons-4.jpg"
+ },
+ {
+  "eval": "__c1.setView({\"az\": 115, \"el\": 10, \"dist\": 3.95, \"y\": 0.76}); __c1.settle(0.05); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-seasons-5.jpg"
+ },
+ {
+  "eval": "__c1.setView({\"az\": 205, \"el\": 10, \"dist\": 3.95, \"y\": 0.76}); __c1.settle(0.05); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-seasons-6.jpg"
+ },
+ {
+  "eval": "__c1.setView({\"az\": 295, \"el\": 10, \"dist\": 3.95, \"y\": 0.76}); __c1.settle(0.05); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-seasons-7.jpg"
+ },
+ {
+  "eval": "__c1.set({\"season\": 2, \"pose\": \"rest\", \"frozen\": 1, \"level\": 0, \"lod\": 0}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 25, \"el\": 10, \"dist\": 3.95, \"y\": 0.76}); __c1.settle(1.0); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-seasons-8.jpg"
+ },
+ {
+  "eval": "__c1.setView({\"az\": 115, \"el\": 10, \"dist\": 3.95, \"y\": 0.76}); __c1.settle(0.05); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-seasons-9.jpg"
+ },
+ {
+  "eval": "__c1.setView({\"az\": 205, \"el\": 10, \"dist\": 3.95, \"y\": 0.76}); __c1.settle(0.05); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-seasons-10.jpg"
+ },
+ {
+  "eval": "__c1.setView({\"az\": 295, \"el\": 10, \"dist\": 3.95, \"y\": 0.76}); __c1.settle(0.05); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-seasons-11.jpg"
+ },
+ {
+  "eval": "__c1.set({\"season\": 3, \"pose\": \"rest\", \"frozen\": 1, \"level\": 0, \"lod\": 0}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 25, \"el\": 10, \"dist\": 3.95, \"y\": 0.76}); __c1.settle(1.0); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-seasons-12.jpg"
+ },
+ {
+  "eval": "__c1.setView({\"az\": 115, \"el\": 10, \"dist\": 3.95, \"y\": 0.76}); __c1.settle(0.05); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-seasons-13.jpg"
+ },
+ {
+  "eval": "__c1.setView({\"az\": 205, \"el\": 10, \"dist\": 3.95, \"y\": 0.76}); __c1.settle(0.05); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-seasons-14.jpg"
+ },
+ {
+  "eval": "__c1.setView({\"az\": 295, \"el\": 10, \"dist\": 3.95, \"y\": 0.76}); __c1.settle(0.05); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-seasons-15.jpg"
+ }
+]

@@ -1,0 +1,59 @@
+[
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "hour": 13.3,
+   "a": 0.45,
+   "d": 2.7,
+   "h": 0.12,
+   "drop": 0.45
+  },
+  "label": "practice-front"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\page-b-practice-front.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": 1.7,
+   "d": 2.7,
+   "h": 0.12,
+   "drop": 0.45
+  },
+  "label": "practice-side"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\page-b-practice-side.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": 2.8,
+   "d": 2.7,
+   "h": 0.2,
+   "drop": 0.45
+  },
+  "label": "practice-back"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\page-b-practice-back.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": 0.35,
+   "d": 1.3,
+   "h": 0.1,
+   "drop": 0.12
+  },
+  "label": "practice-face"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\page-b-practice-face.jpg",
+  "quality": 92
+ }
+]

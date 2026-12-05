@@ -1,0 +1,61 @@
+[
+ {
+  "size": [
+   800,
+   800
+  ]
+ },
+ {
+  "go": "http://localhost:8783/prototypes/c1-tomori/index.html?ui=0&model=after",
+  "ready": "!!(window.__c1 && (window.__c1.ready || window.__c1.error))",
+  "settle": 300
+ },
+ {
+  "eval": "__c1.set({\"hat\": true, \"lod\": 0}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.set({\"pose\": \"rest\", \"frozen\": 1, \"level\": 0, \"season\": 0}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 20, \"el\": 6, \"dist\": 1.3, \"y\": 0.86}); __c1.settle(1.5); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\proto-kerchief-0.jpg"
+ },
+ {
+  "eval": "__c1.set({\"season\": 1}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": -35, \"el\": 6, \"dist\": 1.3, \"y\": 0.86}); __c1.settle(0.05); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\proto-kerchief-1.jpg"
+ },
+ {
+  "eval": "__c1.set({\"season\": 2}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 20, \"el\": 6, \"dist\": 1.3, \"y\": 0.86}); __c1.settle(0.05); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\proto-kerchief-2.jpg"
+ },
+ {
+  "eval": "__c1.set({\"season\": 0}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 25, \"el\": 10, \"dist\": 3.3, \"y\": 0.62}); __c1.settle(0.05); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\proto-kerchief-3.jpg"
+ }
+]

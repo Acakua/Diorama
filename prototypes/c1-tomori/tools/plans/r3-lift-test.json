@@ -1,0 +1,78 @@
+[
+ {
+  "size": [
+   1600,
+   900
+  ]
+ },
+ {
+  "go": "http://localhost:8783/prototypes/c1-tomori/tools/shoot.mjs",
+  "ready": "true",
+  "settle": 200
+ },
+ {
+  "eval": "(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('dao')) localStorage.removeItem(k); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "localStorage.setItem('dao.perf', JSON.stringify({ q: 'high', f: 'auto' })); 1",
+  "quiet": true
+ },
+ {
+  "go": "http://localhost:8783/prototypes/c1-tomori/page.html",
+  "settle": 3000
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-save.js",
+  "args": {},
+  "label": "save"
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-setup.js",
+  "args": {
+   "q": "high",
+   "hour": 12,
+   "sea": 2,
+   "plan": {
+    "late": false,
+    "morning": "chop",
+    "a": "practice",
+    "b": "fish",
+    "c": "tea",
+    "fly": true,
+    "eve": "night"
+   }
+  },
+  "label": "setup"
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "hour": 12.3,
+   "time": 5.067,
+   "a": 0.5,
+   "d": 3.0,
+   "frames": 3
+  },
+  "label": "h12.3"
+ },
+ {
+  "eval": "\n(async () => {\n  const THREE = await import('three');\n  const D = window.__dao, V = D.V, AG = D.agent, A = D.anim.pathArt, W = D.world;\n  let top = D.P.root; while (top.parent) top = top.parent; top.updateMatrixWorld(true);\n  const island = A.stones[0].parent, ribbon = island.children.find(o => o.name === 'path ribbon');\n  const caster = new THREE.Raycaster(), p = new THREE.Vector3(), out = { l: A.l, count: A.stones[0].count, bob: +island.position.y.toFixed(4), lift: +(D.P.root.position.y - AG.y - island.position.y).toFixed(4), soles: [] };\n  for (const n of ['leftFoot', 'leftToes', 'rightFoot', 'rightToes']) {\n    V.vrm.humanoid.getNormalizedBoneNode(n).getWorldPosition(p);\n    const g = W.hAt(p.x, p.z) + island.position.y, cast = o => { const H = []; caster.set(new THREE.Vector3(p.x, g + .3, p.z), new THREE.Vector3(0, -1, 0)); caster.far = .4; o.raycast(caster, H); return H.map(h => +(h.point.y - g).toFixed(4)); };\n    out.soles.push({ n, stones: cast(A.stones[0]), ribbon: cast(ribbon).slice(0, 4) });\n  }\n  return JSON.stringify(out);\n})()\n",
+  "label": "debug12.3"
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "hour": 13.5,
+   "time": 5.067,
+   "a": 0.5,
+   "d": 3.0,
+   "frames": 3
+  },
+  "label": "h13.5"
+ },
+ {
+  "eval": "\n(async () => {\n  const THREE = await import('three');\n  const D = window.__dao, V = D.V, AG = D.agent, A = D.anim.pathArt, W = D.world;\n  let top = D.P.root; while (top.parent) top = top.parent; top.updateMatrixWorld(true);\n  const island = A.stones[0].parent, ribbon = island.children.find(o => o.name === 'path ribbon');\n  const caster = new THREE.Raycaster(), p = new THREE.Vector3(), out = { l: A.l, count: A.stones[0].count, bob: +island.position.y.toFixed(4), lift: +(D.P.root.position.y - AG.y - island.position.y).toFixed(4), soles: [] };\n  for (const n of ['leftFoot', 'leftToes', 'rightFoot', 'rightToes']) {\n    V.vrm.humanoid.getNormalizedBoneNode(n).getWorldPosition(p);\n    const g = W.hAt(p.x, p.z) + island.position.y, cast = o => { const H = []; caster.set(new THREE.Vector3(p.x, g + .3, p.z), new THREE.Vector3(0, -1, 0)); caster.far = .4; o.raycast(caster, H); return H.map(h => +(h.point.y - g).toFixed(4)); };\n    out.soles.push({ n, stones: cast(A.stones[0]), ribbon: cast(ribbon).slice(0, 4) });\n  }\n  return JSON.stringify(out);\n})()\n",
+  "label": "debug13.5"
+ }
+]

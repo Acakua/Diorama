@@ -1,0 +1,56 @@
+[
+ {
+  "size": [
+   700,
+   800
+  ]
+ },
+ {
+  "eval": "__c1.set({\"hat\": true}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.set({\"pose\": \"rest\", \"frozen\": 1, \"season\": 0, \"level\": 9, \"lod\": 0}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 25, \"el\": 10, \"dist\": 3.9, \"y\": 0.76}); __c1.settle(1.0); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-lod-0.jpg"
+ },
+ {
+  "eval": "__c1.set({\"lod\": 1}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 25, \"el\": 10, \"dist\": 3.9, \"y\": 0.76}); __c1.settle(0.05); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-lod-1.jpg"
+ },
+ {
+  "eval": "__c1.set({\"lod\": 0}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 40, \"el\": 31, \"dist\": 26, \"y\": 0.6}); __c1.settle(0.05); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-lod-2.jpg"
+ },
+ {
+  "eval": "__c1.set({\"lod\": 1}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 40, \"el\": 31, \"dist\": 26, \"y\": 0.6}); __c1.settle(0.05); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\sheet-lod-3.jpg"
+ }
+]

@@ -1,0 +1,16 @@
+[
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "hour": 13.5,
+   "a": 0.5,
+   "d": 2.6,
+   "frames": 3
+  },
+  "label": "practice"
+ },
+ {
+  "eval": "\n(async () => {\n  const THREE = await import('three');\n  const D = window.__dao, AG = D.agent, A = D.anim.pathArt;\n  let top = D.P.root; while (top.parent) top = top.parent;\n  let ribbon = null; top.traverse(o => { if (o.name === 'path ribbon') ribbon = o; });\n  const caster = new THREE.Raycaster(), from = new THREE.Vector3(), down = new THREE.Vector3(0, -1, 0), hits = [];\n  const cast = (obj, x, z) => { hits.length = 0; caster.set(from.set(x, AG.y + 0.4, z), down); caster.far = 0.8; obj.raycast(caster, hits); return hits.length; };\n  const time = (obj, n) => { const t0 = performance.now(); let k = 0; for (let i = 0; i < n; i++) k += cast(obj, AG.x + (i % 7) * 0.01, AG.z + (i % 5) * 0.01); return [+((performance.now() - t0) / n).toFixed(4), k]; };\n  return JSON.stringify({\n    keys: Object.keys(A), ribbonTris: ribbon.geometry.index.count / 3, drawRange: ribbon.geometry.drawRange, ribbonBounds: !!ribbon.geometry.boundingSphere,\n    stones: A.stones.map(s => ({ name: s.name, count: s.count, visible: s.visible, tris: s.geometry.index ? s.geometry.index.count / 3 : s.geometry.attributes.position.count / 3, maxY: (s.geometry.computeBoundingBox(), +s.geometry.boundingBox.max.y.toFixed(3)), minY: +s.geometry.boundingBox.min.y.toFixed(3) })),\n    msRibbon: time(ribbon, 300), msStonesNear: time(A.stones[0], 300), msStonesFar: time(A.stones[1], 300),\n    paths: D.world.N ? Object.keys(D.world.N).length : 0,\n  });\n})()\n",
+  "label": "cost"
+ }
+]

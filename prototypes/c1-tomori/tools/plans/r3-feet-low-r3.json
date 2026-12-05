@@ -1,0 +1,322 @@
+[
+ {
+  "size": [
+   1600,
+   900
+  ]
+ },
+ {
+  "go": "http://localhost:8783/prototypes/c1-tomori/tools/shoot.mjs",
+  "ready": "true",
+  "settle": 200
+ },
+ {
+  "eval": "(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('dao')) localStorage.removeItem(k); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "localStorage.setItem('dao.perf', JSON.stringify({ q: 'low', f: 'auto' })); 1",
+  "quiet": true
+ },
+ {
+  "go": "http://localhost:8783/prototypes/c1-tomori/page.html",
+  "settle": 3000
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-save.js",
+  "args": {},
+  "label": "save"
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-setup.js",
+  "args": {
+   "q": "low",
+   "hour": 12,
+   "sea": 2,
+   "plan": {
+    "late": false,
+    "morning": "chop",
+    "a": "practice",
+    "b": "fish",
+    "c": "tea",
+    "fly": true,
+    "eve": "night"
+   }
+  },
+  "label": "setup"
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "hour": 13.5,
+   "time": 5.067,
+   "a": -0.8,
+   "d": 1.6,
+   "h": 0.2,
+   "ground": 0.16,
+   "frames": 6
+  },
+  "label": "stand-side-top"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3-feet-low-r3-stand-side-top.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-soles.js",
+  "args": {
+   "tag": "stand-side-top"
+  },
+  "label": "soles:stand-side-top"
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": 0.5,
+   "d": 1.6,
+   "h": 0.2,
+   "ground": 0.16,
+   "frames": 6
+  },
+  "label": "stand-front-top"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3-feet-low-r3-stand-front-top.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-soles.js",
+  "args": {
+   "tag": "stand-front-top"
+  },
+  "label": "soles:stand-front-top"
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": 3.14,
+   "d": 1.6,
+   "h": 0.2,
+   "ground": 0.16,
+   "frames": 6
+  },
+  "label": "stand-back-top"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3-feet-low-r3-stand-back-top.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-soles.js",
+  "args": {
+   "tag": "stand-back-top"
+  },
+  "label": "soles:stand-back-top"
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": -2.3,
+   "d": 1.6,
+   "h": 0.2,
+   "ground": 0.16,
+   "frames": 6
+  },
+  "label": "stand-backq-top"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3-feet-low-r3-stand-backq-top.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-soles.js",
+  "args": {
+   "tag": "stand-backq-top"
+  },
+  "label": "soles:stand-backq-top"
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "hour": 13.5,
+   "time": 15.2,
+   "a": -0.8,
+   "d": 1.6,
+   "h": 0.2,
+   "ground": 0.16,
+   "frames": 6
+  },
+  "label": "stand-side-bottom"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3-feet-low-r3-stand-side-bottom.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-soles.js",
+  "args": {
+   "tag": "stand-side-bottom"
+  },
+  "label": "soles:stand-side-bottom"
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "hour": 17.0,
+   "time": 5.067,
+   "a": -2.2,
+   "d": 1.6,
+   "h": 0.2,
+   "ground": 0.16,
+   "frames": 6
+  },
+  "label": "feed-top"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3-feet-low-r3-feed-top.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-soles.js",
+  "args": {
+   "tag": "feed-top"
+  },
+  "label": "soles:feed-top"
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "hour": 8.2,
+   "time": 5.067,
+   "a": 0.9,
+   "d": 1.6,
+   "h": 0.2,
+   "ground": 0.16,
+   "frames": 6
+  },
+  "label": "water-top"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3-feet-low-r3-water-top.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-soles.js",
+  "args": {
+   "tag": "water-top"
+  },
+  "label": "soles:water-top"
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "hour": 13.5,
+   "time": 5.067,
+   "act": "fish",
+   "focus": "fish",
+   "steps": 7,
+   "a": -0.8,
+   "d": 1.6,
+   "h": 0.2,
+   "ground": 0.16,
+   "frames": 6
+  },
+  "label": "walk-n7"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3-feet-low-r3-walk-n7.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-soles.js",
+  "args": {
+   "tag": "walk-n7"
+  },
+  "label": "soles:walk-n7"
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "hour": 13.5,
+   "time": 5.067,
+   "act": "fish",
+   "focus": "fish",
+   "steps": 8,
+   "a": -0.8,
+   "d": 1.6,
+   "h": 0.2,
+   "ground": 0.16,
+   "frames": 6
+  },
+  "label": "walk-n8"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3-feet-low-r3-walk-n8.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-soles.js",
+  "args": {
+   "tag": "walk-n8"
+  },
+  "label": "soles:walk-n8"
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "hour": 13.5,
+   "time": 5.067,
+   "act": "fish",
+   "focus": "fish",
+   "steps": 9,
+   "a": -0.8,
+   "d": 1.6,
+   "h": 0.2,
+   "ground": 0.16,
+   "frames": 6
+  },
+  "label": "walk-n9"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3-feet-low-r3-walk-n9.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-soles.js",
+  "args": {
+   "tag": "walk-n9"
+  },
+  "label": "soles:walk-n9"
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "hour": 13.5,
+   "time": 5.067,
+   "act": "fish",
+   "focus": "fish",
+   "steps": 10,
+   "a": -0.8,
+   "d": 1.6,
+   "h": 0.2,
+   "ground": 0.16,
+   "frames": 6
+  },
+  "label": "walk-n10"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3-feet-low-r3-walk-n10.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-soles.js",
+  "args": {
+   "tag": "walk-n10"
+  },
+  "label": "soles:walk-n10"
+ },
+ {
+  "eval": "JSON.stringify((window.__log || []).slice(-8))",
+  "label": "log"
+ }
+]

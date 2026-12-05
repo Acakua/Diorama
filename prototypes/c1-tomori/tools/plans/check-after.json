@@ -1,0 +1,118 @@
+[
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "hour": 13.5,
+   "a": 0.5,
+   "d": 2.6,
+   "h": 0.12,
+   "drop": 0.42
+  },
+  "label": "practice-front"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\check-after-practice-front.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "a": -2.3,
+   "d": 2.8,
+   "h": 0.25,
+   "drop": 0.42
+  },
+  "label": "practice-back"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\check-after-practice-back.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "hour": 9.2,
+   "a": 2.2,
+   "d": 2.8,
+   "h": 0.25,
+   "drop": 0.35
+  },
+  "label": "eggs-kneel"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\check-after-eggs-kneel.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "hour": 15.0,
+   "a": -0.6,
+   "d": 2.8,
+   "h": 0.22,
+   "drop": 0.35
+  },
+  "label": "fish"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\check-after-fish.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "hour": 17.8,
+   "a": 2.2,
+   "d": 2.8,
+   "h": 0.1,
+   "drop": 0.3
+  },
+  "label": "fly"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\check-after-fly.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "hour": 18.5,
+   "a": -0.6,
+   "d": 2.8,
+   "h": 0.2,
+   "drop": 0.35
+  },
+  "label": "sunset-sit"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\check-after-sunset-sit.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "hour": 8.2,
+   "a": -0.6,
+   "d": 2.8,
+   "h": 0.2,
+   "drop": 0.4
+  },
+  "label": "water"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\check-after-water.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "hour": 8.2,
+   "hero": true
+  },
+  "label": "hero"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\check-after-hero.jpg",
+  "quality": 92
+ }
+]

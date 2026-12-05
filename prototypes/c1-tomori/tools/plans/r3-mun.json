@@ -1,0 +1,6 @@
+[
+ {
+  "eval": "\n(() => { const D = window.__dao, out = {};\n  const chain = o => { const names = []; for (let p = o; p; p = p.parent) names.push(p.name || p.type); return names.slice(0, 5); };\n  const mun = D.mun; out.munKeys = Object.keys(mun || {}).slice(0, 14);\n  const root = mun && (mun.root || mun.g || mun.group || mun.obj); if (root) out.munChain = chain(root);\n  const hens = D.hens; out.hensType = Array.isArray(hens) ? 'array' : typeof hens;\n  const hen = Array.isArray(hens) ? hens[0] : hens && (hens.list || hens.all || [])[0]; if (hen) { out.henKeys = Object.keys(hen).slice(0, 10); const g = hen.g || hen.root || hen.group; if (g) out.henChain = chain(g); }\n  return JSON.stringify(out); })()\n",
+  "label": "mun"
+ }
+]

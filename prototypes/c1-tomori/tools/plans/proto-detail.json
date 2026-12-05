@@ -1,0 +1,101 @@
+[
+ {
+  "size": [
+   800,
+   800
+  ]
+ },
+ {
+  "go": "http://localhost:8783/prototypes/c1-tomori/index.html?ui=0&model=after",
+  "ready": "!!(window.__c1 && (window.__c1.ready || window.__c1.error))",
+  "settle": 300
+ },
+ {
+  "eval": "__c1.set({\"hat\": true, \"lod\": 0}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.set({\"pose\": \"rest\", \"frozen\": 1, \"level\": 0, \"season\": 0}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 25, \"el\": 10, \"dist\": 1.5, \"y\": 1.02}); __c1.settle(1.5); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\proto-detail-0.jpg"
+ },
+ {
+  "eval": "__c1.set({\"level\": 5}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 150, \"el\": 25, \"dist\": 1.5, \"y\": 1.05}); __c1.settle(0.05); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\proto-detail-1.jpg"
+ },
+ {
+  "eval": "__c1.set({\"level\": 9}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": -60, \"el\": 5, \"dist\": 1.5, \"y\": 1.02}); __c1.settle(0.05); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\proto-detail-2.jpg"
+ },
+ {
+  "eval": "__c1.set({\"level\": 9}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 25, \"el\": 10, \"dist\": 3.3, \"y\": 0.62}); __c1.settle(0.05); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\proto-detail-3.jpg"
+ },
+ {
+  "eval": "__c1.set({\"level\": 0, \"season\": 3}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 25, \"el\": 10, \"dist\": 3.3, \"y\": 0.62}); __c1.settle(0.05); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\proto-detail-4.jpg"
+ },
+ {
+  "eval": "__c1.set({\"level\": 5, \"season\": 3}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 25, \"el\": 8, \"dist\": 1.5, \"y\": 0.95}); __c1.settle(0.05); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\proto-detail-5.jpg"
+ },
+ {
+  "eval": "__c1.setView({\"az\": 25, \"el\": 8, \"dist\": 1.5, \"y\": 0.3}); __c1.settle(0.05); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\proto-detail-6.jpg"
+ },
+ {
+  "eval": "__c1.set({\"level\": 5, \"season\": 1, \"lod\": 1}); 1",
+  "quiet": true
+ },
+ {
+  "eval": "__c1.setView({\"az\": 25, \"el\": 10, \"dist\": 3.3, \"y\": 0.62}); __c1.settle(0.05); 1",
+  "quiet": true
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\proto-detail-7.jpg"
+ }
+]

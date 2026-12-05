@@ -1,0 +1,136 @@
+[
+ {
+  "size": [
+   1600,
+   900
+  ]
+ },
+ {
+  "go": "http://localhost:8783/prototypes/c1-tomori/tools/shoot.mjs",
+  "ready": "true",
+  "settle": 200
+ },
+ {
+  "eval": "(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('dao')) localStorage.removeItem(k); return 1 })()",
+  "quiet": true
+ },
+ {
+  "eval": "localStorage.setItem('dao.perf', JSON.stringify({ q: 'high', f: 'auto' })); 1",
+  "quiet": true
+ },
+ {
+  "go": "http://localhost:8783/prototypes/c1-tomori/page-r2.html",
+  "settle": 3000
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-save.js",
+  "args": {},
+  "label": "save"
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-setup.js",
+  "args": {
+   "q": "high",
+   "hour": 12,
+   "sea": 2,
+   "plan": {
+    "late": false,
+    "morning": "chop",
+    "a": "practice",
+    "b": "fish",
+    "c": "tea",
+    "fly": true,
+    "eve": "night"
+   }
+  },
+  "label": "setup"
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "time": 0.0,
+   "hour": 8.2,
+   "a": 0.0,
+   "d": 3.0,
+   "h": 0.3,
+   "drop": 0.45,
+   "frames": 40
+  },
+  "label": "water-front"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3t-near-r2-water-front.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "time": 0.0,
+   "hour": 13.5,
+   "a": 0.5,
+   "d": 2.6,
+   "h": 0.12,
+   "drop": 0.42,
+   "frames": 40
+  },
+  "label": "practice-front"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3t-near-r2-practice-front.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "time": 0.0,
+   "a": 1.45,
+   "d": 3.0,
+   "h": 0.2,
+   "drop": 0.45,
+   "frames": 6
+  },
+  "label": "practice-side"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3t-near-r2-practice-side.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "time": 0.0,
+   "a": 0.5,
+   "d": 24,
+   "h": 0.5,
+   "drop": 0.45,
+   "frames": 6,
+   "force": true
+  },
+  "label": "lod-near"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3t-near-r2-lod-near.jpg",
+  "quality": 92
+ },
+ {
+  "file": "prototypes/c1-tomori/tools/page-tomo.js",
+  "args": {
+   "time": 0.0,
+   "a": 0.5,
+   "d": 24,
+   "h": 0.5,
+   "drop": 0.45,
+   "frames": 6,
+   "force": false
+  },
+  "label": "lod-far"
+ },
+ {
+  "shot": "C:\\Users\\Admin\\Desktop\\diorama\\production\\qa\\evidence\\C1\\stage\\r3t-near-r2-lod-far.jpg",
+  "quality": 92
+ },
+ {
+  "eval": "window.__dao.V.outForce = undefined; JSON.stringify((window.__log || []).slice(-8))",
+  "label": "log"
+ }
+]
