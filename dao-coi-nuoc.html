@@ -3923,14 +3923,14 @@ const ACT={
   chop:{node:'wood',at:()=>[N.wood[0],N.wood[1],0],hat:1,cast:1,txt:'đang phù phép cho chiếc rìu tự bổ củi.',go:'đi bổ củi',pose:t=>cast(t,1.2)},
    lunch:{node:'tableS',at:seat,inside:1,prop:'bowl',txt:()=>Grow.has('garden')?'đang ăn trưa. Bát canh bí mới nấu.':'đang ăn trưa. Bát canh nấm mới nấu.',go:'về nhà ăn trưa',pose:eat},
   read:{node:'tree',at:()=>[N.tree[0],N.tree[1],1.6],hat:1,book:1,txt:'đang ngồi lơ lửng dưới gốc phong, cuốn sách tự lật trang.',go:'mang sách ra gốc cây',pose:hoverRead},
-  fish:{node:'dockEnd',at:()=>[N.dockEnd[0],N.dockEnd[1],Math.atan2(N.dockEnd[0]-N.dbank[0],N.dockEnd[1]-N.dbank[1])],hat:1,prop:'rod',txt:'đang câu cá. Thỉnh thoảng cá bị phép gọi nhảy thẳng vào giỏ.',go:'ra ao câu cá',pose:fishPose},
+  fish:{node:'dockEnd',at:()=>{const dx=N.dockEnd[0]-N.dbank[0],dz=N.dockEnd[1]-N.dbank[1],k=(Grow.tier('dock')>=2?0:FISH_SEAT)/Math.hypot(dx,dz);return[N.dockEnd[0]+dx*k,N.dockEnd[1]+dz*k,Math.atan2(dx,dz)]},hat:1,prop:'rod',txt:'đang câu cá. Thỉnh thoảng cá bị phép gọi nhảy thẳng vào giỏ.',go:'ra ao câu cá',pose:fishPose},
   feed:{node:'coop',at:()=>[N.coop[0],N.coop[1],1.4],hat:1,cast:1,txt:'đang rắc thóc vàng từ lòng bàn tay cho đàn gà.',go:'ra cho gà ăn',pose:t=>{const s=Math.sin(t*1.2);return{rsx:-1.0+.22*Math.sin(t*2.4),re:-.3,rsz:-.3+.5*s,lsx:-.2,lsz:.3,le:-.5,lean:.06,hx:.14,hy:.2*s}}},
   fly:{node:'yard',at:null,hat:1,txt:'đang cưỡi chổi bay vòng quanh đảo trong nắng chiều.',go:'lấy chổi ra sân',pose:t=>broomPose(t)},
   sunset:{node:'bench',at:()=>[N.bench[0],N.bench[1],BENCH_H],hat:1,txt:'đang ngồi ngắm hoàng hôn.',go:'ra ghế ngắm hoàng hôn',pose:t=>({...sit,lean:-.05,hx:-.08,hy:.3*Math.sin(t*.13),lsx:-.65,le:-.75,rsx:-.65,re:-.75,lsz:-.05,rsz:.05})},
   cook:{node:'fireS',at:()=>{const q=hl(-1.8,-.5);return[q[0],q[1],H.rot-Math.PI/2]},inside:1,cast:1,txt:'đang búng tay nhóm lửa, chiếc muôi tự khuấy nồi.',go:'về nhà nấu cơm',pose:t=>cast(t,.5)},
   dinner:{node:'tableS',at:seat,inside:1,prop:'bowl',txt:'đang ăn tối một mình dưới ánh nến bay.',go:'dọn cơm ra bàn',pose:eat},
   night:{node:'tableS',at:seat,inside:1,book:1,txt:'đang đọc thêm vài trang thần chú trước khi ngủ.',go:'lấy sách ra bàn',pose:readPose},
-  practice:{node:'circle',at:()=>[CIRCLE[0],CIRCLE[1],.6],hat:1,cast:1,txt:'đang tập một câu thần chú mới. Chưa chắc đã thành công.',go:'ra bãi cỏ tập phép',pose:t=>AG.startle>0?{hip:.5,lean:-.3,lsx:-2.5,lsz:.3,rsx:-2.5,rsz:-.3,le:-.4,re:-.4,hx:-.25}:cast(t,.9)},
+  practice:{node:'circle',at:()=>[CIRCLE[0],CIRCLE[1],.6],hat:1,cast:1,txt:'đang tập một câu thần chú mới. Chưa chắc đã thành công.',go:'ra bãi cỏ tập phép',pose:t=>AG.startle>0?{hip:.5,lean:-.3,lsx:-2,lsz:.6,rsx:-2,rsz:-.6,le:-.15,re:-.15,hx:-.25}:cast(t,.9)},
   harvest:{node:'g2',at:()=>[N.g2[0],N.g2[1],0],hat:1,cast:1,txt:'đang ra vườn xem bí đã chín chưa.',go:'ra vườn thăm bí',pose:t=>({hip:.32,lh:-1.0,lk:2.1,rh:-.6,rk:1.5,lean:.32,hx:.25,rsx:-1.0+.2*Math.sin(t*1.8),re:-.4,rsz:-.1,lsx:-.75,le:-.9,lsz:.1})},
   nap:{node:'tree',at:()=>[N.tree[0],N.tree[1],1.6],hat:1,txt:'đang ngủ gật dưới gốc phong. Nao cuộn tròn cạnh bên.',go:'ra gốc cây nghỉ trưa',pose:t=>({...sit,lean:-.12,hx:.5+.03*Math.sin(t*.8),lsx:-.7,le:-.7,lsz:-.05,rsx:-.7,re:-.7,rsz:.05})},
   stars:{node:'bench',at:()=>[N.bench[0],N.bench[1],BENCH_H],hat:1,cast:1,txt:'đang ngồi ngoài trời, thả từng đốm pháo sáng lên bầu trời sao.',go:'ra ghế ngắm sao',pose:t=>({...sit,lean:-.1,hx:-.32,rsx:-2.2+.2*Math.sin(t*.9),re:-.2,rsz:-.2,lsx:-.65,le:-.75,lsz:-.05})},
@@ -3980,7 +3980,11 @@ function scopePose(t){return{lean:.42,hx:.12,hy:.02*Math.sin(t*.5),rsx:-1.15,re:
 function playPose(t){return{hip:.34,lh:-1.0,lk:1.9,rh:-.8,rk:1.6,lean:.28,hx:.25,hy:.25*Math.sin(t*1.1),rsx:-1.25+.35*Math.sin(t*2.4),re:-.3,rsz:-.25+.3*Math.cos(t*1.8),lsx:-.4,le:-.5,lsz:.2}}
 function kneadPose(t){const s=Math.sin(t*3.2);return{lean:.28,hx:.38,hy:.05*Math.sin(t*.6),rsx:-.95+.18*s,re:-.55-.15*s,rsz:-.12,lsx:-.95-.18*s,le:-.55+.15*s,lsz:.12,side:.02*s}}
 function picnicPose(t){return{hip:.14,lh:-1.5,lk:.25,rh:-1.4,rk:.35,lean:-.12,hx:.32,hy:.06*Math.sin(t*.5),lsx:-.55,le:-.9,lsz:-.08,rsx:-.75,re:-.9,rsz:.1}}
-function fishPose(t){const u=(t%20)/20,pull=sstep(.86,.9,u)*(1-sstep(.97,1,u));return{hip:.1,lh:-1.45,lk:1.25+.1*Math.sin(t*.8),rh:-1.45,rk:1.25-.1*Math.sin(t*.8),rsx:-.9-.65*pull,re:-.5-.3*pull,rsz:-.08,lsx:-.7-.8*pull,le:-.7,lsz:-.08,lean:.03-.14*pull,hx:.12}}
+// She fishes from N.dockEnd. On the first deck that is its end and her legs hang over it (the seat is FISH_SEAT further out, so that her knees clear the last plank).
+// From dock tier 2 the deck runs on 0.9 past her (the float lands just beyond its end): there she sits with her legs out along the planks, not through them (C1i).
+const FISH_SEAT=.15;
+function fishPose(t){const u=(t%20)/20,pull=sstep(.86,.9,u)*(1-sstep(.97,1,u)),out=Grow.tier('dock')>=2,sw=Math.sin(t*.8);
+  return{hip:out?.07:.1,lh:out?-1.6:-1.45,lk:out?.02+.015*sw:1.25+.1*sw,rh:out?-1.6:-1.45,rk:out?.02-.015*sw:1.25-.1*sw,rsx:-.9-.65*pull,re:-.5-.3*pull,rsz:-.08,lsx:-.7-.8*pull,le:-.7,lsz:-.08,lean:.03-.14*pull,hx:.12}}
 const DRY=['breakfast','lunch','cook','dinner','night','sleep','brew','knit','study','reply','sweep','tea','letter','bake'];
 /** Front point of a structure: its site moved toward the usual camera side by REVEAL_OFF. */
 function admireFront(z){const zz=GROW.zones[z],at=zz.at,off=zz.deep?0:(REVEAL_OFF[z]||0),hl=Math.hypot(HERO_DIR.x,HERO_DIR.z)||1,ux=HERO_DIR.x/hl,uz=HERO_DIR.z/hl;return{x:at[0]+ux*off,z:at[1]+uz*off}}
@@ -4078,11 +4082,11 @@ function stepAgent(dt,t){
     if(a.spots&&!(a.once&&AG.spot>=a.spots.length-1)){AG.spotT+=dt;if(AG.spotT>(a.dwell||14)){AG.spotT=0;AG.spot=(AG.spot+1)%a.spots.length;const s=a.spots[AG.spot];AG.path=[];AG.final=s[1];AG.walking=true}}}
   const k=AG.walking&&!air?11:5;for(const n in REST){const v=target[n]??REST[n];J[n]=damp(J[n],v,k,dt)}
   const breath=Math.sin(t*1.5)*.012;
-  P_.root.position.set(AG.x,AG.y,AG.z);P_.root.rotation.y=AG.heading;
+  P_.root.position.set(AG.x,AG.y+island.position.y*(1-sstep(.2,1.5,over)),AG.z);P_.root.rotation.y=AG.heading;Tread.on=!air&&!AG.inside&&groundAt(AG.x,AG.z)===hAt(AG.x,AG.z);
   P_.body.position.y=J.hip;P_.body.rotation.x=J.tilt;P_.spine.rotation.set(J.lean+breath,0,J.side);P_.neck.rotation.set(J.hx*.5,J.hy*.5,0);P_.head.rotation.set(J.hx*.5,J.hy*.5,0);
   P_.L.s.rotation.set(J.lsx,0,J.lsz);P_.L.e.rotation.x=J.le;P_.R.s.rotation.set(J.rsx,0,J.rsz);P_.R.e.rotation.x=J.re;
   P_.LL.h.rotation.x=J.lh;P_.LL.k.rotation.x=J.lk;P_.RL.h.rotation.x=J.rh;P_.RL.k.rotation.x=J.rk;
-  AG.inside=insideHouse(AG.x,AG.z);P_.hat.visible=!AG.inside&&AG.cur!=='campSleep'&&AG.cur!=='campShelter'&&(!V.vrm||V.hat);
+  AG.inside=insideHouse(AG.x,AG.z);P_.hat.visible=!AG.inside&&AG.cur!=='campSleep'&&AG.cur!=='campShelter'&&(!V.vrm||V.hat);if(V.fit){V.fit.hat=P_.hat.visible;P_.hat.visible=false}
   const here=!AG.walking;
   const prop=a.prop||(AG.cur=='campRead'?(AG.fitFrom=='knit'?'needles':AG.fitFrom=='study'||AG.fitFrom=='reply'?'quill':null):null);
   for(const n in P_.props)P_.props[n].visible=(prop==n)&&here;
@@ -4191,6 +4195,23 @@ const vq={e:new THREE.Euler(),a:new THREE.Quaternion(),b:new THREE.Quaternion(),
 const REST_L=new THREE.Quaternion().setFromAxisAngle(new V3(0,0,1),-Math.PI/2),REST_R=new THREE.Quaternion().setFromAxisAngle(new V3(0,0,1),Math.PI/2);
 function setBone(n,q){const b=V.b[n];if(!b)return;b.quaternion.copy(q);if(V.v0){b.quaternion.x*=-1;b.quaternion.z*=-1}}
 const eul=(x,y,z)=>vq.a.setFromEuler(vq.e.set(x,y,z));
+// Where Tomori's soles are (round C1-3). Under the old robe two things went unseen: the island bobs (island.position.y, +-.06) while she stood still in
+// the scene, so the ground rose over her boots and fell away from them; and the paving lies above the ground the agent walks on (the ribbon .02-.05, its loose
+// stones up to .08). treadAt is how far the drawn paving stands above hAt at a spot. treadPlant, once her legs are posed, moves her root so that the lowest of
+// her four sole points (ankle and toe joints, less their rest heights V.sole) rests on what is drawn there: a standing foot is neither sunk nor floating, and a
+// walking one meets the ground at each step. It holds while she stands or walks on open ground; seated, kneeling, indoors, on the bridge or the dock, and in the
+// air she is where the agent puts her (plus the bob, which the seats and floors share).
+const Tread={on:false,w:0,ray:new THREE.Raycaster(),o:new V3(),d:new V3(0,-1,0),h:[],p:new V3(),c:[]};
+function treadAt(x,z,i){const A=anim.pathArt,t=anim.pathTier===undefined?Grow.tier('paths'):anim.pathTier;if(!A||t<2)return 0;
+  const c=Tread.c[i]||(Tread.c[i]={x:1e9,z:0,y:0,t:-1,l:-1});if(Math.abs(c.x-x)+Math.abs(c.z-z)<.004&&c.t===t&&c.l===A.l)return c.y; // a foot that has not moved stands on what it stood on
+  if(!Tread.w){const r=A.stones[0].parent.children.find(o=>o.name==='path ribbon'),P=r&&r.geometry.attributes.position;Tread.w=P?Math.hypot(P.getX(3)-P.getX(0),P.getZ(3)-P.getZ(0))/2:.3}
+  let y=0;for(let si=0;si<PATHS.length&&(si<7||t>=3);si++){const[a,b]=PATHS[si],dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz),u=((x-a[0])*dx+(z-a[1])*dz)/L,v=Math.abs((x-a[0])*dz-(z-a[1])*dx)/L;
+    if(u>-.05&&u<L+.05&&v<Tread.w)y=Math.max(y,.02+si*.0011+.014*(1-Math.max(1/3,v/Tread.w)))} // the ribbon's own cross-section (loadPaths, row)
+  if(y&&A.l<2){const g=hAt(x,z)+island.position.y,H=Tread.h;H.length=0;Tread.ray.set(Tread.o.set(x,g+.3,z),Tread.d);Tread.ray.far=.4;A.stones[0].raycast(Tread.ray,H);for(const q of H)y=Math.max(y,q.point.y-g)} // a loose stone under it, while the stones are drawn (the far shape stands as high as the near one)
+  c.x=x;c.z=z;c.y=y;c.t=t;c.l=A.l;return y}
+function treadPlant(){const S=V.sole,k=Tread.on&&S&&S.length?sstep(.4,.47,J.hip):0;if(!k)return;P_.root.updateMatrixWorld(true);
+  const base=P_.root.position.y,p=Tread.p;let up=-1;for(let i=0;i<S.length;i++){S[i][0].getWorldPosition(p);up=Math.max(up,hAt(p.x,p.z)+island.position.y+treadAt(p.x,p.z,i)-(p.y-S[i][1]))} // the ground under each sole itself (C1i): on a slope it is not the ground under her middle
+  P_.root.position.y=base+clamp(up,-.08,.1)*k}
 function applyVRM(dt){const m=V.vrm;
   const hips=V.b.hips;if(hips){hips.position.y=J.hip/V.s;setBone('hips',eul(J.tilt,0,0))}
   const hasChest=!!V.b.chest,breath=Math.sin(simT*1.5)*.012;
@@ -4198,8 +4219,9 @@ function applyVRM(dt){const m=V.vrm;
   setBone('neck',eul(J.hx*.5,J.hy*.5,0));setBone('head',eul(J.hx*.5,J.hy*.5,0));
   const arm=(u,l,sx,sz,e,rest)=>{setBone(u,vq.c.setFromEuler(vq.e.set(sx,0,sz)).multiply(rest));vq.b.copy(rest).invert().multiply(vq.a.setFromAxisAngle(vq.x,e)).multiply(rest);setBone(l,vq.b)};
   arm('leftUpperArm','leftLowerArm',J.lsx,J.lsz,J.le,REST_L);arm('rightUpperArm','rightLowerArm',J.rsx,J.rsz,J.re,REST_R);
-  setBone('leftUpperLeg',eul(J.lh,0,0));setBone('leftLowerLeg',eul(J.lk,0,0));setBone('leftFoot',eul(-(J.lh+J.lk)*.7,0,0));
-  setBone('rightUpperLeg',eul(J.rh,0,0));setBone('rightLowerLeg',eul(J.rk,0,0));setBone('rightFoot',eul(-(J.rh+J.rk)*.7,0,0));
+  setBone('leftUpperLeg',eul(J.lh,0,0));setBone('leftLowerLeg',eul(J.lk,0,0));setBone('leftFoot',eul(Math.min(.35,-(J.lh+J.lk)*.7),0,0));
+  setBone('rightUpperLeg',eul(J.rh,0,0));setBone('rightLowerLeg',eul(J.rk,0,0));setBone('rightFoot',eul(Math.min(.35,-(J.rh+J.rk)*.7),0,0));
+  treadPlant();fitSit();
   if(Math.hypot(AG.x-V.lastX,AG.z-V.lastZ)>1.2){P_.root.updateMatrixWorld(true);m.update(0);m.springBoneManager?.reset()}V.lastX=AG.x;V.lastZ=AG.z;
   P_.root.updateMatrixWorld(true);m.update(Math.min(dt,1/20));
   // things held and worn follow the model's own hand and head
@@ -4215,13 +4237,50 @@ function styleLinh(vrm){const tint=(m,c,sh)=>{if(m.color)m.color.set(c);if(m.sha
     else if(/Bottoms/.test(n))tint(m,'#51456c','#332b49');
     else if(/Shoes/.test(n))tint(m,'#65452f','#39271d')}})}
 // Every dao-*.js asset is asked for with one stamp, so a browser never pairs this page with an older copy of an asset from its cache. Change it whenever one of those files changes.
-const ASSET_V='u1i-a1e';
+const ASSET_V='c1i';
 function loadScript(src){return new Promise((res,rej)=>{const e=document.createElement('script');e.src=/^dao-[\w-]+\.js$/.test(src)?src+'?v='+ASSET_V:src;e.onload=res;e.onerror=rej;document.head.appendChild(e)})}
-async function loadBundled(){modelMsg('Đang tải Tomori…');try{window.__daoM=[];await loadScript('dao-model-1.js');await loadScript('dao-model-2.js');await loadScript('dao-model-3.js');const t=window.__daoM.join('');window.__daoM=null;const bin=atob(t),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);await loadVRM(u.buffer,false,true)}catch(e){console.error(e);modelMsg('Chưa tải được mô hình Tomori, đang dùng bản dựng sẵn.')}}
+async function loadBundled(){modelMsg('Đang tải Tomori…');try{window.__daoM=[];await loadScript('dao-tomori-1.js');await loadScript('dao-tomori-2.js');const t=window.__daoM.join('');window.__daoM=null;const bin=atob(t),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);await loadVRM(u.buffer,false,true)}catch(e){console.error(e);modelMsg('Chưa tải được mô hình Tomori, đang dùng bản dựng sẵn.')}}
 function modelMsg(t){$('modelMsg').textContent=t}
 function hideBuiltin(hide){const keep=new Set();for(const o of[P_.broom,P_.wand,P_.props.rod,P_.props.bowl,P_.hat,P_.robeG])o.traverse(q=>keep.add(q));
   P_.root.traverse(o=>{if(o.isMesh&&!keep.has(o)&&!(V.group&&isChild(o,V.group)))o.visible=!hide});P_.hairMesh.visible=!hide}
 const isChild=(o,g)=>{let q=o;while(q){if(q===g)return true;q=q.parent}return false};
+// Tomori's derived model (dao-tomori-*.js) wears her clothes: parts named C1_*, each with a far copy *_L1, drawn with one atlas whose quadrants are the four seasons.
+// fitOutfit finds them once; fitShow keeps them in step with the hat rule, the island's level, the season, the quilt and the distance (called from vrmLod, each frame).
+function fitOutfit(vrm){const F={part:{},mats:[],ears:[],sea:-1,hat:true};
+  vrm.scene.traverse(o=>{if(!o.isMesh)return;if(/^C1_/.test(o.name))F.part[o.name]=o;for(const m of Array.isArray(o.material)?o.material:[o.material]){if(/^C1_/.test(m.name)&&!F.mats.includes(m))F.mats.push(m);if(/HAIR_06/.test(m.name)&&!F.ears.includes(o))F.ears.push(o)}});
+  if(!F.part.C1_Base)return null;F.seat=fitSeat(vrm);return F}
+function fitShow(){const F=V.fit;if(!F)return;const far=!V.outOn,sea=seasonNow(),lv=V.lv||0,hat=!!F.hat;
+  if(F.sea!==sea){F.sea=sea;for(const m of F.mats)for(const k of['map','shadeMultiplyTexture','emissiveMap'])if(m[k])m[k].offset.set(sea%2*.5,(sea>>1)*.5)}
+  const on={C1_Base:true,C1_Skirt:!anim.tucked,C1_Hat:hat,C1_HatWorn:hat&&lv<=4,C1_HatRibbon:hat&&lv>=5,C1_HatFeather:hat&&lv>=9,C1_Winter:sea==3};
+  for(const n in on){const a=F.part[n],b=F.part[n+'_L1'];if(a)a.visible=on[n]&&!(far&&b);if(b)b.visible=on[n]&&far}
+  for(const o of F.ears)o.visible=!hat} // the hair's two ear tufts would stand through the crown
+// Her skirt when she sits (C1i). Its six spring chains hang from her thighs, so with the thighs level their roots turned with them: the front ones stood 17 cm over
+// the lap (a ballooned apron) and the back ones 13 cm under the thighs, inside whatever she sat on. fitSeat puts a hanger between the thigh and each front and back
+// root; fitSit (each frame, before the springs move) slides the hangers by how far she is seated (w, from the thigh angles): the front roots come down onto the lap,
+// the back roots stay behind the pelvis and their chains, sat upon, no longer mind the legs. The leg colliders, which the spring code reads in world units although
+// she is drawn at 0.74 of her modelled size, take their true size while she sits. And the seat is a body the cloth cannot enter: everything lower than the underside
+// of her thighs (never lower than a hem's thickness over her own floor: the deck, when she sits on it) and behind the hollow of her knees; in front of that edge the hem may hang. With
+// straight knees (legs out along the deck) there is no edge. Standing or walking, w is 0 and nothing here differs from the model as it was judged.
+const SEAT={front:[.085,.07],thigh:.069,sink:.045,floor:.02,knee:.06,ax:new V3(1,0,0),v:new V3()};
+function fitSeat(vrm){const sm=vrm.springBoneManager,hip=vrm.humanoid.getRawBoneNode('hips'),up=vrm.humanoid.getNormalizedBoneNode('leftUpperLeg'),lo=vrm.humanoid.getNormalizedBoneNode('leftLowerLeg');
+  if(!sm||!hip||!hip.parent||!up||!lo)return null;const skirt=[...sm.joints].filter(j=>/^C1_Skirt_/.test(j.bone.name));if(!skirt.length)return null;
+  const S={w:0,top:-9,e:0,fx:0,fz:1,hang:[],legs:[],skirt,uy:up.position.y,uz:up.position.z,len:lo.position.length(),col:new THREE.Object3D()};
+  S.col.name='C1_Seat';S.col.colliderMatrix=S.col.matrixWorld;hip.parent.add(S.col);
+  S.col.shape={offset:new V3(),calculateCollision(m,p,r,out){const dy=p.y-S.top-r,ds=p.x*S.fx+p.z*S.fz-S.e-r;if(dy>=0||ds>=0)return Math.max(dy,ds);if(dy>ds){out.set(0,1,0);return dy}out.set(S.fx,0,S.fz);return ds}};
+  const seat={name:'C1_Seat',colliders:[S.col]};S.only=[seat];
+  for(const j of skirt){j.c1Groups=j.colliderGroups.concat(seat);j.colliderGroups=j.c1Groups;
+    const m=/^C1_Skirt_([LR])_(Front|Back)_1$/.exec(j.bone.name);if(!m)continue;const H=new THREE.Object3D();H.name='C1_Hang_'+m[1]+'_'+m[2];j.bone.parent.add(H);H.add(j.bone);
+    S.hang.push({H,p:j.bone.position.clone(),left:m[1]==='L',front:m[2]==='Front',chain:skirt.filter(q=>q.bone.name.startsWith(j.bone.name.slice(0,-1)))})}
+  const seen=new Set();for(const g of sm.colliderGroups)if(/^C1_Leg/.test(g.name||''))for(const c of g.colliders)if(c.shape&&c.shape.radius>0&&!seen.has(c)){seen.add(c);S.legs.push([c.shape,c.shape.radius])}
+  sm.deleteJoint(skirt[0]);sm.addJoint(skirt[0]); // so the spring manager sorts again and keeps the hangers' and the seat's matrices up to date
+  return S}
+function fitSit(){const S=V.fit&&V.fit.seat;if(!S)return;const w=S.w=sstep(-1,-1.35,Math.max(J.lh,J.rh)),sc=V.s*HS,v=SEAT.v;
+  for(const h of S.hang){const a=h.left?J.lh:J.rh;if(h.front)v.set(h.p.x,SEAT.front[0],SEAT.front[1]);else v.copy(h.p);   // where the root belongs when seated, in the pelvis' axes
+    h.H.position.copy(v.applyAxisAngle(SEAT.ax,-a).sub(h.p).multiplyScalar(w));if(!h.front){const sat=w>.5;for(const j of h.chain)j.colliderGroups=sat?S.only:j.c1Groups}}
+  const k=1-w*(1-sc);for(const l of S.legs)l[0].radius=l[1]*k;
+  const a=(J.lh+J.rh)/2,bent=sstep(.5,1,(J.lk+J.rk)/2),axis=J.hip/V.s+S.uy;   // model metres from here on: the thighs' axis over her root
+  S.top=P_.root.position.y+(Math.max(SEAT.floor,axis-SEAT.thigh-SEAT.sink)-(1-w)*2)*sc;S.fx=Math.sin(AG.heading);S.fz=Math.cos(AG.heading);
+  S.e=AG.x*S.fx+AG.z*S.fz+(S.uz-S.len*Math.sin(a)-SEAT.knee+(1-bent)*3)*sc}
 async function loadVRM(buf,remember,bundled){
   modelMsg('Đang nạp mô hình…');
   const[{GLTFLoader},{VRMLoaderPlugin,VRMUtils}]=await Promise.all([import('three/addons/loaders/GLTFLoader.js'),import('@pixiv/three-vrm')]);
@@ -4240,7 +4299,7 @@ async function loadVRM(buf,remember,bundled){
   V.outline=[];vrm.scene.traverse(o=>{if(o.isMesh&&Array.isArray(o.material)&&o.material.some(m=>m.isOutline)){const hull=o.material.filter(m=>m.isOutline);V.outline.push(...hull);
     o.onBeforeShadow=(r,ob,c,sc,g,dm,grp)=>{for(const m of hull)m.visible=false;if(grp&&o.material[grp.materialIndex]?.isOutline)g.setDrawRange(0,0)};o.onAfterShadow=()=>{o.geometry.setDrawRange(0,Infinity)}}});
   // size the model so its hips sit where the seats and furniture expect them
-  vrm.scene.updateMatrixWorld(true);const hipW=V.b.hips.getWorldPosition(new V3());const h0=Math.max(.1,hipW.y);V.s=.5/h0;
+  vrm.scene.updateMatrixWorld(true);const hipW=V.b.hips.getWorldPosition(new V3());const h0=Math.max(.1,hipW.y);V.s=.5/h0;V.sole=['leftFoot','leftToes','rightFoot','rightToes'].map(n=>vrm.humanoid.getNormalizedBoneNode(n)).filter(Boolean).map(b=>[b,b.getWorldPosition(new V3()).y*V.s*HS]);
   const box=new THREE.Box3();vrm.scene.traverse(o=>{if(o.isMesh&&o.geometry.boundingBox===null)o.geometry.computeBoundingBox();if(o.isMesh)box.expandByPoint(new V3().copy(o.geometry.boundingBox.max).applyMatrix4(o.matrixWorld))});
   const headW=V.raw.head.getWorldPosition(new V3());
   V.group=new THREE.Group();V.group.userData.owner='loadVRM';V.group.scale.setScalar(V.s);V.group.add(vrm.scene);P_.root.add(V.group);
@@ -4250,12 +4309,12 @@ async function loadVRM(buf,remember,bundled){
   for(const q of[P_.wand,...Object.values(P_.props)])V.handA.add(q);
   V.headA.add(P_.hat);const headTop=Math.max(.08,(box.max.y-headW.y))*V.s;P_.hat.userData.o=P_.hat.userData.o||P_.hat.position.clone();P_.hat.position.set(0,headTop*.58,-.008);P_.hat.scale.setScalar(1.02);
   hideBuiltin(true);V.hat=true;setPressed($('bHat'),true);$('bHat').hidden=false;P_.hat.userData.user=true;
-  V.custom=!bundled;V.robe=!!bundled;if(bundled)styleLinh(vrm);
+  V.custom=!bundled;if(bundled)styleLinh(vrm);V.fit=bundled?fitOutfit(vrm):null;V.robe=!!bundled&&!V.fit;
   {P_.root.updateMatrixWorld(true);const nw=P_.root.worldToLocal(V.raw.neck.getWorldPosition(new V3())),uaB=vrm.humanoid.getRawBoneNode('rightUpperArm'),ua=uaB?P_.root.worldToLocal(uaB.getWorldPosition(new V3())):null;const neckU=nw.y,sc=ua?clamp(Math.abs(ua.x)/.122,.7,1.4):1;P_.robeG.scale.set(sc*1.04,Math.max(.7,(neckU-.53)/.33)*.93,sc*1.04);P_.robeG.visible=V.robe;const ap=P_.robeG.userData.apG;ap.position.z=.024;ap.scale.set(1.12,1,1.18)}P_.root.traverse(o=>{if(o.isMesh&&P_.skirts.some(q=>q.g===o.geometry))o.visible=V.robe});
   $('bModelT').textContent=bundled?'Nạp mô hình VRoid khác':'Về mô hình Tomori';modelMsg(bundled?'':'Đã nạp mô hình'+(vrm.meta?.name||vrm.meta?.title?': '+(vrm.meta.name||vrm.meta.title):'')+'.');
   if(remember)idbPut(buf);
 }
-function unloadVRM(forget){if(!V.vrm){if(forget)idbDel();return}V.outline=null;
+function unloadVRM(forget){if(!V.vrm){if(forget)idbDel();return}V.outline=null;V.fit=null;
   V.group.remove(V.vrm.scene);P_.root.remove(V.group);V.VRMUtils?.deepDispose?.(V.vrm.scene);
   for(const q of[P_.wand,...Object.values(P_.props)])P_.R.hand.add(q);P_.head.add(P_.hat);P_.hat.position.copy(P_.hat.userData.o);P_.hat.scale.setScalar(1);
   scene.remove(V.handA,V.headA);P_.robeG.visible=true;P_.robeG.scale.setScalar(1);P_.robeG.userData.apG.position.z=0;P_.robeG.userData.apG.scale.setScalar(1);V.vrm=null;V.group=null;V.b={};V.raw={};hideBuiltin(false);P_.hairReady=false;
@@ -4265,7 +4324,7 @@ function unloadVRM(forget){if(!V.vrm){if(forget)idbDel();return}V.outline=null;
 // (a frame 1080 pixels high: out beyond 32 units and back within 26; at the low level's three-quarter scale, 24 and 20).
 const OUTLINE_PX=[.07,.085];
 function vrmLod(){const L=V.outline;if(!V.vrm||!L||!L.length)return;const k=rtScene.height/(2*Math.tan(camera.fov*Math.PI/360)),d=Math.hypot(camera.position.x-AG.x,camera.position.y-AG.y-.8,camera.position.z-AG.z);
-  V.outPx=V.outW*k/Math.max(d,.01);V.outOn=V.outForce===undefined?V.outPx>OUTLINE_PX[V.outOn?0:1]:V.outForce;for(const m of L)m.visible=V.outOn}
+  V.outPx=V.outW*k/Math.max(d,.01);V.outOn=V.outForce===undefined?V.outPx>OUTLINE_PX[V.outOn?0:1]:V.outForce;for(const m of L)m.visible=V.outOn;fitShow()}
 function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('dao-vrm',1);r.onupgradeneeded=()=>r.result.createObjectStore('m');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
 async function idbPut(b){try{const d=await idb();d.transaction('m','readwrite').objectStore('m').put(b,'model')}catch(e){}}
 async function idbDel(){try{const d=await idb();d.transaction('m','readwrite').objectStore('m').delete('model')}catch(e){}}
@@ -4781,7 +4840,7 @@ GrowArt.hooks.marks=()=>{
   const wins=Deep.windows||[];for(let i=0;i<wins.length;i++)wins[i].count=Math.max(0,Math.min(4,Math.floor((W.sent||0)/5)-i*4));
   if(P_.hatWear)P_.hatWear.geometry.setDrawRange(0,lv<=4?Infinity:P_.hatWear.userData.tailAt); // the patch is the tail of the hat's mesh
   if(P_.hatRibbon)P_.hatRibbon.visible=lv>=5;
-  if(P_.hatFeather)P_.hatFeather.visible=lv>=9;
+  if(P_.hatFeather)P_.hatFeather.visible=lv>=9;V.lv=lv;
   const cs=(Life.cat&&Life.cat.charms)||[];for(let i=0;i<cs.length;i++)cs[i].visible=lv>=[3,6,9][i];
 };
 /** one-off layout check: new tower pieces are above head height on the existing pillar footprint */
@@ -6895,10 +6954,15 @@ const dofQ=new FullScreenQuad(new THREE.ShaderMaterial({uniforms:{tP:{value:null
       for(int i=0;i<26;i++){if(float(i)>=n)break;float f=sqrt((float(i)+.5)/n),an=float(i)*2.39996;vec4 t=texture2D(tP,vUv+vec2(cos(an),sin(an))*f*r*px);if(t.a>=f*r*.7){s+=t.rgb;w+=1.;}}
       gl_FragColor=vec4(s/w,1.);}`}));
 const bloom=new UnrealBloomPass(new THREE.Vector2(4,4),.2,.62,1.05);
-const finalQ=new FullScreenQuad(new THREE.ShaderMaterial({uniforms:{t:{value:rtDof.texture},tSh:{value:null},uTx:{value:new THREE.Vector2(1,1)},uSharp:{value:0},time:U.time,exposure:{value:1.12},shN:{value:18},sunUv:{value:new THREE.Vector2()},flareC:{value:new THREE.Color()},asp:{value:1}},vertexShader:postV,
-  fragmentShader:`varying vec2 vUv;uniform sampler2D t,tSh;uniform vec2 uTx;uniform float uSharp,time,exposure,asp,shN;uniform vec2 sunUv;uniform vec3 flareC;
+const finalQ=new FullScreenQuad(new THREE.ShaderMaterial({uniforms:{t:{value:rtDof.texture},tSh:{value:null},uTx:{value:new THREE.Vector2(1,1)},uSharp:{value:0},time:U.time,exposure:{value:1.12},shN:{value:18},sunUv:{value:new THREE.Vector2()},flareC:{value:new THREE.Color()},asp:{value:1},
+    tD:{value:dTex},flareFg:{value:.25},zK:{value:new V3(120,600,599.8)},camR:{value:new V3()},camU:{value:new V3()},camF:{value:new V3()},camC:{value:new V3()}},
+  // The sun's glare is light scattered in the air between the eye and what it looks at: the sky and the far isles have all of it, the island itself only flareFg of it.
+  // (C1i: it used to be added to every pixel alike, and laid a silver veil over the rock of the underside when seen against the sun.) The pixel's place comes from the
+  // scene's depth and its view ray (vRay, from the camera's axes, set each frame with the sun); the island's air is a ball of 20 round a point 4 under the lawn, gone by 36.
+  vertexShader:`varying vec2 vUv;varying vec3 vRay;uniform vec3 camR,camU,camF;void main(){vUv=uv;vRay=camF+position.x*camR+position.y*camU;gl_Position=vec4(position.xy,0.,1.);}`,
+  fragmentShader:`varying vec2 vUv;varying vec3 vRay;uniform sampler2D t,tSh,tD;uniform vec2 uTx;uniform float uSharp,time,exposure,asp,shN,flareFg;uniform vec2 sunUv;uniform vec3 flareC,zK,camC;
     vec3 aces(vec3 x){x=mat3(.59719,.076,.0284,.35458,.90834,.13383,.04823,.01566,.83777)*x;vec3 a=x*(x+.0245786)-.000090537;vec3 b=x*(.983729*x+.432951)+.238081;x=a/b;return clamp(mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602)*x,0.,1.);}
-    void main(){vec3 c=texture2D(t,vUv).rgb;if(uSharp>0.){vec3 n=texture2D(t,vUv+vec2(uTx.x,0.)).rgb+texture2D(t,vUv-vec2(uTx.x,0.)).rgb+texture2D(t,vUv+vec2(0.,uTx.y)).rgb+texture2D(t,vUv-vec2(0.,uTx.y)).rgb;c=max(c+(c-n*.25)*uSharp,0.);}c*=exposure*1.08;vec2 sp=(vUv-sunUv)*vec2(asp,1.);float sr=length(sp),ra=atan(sp.y,sp.x);if(shN>.5&&dot(flareC,vec3(1.))>.01)c+=flareC*texture2D(tSh,vUv).r*.34;c+=flareC*(exp(-sr*1.9)*.85*(1.+.28*sin(ra*11.+1.)*sin(ra*5.-time*.03))+exp(-sr*8.)*1.1);c=aces(c);
+    void main(){vec3 c=texture2D(t,vUv).rgb;if(uSharp>0.){vec3 n=texture2D(t,vUv+vec2(uTx.x,0.)).rgb+texture2D(t,vUv-vec2(uTx.x,0.)).rgb+texture2D(t,vUv+vec2(0.,uTx.y)).rgb+texture2D(t,vUv-vec2(0.,uTx.y)).rgb;c=max(c+(c-n*.25)*uSharp,0.);}c*=exposure*1.08;if(dot(flareC,vec3(1.))>.01){vec2 sp=(vUv-sunUv)*vec2(asp,1.);float sr=length(sp),ra=atan(sp.y,sp.x);vec3 p=camC+vRay*(zK.x/(zK.y-texture2D(tD,vUv).x*zK.z));vec3 fl=flareC*(exp(-sr*1.9)*.85*(1.+.28*sin(ra*11.+1.)*sin(ra*5.-time*.03))+exp(-sr*8.)*1.1)*mix(flareFg,1.,smoothstep(400.,1300.,dot(p,p)));if(shN>.5)fl+=flareC*texture2D(tSh,vUv).r*.34;c+=fl;}c=aces(c);
       float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,1.1);
       c=mix(c*vec3(.97,1.,1.03),c*vec3(1.02,1.,.97),smoothstep(.1,.7,l));
       vec2 q=vUv-.5;c*=1.-dot(q,q)*.62;
@@ -7018,9 +7082,9 @@ const Job={q:[],ACT:{wood:'chop',fish:'fish',eggs:'eggs',stock:'harvest',potions
     j.age+=raw;if(AG.cur===this.act()&&!AG.walking){if(!j.t)Pins.sync();j.t+=dt||1e-4}
     if(j.t>=this.WORK||j.age>45){this.q.shift();if(!j.sow&&Box.fit(j.k)>0)Box.collect(j.k);Pins.sync()}},
   /** A press on Tomori: she answers where she stands. */
-  hello(){const k=W.focus;this.tp.set(AG.x,AG.y-island.position.y+1.95,AG.z);
+  hello(){const k=W.focus,ry=P_.root.position.y;this.tp.set(AG.x,ry-island.position.y+1.95,AG.z);   // ry: where she is drawn (C1: her root follows the island's bob and her soles)
     Signs.say(this.tp,farmIcon('tomori','s22')+'<span><b>Tomori</b><small>'+(BASKETS[k]&&Box.has(k)?'Đang ở lại '+BASKETS[k].loc+'. ':'')+'Kéo cô thả vào một chỗ làm để cô ở lại đó.</small></span>',4.4,'lines');
-    mv.b.set(AG.x,AG.y+1.3,AG.z);burst(mv.b,Magic.C.gold,10,.5);Sound.chime(1.3)},
+    mv.b.set(AG.x,ry+1.3,AG.z);burst(mv.b,Magic.C.gold,10,.5);Sound.chime(1.3)},
   /** The garden's answer while its bed grows (đợt 4, U1i-04). One piece, placed inside the view as every answer is: the paper that says how the bed
    *  stands and, hung under it, a wooden tray with a row for each seed. The words that ask for a press on a row and the rows are the same element,
    *  so there is no moment with the one and not the other. While no part of the bed is in view there is no tray and no such words: the paper names
@@ -7095,8 +7159,8 @@ const Job={q:[],ACT:{wood:'chop',fish:'fish',eggs:'eggs',stock:'harvest',potions
     this.teach(dt);
     if(drag)this.leash()},
   /** Where Tomori stands on screen: [x, y of her middle, half her height in px]; null when she is under the roof or behind the camera. */
-  tomAt(o){if(AG.inside&&roofLift<.5)return null;pickA.set(AG.x,AG.y+1.55,AG.z).project(camera);if(pickA.z>1)return null;const top=(-pickA.y*.5+.5)*innerHeight;
-    pickA.set(AG.x,AG.y+.05,AG.z).project(camera);o[0]=(pickA.x*.5+.5)*innerWidth;const bot=(-pickA.y*.5+.5)*innerHeight;o[1]=(top+bot)/2;o[2]=Math.abs(bot-top)/2;return o},
+  tomAt(o){if(AG.inside&&roofLift<.5)return null;const ry=P_.root.position.y;pickA.set(AG.x,ry+1.55,AG.z).project(camera);if(pickA.z>1)return null;const top=(-pickA.y*.5+.5)*innerHeight;
+    pickA.set(AG.x,ry+.05,AG.z).project(camera);o[0]=(pickA.x*.5+.5)*innerWidth;const bot=(-pickA.y*.5+.5)*innerHeight;o[1]=(top+bot)/2;o[2]=Math.abs(bot-top)/2;return o},
   overTom(x,y,pad){const o=this.tomAt(this.to);return!!o&&Math.abs(x-o[0])<Math.max(pad,o[2]*.6)&&Math.abs(y-o[1])<Math.max(pad,o[2]+4)},
   /** Tomori carried by the pointer: a rope from her to a wooden tag that names the place under it. */
   dragStart(){if(!this.tok){this.tok=document.createElement('div');this.tok.className='tok';this.tok.innerHTML=farmIcon('tomori','s22')+'<span></span>';this.rope=document.createElement('i');this.rope.className='signLead rope';$('pins').append(this.rope,this.tok)}
@@ -7557,7 +7621,7 @@ const Wx={next:6,thunder:-1,
       p.setXYZ(i*2,b.x-side.x*w,b.y,b.z-side.z*w);p.setXYZ(i*2+1,b.x+side.x*w,b.y,b.z+side.z*w)}p.needsUpdate=true;B.geometry.computeBoundingSphere()},
   label(){const t=wxType(),pre=rainy();if(pre)return t=='snow'?'tuyết rơi':t=='storm'?'giông':'mưa';if(t=='fog'&&fogK>.3)return'sương mù';
     if(t=='cloudy')return'nhiều mây';if((t=='rain'||t=='storm'||t=='snow')&&ovK>.25)return W.wx&&hour<W.wx.a&&!W.wxWant?'trời âm u':'nhiều mây';return hour>5.6&&hour<18.6?'nắng':'trời quang'}};
-function buildWeather(){window.__dao.dbg={U,renderer,Wx,Sea,Air,Fold,EnvJob,refreshEnv,LodFade};scene.fog=new THREE.Fog(0x9aa4aa,1e4,2e4);
+function buildWeather(){window.__dao.dbg={U,renderer,Wx,Sea,Air,Fold,EnvJob,refreshEnv,LodFade,get post(){return{final:finalQ,shafts:shQ}}};scene.fog=new THREE.Fog(0x9aa4aa,1e4,2e4);
   {const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(30*3),3));const ix=[];for(let i=0;i<14;i++)ix.push(i*2,i*2+1,i*2+2,i*2+1,i*2+3,i*2+2);g.setIndex(ix);
    anim.bolt=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:new THREE.Color(3.2,3.5,4.2),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,fog:false}));anim.bolt.frustumCulled=false;anim.bolt.visible=false;scene.add(anim.bolt)}
   if(terrain)addSnow(terrain.material,true);for(const m of[woodMat,stoneMat,plainMat,plasterMat,anim.barkMat,anim.crownMat,Deep.bowlMat])addSnow(m);
@@ -7739,7 +7803,9 @@ function frame(now,manual){if(!manual){requestAnimationFrame(frame);if(Bench.on|
     const txt=(Job.q.length?'Nao gọi: ':Mun.doing()?'Việc Nao nhờ: ':'')+'Tomori '+(AG.walking?(a.spots&&AG.path.length==0?'chuyển sang luống khác':'đang '+_ago)+'.':_atxt);if(txt!=lastAct){lastAct=txt;lineEl.textContent=txt}
     Mun.render()}
   // render
-  {const su=finalQ.material.uniforms,d=tmpV.copy(U.sunD.value),front=d.dot(camera.getWorldDirection(new V3()));su.asp.value=camera.aspect;if(front>-.25){const q=d.clone().multiplyScalar(100).add(camera.position).project(camera);su.sunUv.value.set(clamp(q.x*.5+.5,-.12,1.08),Math.max(clamp(q.y*.5+.5,-.12,1.08),d.y>.05?.9:0));su.flareC.value.copy(U.sunC.value).multiplyScalar(sstep(-.25,.45,front)*.9*(d.y>-.02?1:0))}else su.flareC.value.set(0,0,0)}
+  {const su=finalQ.material.uniforms,d=tmpV.copy(U.sunD.value),front=d.dot(camera.getWorldDirection(new V3()));su.asp.value=camera.aspect;if(front>-.25){const q=d.clone().multiplyScalar(100).add(camera.position).project(camera);su.sunUv.value.set(clamp(q.x*.5+.5,-.12,1.08),Math.max(clamp(q.y*.5+.5,-.12,1.08),d.y>.05?.9:0));su.flareC.value.copy(U.sunC.value).multiplyScalar(sstep(-.25,.45,front)*.9*(d.y>-.02?1:0));
+    const e=camera.matrixWorld.elements,tf=Math.tan(camera.fov*Math.PI/360),ta=tf*camera.aspect;su.zK.value.set(camera.near*camera.far,camera.far,camera.far-camera.near);
+    su.camR.value.set(e[0]*ta,e[1]*ta,e[2]*ta);su.camU.value.set(e[4]*tf,e[5]*tf,e[6]*tf);su.camF.value.set(-e[8],-e[9],-e[10]);su.camC.value.set(e[12],e[13]+4-island.position.y,e[14])}else su.flareC.value.set(0,0,0)}
   focus=damp(focus,camera.position.distanceTo(controls.target),4,dt);prepQ.material.uniforms.focus.value=focus;prepQ.material.uniforms.soft.value=lerp(.4,1,sstep(6,24,focus)); // a miniature's blur from afar; up close most of it goes, so what she is doing stays readable and only the distance softens
   Inner.step();Perf.logic=Perf.ema(Perf.logic,performance.now()-tF);
   // the shadow map is redrawn only every few frames on the lighter levels; a frame that draws a part of the sky for the lighting (EnvJob) leaves it to the next one

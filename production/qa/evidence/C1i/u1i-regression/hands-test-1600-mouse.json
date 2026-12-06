@@ -1,0 +1,351 @@
+{
+ "size": [
+  1600,
+  900
+ ],
+ "input": "mouse",
+ "checks": [
+  {
+   "name": "A1 press on the place: an errand starts, the store has not changed yet",
+   "ok": true,
+   "seen": {
+    "place": "fish",
+    "q": [
+     "fish"
+    ],
+    "store": [
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "name": "A2 its sign says so: amber edge and «Tomori đang tới»",
+   "ok": true,
+   "seen": [
+    "fish:3 Tomori đang tới [asked]"
+   ]
+  },
+  {
+   "name": "A3 a ring shows on the ground of that place (the tower has none: it stands behind the roof)",
+   "ok": true,
+   "seen": {
+    "place": "fish",
+    "rings": [
+     "fish"
+    ]
+   }
+  },
+  {
+   "name": "A4 the line under the clock says Nao called her",
+   "ok": true,
+   "seen": "Nao gọi: Tomori đang ra ao câu cá."
+  },
+  {
+   "name": "A5 she arrives and the goods go in (within 30 s at 1x)",
+   "ok": true,
+   "seen": {
+    "firstSeenAt": "9s",
+    "store": [
+     4,
+     7
+    ],
+    "receipt": [
+     "+3 | cá"
+    ]
+   }
+  },
+  {
+   "name": "A6 the answer stands on the place, no paper opened",
+   "ok": true,
+   "seen": {
+    "says": [
+     "+3 | cá"
+    ],
+    "papers": []
+   }
+  },
+  {
+   "name": "A7 afterwards the list is empty and she goes back to her day",
+   "ok": true,
+   "seen": {
+    "q": [],
+    "line": "Việc Nao nhờ: Tomori đang phù phép cho chiếc rìu tự bổ củi."
+   }
+  },
+  {
+   "name": "B1 a sweep over 3 signs lists the places in the order crossed",
+   "ok": true,
+   "seen": {
+    "crossed": [
+     "wood",
+     "eggs",
+     "fish"
+    ],
+    "q": [
+     "wood",
+     "eggs",
+     "fish"
+    ],
+    "signs": [
+     "wood:19 đang thu [asked]",
+     "eggs:4 chờ lượt 2 [asked]",
+     "fish:3 chờ lượt 3 [asked]"
+    ]
+   }
+  },
+  {
+   "name": "B2 every one of them is emptied into its store",
+   "ok": true,
+   "seen": {
+    "wood": [
+     5,
+     24
+    ],
+    "eggs": [
+     7,
+     11
+    ],
+    "fish": [
+     4,
+     7
+    ]
+   }
+  },
+  {
+   "name": "B3 the view did not turn during the sweep",
+   "ok": true,
+   "seen": [
+    [
+     -32.61,
+     30.46,
+     36.3
+    ],
+    [
+     -32.61,
+     30.46,
+     36.3
+    ]
+   ]
+  },
+  {
+   "name": "C1 a place whose store is full: no errand, the reason stands on the place",
+   "ok": true,
+   "seen": {
+    "q": [],
+    "says": [
+     "Kho củi đã đầy 24/24 | 8 khúc củi chưa cất được. Bán hoặc dùng bớt củi rồi gọi lại."
+    ]
+   }
+  },
+  {
+   "name": "D1 a bed that is still growing: no errand, it says when, and the three seed rows hang under that answer (each at least 36 px tall, each takes a press at its middle)",
+   "ok": true,
+   "seen": {
+    "rows": [
+     [
+      "Bí non 1 giờ",
+      36,
+      true
+     ],
+     [
+      "Bí vườn 3 giờ đang trồng",
+      36,
+      true
+     ],
+     [
+      "Bí khổng lồ 8 giờ",
+      36,
+      true
+     ]
+    ],
+    "says": [
+     "Vườn bí | Luống đang lớn. Bí vườn chín sau 1 giờ 48 phút. Bấm một hàng bên dưới để đổi giống. | Bí non | 1 giờ | Bí vườn | 3 giờ | đang trồng | Bí khổng lồ | 8 giờ"
+    ]
+   }
+  },
+  {
+   "name": "D2 a press on a row of the tray sows that seed and sends her to the bed",
+   "ok": true,
+   "seen": {
+    "crop": "quick",
+    "q": [
+     "stock:sow"
+    ],
+    "says": [
+     "Gieo bí non | Chín sau 1 giờ. Thu xong luống tự gieo lại."
+    ]
+   }
+  },
+  {
+   "name": "E1 a press on Tomori: she answers where she stands, nothing else changes",
+   "ok": true,
+   "seen": [
+    "Tomori | Đang ở lại đống củi. Kéo cô thả vào một chỗ làm để cô ở lại đó."
+   ]
+  },
+  {
+   "name": "E2 Tomori dragged onto a place: she keeps to it from now on",
+   "ok": true,
+   "seen": {
+    "to": "fish",
+    "focus": [
+     "wood",
+     "fish"
+    ],
+    "says": [
+     "Tomori ở lại bến câu | Giỏ ở đây mỗi lần đầy được thêm một nửa."
+    ]
+   }
+  },
+  {
+   "name": "E3 the flag stands at that place (within 2.5 m of it)",
+   "ok": true,
+   "seen": 0.14
+  },
+  {
+   "name": "E4 she goes there now, and the view did not turn while she was carried",
+   "ok": true,
+   "seen": {
+    "q": [
+     "fish:keep"
+    ],
+    "act": "fish",
+    "cam": [
+     -32.61,
+     30.46,
+     36.3
+    ]
+   }
+  },
+  {
+   "name": "F1 Tomori asleep: the goods go in at once and the place says Nao took them",
+   "ok": true,
+   "seen": {
+    "act": "sleep",
+    "store": [
+     7,
+     11
+    ],
+    "says": [
+     "+4 trứng | Tomori đang ngủ, Nao tự tha về kho."
+    ]
+   }
+  },
+  {
+   "name": "F2 the clock stopped: the same",
+   "ok": true,
+   "seen": {
+    "store": [
+     5,
+     24
+    ],
+    "says": [
+     "+19 củi | Đồng hồ đang dừng, Nao tự tha về kho."
+    ]
+   }
+  },
+  {
+   "name": "H1 a real press on each corner and the middle of a sign reaches it (5 of 5)",
+   "ok": true,
+   "seen": [
+    [
+     0.12,
+     0.25,
+     true
+    ],
+    [
+     0.88,
+     0.25,
+     true
+    ],
+    [
+     0.12,
+     0.8,
+     true
+    ],
+    [
+     0.88,
+     0.8,
+     true
+    ],
+    [
+     0.5,
+     0.5,
+     true
+    ]
+   ]
+  },
+  {
+   "name": "G1 a drag on the empty scene turns the view as before",
+   "ok": true,
+   "seen": [
+    [
+     -32.61,
+     30.46,
+     36.3
+    ],
+    [
+     -44.57,
+     24.09,
+     27.01
+    ]
+   ]
+  }
+ ],
+ "problems": [],
+ "positions": {
+  "sign": {
+   "wood": [
+    920,
+    270
+   ],
+   "eggs": [
+    1030,
+    371
+   ],
+   "fish": [
+    1078,
+    439
+   ],
+   "potions": [
+    746,
+    232
+   ]
+  },
+  "place": {
+   "wood": [
+    919,
+    322
+   ],
+   "eggs": [
+    1028,
+    427
+   ],
+   "fish": [
+    1038,
+    466
+   ],
+   "stock": [
+    983,
+    400
+   ],
+   "potions": [
+    746,
+    278
+   ]
+  },
+  "tom": [
+   895,
+   324,
+   21
+  ],
+  "sky": [
+   60,
+   680
+  ]
+ },
+ "passed": 21,
+ "total": 21,
+ "page_sha256": "b98eaad954c6fec5619fb1db0f81071c89fec3c1cc9433b34ec6ef5904de671f"
+}
