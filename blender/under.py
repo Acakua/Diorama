@@ -153,15 +153,35 @@ class Shape:
 
 # (minimum tier, azimuth from +x toward +z, bed, target span in world units).
 # All four are on the side visible below the house, not the waterfall side.
-POCKETS = ((0, 113, 4, 3.15), (1, 141, 5, 3.85),
-           (2, 99, 6, 4.15), (3, 166, 6, 3.55))
+POCKETS = ((0, 113, 4, 3.15), (1, 141, 5, 4.6),
+           (2, 99, 6, 4.15), (3, 163, 3, 4.25))
+
+# Stations along the strike: fraction along, roof top, roof soffit, sill top,
+# sill toe (depth in local beds), outward step of roof and sill (world units).
+# None of these are horizontal bars. T0: broken hinge and feathered end.
+# T1: undercut canopy and a deep return at one jamb. T2: a rising talus wedge.
+# T3: a keyhole high in the shoulder with a short tooth and a fallen toe.
+JOINT_SECTIONS = (
+    ((0,-.06,.42,.73,1.04,.22,.47), (.15,-.15,.38,.92,1.12,.78,.69),
+     (.24,-.12,.16,.92,1.10,.55,.78), (.66,-.13,.24,.76,1.07,.84,.58),
+     (1,.06,.25,.62,.81,.29,.23)),
+    ((0,-.30,.20,1.09,1.35,.75,.42), (.25,-.43,-.06,1.09,1.48,1.37,.92),
+     (.69,-.32,.02,1.04,1.29,1.43,.74), (.87,-.23,.31,.95,1.16,1.02,.56),
+     (1,-.08,.64,.81,1.06,.49,.31)),
+    ((0,-.02,.29,.98,1.34,.49,.76), (.29,-.24,.10,.85,1.40,.91,1.32),
+     (.56,-.08,.18,.59,1.17,.73,1.44), (.82,.01,.24,.36,.87,.54,1.06),
+     (1,.10,.23,.30,.49,.21,.37)),
+    ((0,-.11,.62,.78,1.26,.43,.55), (.22,-.34,.36,1.07,1.49,1.10,.87),
+     (.48,-.38,-.04,1.12,1.40,1.26,.66), (.76,-.25,.04,1.07,1.26,.96,.44),
+     (1,.03,.48,.73,.97,.56,.31)),
+)
 
 
 def set_pockets(plan):
-    """Cut four shallow bed joints; spend existing buttress stones on tilted brows and sills.
+    """Cut four bed joints; spend existing buttress stones on tilted brows and sills.
 
-    A cumulative drawRange can reveal a ledge but cannot remove a plug. Start with a
-    continuous, recessed wall; the two forward planes make it read as a mouth on unlock.
+    A cumulative drawRange cannot remove a plug. Reveal a fracture surface inside
+    the two new forward planes without cutting a hole in the permanent host wall.
     Keep the closed core, the roots, the trim-sheet UV scale and the crystal counts.
     """
     shape = plan['shape']
@@ -179,7 +199,8 @@ def set_pockets(plan):
             selected.append(right)
         a, z = left['a'], selected[-1]['b']
         for block in selected:
-            block.update(kind='slate', off=-.52, lean=.03, tone=.78, rise=0., drop=0., parts=None)
+            block.update(kind=('slate' if tier == 0 else KINDS[k]), off=-.58,
+                         lean=.02, tone=.84 if tier == 0 else 1., rise=0., drop=0., parts=None)
         for key in ('cheek_a', 'cheek_b'):
             blocks[(first - 1) % len(blocks)][key] = True
             blocks[(first + len(selected)) % len(blocks)][key] = True
@@ -187,6 +208,12 @@ def set_pockets(plan):
         # from this bed or its neighbour, not two new decorative rows around the island.
         donors = [(owner, q) for owner in plan['beds'] for q in owner['over']
                   if 'min_tier' not in q]
+        # The upper shoulder shares a buttress with an existing crystal socket.
+        # Do not take a donor supporting a ledge cluster or move its world anchor.
+        if tier == 3:
+            donors = [(owner, q) for owner, q in donors if not any(
+                gem['where'] == 'ledge' and abs(owner['k'] - gem['bed']) <= 1
+                and q['a'] <= gem['theta'] <= q['b'] for gem in plan['crystals'])]
         donors.sort(key=lambda pair: abs((pair[1]['a'] + pair[1]['b'] - a - z) * .5) * radius
                     + abs(pair[0]['k'] - k) * 1.8)
         for slab, (owner, q) in enumerate(donors[:2]):
@@ -195,9 +222,7 @@ def set_pockets(plan):
                      cheek_a=True, cheek_b=True, pocket=True, open_a=False, open_b=False,
                      kind='warm' if slab == 0 else 'slate',
                      tone=.86 if slab == 0 else 1.04, off=.55 if slab == 0 else .76,
-                     lean=.08, a=a - .26/radius, b=z + (.35 if slab == 0 else .05)/radius,
-                     # asymmetric, tapered lip and shelf in the host bed's local height
-                     face_span=((-0.07, .04, .19, .34) if slab == 0 else (.76, .87, 1.02, 1.16)))
+                     lean=.08, a=a - .18/radius, b=z + .18/radius, joint_half=slab)
             bed['over'].append(q)
         # Other overlay blocks in front of the recess would fill it again.
         bed['over'][:] = [q for q in bed['over'] if q.get('pocket') or q['b'] < a or q['a'] > z]
@@ -926,9 +951,74 @@ def ensure_outward(b, first):
             store["tri"][i] = (t[0], t[2], t[1])
 
 
+def emit_joint(b, S, block, k, tints, facet, d_mid):
+    """Spend facets on the silhouette, not tessellation. Keep every fracture station
+    through L2 so the shadow proxy and distant shape cannot straighten the broken lip.
+    The dark sloping fracture plane arrives *with* its lip, in front of an intact host.
+    Its colour is geological/AO, not a light painted on the whole island.
+    """
+    half = block['joint_half']
+    tier = block['min_tier']
+    kind = 'warm' if half == 0 or tier == 2 else 'slate'
+    stations = JOINT_SECTIONS[tier]
+    a, z = block['a'], block['b']
+    cols = []
+    for s, roof, soffit, sill, toe, eave, step in stations:
+        theta = a + s * (z - a)
+        top = S.boundary(k, theta)
+        height = S.boundary(k + 1, theta) - top
+
+        def point(depth_fraction, offset, split=0.):
+            th = theta + split / S.base(d_mid)
+            d = top + depth_fraction * height
+            return S.point(th, S.body(th, d) + offset, d)
+
+        upper, lower, nose = (roof, soffit, eave) if half == 0 else (sill, toe, step)
+        bevel = min(.09, (lower - upper) * .21)
+        # Slide the toe sideways relative to its crown: the end exposes a diagonal
+        # cleavage face. Rear rows penetrate the host, never wrapping an empty shell.
+        skew = (.24 - .37 * s) if half == 0 else (-.18 + .33 * s)
+        cols.append([point(upper, -.65), point(upper, nose - .14),
+                     point(upper + bevel, nose), point(lower, nose - .07, skew),
+                     point(lower, -.65, skew),
+                     point(soffit - .07, .03, skew), point(sill + .08, .19)])
+
+    shade = depth_shade(d_mid)
+    front = tints[kind] * shade * block['tone']
+    side = facet[kind] * shade * block['tone']
+    inward_face = tints['slate'] * shade * (.59 if tier != 2 else .72)
+    u = block['u'] * .65
+    b.ao = 1.
+    for i, (l, r) in enumerate(zip(cols, cols[1:])):
+        t0, t1 = stations[i][0], stations[i+1][0]
+        out = S.out(a + (t0 + t1) * .5 * (z - a))
+        width = (t1 - t0) * (z - a) * S.base(d_mid)
+        u0 = u + t0 * (z - a) * S.base(d_mid) / TILE
+        for row, strip, colour, hint in ((0, 'facet', side, (0,1,0)),
+                                          (1, kind, front, out), (2, kind, front, out),
+                                          (3, 'facet', side * .8, (0,-1,0))):
+            # Sample only the physical height on the atlas. Share vertical origin
+            # across stations to avoid discontinuous bedding at section boundaries.
+            upper_v = .25 + (.05 if row == 1 else 0.)
+            span_v = .05 if row == 1 else (.21 if row == 2 else .46)
+            b.quad([l[row+1], r[row+1], r[row], l[row]], strip, colour, hint,
+                   u0=u0, ulen=width, v0=upper_v, v1=upper_v + span_v)
+        if half == 0:
+            b.quad([l[6], r[6], r[5], l[5]], 'slate', inward_face, out,
+                   u0=u0, ulen=width, v0=.29, v1=.73)
+    for col, theta, sign in ((cols[0], a, -1.), (cols[-1], z, 1.)):
+        hint = np.array([-math.sin(theta), 0., math.cos(theta)]) * sign
+        b.mesh(col[:5], [(u, b.vmap('facet', .58)), (u+.1, b.vmap('facet',.58)),
+                         (u+.13, b.vmap('facet',.53)), (u+.12, b.vmap('facet',.23)),
+                         (u, b.vmap('facet',.23))], side, [(0,1,2),(0,2,3),(0,3,4)], hint)
+
+
 def emit_block(b, S, block, k, d_mid, tints, facet, lod):
     """A block of a bed as a stone with a body: a face that bulges a little towards one or two high points, a
     chamfer all round it, corners broken off now and then, and the sides that show (underside, top, cheeks)."""
+    if block.get('pocket'):
+        emit_joint(b, S, block, k, tints, facet, d_mid)
+        return
     kind = block["kind"]
     a, c = block["a"], block["b"]
     jit = block["jit"]
@@ -942,10 +1032,6 @@ def emit_block(b, S, block, k, d_mid, tints, facet, lod):
     def corner(side, bottom, inward=0.0):
         theta = angle(side, bottom)
         depth = S.boundary(k + (1 if bottom else 0), theta) + jit[(2 if bottom else 0) + side] + (block["drop"] if bottom else -block["rise"])
-        if 'face_span' in block:
-            t = block['face_span'][(2 if bottom else 0) + side]
-            top = S.boundary(k, theta)
-            depth = top + t * (S.boundary(k + 1, theta) - top) + jit[(2 if bottom else 0) + side]
         radius = (S.body(theta, d_mid) + block["off"]) * S.body(theta, depth) / S.body(theta, d_mid) - inward
         if inward < 0.2:  # the face leans: its foot stands out or in from its head
             radius += -block["lean"] if bottom else block["lean"]
@@ -953,9 +1039,6 @@ def emit_block(b, S, block, k, d_mid, tints, facet, lod):
 
     arc = (c - a) * S.base(d_mid)
     full_height = DEPTHS[k + 1] - DEPTHS[k] + block["drop"] + block["rise"]
-    if 'face_span' in block:
-        lo0, lo1, hi0, hi1 = block['face_span']
-        full_height *= ((hi0 - lo0) + (hi1 - lo1)) * .5
     v_span = min(0.96, full_height / STRIP_HEIGHT[kind])
     v0 = block["v"] * (1.0 - v_span)
     u0 = a / TAU * 8 + block["u"] * 0.2
@@ -984,14 +1067,10 @@ def emit_block(b, S, block, k, d_mid, tints, facet, lod):
             b.quad([corner(0, bottom, reach_in), corner(1, bottom, reach_in), corner(1, bottom), corner(0, bottom)], "facet",
                    ledge_tint, (0.0, -1.0, 0.0) if bottom else (0.0, 1.0, 0.0), u0=fu, v0=0.05, v1=min(0.95, 0.05 + reach_in / STRIP_HEIGHT["facet"]))
         for side, is_open, sign in ((0, block["open_a"], -1), (1, block["open_b"], 1)):
-            if not is_open and not block.get('pocket'):
+            if not is_open:
                 continue
             theta = c if side else a
             tangent = np.array([-math.sin(theta), 0.0, math.cos(theta)]) * sign
-            if block.get('pocket'):
-                b.quad([corner(side, True), corner(side, False), corner(side, False, reach_in), corner(side, True, reach_in)],
-                       'facet', side_tint * .84, tangent, u0=fu)
-                continue
             b.ao = 0.7
             outer, inner = b.vmap("glow", 0.02), b.vmap("glow", 0.4)
             deep_in, mouth = np.array([0.6, 0.6, 0.6]), np.array([0.07, 0.07, 0.07])

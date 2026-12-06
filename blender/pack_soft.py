@@ -4,7 +4,7 @@
 
 With a baseline all non-target primitives, bufferView bytes, node transforms and material
 assignments are carried verbatim. Refuse layouts we don't know how to relocate. The source
-GLB for a scoped pack must contain exactly the four changed pieces at three levels each.
+GLB must match a complete revision's patch (A1d: four pieces; A1e: three) at all three levels.
 """
 import base64
 import copy
@@ -46,8 +46,9 @@ def scoped(before, patch):
             'asset', 'scene', 'scenes', 'nodes', 'materials', 'meshes', 'accessors', 'bufferViews', 'buffers'}:
         raise ValueError('unexpected content in static cloth baseline')
     replacements = {n['name']: n for n in new['nodes'] if 'mesh' in n}
-    if set(replacements) != TARGET:
-        raise ValueError('patch must contain the 12 A1d meshes')
+    target = set(replacements)
+    if target not in (TARGET, {name for name in TARGET if not name.startswith('Pillow2')}):
+        raise ValueError('expected the complete 12-node A1d or 9-node A1e patch')
     dst = copy.deepcopy(old)
     dst['bufferViews'], dst['accessors'] = [], []
     blob = bytearray()
@@ -57,7 +58,7 @@ def scoped(before, patch):
         if 'mesh' not in node:
             continue
         name = node['name']
-        is_new = name in TARGET
+        is_new = name in target
         src, binary = (new, nb) if is_new else (old, ob)
         source_node = replacements[name] if is_new else node
         if is_new:
@@ -88,7 +89,7 @@ def scoped(before, patch):
                 owner[key] = len(dst['accessors'])
                 dst['accessors'].append(accessor)
         dst['meshes'][node['mesh']] = mesh
-    if seen != TARGET:
+    if seen != target:
         raise ValueError('baseline missing named target nodes')
     dst['buffers'] = [{'byteLength': len(blob)}]
     return encode(dst, bytes(blob))

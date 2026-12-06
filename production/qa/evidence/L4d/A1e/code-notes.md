@@ -1,0 +1,7 @@
+# A1e → U1i · màn bạc ngược nắng
+
+**Đã định vị ở lượt hậu kỳ cuối của trang, trong mẫu Thấp 12h.** `flare-isolation.jpg` là đối chứng chẩn đoán trên asset A1d, không phải ảnh SAU A1e. Chromium headless, CDP 9372, góc gầm xa bậc 1. Vẽ cảnh một lần; gọi lại riêng `finalQ.render(renderer)` ba lần với `flareC` nguyên bản → RGB 0 → nguyên bản. Không gọi lại `frame`, không đổi texture đầu vào, camera, đèn, bóng, thời gian, độ phơi sáng, vật liệu đá hay tinh thể. `shN=0` ở cả ba lượt. Hai ảnh bật trùng từng pixel RGB. Ở vùng đá giữa–trái (x=382…499, y=286…335 trên buffer 1264 × 705), luma hiển thị trung bình lần lượt 110,44 / 46,72 / 110,44 trên thang 255. Đây là save chẩn đoán riêng; không dùng nó thay một khung mùa thu trong bộ 44 ảnh. Chưa tách riêng tia nắng ở Cao.
+
+**Điểm sửa trong trang:** ở `finalQ.fragmentShader`, phần lóe theo khoảng cách góc tới `sunUv` cộng thẳng vào màu trước ACES, ngoài nhánh `shN`. Vì vậy tắt shafts ở Thấp không tắt lớp lóe trên đá. Ở mẫu này tâm lóe nằm trên mép màn hình (UV 0,040 / 1,080). Đề nghị U1i thử giảm riêng lóe trên pixel bị hình học tiền cảnh che, giữ lõi lóe trên bầu trời; so với khung gốc ở Thấp trưa trước, rồi kiểm riêng shafts ở Cao. Không hạ mặt trời, AO toàn đảo, ánh sáng tinh thể hay sửa atlas để bù hậu kỳ.
+
+**Tích hợp asset:** Đã thay hai bundle A1e sau kiểm trên trang QA. Khi phát hành chung, U1i đổi `ASSET_V` sang khóa mới để cache không trộn bản. Không yêu cầu đổi bộ chọn bậc, LOD, trạng thái ngủ hoặc vật liệu. A1e không chỉnh trang sản xuất.

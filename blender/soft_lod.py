@@ -34,7 +34,7 @@ import bpy
 from mathutils import Vector, Matrix
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from soft_shapes import panel, bed_point
+from soft_shapes import panel, bed_point, tie_at
 
 from mathutils.bvhtree import BVHTree
 
@@ -337,9 +337,11 @@ def curtain_panel(name, u0, u1, ytop, ybot, plane, axis, pleats, flare, per_plea
     vertices, uvs, faces = [], [], []
     for row in range(rows + 1):
         for column in range(columns + 1):
-            t = row / rows
-            if rows == 3:
-                t = (0., .31, .61, 1.)[row]
+            # Put a real row on the knot even on the six- and three-row LODs.
+            tie_row = round(rows * .61)
+            tie = tie_at(1 if flare > 0 else -1)
+            t = (row * tie / tie_row if row <= tie_row else
+                 tie + (row - tie_row) * (1. - tie) / (rows - tie_row))
             u = column / columns
             vertices.append(B(*panel(u, t, 1 if flare > 0 else -1, u0, u1, ytop, ybot, plane, axis)))
             uvs.append((u, 1.0 - t))
@@ -424,6 +426,8 @@ export = []
 suffix = ("", "_L1", "_L2")
 
 for name, dense in sorted(originals.items()):
+    if 'a1e' in ARGS[2:] and name not in ('Curtains', 'Blanket', 'Pillow1'):
+        continue  # upright pillow is NOT part of this revision
     if 'a1d' in ARGS[2:] and name not in ('Curtains', 'Blanket', 'Pillow1', 'Pillow2'):
         continue  # pack_soft keeps every unselected primitive directly from the baseline
 
