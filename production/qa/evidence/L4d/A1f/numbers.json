@@ -1,0 +1,1261 @@
+{
+  "baseCommit": "4ec1079",
+  "productionEdited": false,
+  "patchSha256": "c1a572e49e99ddc7869882c2738ab35364030cd65608a2951fec0d8ae7f5b955",
+  "patchAppliesToCurrentWorktreeDryRun": true,
+  "qaSourceSha256": "ad526b30e72da2052d36fa07eac17521b718eadf4190ff2b92571ea80ea82e15",
+  "bundles": {
+    "dao-soft.js": "0882a3d54b0b2e76d35dc95e1c62b97eec6f7c1c5b594595a3db2966eb324e1a",
+    "dao-under.js": "28766ede894abc4c036eb17ed2791602bceaf6302036005cfed586387bb7cfa0"
+  },
+  "PT_PORT": 9372,
+  "curtainOptions": {
+    "clip": 0.18
+  },
+  "archivedBefore": {
+    "curtains-low-12h-near-t3.jpg": {
+      "quality": "low",
+      "hour": 12,
+      "tier": 3,
+      "asset": "curtains",
+      "near": true,
+      "underLod": 1,
+      "pos": [
+        -0.7854518220283373,
+        2.9989853792088423,
+        -4.018084345589531
+      ],
+      "target": [
+        -0.6784719231923464,
+        2.8949853792088422,
+        -0.9781606127888147
+      ],
+      "calls": 140,
+      "tris": 650609,
+      "underDrawTris": 10568,
+      "inner": true,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          true
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          true
+        ],
+        [
+          "QuiltSleep",
+          1,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "nearClip": 0.18,
+      "season": 2,
+      "weather": "clear",
+      "roofVisible": true,
+      "roofLift": 1,
+      "flareRGB": [
+        0,
+        0,
+        0
+      ],
+      "key": "curtains-low-12h-near-t3"
+    },
+    "curtains-low-22h-near-t3.jpg": {
+      "quality": "low",
+      "hour": 22,
+      "tier": 3,
+      "asset": "curtains",
+      "near": true,
+      "underLod": 1,
+      "pos": [
+        -0.7854518220283373,
+        2.9912731269439714,
+        -4.018084345589531
+      ],
+      "target": [
+        -0.6784719231923464,
+        2.8872731269439713,
+        -0.9781606127888147
+      ],
+      "calls": 139,
+      "tris": 653599,
+      "underDrawTris": 10568,
+      "inner": true,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          false
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          false
+        ],
+        [
+          "QuiltSleep",
+          1,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "nearClip": 0.18,
+      "season": 2,
+      "weather": "clear",
+      "roofVisible": true,
+      "roofLift": 1,
+      "flareRGB": [
+        0,
+        0,
+        0
+      ],
+      "key": "curtains-low-22h-near-t3"
+    },
+    "curtains-high-12h-near-t3.jpg": {
+      "quality": "high",
+      "hour": 12,
+      "tier": 3,
+      "asset": "curtains",
+      "near": true,
+      "underLod": 0,
+      "pos": [
+        -0.7854518220283373,
+        2.9712079957039026,
+        -4.018084345589531
+      ],
+      "target": [
+        -0.6784719231923464,
+        2.8672079957039025,
+        -0.9781606127888148
+      ],
+      "calls": 228,
+      "tris": 1313197,
+      "underDrawTris": 30181,
+      "inner": true,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          0,
+          true
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          0,
+          true
+        ],
+        [
+          "Pillow2",
+          0,
+          true
+        ],
+        [
+          "Quilt",
+          0,
+          true
+        ],
+        [
+          "QuiltSleep",
+          0,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "nearClip": 0.18,
+      "season": 2,
+      "weather": "clear",
+      "roofVisible": true,
+      "roofLift": 1,
+      "flareRGB": [
+        0,
+        0,
+        0
+      ],
+      "key": "curtains-high-12h-near-t3"
+    },
+    "curtains-high-22h-near-t3.jpg": {
+      "quality": "high",
+      "hour": 22,
+      "tier": 3,
+      "asset": "curtains",
+      "near": true,
+      "underLod": 0,
+      "pos": [
+        -0.7854518220283373,
+        2.943531659697176,
+        -4.018084345589531
+      ],
+      "target": [
+        -0.6784719231923464,
+        2.839531659697176,
+        -0.9781606127888148
+      ],
+      "calls": 218,
+      "tris": 1320333,
+      "underDrawTris": 30181,
+      "inner": true,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          0,
+          false
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          0,
+          true
+        ],
+        [
+          "Pillow2",
+          0,
+          true
+        ],
+        [
+          "Quilt",
+          0,
+          false
+        ],
+        [
+          "QuiltSleep",
+          0,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "nearClip": 0.18,
+      "season": 2,
+      "weather": "clear",
+      "roofVisible": true,
+      "roofLift": 1,
+      "flareRGB": [
+        0,
+        0,
+        0
+      ],
+      "key": "curtains-high-22h-near-t3"
+    }
+  },
+  "after": {
+    "curtains-low-12h-near-t3.jpg": {
+      "quality": "low",
+      "hour": 12,
+      "tier": 3,
+      "asset": "curtains",
+      "near": true,
+      "underLod": 1,
+      "pos": [
+        -0.7854518220283373,
+        2.9630907656975953,
+        -4.018084345589531
+      ],
+      "target": [
+        -0.6784719231923464,
+        2.8590907656975952,
+        -0.9781606127888146
+      ],
+      "calls": 153,
+      "tris": 654362,
+      "underDrawTris": 10568,
+      "inner": true,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          true
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          true
+        ],
+        [
+          "QuiltSleep",
+          1,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "nearClip": 0.18,
+      "season": 2,
+      "weather": "clear",
+      "roofVisible": true,
+      "roofLift": 1,
+      "flareRGB": [
+        0,
+        0,
+        0
+      ]
+    },
+    "curtains-low-22h-near-t3.jpg": {
+      "quality": "low",
+      "hour": 22,
+      "tier": 3,
+      "asset": "curtains",
+      "near": true,
+      "underLod": 1,
+      "pos": [
+        -0.7854518220283373,
+        2.967894345322583,
+        -4.018084345589531
+      ],
+      "target": [
+        -0.6784719231923464,
+        2.8638943453225827,
+        -0.9781606127888147
+      ],
+      "calls": 151,
+      "tris": 655752,
+      "underDrawTris": 10568,
+      "inner": true,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          false
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          false
+        ],
+        [
+          "QuiltSleep",
+          1,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "nearClip": 0.18,
+      "season": 2,
+      "weather": "clear",
+      "roofVisible": true,
+      "roofLift": 1,
+      "flareRGB": [
+        0,
+        0,
+        0
+      ]
+    },
+    "curtains-high-12h-near-t3.jpg": {
+      "quality": "high",
+      "hour": 12,
+      "tier": 3,
+      "asset": "curtains",
+      "near": true,
+      "underLod": 0,
+      "pos": [
+        -0.7854518220283373,
+        2.9724677634229604,
+        -4.018084345589531
+      ],
+      "target": [
+        -0.6784719231923464,
+        2.8684677634229603,
+        -0.9781606127888147
+      ],
+      "calls": 226,
+      "tris": 1311436,
+      "underDrawTris": 30181,
+      "inner": true,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          0,
+          true
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          0,
+          true
+        ],
+        [
+          "Pillow2",
+          0,
+          true
+        ],
+        [
+          "Quilt",
+          0,
+          true
+        ],
+        [
+          "QuiltSleep",
+          0,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "nearClip": 0.18,
+      "season": 2,
+      "weather": "clear",
+      "roofVisible": true,
+      "roofLift": 1,
+      "flareRGB": [
+        0,
+        0,
+        0
+      ]
+    },
+    "curtains-high-22h-near-t3.jpg": {
+      "quality": "high",
+      "hour": 22,
+      "tier": 3,
+      "asset": "curtains",
+      "near": true,
+      "underLod": 0,
+      "pos": [
+        -0.7854518220283373,
+        2.9767745898643576,
+        -4.018084345589531
+      ],
+      "target": [
+        -0.6784719231923464,
+        2.8727745898643575,
+        -0.9781606127888148
+      ],
+      "calls": 213,
+      "tris": 1306383,
+      "underDrawTris": 30181,
+      "inner": true,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          0,
+          false
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          0,
+          true
+        ],
+        [
+          "Pillow2",
+          0,
+          true
+        ],
+        [
+          "Quilt",
+          0,
+          false
+        ],
+        [
+          "QuiltSleep",
+          0,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "nearClip": 0.18,
+      "season": 2,
+      "weather": "clear",
+      "roofVisible": true,
+      "roofLift": 1,
+      "flareRGB": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "pairCheckFields": [
+    "quality",
+    "hour",
+    "tier",
+    "asset",
+    "near",
+    "underLod",
+    "inner",
+    "tucked",
+    "soft",
+    "size",
+    "nearClip",
+    "season",
+    "weather",
+    "roofVisible",
+    "roofLift"
+  ],
+  "pairChecks": {
+    "curtains-low-12h-near-t3.jpg": {
+      "maxAbsDeltaEyeMinusTarget": 0.0,
+      "maxAbsDeltaTargetXZ": 1.1102230246251565e-16,
+      "deltaWorldY": -0.03589461351124701,
+      "beforeSha256": "7681e4575de64b3ef055b3e9db06edf4dbe60446e4ce18392fa186658a9b8674",
+      "afterSha256": "3790a293914623defd24f891a32ebfe495332b60714a9643bda959927992dd74"
+    },
+    "curtains-low-22h-near-t3.jpg": {
+      "maxAbsDeltaEyeMinusTarget": 0.0,
+      "maxAbsDeltaTargetXZ": 0.0,
+      "deltaWorldY": -0.023378781621388622,
+      "beforeSha256": "635978c1ea9ea93a093ea9e876dbc61745561b03711309604a50978c75e46ab1",
+      "afterSha256": "8ced8626a7c14972a80d09e0667c8174646be71899da195c3d3d68dbd160a380"
+    },
+    "curtains-high-12h-near-t3.jpg": {
+      "maxAbsDeltaEyeMinusTarget": 0.0,
+      "maxAbsDeltaTargetXZ": 1.1102230246251565e-16,
+      "deltaWorldY": 0.0012597677190577805,
+      "beforeSha256": "07b948b4a034f5a1ae5b9966cfcf67575433154f21b6a2150e4a58100bd49734",
+      "afterSha256": "b3e2022102f318f25f2dac6127cd72b655ea72def29fc33535114c4f522a8d46"
+    },
+    "curtains-high-22h-near-t3.jpg": {
+      "maxAbsDeltaEyeMinusTarget": 0.0,
+      "maxAbsDeltaTargetXZ": 0.0,
+      "deltaWorldY": 0.033242930167181495,
+      "beforeSha256": "57cbba42fa84d29c4df651a160241090f1d812b5b76e96fc0f0f0759396abfad",
+      "afterSha256": "ebecb3d92dd247c19e02607c1681019766994ab9866ad9f88b358e3c55fc8926"
+    }
+  },
+  "rayFrontHitsA1eHigh12": {
+    "[466, 260]": {
+      "name": "",
+      "id": 16762,
+      "parent": "",
+      "ancestor": "",
+      "face": 0,
+      "inst": 0,
+      "color": "ffffff",
+      "mat": "",
+      "material": "MeshStandardMaterial",
+      "distance": 3.779,
+      "world": [
+        -0.24707162371542812,
+        3.0739381506467316,
+        -0.2786530954364445
+      ],
+      "geom": "BufferGeometry"
+    },
+    "[465, 241]": {
+      "name": "fold 2",
+      "id": 17420,
+      "parent": "",
+      "ancestor": "",
+      "face": 2575,
+      "color": "ffffff",
+      "mat": "",
+      "material": "MeshStandardMaterial",
+      "distance": 3.781,
+      "world": [
+        -0.244784430779314,
+        3.120522509999119,
+        -0.278693288564682
+      ],
+      "geom": "BufferGeometry"
+    },
+    "[450, 260]": {
+      "name": "Curtains",
+      "id": 17193,
+      "parent": "house 1+",
+      "ancestor": "inner",
+      "face": 481,
+      "color": "ffffff",
+      "mat": "",
+      "material": "MeshStandardMaterial",
+      "distance": 2.967,
+      "world": [
+        -0.33253614801508624,
+        3.052840480957612,
+        -1.0872484155045279
+      ],
+      "geom": "BufferGeometry"
+    }
+  },
+  "ownershipTest": "No postprocess; two depth-tested non-MSAA 1264x705 renders of same frozen scene. Crane and cord swap opaque magenta/green; count pixels that change between exactly those codes. Static folding off for this diagnostic only. Rim is x=375..575, y=120..465, inclusive.",
+  "ownershipCounts": {
+    "A1e": {
+      "curtains-low-12h-near-t3.jpg": {
+        "visible": true,
+        "count": 3,
+        "folding": false,
+        "rim": {
+          "crane": {
+            "pixels": 408,
+            "bounds": [
+              454,
+              250,
+              486,
+              277
+            ]
+          },
+          "cord": {
+            "pixels": 42,
+            "bounds": [
+              458,
+              240,
+              478,
+              241
+            ]
+          }
+        },
+        "full": {
+          "crane": {
+            "pixels": 408,
+            "bounds": [
+              454,
+              250,
+              486,
+              277
+            ]
+          },
+          "cord": {
+            "pixels": 42,
+            "bounds": [
+              458,
+              240,
+              478,
+              241
+            ]
+          }
+        }
+      },
+      "curtains-low-22h-near-t3.jpg": {
+        "visible": true,
+        "count": 3,
+        "folding": false,
+        "rim": {
+          "crane": {
+            "pixels": 408,
+            "bounds": [
+              454,
+              250,
+              486,
+              277
+            ]
+          },
+          "cord": {
+            "pixels": 42,
+            "bounds": [
+              458,
+              240,
+              478,
+              241
+            ]
+          }
+        },
+        "full": {
+          "crane": {
+            "pixels": 408,
+            "bounds": [
+              454,
+              250,
+              486,
+              277
+            ]
+          },
+          "cord": {
+            "pixels": 42,
+            "bounds": [
+              458,
+              240,
+              478,
+              241
+            ]
+          }
+        }
+      },
+      "curtains-high-12h-near-t3.jpg": {
+        "visible": true,
+        "count": 3,
+        "folding": false,
+        "rim": {
+          "crane": {
+            "pixels": 414,
+            "bounds": [
+              453,
+              250,
+              486,
+              277
+            ]
+          },
+          "cord": {
+            "pixels": 41,
+            "bounds": [
+              458,
+              240,
+              478,
+              241
+            ]
+          }
+        },
+        "full": {
+          "crane": {
+            "pixels": 414,
+            "bounds": [
+              453,
+              250,
+              486,
+              277
+            ]
+          },
+          "cord": {
+            "pixels": 41,
+            "bounds": [
+              458,
+              240,
+              478,
+              241
+            ]
+          }
+        }
+      },
+      "curtains-high-22h-near-t3.jpg": {
+        "visible": true,
+        "count": 3,
+        "folding": false,
+        "rim": {
+          "crane": {
+            "pixels": 413,
+            "bounds": [
+              453,
+              251,
+              486,
+              277
+            ]
+          },
+          "cord": {
+            "pixels": 41,
+            "bounds": [
+              458,
+              240,
+              478,
+              241
+            ]
+          }
+        },
+        "full": {
+          "crane": {
+            "pixels": 413,
+            "bounds": [
+              453,
+              251,
+              486,
+              277
+            ]
+          },
+          "cord": {
+            "pixels": 41,
+            "bounds": [
+              458,
+              240,
+              478,
+              241
+            ]
+          }
+        }
+      },
+      "porch-high-12h-control-t3.jpg": {
+        "visible": true,
+        "count": 3,
+        "folding": false,
+        "rim": {
+          "crane": {
+            "pixels": 0,
+            "bounds": null
+          },
+          "cord": {
+            "pixels": 0,
+            "bounds": null
+          }
+        },
+        "full": {
+          "crane": {
+            "pixels": 0,
+            "bounds": null
+          },
+          "cord": {
+            "pixels": 0,
+            "bounds": null
+          }
+        }
+      }
+    },
+    "A1f": {
+      "curtains-low-12h-near-t3.jpg": {
+        "visible": true,
+        "count": 3,
+        "folding": false,
+        "rim": {
+          "crane": {
+            "pixels": 0,
+            "bounds": null
+          },
+          "cord": {
+            "pixels": 0,
+            "bounds": null
+          }
+        },
+        "full": {
+          "crane": {
+            "pixels": 0,
+            "bounds": null
+          },
+          "cord": {
+            "pixels": 0,
+            "bounds": null
+          }
+        }
+      },
+      "curtains-low-22h-near-t3.jpg": {
+        "visible": true,
+        "count": 3,
+        "folding": false,
+        "rim": {
+          "crane": {
+            "pixels": 0,
+            "bounds": null
+          },
+          "cord": {
+            "pixels": 0,
+            "bounds": null
+          }
+        },
+        "full": {
+          "crane": {
+            "pixels": 0,
+            "bounds": null
+          },
+          "cord": {
+            "pixels": 0,
+            "bounds": null
+          }
+        }
+      },
+      "curtains-high-12h-near-t3.jpg": {
+        "visible": true,
+        "count": 3,
+        "folding": false,
+        "rim": {
+          "crane": {
+            "pixels": 0,
+            "bounds": null
+          },
+          "cord": {
+            "pixels": 0,
+            "bounds": null
+          }
+        },
+        "full": {
+          "crane": {
+            "pixels": 0,
+            "bounds": null
+          },
+          "cord": {
+            "pixels": 0,
+            "bounds": null
+          }
+        }
+      },
+      "curtains-high-22h-near-t3.jpg": {
+        "visible": true,
+        "count": 3,
+        "folding": false,
+        "rim": {
+          "crane": {
+            "pixels": 0,
+            "bounds": null
+          },
+          "cord": {
+            "pixels": 0,
+            "bounds": null
+          }
+        },
+        "full": {
+          "crane": {
+            "pixels": 0,
+            "bounds": null
+          },
+          "cord": {
+            "pixels": 0,
+            "bounds": null
+          }
+        }
+      },
+      "porch-high-12h-control-t3.jpg": {
+        "visible": true,
+        "count": 3,
+        "folding": false,
+        "rim": {
+          "crane": {
+            "pixels": 0,
+            "bounds": null
+          },
+          "cord": {
+            "pixels": 0,
+            "bounds": null
+          }
+        },
+        "full": {
+          "crane": {
+            "pixels": 14071,
+            "bounds": [
+              141,
+              578,
+              931,
+              679
+            ]
+          },
+          "cord": {
+            "pixels": 6533,
+            "bounds": [
+              0,
+              543,
+              908,
+              571
+            ]
+          }
+        }
+      }
+    }
+  },
+  "maxCountA1fHigh12": {
+    "visible": true,
+    "count": 12,
+    "folding": false,
+    "rim": {
+      "crane": {
+        "pixels": 0,
+        "bounds": null
+      },
+      "cord": {
+        "pixels": 0,
+        "bounds": null
+      }
+    },
+    "full": {
+      "crane": {
+        "pixels": 0,
+        "bounds": null
+      },
+      "cord": {
+        "pixels": 0,
+        "bounds": null
+      }
+    }
+  },
+  "porchControl": {
+    "opts": {
+      "pos": [
+        -1.06,
+        0.83,
+        1.99
+      ],
+      "target": [
+        -1.09,
+        1.5,
+        2.71
+      ],
+      "clip": 0.05
+    },
+    "view": {
+      "quality": "high",
+      "hour": 12,
+      "asset": "under",
+      "near": true,
+      "tier": 3
+    },
+    "description": "House-coordinate camera under awning; under selector keeps roof down. Both control shots newly captured, not historical A1e frames.",
+    "before": {
+      "quality": "high",
+      "hour": 12,
+      "tier": 3,
+      "asset": "under",
+      "near": true,
+      "underLod": 0,
+      "pos": [
+        0.01977334973263431,
+        2.0618959390965146,
+        -0.7746328779762851
+      ],
+      "target": [
+        0.1859762764124344,
+        2.932895939096515,
+        0.14731808989731476
+      ],
+      "calls": 168,
+      "tris": 949621,
+      "underDrawTris": 30181,
+      "inner": false,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          0,
+          true
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          0,
+          true
+        ],
+        [
+          "Pillow2",
+          0,
+          true
+        ],
+        [
+          "Quilt",
+          0,
+          true
+        ],
+        [
+          "QuiltSleep",
+          0,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "nearClip": 0.05,
+      "season": 2,
+      "weather": "clear",
+      "roofVisible": true,
+      "roofLift": 0,
+      "flareRGB": [
+        1.1174106450884858,
+        0.97044413323812,
+        0.7784324281027719
+      ]
+    },
+    "after": {
+      "quality": "high",
+      "hour": 12,
+      "tier": 3,
+      "asset": "under",
+      "near": true,
+      "underLod": 0,
+      "pos": [
+        0.01977334973263431,
+        2.0707805180816337,
+        -0.7746328779762851
+      ],
+      "target": [
+        0.1859762764124344,
+        2.941780518081634,
+        0.14731808989731476
+      ],
+      "calls": 165,
+      "tris": 962161,
+      "underDrawTris": 30181,
+      "inner": false,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          0,
+          true
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          0,
+          true
+        ],
+        [
+          "Pillow2",
+          0,
+          true
+        ],
+        [
+          "Quilt",
+          0,
+          true
+        ],
+        [
+          "QuiltSleep",
+          0,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "nearClip": 0.05,
+      "season": 2,
+      "weather": "clear",
+      "roofVisible": true,
+      "roofLift": 0,
+      "flareRGB": [
+        1.1174106450884858,
+        0.97044413323812,
+        0.7784324281027719
+      ]
+    }
+  }
+}

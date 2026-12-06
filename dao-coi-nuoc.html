@@ -1496,7 +1496,8 @@ function buildPlaces(){const std=(c,o={})=>new THREE.MeshStandardMaterial({color
     tea.P.add(lathe([[0,0],[.05,0],[.07,.03],[.075,.06],[.06,.09],[.03,.1],[0,.105]],16),'#3d6a8f',M(-.7,F+.3,2.13));tea.P.add(new THREE.CylinderGeometry(.005,.01,.07,6),'#3d6a8f',M(-.62,F+.36,2.13,0,0,-.85));
     const honey=growBand('yard',2,Infinity,anim.houseG);honey.P.add(rbox(.32,.025,.22,.01),'#a8834f',M(-.52,F+.02,2.42));honey.P.add(lathe([[0,0],[.045,0],[.055,.07],[.03,.09],[0,.09]],10),'#e0a838',M(-.52,F+.03,2.42));honey.build();anim.honeyTray=honey.grp;
     boots.build();herbs.build();tea.build();propOld.porch=[boots.grp,herbs.grp,tea.grp]}
-  {const cg=new THREE.Group();cg.position.copy(hw3(0,1.6,2.62));cg.scale.setScalar(HS);island.add(cg);
+  {const cg=new THREE.Group(); // Paper cranes hang under the porch fascia; use the house axes, not the island axes.
+   cg.position.copy(hw3(.08,1.485,HOUSE.porch+.23));cg.rotation.y=H.rot;cg.scale.setScalar(HS);island.add(cg);
     const CB=new Batch(plainMat);CB.add(BX(2.8,.004,.004),'#c8b48a',M(0,.04,0));CB.build(cg);
     const wing=new THREE.BufferGeometry();wing.setAttribute('position',new THREE.Float32BufferAttribute([0,0,0,-.06,.02,.02,-.02,.05,-.01,0,0,0,.02,.05,-.01,.06,.02,.02],3));wing.computeVertexNormals();
     const cc=new Float32Array(18);for(let i=0;i<6;i++){cc[i*3]=.95;cc[i*3+1]=.9;cc[i*3+2]=.82}wing.setAttribute('color',new THREE.BufferAttribute(cc,3));
