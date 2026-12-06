@@ -82,7 +82,7 @@
       if (before !== 0 || after !== 1) fail.push('box.kitchen: soup of ' + mins + ' min was ' + before + ' at 90% and ' + after + ' at 110%');
       // the marks on the island follow the baskets
       for (const k in d.BASKETS) empty(k); W.box.wood.n = 5; W.box.wood.p = 0.33; W.box.eggs.n = 4; W.box.eggs.p = 1; W.box.fish.n = 1.2; W.box.fish.p = 0.25; d.pins.sync();
-      const shown = [...document.querySelectorAll('#pins .pin')].filter(b => !b.hidden).map(b => b.getAttribute('aria-label'));
+      const shown = [...document.querySelectorAll('#pins .sign')].filter(b => !b.hidden).map(b => b.getAttribute('aria-label'));
       out.pins = shown;
       // a single fish out of a fill of nearly five gets no mark; the card can still take it
       if (shown.length !== 2 || !/5 khúc củi/.test(shown.join()) || !/4 quả trứng.*đã đầy/.test(shown.join()) || B.avail('fish') !== 1) fail.push('box.pins: ' + JSON.stringify(shown));
@@ -133,7 +133,7 @@
       if (!whyP || W.potions !== 1 || D.dome() !== 1) fail.push('dawn.mendDome: ' + JSON.stringify(out.mendDome));
       // the morning note: three to five lines, and the marks on the island follow the state
       clear(); night(45, { pot: true, buff: 'soup' }); D.s.chip = { k: 'tw', i: 0 }; D.sync(); out.note = D.lines(D.s.news);
-      const marks = [...document.querySelectorAll('#pins .pin')].filter(b => !b.hidden).map(b => b.getAttribute('aria-label')), shown = !document.getElementById('dawn').hidden;
+      const marks = [...document.querySelectorAll('#pins .sign')].filter(b => !b.hidden).map(b => b.getAttribute('aria-label')), shown = !document.getElementById('dawn').hidden;
       out.marks = marks.filter(t => /mảnh tinh thể|Sửa/.test(t));
       if (out.note.length < 3 || out.note.length > 5) fail.push('dawn.note: ' + out.note.length + ' lines');
       if (out.marks.filter(t => /Nhặt mảnh tinh thể/.test(t)).length !== 3 || out.marks.filter(t => /^Sửa tháp 1/.test(t)).length !== 1 || !shown) fail.push('dawn.marks: ' + JSON.stringify({ marks: out.marks, shown }));
@@ -193,7 +193,7 @@
       G.leave(Date.now()); G.arrive(Date.now(), 'boat'); W.wood = 9; G.skip(4); const late = G.sell(1); out.late = { late, wood: W.wood }; if (!late || W.wood !== 9) fail.push('guest.late: ' + JSON.stringify(out.late));
       // the mark on the island and the shelf in the ledger follow the state
       G.step(); G.leave(Date.now()); G.arrive(Date.now(), 'boat'); G.sync();
-      out.mark = [...document.querySelectorAll('#pins .pin')].filter(b => !b.hidden).map(b => b.getAttribute('aria-label')).filter(t => /Lái buôn/.test(t));
+      out.mark = [...document.querySelectorAll('#pins .sign')].filter(b => !b.hidden).map(b => b.getAttribute('aria-label')).filter(t => /Lái buôn/.test(t));
       if (out.mark.length !== 1) fail.push('guest.mark: ' + JSON.stringify(out.mark));
       // a save edited by hand keeps only sane values, and a broken guest is sent away
       out.clean = G.clean({ k: 'boat', from: 5, till: 'x', own: ['compass', 'compass', 'nothing', 7], want: { k: 'gold', n: 3 }, item: 'feather' });

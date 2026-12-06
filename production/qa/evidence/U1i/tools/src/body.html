@@ -1,0 +1,179 @@
+
+<canvas id="w" aria-label="Hòn đảo nổi có cối nước và cô gái phép thuật tên Tomori đang sống trên đó. Kéo để xoay."></canvas>
+<div id="hud">
+  <div id="pins" role="group" aria-label="Chỗ đang chờ thu và khách ở mép đảo"></div>
+  <div class="top">
+    <div class="left">
+      <section id="status" class="glass" aria-label="Trạng thái đảo">
+        <div id="stDay"></div>
+        <div id="stRes">
+          <span class="chip lead" data-k="coins" title="Xu" data-ic="coin s22"><b>0</b><span class="sr">xu</span><span class="gain" aria-hidden="true"></span></span>
+          <span class="chip lead" data-k="cry" title="Tinh thể" data-ic="crystal s22"><b>0</b><span class="sr">tinh thể</span><span class="gain" aria-hidden="true"></span></span>
+          <span class="chip" id="stLv" title="Cấp đảo" data-ic="level"><b>Cấp 1</b><span class="sr">đảo</span></span>
+          <span class="stDivider" aria-hidden="true"></span>
+          <span class="chip goods" data-k="wood" title="Củi" data-ic="wood"><b>0<small>/18</small></b><span class="sr">củi</span><span class="gain" aria-hidden="true"></span></span>
+          <span class="chip goods" data-k="stock" title="Bí" data-ic="pumpkin"><b>0</b><span class="sr">bí</span><span class="gain" aria-hidden="true"></span></span>
+          <span class="chip goods" data-k="fish" title="Cá" data-ic="fish"><b>0</b><span class="sr">cá</span><span class="gain" aria-hidden="true"></span></span>
+          <span class="chip goods" data-k="eggs" title="Trứng" data-ic="egg"><b>0</b><span class="sr">trứng</span><span class="gain" aria-hidden="true"></span></span>
+          <span class="chip goods" data-k="potions" title="Thuốc" data-ic="potion"><b>0</b><span class="sr">thuốc</span><span class="gain" aria-hidden="true"></span></span>
+        </div>
+        <div id="stNext"></div>
+      </section>
+      <section id="slip" class="paper" aria-label="Phiếu của Nao" hidden></section>
+      <section id="dawn" class="paper" aria-labelledby="dawnH" hidden><button id="dawnX" class="x" aria-label="Đóng bản tin" data-ic="close s18 mono"></button><h2 id="dawnH" data-ic="news s24">Bản tin sáng <small id="dawnDay"></small></h2><ul id="dawnLines"></ul><div class="acts"><button id="dawnOk" class="ink">Đã đọc</button></div></section>
+      <div id="modelMsg" class="hint" role="status"></div>
+      <div id="fps" class="hint" hidden></div>
+    </div>
+    <div id="centre" aria-live="polite">
+      <div id="nightHud" class="glass" aria-live="off" hidden></div>
+      <div id="notice" class="paper notice" hidden></div>
+    </div>
+    <nav class="tools" aria-label="Sổ và góc nhìn">
+      <div class="trow">
+        <button id="bLedger" class="gbtn" aria-pressed="false" data-ic="ledger s22">Sổ của Nao<span class="dot" id="bLedgerDot" title="Có việc mới trong sổ" hidden></span></button>
+        <button id="bJournal" class="gbtn" aria-pressed="false" data-ic="journal s22">Nhật ký</button>
+        <button id="bMore" class="gbtn" aria-haspopup="menu" aria-expanded="false" data-ic="more mono">Thêm</button>
+      </div>
+      <div class="trow row2">
+        <button id="bAnchor" class="gbtn sq" aria-pressed="true" aria-label="Về toàn đảo" title="Về toàn đảo" data-ic="overview mono"></button>
+        <button id="bCine" class="gbtn sq" aria-pressed="false" aria-label="Góc phim" title="Góc phim" data-ic="camera mono"></button>
+        <button id="bFollow" class="gbtn sq" aria-pressed="false" aria-label="Đi theo Tomori" title="Đi theo Tomori" data-ic="tomori mono"></button>
+        <span class="gapx" aria-hidden="true"></span>
+        <button id="bHelp" class="gbtn sq" aria-label="Điều khiển" title="Điều khiển" aria-haspopup="dialog" aria-expanded="false" data-ic="help mono"></button>
+        <button id="bMenu" class="gbtn sq" aria-label="Cài đặt" title="Cài đặt" aria-haspopup="menu" aria-expanded="false" data-ic="settings mono"></button>
+        <input id="fVrm" type="file" accept=".vrm" hidden aria-label="Chọn file mô hình VRM">
+      </div>
+    </nav>
+  </div>
+  <div class="bottom">
+    <div class="say"><div id="clock">08:00</div><div id="line"></div></div>
+    <div class="strip">
+      <div class="speed glass" role="group" aria-label="Tốc độ thời gian">
+        <button data-s="0" aria-pressed="false" aria-label="Dừng" data-ic="pause s18 mono"></button>
+        <button data-s="1" aria-pressed="true" aria-label="Tốc độ 1">1×</button>
+        <button data-s="6" aria-pressed="false" aria-label="Tốc độ 6">6×</button>
+        <button data-s="30" aria-pressed="false" aria-label="Tốc độ 30">30×</button>
+      </div>
+      <div class="day">
+        <div class="viewHint">Chế độ ngắm · kéo để xem giờ khác</div>
+        <input id="scrub" type="range" min="0" max="24" step="0.01" value="8" aria-label="Giờ trong ngày">
+        <div class="ticks"><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>24h</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="menu" class="glass panel" role="menu" aria-label="Cài đặt" data-level="first" hidden>
+  <button id="mBack" role="menuitem" class="mBack" data-lv="back" data-ic="arrow s16 mono"><span>Cài đặt</span><span></span></button>
+  <div class="sepLine" data-lv="back"></div>
+  <button id="mJournal" role="menuitem" data-lv="first" data-ic="journal mono"><span>Nhật ký của Tomori</span><i data-ic="arrow s16 mono"></i></button>
+  <div class="mGroup" data-lv="first"><span data-ic="overview mono">Góc nhìn</span><div class="seg" role="group" aria-label="Góc nhìn"><button id="mAnchor" aria-pressed="true">Toàn đảo</button><button id="mCine" aria-pressed="false">Góc phim</button><button id="mFollow" aria-pressed="false">Theo Tomori</button></div></div>
+  <button id="bWx" role="menuitem" aria-pressed="false" data-lv="set" data-ic="weather mono"><span>Mùa và thời tiết</span><i data-ic="arrow s16 mono"></i></button>
+  <button id="bPerf" role="menuitem" aria-pressed="false" data-lv="set" data-ic="gauge mono"><span>Hiệu năng</span><i data-ic="arrow s16 mono"></i></button>
+  <button id="bSound" role="menuitemcheckbox" aria-checked="false" aria-pressed="false" data-lv="set" data-ic="sound mono"><span>Âm thanh</span><span class="tick" data-ic="check s16 mono"></span></button>
+  <button id="bRoof" role="menuitemcheckbox" aria-checked="false" aria-pressed="false" data-lv="set" data-ic="roof mono"><span>Mở mái nhà</span><span class="tick" data-ic="check s16 mono"></span></button>
+  <button id="bView" role="menuitemcheckbox" aria-checked="false" aria-pressed="false" data-lv="both" data-ic="eye mono"><span>Chế độ ngắm</span><span class="tick" data-ic="check s16 mono"></span></button>
+  <button id="mHelp" role="menuitem" data-lv="first" data-ic="help mono"><span>Điều khiển</span><i data-ic="arrow s16 mono"></i></button>
+  <div class="sepLine" data-lv="first"></div>
+  <button id="mSettings" role="menuitem" data-lv="first" data-ic="settings mono"><span>Cài đặt</span><i data-ic="arrow s16 mono"></i></button>
+  <button id="bGlide" role="menuitemcheckbox" aria-checked="true" aria-pressed="true" data-lv="set" data-ic="camera mono"><span>Tự xem chỗ vừa làm</span><span class="tick" data-ic="check s16 mono"></span></button>
+  <button id="bHat" role="menuitemcheckbox" aria-checked="true" aria-pressed="true" data-lv="set" data-ic="tomori mono" hidden><span>Mũ phù thủy</span><span class="tick" data-ic="check s16 mono"></span></button>
+  <div class="sepLine" data-lv="set"></div>
+  <div id="cloudStatusRow" class="status" data-lv="set" data-ic="cloudsave mono"><span id="cloudStatus" role="status" aria-live="polite">Chỉ lưu trên máy này</span></div>
+  <button id="bModel" role="menuitem" data-lv="set" data-ic="figure mono"><span id="bModelT">Nạp mô hình VRoid khác</span><i data-ic="arrow s16 mono"></i></button>
+  <button id="bReset" role="menuitem" data-lv="set" data-ic="reset mono"><span>Chơi lại từ đầu…</span><i data-ic="arrow s16 mono"></i></button>
+  <div id="resetBox" role="dialog" aria-label="Chơi lại từ đầu" data-lv="set" hidden>
+    <p id="resetMsg"></p>
+    <div id="reset2" hidden><input id="resetType" type="text" aria-label="CHƠI LẠI" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+    <div class="acts">
+      <button id="resetCancel" type="button">Huỷ</button>
+      <button id="resetNext" type="button">Tiếp tục</button>
+      <button id="resetGo" type="button" disabled hidden>Xoá và chơi lại</button>
+    </div>
+  </div>
+</div>
+<div id="help" class="glass panel" role="dialog" aria-label="Điều khiển" hidden>
+  <h2 data-ic="help s22 mono">Điều khiển</h2>
+  <ul>
+    <li>Kéo để xoay</li>
+    <li>Cuộn hoặc chụm tay để zoom</li>
+    <li>Nhấp đúp để đến gần một chỗ</li>
+    <li>Bấm vào biển trên đảo để thu hàng về kho</li>
+    <li>Bấm vào chỗ làm việc để dặn Tomori</li>
+    <li>Tắt «Về toàn đảo» để xoay tự do</li>
+    <li>Phím H ẩn chữ</li>
+  </ul>
+  <button id="bHelpGuide">Xem lại cách chơi</button>
+</div>
+<aside id="journal" class="paper" hidden aria-label="Nhật ký của Tomori"><button id="jClose" class="x" aria-label="Đóng nhật ký" data-ic="close s18 mono"></button><h2 data-ic="journal s24">Nhật ký của Tomori</h2><div id="jList"></div></aside>
+<aside id="ledger" class="paper" hidden aria-label="Sổ của Nao">
+  <div class="lHead"><i data-ic="paw s22 mono"></i><h2>Sổ của Nao</h2><button id="lClose" class="x" aria-label="Đóng sổ của Nao" data-ic="close s18 mono"></button></div>
+  <div id="lStore" aria-label="Kho"></div>
+  <div id="lTabs" class="lTabs" role="tablist" aria-label="Mục trong sổ">
+    <button id="lTab-today" class="lTab" role="tab" data-tab="today" aria-selected="true" aria-controls="lPanel-today" data-ic="today s22">Hôm nay<span class="dot" hidden></span></button>
+    <button id="lTab-trade" class="lTab" role="tab" data-tab="trade" aria-selected="false" aria-controls="lPanel-trade" data-ic="stall s22">Buôn bán<span class="dot" hidden></span></button>
+    <button id="lTab-kitchen" class="lTab" role="tab" data-tab="kitchen" aria-selected="false" aria-controls="lPanel-kitchen" data-ic="pot s22">Bếp<span class="dot" hidden></span></button>
+    <button id="lTab-upg" class="lTab" role="tab" data-tab="upg" aria-selected="false" aria-controls="lPanel-upg" data-ic="hammer s22">Xây đảo<span class="dot" hidden></span></button>
+    <button id="lTab-def" class="lTab" role="tab" data-tab="def" aria-selected="false" aria-controls="lPanel-def" data-ic="shield s22">Phòng thủ<span class="dot" hidden></span></button>
+  </div>
+  <div class="lBody">
+  <section id="lGuide" hidden aria-label="Cách chơi"><h3 data-ic="info mono">Cách chơi</h3>
+    <p>Tomori tự sống và tự làm việc trên đảo, cả khi bạn tắt trang. Bạn là Nao: thỉnh thoảng ghé qua, thu hàng và dặn việc.</p>
+    <p>Củi, thuốc, trứng, cá, bí dồn lại trong giỏ ở từng chỗ làm. Bấm vào biển trên đảo để thu về kho; chỗ nào giỏ đầy thì dừng tới khi bạn thu.</p>
+    <p>Gửi hàng theo đơn hạc giấy để lấy xu, rồi dùng xu và củi dựng thêm chỗ mới trên đảo.</p>
+    <p>Trước khi đi, chọn chỗ Tomori ưu tiên và giống bí hợp với lúc bạn quay lại.</p>
+    <p>Đêm xuống ma sương leo lên mép đảo; vòm và tháp tự giữ đảo. Thua cũng không mất gì. Sáng ra tinh thể rơi ở mép đảo, bấm để nhặt.</p>
+    <button id="lGuideOk" class="go">Đã hiểu</button>
+  </section>
+  <div id="lPanel-today" role="tabpanel" aria-labelledby="lTab-today">
+    <section id="lGoalSec" aria-label="Mục tiêu đảo"><h3 data-ic="flag">Mục tiêu đảo</h3><ul id="lGoals"></ul><p class="note" id="lGoalFoot"></p></section>
+    <h3 data-ic="basket">Chờ thu</h3><ul id="lBoxes"></ul>
+    <p class="note" id="lBoxNote"></p>
+    <h3 data-ic="tomori">Tomori ưu tiên</h3><div class="seg" id="lFocus" role="group" aria-label="Chỗ Tomori ưu tiên"></div>
+    <p class="note" id="lFocusNote" style="margin-top:6px"></p>
+    <section id="lCropSec" hidden aria-label="Vườn gieo"><h3 data-ic="seed">Vườn gieo</h3><div class="crops" id="lCrop" role="group" aria-label="Giống gieo trong vườn"></div>
+      <p class="note" id="lCropNote" style="margin-top:6px"></p></section>
+    <details class="how"><summary data-ic="chevron s16 mono">Cách tính</summary><p>Mỗi chỗ tự làm theo giờ thật, cả khi bạn tắt trang. Chỗ nào giỏ đầy thì dừng, chờ Nao tới thu. Kho đầy thì hàng nằm lại trong giỏ. Chỗ Tomori ưu tiên làm ra thêm một nửa, tính từ lúc dặn. Vườn chín theo lứa: giống ngắn ra ít, giống dài ra nhiều.</p></details>
+  </div>
+  <div id="lPanel-trade" role="tabpanel" aria-labelledby="lTab-trade" hidden>
+    <h3 data-ic="order">Đơn đang nhận <span class="count" id="lOrderCount"></span></h3><ul id="lOrders"></ul>
+    <h3 data-ic="crane">Hạc giấy mang tới</h3><p class="note" id="lOfferNote"></p><ul id="lOffers"></ul>
+    <section id="lMktSec" aria-label="Thuyền chợ"><h3 data-ic="stall">Thuyền chợ</h3><p class="note" id="lMktRoom"></p><ul id="lMkt"></ul></section>
+    <section id="lGuestSec" aria-label="Khách ghé đảo"><h3 data-ic="guest">Khách ghé đảo</h3><ul id="lGuestNow"></ul>
+      <h3 data-ic="shelf">Kệ đồ lạ <span class="count" id="lShelfSum"></span></h3><div class="shelf" id="lShelf"></div><p class="more" id="lShelfMore"></p>
+    </section>
+    <details class="how"><summary data-ic="chevron s16 mono">Cách tính</summary><p>Thuyền chợ ghé mỗi ngày, mua rẻ hàng dư. Đơn hạc giấy vẫn trả hời hơn.</p></details>
+  </div>
+  <div id="lPanel-kitchen" role="tabpanel" aria-labelledby="lTab-kitchen" hidden>
+    <h3 data-ic="dish">Chạn</h3><div id="lDish" class="tiles"></div>
+    <h3 data-ic="clock">Đang nấu</h3><ul id="lCook"></ul>
+    <h3 data-ic="pot">Nấu món</h3><ul id="lRecipes" role="group" aria-label="Nấu món"></ul>
+    <h3 data-ic="moon">Bữa tối trước đêm</h3><div class="seg" id="lMeal" role="group" aria-label="Bữa tối trước đêm"></div>
+    <details class="how"><summary data-ic="chevron s16 mono">Cách tính</summary><p>Tomori nấu lần lượt từng món trong hàng, theo giờ thật, cả khi bạn tắt trang. Nguyên liệu trừ ngay khi dặn nấu; chọn bữa tối trước đêm để được thêm sức.</p></details>
+  </div>
+  <div id="lPanel-upg" role="tabpanel" aria-labelledby="lTab-upg" hidden>
+    <div id="lGrowLv" class="lv"></div><div class="lvBar"><i id="lGrowBar"></i></div><p class="note" id="lGrowNote"></p>
+    <h3 data-ic="hammer">Làm được ngay</h3><ul id="lUpg"></ul>
+    <h3 id="lUpgShutH" data-ic="lock mono">Chưa đủ đồ</h3><ul id="lUpgShut"></ul>
+    <details class="how"><summary data-ic="chevron s16 mono">Đảo đang giúp</summary><div id="lGrowFx" class="gFx"></div></details>
+    <details class="how"><summary data-ic="chevron s16 mono">Album đảo</summary><div id="lGrowAlbum" class="gAlbum"></div></details>
+  </div>
+  <div id="lPanel-def" role="tabpanel" aria-labelledby="lTab-def" hidden>
+    <div id="lDef"></div>
+    <p class="note" id="lDawnNote"></p>
+    <details class="how"><summary data-ic="chevron s16 mono">Cách tính</summary><p>Sau mỗi đêm có ma sương, sương cần 2 giờ thật mới tụ lại; các đêm trên đảo trong lúc đó đều yên. Sáng ra tinh thể rơi ở mép đảo, vòm còn càng nguyên thì càng nhiều mảnh: 2 tới 4 mảnh, vòm vỡ thì 1 mảnh. Mép đảo chứa nhiều nhất 6 mảnh. Đêm vòm bị đánh mạnh có thể làm sứt một tháp hoặc nứt vòm; chưa sửa thì chỗ đó chỉ yếu đi một phần.</p></details>
+  </div>
+  </div>
+</aside>
+<div id="spot" class="paper card sheet" hidden role="dialog" aria-labelledby="sName"><button class="grab" id="sGrab" aria-label="Kéo phiếu cao lên"></button><button id="sClose" class="x" aria-label="Đóng" data-ic="close s18 mono"></button><div class="cHead" id="sHead"><h2 id="sName"></h2></div><p id="sInfo"></p><p class="state" id="sState"></p><button id="sGo"></button><div class="crops" id="sCrop" role="group" aria-label="Giống gieo trong vườn" hidden></div><button id="sFocus" class="ink" aria-pressed="false"></button><p class="note" id="sNote"></p></div>
+<div id="guest" class="paper card sheet" hidden role="dialog" aria-labelledby="gName"><button class="grab" id="gGrab" aria-label="Kéo phiếu cao lên"></button><button id="gClose" class="x" aria-label="Đóng" data-ic="close s18 mono"></button><div class="cHead" id="gHead"><h2 id="gName"></h2><p id="gInfo"></p></div><p class="cHint" id="gHint" hidden></p><ul class="cBody" id="gRows"></ul><p class="note" id="gNote"></p></div>
+<aside id="wxp" class="glass panel" hidden aria-label="Mùa và thời tiết"><button id="wClose" class="gx" aria-label="Đóng bảng mùa và thời tiết" data-ic="close s18 mono"></button><h2 data-ic="weather s24">Mùa và thời tiết</h2>
+  <h3>Mùa</h3><div class="seg" id="wSea" role="group" aria-label="Mùa"></div><p class="note" id="wSeaNote"></p>
+  <h3>Thời tiết</h3><div class="seg" id="wWx" role="group" aria-label="Thời tiết"></div><p class="note" id="wWxNote"></p>
+</aside>
+<aside id="perf" class="glass panel" hidden aria-label="Hiệu năng"><button id="pClose" class="gx" aria-label="Đóng bảng hiệu năng" data-ic="close s18 mono"></button><h2 data-ic="gauge s24 mono">Hiệu năng</h2>
+  <h3>Giới hạn khung hình</h3><div class="seg" id="pFps" role="group" aria-label="Giới hạn khung hình"></div><p class="note" id="pFpsNote"></p>
+  <h3>Chất lượng hình</h3><div class="seg" id="pQ" role="group" aria-label="Chất lượng hình"></div>
+  <h3>Đang chạy</h3><dl id="pLive"></dl>
+  <h3>Đo chi tiết</h3><p class="note">Vẽ thử bốn mức chất lượng, xen kẽ ba vòng, ở góc nhìn hiện tại (vài giây) để xem máy này gánh mỗi mức ra sao.</p><button id="pRun">Bắt đầu đo</button><div id="pRes"></div>
+</aside>
+<div id="load">Đang dựng hòn đảo…</div>

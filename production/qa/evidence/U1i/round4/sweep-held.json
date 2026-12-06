@@ -1,0 +1,4683 @@
+{
+ "page": "dao-coi-nuoc.html sha256 19dc822df53231cacf0ad9062a82711f85b613921b87371e751ea057da46b48b",
+ "note": "Observations, no verdict. 'held' is read and photographed while the finger is still down, 0.3-0.4 s after it reached the last sign. leastMargin: least distance from any sign to the window's edge (the rule is 12 px at 412, 8 px above 700). arrows: the arrow of each badge at the edge, whole and inside the window or cut. Both pages' scans run on the same grown test island (scenario 'hud', then a reload so the potion place is the tower).",
+ "round3Page 412 yaw -28.6 (the view of sheet 13, cells 5-6)": {
+  "before": {
+   "hold": false,
+   "edge": 12,
+   "signs": [
+    {
+     "k": "wood",
+     "text": "19 đầy",
+     "box": [
+      141.4,
+      220.9,
+      250.2,
+      264.9
+     ],
+     "side": "",
+     "asked": false,
+     "tight": false,
+     "margin": 141.4,
+     "arrow": ""
+    },
+    {
+     "k": "potions",
+     "text": "2",
+     "box": [
+      31,
+      216.3,
+      88.4,
+      260.3
+     ],
+     "side": "",
+     "asked": false,
+     "tight": false,
+     "margin": 31,
+     "arrow": ""
+    },
+    {
+     "k": "eggs",
+     "text": "4 đầy",
+     "box": [
+      300.1,
+      272.5,
+      398.5,
+      316.5
+     ],
+     "side": "far",
+     "asked": false,
+     "tight": false,
+     "margin": 13.5,
+     "arrow": ""
+    },
+    {
+     "k": "fish",
+     "text": "3",
+     "box": [
+      318.6,
+      343.2,
+      400,
+      387.2
+     ],
+     "side": "edge",
+     "asked": false,
+     "tight": false,
+     "margin": 12,
+     "arrow": "whole"
+    }
+   ],
+   "overlaps": [],
+   "leastMargin": 12,
+   "arrows": [
+    "fish:whole"
+   ],
+   "q": [],
+   "clock": "10:33"
+  },
+  "held": {
+   "hold": true,
+   "edge": 12,
+   "signs": [
+    {
+     "k": "wood",
+     "text": "19 đang thu",
+     "box": [
+      130.7,
+      220.5,
+      260.9,
+      264.5
+     ],
+     "side": "",
+     "asked": true,
+     "tight": false,
+     "margin": 130.7,
+     "arrow": ""
+    },
+    {
+     "k": "potions",
+     "text": "2",
+     "box": [
+      31,
+      215.9,
+      88.4,
+      259.9
+     ],
+     "side": "",
+     "asked": false,
+     "tight": false,
+     "margin": 31,
+     "arrow": ""
+    },
+    {
+     "k": "eggs",
+     "text": "4 chờ lượt 2",
+     "box": [
+      285.9,
+      272.1,
+      412.7,
+      316.1
+     ],
+     "side": "far",
+     "asked": true,
+     "tight": false,
+     "margin": -0.7,
+     "arrow": ""
+    },
+    {
+     "k": "fish",
+     "text": "3 chờ lượt 3",
+     "box": [
+      283.8,
+      343.2,
+      434.8,
+      387.2
+     ],
+     "side": "edge",
+     "asked": true,
+     "tight": false,
+     "margin": -22.8,
+     "arrow": "cut"
+    }
+   ],
+   "overlaps": [],
+   "leastMargin": -22.8,
+   "arrows": [
+    "fish:cut"
+   ],
+   "q": [
+    "wood",
+    "eggs",
+    "fish"
+   ],
+   "clock": "10:34"
+  },
+  "after": {
+   "hold": false,
+   "edge": 12,
+   "signs": [
+    {
+     "k": "potions",
+     "text": "2",
+     "box": [
+      31,
+      215.4,
+      88.4,
+      259.4
+     ],
+     "side": "",
+     "asked": false,
+     "tight": false,
+     "margin": 31,
+     "arrow": ""
+    },
+    {
+     "k": "eggs",
+     "text": "4 Tomori đang tới",
+     "box": [
+      234.6,
+      278.9,
+      398.6,
+      322.9
+     ],
+     "side": "far",
+     "asked": true,
+     "tight": false,
+     "margin": 13.4,
+     "arrow": ""
+    },
+    {
+     "k": "fish",
+     "text": "3 chờ lượt 2",
+     "box": [
+      249.2,
+      342.3,
+      400,
+      386.3
+     ],
+     "side": "edge",
+     "asked": true,
+     "tight": false,
+     "margin": 12,
+     "arrow": "whole"
+    }
+   ],
+   "overlaps": [],
+   "leastMargin": 12,
+   "arrows": [
+    "fish:whole"
+   ],
+   "q": [
+    "eggs",
+    "fish"
+   ],
+   "clock": "10:36"
+  }
+ },
+ "round4 412 yaw -28.6": {
+  "before": {
+   "hold": false,
+   "edge": 12,
+   "signs": [
+    {
+     "k": "wood",
+     "text": "19 đầy",
+     "box": [
+      141.4,
+      218,
+      250.2,
+      262
+     ],
+     "side": "",
+     "asked": false,
+     "tight": false,
+     "margin": 141.4,
+     "arrow": ""
+    },
+    {
+     "k": "potions",
+     "text": "2",
+     "box": [
+      30.9,
+      213.2,
+      88.3,
+      257.2
+     ],
+     "side": "",
+     "asked": false,
+     "tight": false,
+     "margin": 30.9,
+     "arrow": ""
+    },
+    {
+     "k": "eggs",
+     "text": "4 đầy",
+     "box": [
+      300.2,
+      269.4,
+      398.6,
+      313.4
+     ],
+     "side": "far",
+     "asked": false,
+     "tight": false,
+     "margin": 13.4,
+     "arrow": ""
+    },
+    {
+     "k": "fish",
+     "text": "3",
+     "box": [
+      318.6,
+      340.1,
+      400,
+      384.1
+     ],
+     "side": "edge",
+     "asked": false,
+     "tight": false,
+     "margin": 12,
+     "arrow": "whole"
+    }
+   ],
+   "overlaps": [],
+   "leastMargin": 12,
+   "arrows": [
+    "fish:whole"
+   ],
+   "q": [],
+   "clock": "10:32"
+  },
+  "held": {
+   "hold": true,
+   "edge": 12,
+   "signs": [
+    {
+     "k": "wood",
+     "text": "19 lượt 1",
+     "box": [
+      142.4,
+      218.3,
+      249.2,
+      262.3
+     ],
+     "side": "",
+     "asked": true,
+     "tight": false,
+     "margin": 142.4,
+     "arrow": ""
+    },
+    {
+     "k": "potions",
+     "text": "2",
+     "box": [
+      30.9,
+      213.5,
+      88.3,
+      257.5
+     ],
+     "side": "",
+     "asked": false,
+     "tight": false,
+     "margin": 30.9,
+     "arrow": ""
+    },
+    {
+     "k": "eggs",
+     "text": "4 lượt 2",
+     "box": [
+      299.5,
+      269.7,
+      399.3,
+      313.7
+     ],
+     "side": "far",
+     "asked": true,
+     "tight": false,
+     "margin": 12.7,
+     "arrow": ""
+    },
+    {
+     "k": "fish",
+     "text": "3 lượt 3",
+     "box": [
+      276,
+      340.1,
+      400,
+      384.1
+     ],
+     "side": "edge",
+     "asked": true,
+     "tight": false,
+     "margin": 12,
+     "arrow": "whole"
+    }
+   ],
+   "overlaps": [],
+   "leastMargin": 12,
+   "arrows": [
+    "fish:whole"
+   ],
+   "q": [
+    "wood",
+    "eggs",
+    "fish"
+   ],
+   "clock": "10:34"
+  },
+  "after": {
+   "hold": false,
+   "edge": 12,
+   "signs": [
+    {
+     "k": "potions",
+     "text": "2",
+     "box": [
+      30.9,
+      213.9,
+      88.3,
+      257.9
+     ],
+     "side": "",
+     "asked": false,
+     "tight": false,
+     "margin": 30.9,
+     "arrow": ""
+    },
+    {
+     "k": "eggs",
+     "text": "4 Tomori đang tới",
+     "box": [
+      234.7,
+      277.4,
+      398.7,
+      321.4
+     ],
+     "side": "far",
+     "asked": true,
+     "tight": false,
+     "margin": 13.3,
+     "arrow": ""
+    },
+    {
+     "k": "fish",
+     "text": "3 chờ lượt 2",
+     "box": [
+      249.2,
+      340.8,
+      400,
+      384.8
+     ],
+     "side": "edge",
+     "asked": true,
+     "tight": false,
+     "margin": 12,
+     "arrow": "whole"
+    }
+   ],
+   "overlaps": [],
+   "leastMargin": 12,
+   "arrows": [
+    "fish:whole"
+   ],
+   "q": [
+    "eggs",
+    "fish"
+   ],
+   "clock": "10:36"
+  }
+ },
+ "round4 412 yaw 0": {
+  "before": {
+   "hold": false,
+   "edge": 12,
+   "signs": [
+    {
+     "k": "wood",
+     "text": "19 đầy",
+     "box": [
+      267.1,
+      231.4,
+      375.9,
+      275.4
+     ],
+     "side": "",
+     "asked": false,
+     "tight": false,
+     "margin": 36.1,
+     "arrow": ""
+    },
+    {
+     "k": "potions",
+     "text": "2",
+     "box": [
+      125.5,
+      193.9,
+      182.9,
+      237.9
+     ],
+     "side": "",
+     "asked": false,
+     "tight": false,
+     "margin": 125.5,
+     "arrow": ""
+    },
+    {
+     "k": "eggs",
+     "text": "4 đầy",
+     "box": [
+      277.6,
+      351.6,
+      400,
+      395.6
+     ],
+     "side": "edge",
+     "asked": false,
+     "tight": false,
+     "margin": 12,
+     "arrow": "whole"
+    },
+    {
+     "k": "fish",
+     "text": "3",
+     "box": [
+      318.6,
+      401.6,
+      400,
+      445.6
+     ],
+     "side": "edge",
+     "asked": false,
+     "tight": false,
+     "margin": 12,
+     "arrow": "whole"
+    }
+   ],
+   "overlaps": [],
+   "leastMargin": 12,
+   "arrows": [
+    "eggs:whole",
+    "fish:whole"
+   ],
+   "q": [],
+   "clock": "10:33"
+  },
+  "held": {
+   "hold": true,
+   "edge": 12,
+   "signs": [
+    {
+     "k": "wood",
+     "text": "19 lượt 1",
+     "box": [
+      268.1,
+      232,
+      374.9,
+      276
+     ],
+     "side": "",
+     "asked": true,
+     "tight": false,
+     "margin": 37.1,
+     "arrow": ""
+    },
+    {
+     "k": "potions",
+     "text": "2",
+     "box": [
+      125.5,
+      194.5,
+      182.9,
+      238.5
+     ],
+     "side": "",
+     "asked": false,
+     "tight": false,
+     "margin": 125.5,
+     "arrow": ""
+    },
+    {
+     "k": "eggs",
+     "text": "4 lượt 2",
+     "box": [
+      276.2,
+      351.6,
+      400,
+      395.6
+     ],
+     "side": "edge",
+     "asked": true,
+     "tight": false,
+     "margin": 12,
+     "arrow": "whole"
+    },
+    {
+     "k": "fish",
+     "text": "3 lượt 3",
+     "box": [
+      276,
+      401.6,
+      400,
+      445.6
+     ],
+     "side": "edge",
+     "asked": true,
+     "tight": false,
+     "margin": 12,
+     "arrow": "whole"
+    }
+   ],
+   "overlaps": [],
+   "leastMargin": 12,
+   "arrows": [
+    "eggs:whole",
+    "fish:whole"
+   ],
+   "q": [
+    "wood",
+    "eggs",
+    "fish"
+   ],
+   "clock": "10:34"
+  },
+  "after": {
+   "hold": false,
+   "edge": 12,
+   "signs": [
+    {
+     "k": "potions",
+     "text": "2",
+     "box": [
+      125.5,
+      194.9,
+      182.9,
+      238.9
+     ],
+     "side": "",
+     "asked": false,
+     "tight": false,
+     "margin": 125.5,
+     "arrow": ""
+    },
+    {
+     "k": "eggs",
+     "text": "4 Tomori đang tới",
+     "box": [
+      212,
+      352.6,
+      400,
+      396.6
+     ],
+     "side": "edge",
+     "asked": true,
+     "tight": false,
+     "margin": 12,
+     "arrow": "whole"
+    },
+    {
+     "k": "fish",
+     "text": "3 chờ lượt 2",
+     "box": [
+      249.2,
+      402.6,
+      400,
+      446.6
+     ],
+     "side": "edge",
+     "asked": true,
+     "tight": false,
+     "margin": 12,
+     "arrow": "whole"
+    }
+   ],
+   "overlaps": [],
+   "leastMargin": 12,
+   "arrows": [
+    "eggs:whole",
+    "fish:whole"
+   ],
+   "q": [
+    "eggs",
+    "fish"
+   ],
+   "clock": "10:36"
+  }
+ },
+ "round4 412 yaw 90": {
+  "before": {
+   "hold": false,
+   "edge": 12,
+   "signs": [
+    {
+     "k": "wood",
+     "text": "19 đầy",
+     "box": [
+      245.2,
+      445.5,
+      400,
+      489.5
+     ],
+     "side": "edge",
+     "asked": false,
+     "tight": false,
+     "margin": 12,
+     "arrow": "whole"
+    },
+    {
+     "k": "potions",
+     "text": "2",
+     "box": [
+      318.6,
+      294.7,
+      400,
+      338.7
+     ],
+     "side": "edge",
+     "asked": false,
+     "tight": false,
+     "margin": 12,
+     "arrow": "whole"
+    },
+    {
+     "k": "eggs",
+     "text": "4 đầy",
+     "box": [
+      264.6,
+      503.6,
+      363,
+      547.6
+     ],
+     "side": "right",
+     "asked": false,
+     "tight": false,
+     "margin": 49,
+     "arrow": ""
+    },
+    {
+     "k": "fish",
+     "text": "3",
+     "box": [
+      144.5,
+      477.8,
+      201.9,
+      521.8
+     ],
+     "side": "",
+     "asked": false,
+     "tight": false,
+     "margin": 144.5,
+     "arrow": ""
+    }
+   ],
+   "overlaps": [],
+   "leastMargin": 12,
+   "arrows": [
+    "wood:whole",
+    "potions:whole"
+   ],
+   "q": [],
+   "clock": "10:32"
+  },
+  "held": {
+   "hold": true,
+   "edge": 12,
+   "signs": [
+    {
+     "k": "wood",
+     "text": "19 lượt 1",
+     "box": [
+      247.2,
+      445.5,
+      400,
+      489.5
+     ],
+     "side": "edge",
+     "asked": true,
+     "tight": false,
+     "margin": 12,
+     "arrow": "whole"
+    },
+    {
+     "k": "potions",
+     "text": "2",
+     "box": [
+      318.6,
+      294.7,
+      400,
+      338.7
+     ],
+     "side": "edge",
+     "asked": false,
+     "tight": false,
+     "margin": 12,
+     "arrow": "whole"
+    },
+    {
+     "k": "eggs",
+     "text": "4 lượt 2",
+     "box": [
+      264.6,
+      503.4,
+      364.4,
+      547.4
+     ],
+     "side": "right",
+     "asked": true,
+     "tight": false,
+     "margin": 47.6,
+     "arrow": ""
+    },
+    {
+     "k": "fish",
+     "text": "3 lượt 3",
+     "box": [
+      123.2,
+      477.6,
+      223.2,
+      521.6
+     ],
+     "side": "",
+     "asked": true,
+     "tight": false,
+     "margin": 123.2,
+     "arrow": ""
+    }
+   ],
+   "overlaps": [],
+   "leastMargin": 12,
+   "arrows": [
+    "wood:whole",
+    "potions:whole"
+   ],
+   "q": [
+    "wood",
+    "eggs",
+    "fish"
+   ],
+   "clock": "10:34"
+  },
+  "after": {
+   "hold": false,
+   "edge": 12,
+   "signs": [
+    {
+     "k": "wood",
+     "text": "",
+     "box": [
+      313,
+      444.9,
+      400,
+      488.9
+     ],
+     "side": "edge",
+     "asked": false,
+     "tight": false,
+     "margin": 12,
+     "arrow": "whole"
+    },
+    {
+     "k": "potions",
+     "text": "2",
+     "box": [
+      318.6,
+      294.1,
+      400,
+      338.1
+     ],
+     "side": "edge",
+     "asked": false,
+     "tight": false,
+     "margin": 12,
+     "arrow": "whole"
+    },
+    {
+     "k": "eggs",
+     "text": "4 Tomori đang tới",
+     "box": [
+      118.2,
+      471,
+      282.2,
+      515
+     ],
+     "side": "far",
+     "asked": true,
+     "tight": false,
+     "margin": 118.2,
+     "arrow": ""
+    },
+    {
+     "k": "fish",
+     "text": "3 chờ lượt 2",
+     "box": [
+      109.8,
+      539.2,
+      236.6,
+      583.2
+     ],
+     "side": "below",
+     "asked": true,
+     "tight": false,
+     "margin": 109.8,
+     "arrow": ""
+    }
+   ],
+   "overlaps": [],
+   "leastMargin": 12,
+   "arrows": [
+    "wood:whole",
+    "potions:whole"
+   ],
+   "q": [
+    "eggs",
+    "fish"
+   ],
+   "clock": "10:36"
+  }
+ },
+ "scan round3Page 412 finger, 24 views": {
+  "summary": {
+   "views": 24,
+   "swept": 24,
+   "skipped": [],
+   "heldOverlaps": 3,
+   "viewsWithOverlap": [
+    -165,
+    -135,
+    120
+   ],
+   "heldLeastMargin": -23.1,
+   "viewsUnderMargin": [
+    -180,
+    -165,
+    -150,
+    -135,
+    -120,
+    -105,
+    -90,
+    -75,
+    -60,
+    -45,
+    -30,
+    -15,
+    0,
+    15,
+    30,
+    45,
+    60,
+    75,
+    90,
+    105,
+    120,
+    135,
+    150,
+    165
+   ],
+   "arrowsCut": 16,
+   "arrowsWhole": 20,
+   "wordsDropped": 0,
+   "askedSigns": 96,
+   "largestCentreMove": 35.1,
+   "pageProblems": 0
+  },
+  "views": [
+   {
+    "yaw": -180,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "eggs:whole",
+      "fish:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 đang thu",
+      "potions:2 chờ lượt 2",
+      "eggs:4 chờ lượt 3",
+      "fish:3 chờ lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": -23.1,
+     "arrows": [
+      "eggs:whole",
+      "fish:cut"
+     ],
+     "grew": [
+      [
+       "wood",
+       21.4
+      ],
+      [
+       "potions",
+       69.4
+      ],
+      [
+       "eggs",
+       28.6
+      ],
+      [
+       "fish",
+       70.2
+      ]
+     ],
+     "centreMoved": 10.7
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "eggs:whole",
+      "fish:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": -165,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole",
+      "eggs:whole",
+      "fish:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 đang thu",
+      "potions:2 chờ lượt 2",
+      "eggs:4 chờ lượt 3",
+      "fish:3 chờ lượt 4"
+     ],
+     "overlaps": [
+      [
+       "potions",
+       "eggs",
+       9.4,
+       16.3
+      ]
+     ],
+     "leastMargin": -23.1,
+     "arrows": [
+      "wood:whole",
+      "eggs:whole",
+      "fish:cut"
+     ],
+     "grew": [
+      [
+       "wood",
+       21.4
+      ],
+      [
+       "potions",
+       69.4
+      ],
+      [
+       "eggs",
+       28.6
+      ],
+      [
+       "fish",
+       70.2
+      ]
+     ],
+     "centreMoved": 0.3
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "eggs:whole",
+      "fish:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": -150,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole",
+      "eggs:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 đang thu",
+      "potions:2 chờ lượt 2",
+      "eggs:4 chờ lượt 3",
+      "fish:3 chờ lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": -7.3,
+     "arrows": [
+      "wood:whole",
+      "eggs:whole"
+     ],
+     "grew": [
+      [
+       "wood",
+       21.4
+      ],
+      [
+       "potions",
+       69.4
+      ],
+      [
+       "eggs",
+       28.6
+      ],
+      [
+       "fish",
+       70.2
+      ]
+     ],
+     "centreMoved": 0.4
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "eggs:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": -135,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 đang thu",
+      "potions:2 chờ lượt 2",
+      "eggs:4 chờ lượt 3",
+      "fish:3 chờ lượt 4"
+     ],
+     "overlaps": [
+      [
+       "potions",
+       "eggs",
+       43,
+       25.7
+      ]
+     ],
+     "leastMargin": 1.3,
+     "arrows": [
+      "wood:whole"
+     ],
+     "grew": [
+      [
+       "wood",
+       21.4
+      ],
+      [
+       "potions",
+       69.4
+      ],
+      [
+       "eggs",
+       28.6
+      ],
+      [
+       "fish",
+       70.2
+      ]
+     ],
+     "centreMoved": 0.7
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12.6,
+     "arrows": [],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": -120,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 đang thu",
+      "potions:2 chờ lượt 2",
+      "eggs:4 chờ lượt 3",
+      "fish:3 chờ lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": 1.3,
+     "arrows": [
+      "wood:whole"
+     ],
+     "grew": [
+      [
+       "wood",
+       21.4
+      ],
+      [
+       "potions",
+       69.4
+      ],
+      [
+       "eggs",
+       28.6
+      ],
+      [
+       "fish",
+       70.2
+      ]
+     ],
+     "centreMoved": 0.1
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 35.5,
+     "arrows": [],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": -105,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole",
+      "potions:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 đang thu",
+      "potions:2 chờ lượt 2",
+      "eggs:4 chờ lượt 3",
+      "fish:3 chờ lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": -22.7,
+     "arrows": [
+      "wood:whole",
+      "potions:cut"
+     ],
+     "grew": [
+      [
+       "wood",
+       21.4
+      ],
+      [
+       "potions",
+       69.4
+      ],
+      [
+       "eggs",
+       28.6
+      ],
+      [
+       "fish",
+       70.2
+      ]
+     ],
+     "centreMoved": 0.5
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "potions:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": -90,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole",
+      "potions:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 đang thu",
+      "potions:2 chờ lượt 2",
+      "eggs:4 chờ lượt 3",
+      "fish:3 chờ lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": -22.7,
+     "arrows": [
+      "wood:whole",
+      "potions:cut"
+     ],
+     "grew": [
+      [
+       "wood",
+       21.4
+      ],
+      [
+       "potions",
+       69.4
+      ],
+      [
+       "eggs",
+       28.6
+      ],
+      [
+       "fish",
+       70.2
+      ]
+     ],
+     "centreMoved": 35.0
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "potions:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": -75,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "potions:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 đang thu",
+      "potions:2 chờ lượt 2",
+      "eggs:4 chờ lượt 3",
+      "fish:3 chờ lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": -22.7,
+     "arrows": [
+      "potions:cut"
+     ],
+     "grew": [
+      [
+       "wood",
+       21.4
+      ],
+      [
+       "potions",
+       69.4
+      ],
+      [
+       "eggs",
+       28.6
+      ],
+      [
+       "fish",
+       70.2
+      ]
+     ],
+     "centreMoved": 35.0
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "potions:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": -60,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "potions:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 đang thu",
+      "potions:2 chờ lượt 2",
+      "eggs:4 chờ lượt 3",
+      "fish:3 chờ lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": -22.7,
+     "arrows": [
+      "potions:cut"
+     ],
+     "grew": [
+      [
+       "wood",
+       21.4
+      ],
+      [
+       "potions",
+       69.4
+      ],
+      [
+       "eggs",
+       28.6
+      ],
+      [
+       "fish",
+       70.2
+      ]
+     ],
+     "centreMoved": 0.6
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "potions:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": -45,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 34.2,
+     "arrows": []
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 đang thu",
+      "potions:2 chờ lượt 2",
+      "eggs:4 chờ lượt 3",
+      "fish:3 chờ lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": -0.5,
+     "arrows": [],
+     "grew": [
+      [
+       "wood",
+       21.4
+      ],
+      [
+       "potions",
+       69.4
+      ],
+      [
+       "eggs",
+       28.6
+      ],
+      [
+       "fish",
+       70.2
+      ]
+     ],
+     "centreMoved": 0.2
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 17.3,
+     "arrows": [],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": -30,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "fish:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 đang thu",
+      "potions:2 chờ lượt 2",
+      "eggs:4 chờ lượt 3",
+      "fish:3 chờ lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": -23.1,
+     "arrows": [
+      "fish:cut"
+     ],
+     "grew": [
+      [
+       "wood",
+       21.4
+      ],
+      [
+       "potions",
+       69.4
+      ],
+      [
+       "eggs",
+       28.6
+      ],
+      [
+       "fish",
+       70.2
+      ]
+     ],
+     "centreMoved": 0.4
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "fish:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": -15,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "fish:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 đang thu",
+      "potions:2 chờ lượt 2",
+      "eggs:4 chờ lượt 3",
+      "fish:3 chờ lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": -23.1,
+     "arrows": [
+      "fish:cut"
+     ],
+     "grew": [
+      [
+       "wood",
+       21.4
+      ],
+      [
+       "potions",
+       69.4
+      ],
+      [
+       "eggs",
+       28.6
+      ],
+      [
+       "fish",
+       70.2
+      ]
+     ],
+     "centreMoved": 0.5
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "fish:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": 0,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "eggs:whole",
+      "fish:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 đang thu",
+      "potions:2 chờ lượt 2",
+      "eggs:4 chờ lượt 3",
+      "fish:3 chờ lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": -23.1,
+     "arrows": [
+      "eggs:whole",
+      "fish:cut"
+     ],
+     "grew": [
+      [
+       "wood",
+       21.4
+      ],
+      [
+       "potions",
+       69.4
+      ],
+      [
+       "eggs",
+       28.6
+      ],
+      [
+       "fish",
+       70.2
+      ]
+     ],
+     "centreMoved": 0.0
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "eggs:whole",
+      "fish:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": 15,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "eggs:whole",
+      "fish:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 đang thu",
+      "potions:2 chờ lượt 2",
+      "eggs:4 chờ lượt 3",
+      "fish:3 chờ lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": -23.1,
+     "arrows": [
+      "eggs:whole",
+      "fish:cut"
+     ],
+     "grew": [
+      [
+       "wood",
+       21.4
+      ],
+      [
+       "potions",
+       69.4
+      ],
+      [
+       "eggs",
+       28.6
+      ],
+      [
+       "fish",
+       70.2
+      ]
+     ],
+     "centreMoved": 10.7
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "eggs:whole",
+      "fish:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": 30,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole",
+      "eggs:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 đang thu",
+      "potions:2 chờ lượt 2",
+      "eggs:4 chờ lượt 3",
+      "fish:3 chờ lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": -7.6,
+     "arrows": [
+      "wood:whole",
+      "eggs:whole"
+     ],
+     "grew": [
+      [
+       "wood",
+       21.4
+      ],
+      [
+       "potions",
+       69.4
+      ],
+      [
+       "eggs",
+       28.6
+      ],
+      [
+       "fish",
+       70.2
+      ]
+     ],
+     "centreMoved": 0.4
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "eggs:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": 45,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole",
+      "eggs:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 đang thu",
+      "potions:2 chờ lượt 2",
+      "eggs:4 chờ lượt 3",
+      "fish:3 chờ lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": -11.8,
+     "arrows": [
+      "wood:whole",
+      "eggs:whole"
+     ],
+     "grew": [
+      [
+       "wood",
+       21.4
+      ],
+      [
+       "potions",
+       69.4
+      ],
+      [
+       "eggs",
+       28.6
+      ],
+      [
+       "fish",
+       70.2
+      ]
+     ],
+     "centreMoved": 0.3
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "eggs:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": 60,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 đang thu",
+      "potions:2 chờ lượt 2",
+      "eggs:4 chờ lượt 3",
+      "fish:3 chờ lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": -12,
+     "arrows": [
+      "wood:whole"
+     ],
+     "grew": [
+      [
+       "wood",
+       21.4
+      ],
+      [
+       "potions",
+       69.4
+      ],
+      [
+       "eggs",
+       28.6
+      ],
+      [
+       "fish",
+       70.2
+      ]
+     ],
+     "centreMoved": 35.1
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 33.1,
+     "arrows": [],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": 75,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 đang thu",
+      "potions:2 chờ lượt 2",
+      "eggs:4 chờ lượt 3",
+      "fish:3 chờ lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": 1.3,
+     "arrows": [
+      "wood:whole"
+     ],
+     "grew": [
+      [
+       "wood",
+       21.4
+      ],
+      [
+       "potions",
+       69.4
+      ],
+      [
+       "eggs",
+       28.6
+      ],
+      [
+       "fish",
+       70.2
+      ]
+     ],
+     "centreMoved": 35.0
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 22.8,
+     "arrows": [],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": 90,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole",
+      "potions:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 đang thu",
+      "potions:2 chờ lượt 2",
+      "eggs:4 chờ lượt 3",
+      "fish:3 chờ lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": -22.7,
+     "arrows": [
+      "wood:whole",
+      "potions:cut"
+     ],
+     "grew": [
+      [
+       "wood",
+       21.4
+      ],
+      [
+       "potions",
+       69.4
+      ],
+      [
+       "eggs",
+       28.6
+      ],
+      [
+       "fish",
+       70.2
+      ]
+     ],
+     "centreMoved": 14.2
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "potions:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": 105,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole",
+      "potions:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 đang thu",
+      "potions:2 chờ lượt 2",
+      "eggs:4 chờ lượt 3",
+      "fish:3 chờ lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": -22.7,
+     "arrows": [
+      "wood:whole",
+      "potions:cut"
+     ],
+     "grew": [
+      [
+       "wood",
+       21.4
+      ],
+      [
+       "potions",
+       69.4
+      ],
+      [
+       "eggs",
+       28.6
+      ],
+      [
+       "fish",
+       70.2
+      ]
+     ],
+     "centreMoved": 0.6
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "potions:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": 120,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "potions:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 đang thu",
+      "potions:2 chờ lượt 2",
+      "eggs:4 chờ lượt 3",
+      "fish:3 chờ lượt 4"
+     ],
+     "overlaps": [
+      [
+       "wood",
+       "eggs",
+       9.7,
+       30.5
+      ]
+     ],
+     "leastMargin": -22.7,
+     "arrows": [
+      "potions:cut"
+     ],
+     "grew": [
+      [
+       "wood",
+       21.4
+      ],
+      [
+       "potions",
+       69.4
+      ],
+      [
+       "eggs",
+       28.6
+      ],
+      [
+       "fish",
+       70.2
+      ]
+     ],
+     "centreMoved": 14.3
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "potions:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": 135,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "potions:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 đang thu",
+      "potions:2 chờ lượt 2",
+      "eggs:4 chờ lượt 3",
+      "fish:3 chờ lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": -22.7,
+     "arrows": [
+      "potions:cut"
+     ],
+     "grew": [
+      [
+       "wood",
+       21.4
+      ],
+      [
+       "potions",
+       69.4
+      ],
+      [
+       "eggs",
+       28.6
+      ],
+      [
+       "fish",
+       70.2
+      ]
+     ],
+     "centreMoved": 14.2
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "potions:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": 150,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "fish:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 đang thu",
+      "potions:2 chờ lượt 2",
+      "eggs:4 chờ lượt 3",
+      "fish:3 chờ lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": -23.1,
+     "arrows": [
+      "fish:cut"
+     ],
+     "grew": [
+      [
+       "wood",
+       21.4
+      ],
+      [
+       "potions",
+       69.4
+      ],
+      [
+       "eggs",
+       28.6
+      ],
+      [
+       "fish",
+       70.2
+      ]
+     ],
+     "centreMoved": 34.6
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "fish:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": 165,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "eggs:whole",
+      "fish:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 đang thu",
+      "potions:2 chờ lượt 2",
+      "eggs:4 chờ lượt 3",
+      "fish:3 chờ lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": -23.1,
+     "arrows": [
+      "eggs:whole",
+      "fish:cut"
+     ],
+     "grew": [
+      [
+       "wood",
+       21.4
+      ],
+      [
+       "potions",
+       69.4
+      ],
+      [
+       "eggs",
+       28.6
+      ],
+      [
+       "fish",
+       70.2
+      ]
+     ],
+     "centreMoved": 0.4
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "eggs:whole",
+      "fish:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   }
+  ]
+ },
+ "scan round4 412 finger, 24 views": {
+  "summary": {
+   "views": 24,
+   "swept": 24,
+   "skipped": [],
+   "heldOverlaps": 0,
+   "viewsWithOverlap": [],
+   "heldLeastMargin": 12,
+   "viewsUnderMargin": [],
+   "arrowsCut": 0,
+   "arrowsWhole": 36,
+   "wordsDropped": 9,
+   "askedSigns": 93,
+   "largestCentreMove": 21.6,
+   "pageProblems": 0
+  },
+  "views": [
+   {
+    "yaw": -180,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "eggs:whole",
+      "fish:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 lượt 1",
+      "potions:2 lượt 2",
+      "eggs:4 lượt 3",
+      "fish:3 lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "eggs:whole",
+      "fish:whole"
+     ],
+     "grew": [
+      [
+       "wood",
+       -2.0
+      ],
+      [
+       "potions",
+       42.4
+      ],
+      [
+       "eggs",
+       1.6
+      ],
+      [
+       "fish",
+       43.2
+      ]
+     ],
+     "centreMoved": 21.6
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "eggs:whole",
+      "fish:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": -165,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole",
+      "eggs:whole",
+      "fish:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 lượt 1",
+      "potions:2 lượt 2",
+      "eggs:4 lượt 3",
+      "fish:3 lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole",
+      "eggs:whole",
+      "fish:whole"
+     ],
+     "grew": [
+      [
+       "wood",
+       -2.0
+      ],
+      [
+       "potions",
+       42.4
+      ],
+      [
+       "eggs",
+       1.6
+      ],
+      [
+       "fish",
+       43.2
+      ]
+     ],
+     "centreMoved": 21.6
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole",
+      "eggs:whole",
+      "fish:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": -150,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole",
+      "eggs:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 lượt 1",
+      "potions:2 lượt 2",
+      "eggs:4 lượt 3",
+      "fish:3 lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole",
+      "eggs:whole"
+     ],
+     "grew": [
+      [
+       "wood",
+       -2.0
+      ],
+      [
+       "potions",
+       42.4
+      ],
+      [
+       "eggs",
+       1.6
+      ],
+      [
+       "fish",
+       43.2
+      ]
+     ],
+     "centreMoved": 1.0
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole",
+      "eggs:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": -135,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 lượt 1",
+      "potions:2 (words dropped)",
+      "eggs:4 lượt 3",
+      "fish:3 lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole"
+     ],
+     "grew": [
+      [
+       "wood",
+       -2.0
+      ],
+      [
+       "eggs",
+       1.6
+      ],
+      [
+       "fish",
+       43.2
+      ]
+     ],
+     "centreMoved": 21.6
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": -120,
+    "swept": [
+     "wood",
+     "potions",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 lượt 1",
+      "potions:2 (words dropped)",
+      "fish:3 lượt 3"
+     ],
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole"
+     ],
+     "grew": [
+      [
+       "wood",
+       -2.0
+      ],
+      [
+       "fish",
+       42.6
+      ]
+     ],
+     "centreMoved": 21.2
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole"
+     ],
+     "q": [
+      "potions",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": -105,
+    "swept": [
+     "wood",
+     "potions",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole",
+      "potions:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 lượt 1",
+      "potions:2 lượt 2",
+      "fish:3 lượt 3"
+     ],
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole",
+      "potions:whole"
+     ],
+     "grew": [
+      [
+       "wood",
+       -2.0
+      ],
+      [
+       "potions",
+       42.4
+      ],
+      [
+       "fish",
+       42.6
+      ]
+     ],
+     "centreMoved": 21.2
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole",
+      "potions:whole"
+     ],
+     "q": [
+      "potions",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": -90,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole",
+      "potions:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 lượt 1",
+      "potions:2 lượt 2",
+      "eggs:4 lượt 3",
+      "fish:3 lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole",
+      "potions:whole"
+     ],
+     "grew": [
+      [
+       "wood",
+       -2.0
+      ],
+      [
+       "potions",
+       42.4
+      ],
+      [
+       "eggs",
+       1.6
+      ],
+      [
+       "fish",
+       43.2
+      ]
+     ],
+     "centreMoved": 21.6
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole",
+      "potions:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": -75,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "potions:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 lượt 1",
+      "potions:2 (words dropped)",
+      "eggs:4 lượt 3",
+      "fish:3 lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "potions:whole"
+     ],
+     "grew": [
+      [
+       "wood",
+       -2.0
+      ],
+      [
+       "eggs",
+       1.6
+      ],
+      [
+       "fish",
+       43.2
+      ]
+     ],
+     "centreMoved": 21.5
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "potions:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": -60,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "potions:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 lượt 1",
+      "potions:2 lượt 2",
+      "eggs:4 lượt 3",
+      "fish:3 lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "potions:whole"
+     ],
+     "grew": [
+      [
+       "wood",
+       -2.0
+      ],
+      [
+       "potions",
+       42.4
+      ],
+      [
+       "eggs",
+       1.6
+      ],
+      [
+       "fish",
+       43.2
+      ]
+     ],
+     "centreMoved": 21.2
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "potions:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": -45,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 34.3,
+     "arrows": []
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "potions:2 lượt 1",
+      "eggs:4 lượt 2",
+      "fish:3 lượt 3"
+     ],
+     "overlaps": [],
+     "leastMargin": 14.9,
+     "arrows": [],
+     "grew": [
+      [
+       "potions",
+       39.0
+      ],
+      [
+       "eggs",
+       1.4
+      ],
+      [
+       "fish",
+       42.6
+      ]
+     ],
+     "centreMoved": 1.0
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 17.5,
+     "arrows": [],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": -30,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "fish:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 lượt 1",
+      "potions:2 (words dropped)",
+      "eggs:4 lượt 3",
+      "fish:3 lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "fish:whole"
+     ],
+     "grew": [
+      [
+       "wood",
+       -2.0
+      ],
+      [
+       "eggs",
+       1.6
+      ],
+      [
+       "fish",
+       43.2
+      ]
+     ],
+     "centreMoved": 21.6
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "fish:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": -15,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "fish:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 lượt 1",
+      "potions:2 lượt 2",
+      "eggs:4 lượt 3",
+      "fish:3 lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "fish:whole"
+     ],
+     "grew": [
+      [
+       "wood",
+       -2.0
+      ],
+      [
+       "potions",
+       42.4
+      ],
+      [
+       "eggs",
+       1.6
+      ],
+      [
+       "fish",
+       43.2
+      ]
+     ],
+     "centreMoved": 21.6
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "fish:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": 0,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "eggs:whole",
+      "fish:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 lượt 1",
+      "potions:2 lượt 2",
+      "eggs:4 lượt 3",
+      "fish:3 lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "eggs:whole",
+      "fish:whole"
+     ],
+     "grew": [
+      [
+       "wood",
+       -2.0
+      ],
+      [
+       "potions",
+       42.4
+      ],
+      [
+       "eggs",
+       1.6
+      ],
+      [
+       "fish",
+       43.2
+      ]
+     ],
+     "centreMoved": 21.6
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "eggs:whole",
+      "fish:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": 15,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "eggs:whole",
+      "fish:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 lượt 1",
+      "potions:2 lượt 2",
+      "eggs:4 lượt 3",
+      "fish:3 lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "eggs:whole",
+      "fish:whole"
+     ],
+     "grew": [
+      [
+       "wood",
+       -2.0
+      ],
+      [
+       "potions",
+       42.4
+      ],
+      [
+       "eggs",
+       1.6
+      ],
+      [
+       "fish",
+       43.2
+      ]
+     ],
+     "centreMoved": 21.6
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "eggs:whole",
+      "fish:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": 30,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole",
+      "eggs:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 lượt 1",
+      "potions:2 lượt 2",
+      "eggs:4 lượt 3",
+      "fish:3 (words dropped)"
+     ],
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole",
+      "eggs:whole"
+     ],
+     "grew": [
+      [
+       "wood",
+       -2.0
+      ],
+      [
+       "potions",
+       42.4
+      ],
+      [
+       "eggs",
+       1.6
+      ]
+     ],
+     "centreMoved": 1.0
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole",
+      "eggs:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": 45,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole",
+      "eggs:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 lượt 1",
+      "potions:2 lượt 2",
+      "eggs:4 lượt 3",
+      "fish:3 (words dropped)"
+     ],
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole",
+      "eggs:whole"
+     ],
+     "grew": [
+      [
+       "wood",
+       -2.0
+      ],
+      [
+       "potions",
+       42.4
+      ],
+      [
+       "eggs",
+       1.6
+      ]
+     ],
+     "centreMoved": 1.0
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole",
+      "eggs:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": 60,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 lượt 1",
+      "potions:2 (words dropped)",
+      "eggs:4 lượt 3",
+      "fish:3 lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole"
+     ],
+     "grew": [
+      [
+       "wood",
+       -2.0
+      ],
+      [
+       "eggs",
+       1.6
+      ],
+      [
+       "fish",
+       43.2
+      ]
+     ],
+     "centreMoved": 21.6
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": 75,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 lượt 1",
+      "potions:2 lượt 2",
+      "eggs:4 lượt 3",
+      "fish:3 lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole"
+     ],
+     "grew": [
+      [
+       "wood",
+       -2.0
+      ],
+      [
+       "potions",
+       42.4
+      ],
+      [
+       "eggs",
+       1.6
+      ],
+      [
+       "fish",
+       43.2
+      ]
+     ],
+     "centreMoved": 21.5
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": 90,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole",
+      "potions:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 lượt 1",
+      "potions:2 lượt 2",
+      "eggs:4 lượt 3",
+      "fish:3 lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole",
+      "potions:whole"
+     ],
+     "grew": [
+      [
+       "wood",
+       -2.0
+      ],
+      [
+       "potions",
+       42.4
+      ],
+      [
+       "eggs",
+       1.6
+      ],
+      [
+       "fish",
+       43.2
+      ]
+     ],
+     "centreMoved": 21.2
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole",
+      "potions:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": 105,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole",
+      "potions:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 lượt 1",
+      "potions:2 lượt 2",
+      "eggs:4 lượt 3",
+      "fish:3 lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole",
+      "potions:whole"
+     ],
+     "grew": [
+      [
+       "wood",
+       -2.0
+      ],
+      [
+       "potions",
+       42.4
+      ],
+      [
+       "eggs",
+       1.6
+      ],
+      [
+       "fish",
+       43.2
+      ]
+     ],
+     "centreMoved": 21.2
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "wood:whole",
+      "potions:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": 120,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "potions:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 lượt 1",
+      "potions:2 lượt 2",
+      "eggs:4 lượt 3",
+      "fish:3 (words dropped)"
+     ],
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "potions:whole"
+     ],
+     "grew": [
+      [
+       "wood",
+       -2.0
+      ],
+      [
+       "potions",
+       42.4
+      ],
+      [
+       "eggs",
+       1.6
+      ]
+     ],
+     "centreMoved": 21.2
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "potions:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": 135,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "potions:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 lượt 1",
+      "potions:2 lượt 2",
+      "eggs:4 lượt 3",
+      "fish:3 (words dropped)"
+     ],
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "potions:whole"
+     ],
+     "grew": [
+      [
+       "wood",
+       -2.0
+      ],
+      [
+       "potions",
+       42.4
+      ],
+      [
+       "eggs",
+       1.6
+      ]
+     ],
+     "centreMoved": 21.2
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "potions:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": 150,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "fish:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 lượt 1",
+      "potions:2 lượt 2",
+      "eggs:4 lượt 3",
+      "fish:3 lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "fish:whole"
+     ],
+     "grew": [
+      [
+       "wood",
+       -2.0
+      ],
+      [
+       "potions",
+       42.4
+      ],
+      [
+       "eggs",
+       1.6
+      ],
+      [
+       "fish",
+       43.2
+      ]
+     ],
+     "centreMoved": 21.6
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "fish:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": 165,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 12,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "eggs:whole",
+      "fish:whole"
+     ]
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 lượt 1",
+      "potions:2 lượt 2",
+      "eggs:4 lượt 3",
+      "fish:3 lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "eggs:whole",
+      "fish:whole"
+     ],
+     "grew": [
+      [
+       "wood",
+       -2.0
+      ],
+      [
+       "potions",
+       42.4
+      ],
+      [
+       "eggs",
+       1.6
+      ],
+      [
+       "fish",
+       43.2
+      ]
+     ],
+     "centreMoved": 21.6
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 12,
+     "arrows": [
+      "eggs:whole",
+      "fish:whole"
+     ],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   }
+  ]
+ },
+ "scan round4 1600 mouse, 12 views": {
+  "summary": {
+   "views": 12,
+   "swept": 12,
+   "skipped": [],
+   "heldOverlaps": 0,
+   "viewsWithOverlap": [],
+   "heldLeastMargin": 211.2,
+   "viewsUnderMargin": [],
+   "arrowsCut": 0,
+   "arrowsWhole": 0,
+   "wordsDropped": 1,
+   "askedSigns": 48,
+   "largestCentreMove": 21.6,
+   "pageProblems": 0
+  },
+  "views": [
+   {
+    "yaw": -180,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 8,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 229.6,
+     "arrows": []
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 lượt 1",
+      "potions:2 lượt 2",
+      "eggs:4 lượt 3",
+      "fish:3 lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": 229,
+     "arrows": [],
+     "grew": [
+      [
+       "wood",
+       -2.0
+      ],
+      [
+       "potions",
+       42.4
+      ],
+      [
+       "eggs",
+       1.6
+      ],
+      [
+       "fish",
+       43.2
+      ]
+     ],
+     "centreMoved": 0.7
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 228.8,
+     "arrows": [],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": -150,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 8,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 244.9,
+     "arrows": []
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 lượt 1",
+      "potions:2 lượt 2",
+      "eggs:4 lượt 3",
+      "fish:3 lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": 245.1,
+     "arrows": [],
+     "grew": [
+      [
+       "wood",
+       -2.0
+      ],
+      [
+       "potions",
+       42.4
+      ],
+      [
+       "eggs",
+       1.6
+      ],
+      [
+       "fish",
+       43.2
+      ]
+     ],
+     "centreMoved": 1.3
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 245.3,
+     "arrows": [],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": -120,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 8,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 228.7,
+     "arrows": []
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 lượt 1",
+      "potions:2 lượt 2",
+      "eggs:4 lượt 3",
+      "fish:3 (words dropped)"
+     ],
+     "overlaps": [],
+     "leastMargin": 229,
+     "arrows": [],
+     "grew": [
+      [
+       "wood",
+       -2.0
+      ],
+      [
+       "potions",
+       42.4
+      ],
+      [
+       "eggs",
+       1.6
+      ]
+     ],
+     "centreMoved": 1.3
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 229.1,
+     "arrows": [],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": -90,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 8,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 222.3,
+     "arrows": []
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 lượt 1",
+      "potions:2 lượt 2",
+      "eggs:4 lượt 3",
+      "fish:3 lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": 222.4,
+     "arrows": [],
+     "grew": [
+      [
+       "wood",
+       -2.0
+      ],
+      [
+       "potions",
+       42.4
+      ],
+      [
+       "eggs",
+       1.6
+      ],
+      [
+       "fish",
+       43.2
+      ]
+     ],
+     "centreMoved": 21.5
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 222.5,
+     "arrows": [],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": -60,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 8,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 247.9,
+     "arrows": []
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 lượt 1",
+      "potions:2 lượt 2",
+      "eggs:4 lượt 3",
+      "fish:3 lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": 248.4,
+     "arrows": [],
+     "grew": [
+      [
+       "wood",
+       -2.0
+      ],
+      [
+       "potions",
+       42.4
+      ],
+      [
+       "eggs",
+       1.6
+      ],
+      [
+       "fish",
+       43.2
+      ]
+     ],
+     "centreMoved": 21.5
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 248.6,
+     "arrows": [],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": -30,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 8,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 234.6,
+     "arrows": []
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 lượt 1",
+      "potions:2 lượt 2",
+      "eggs:4 lượt 3",
+      "fish:3 lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": 235.2,
+     "arrows": [],
+     "grew": [
+      [
+       "wood",
+       -2.0
+      ],
+      [
+       "potions",
+       42.4
+      ],
+      [
+       "eggs",
+       1.6
+      ],
+      [
+       "fish",
+       43.2
+      ]
+     ],
+     "centreMoved": 21.6
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 235.5,
+     "arrows": [],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": 0,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 8,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 211.3,
+     "arrows": []
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 lượt 1",
+      "potions:2 lượt 2",
+      "eggs:4 lượt 3",
+      "fish:3 lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": 211.2,
+     "arrows": [],
+     "grew": [
+      [
+       "wood",
+       -2.0
+      ],
+      [
+       "potions",
+       42.4
+      ],
+      [
+       "eggs",
+       1.6
+      ],
+      [
+       "fish",
+       43.2
+      ]
+     ],
+     "centreMoved": 21.5
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 211.3,
+     "arrows": [],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": 30,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 8,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 213.7,
+     "arrows": []
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 lượt 1",
+      "potions:2 lượt 2",
+      "eggs:4 lượt 3",
+      "fish:3 lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": 214.3,
+     "arrows": [],
+     "grew": [
+      [
+       "wood",
+       -2.0
+      ],
+      [
+       "potions",
+       42.4
+      ],
+      [
+       "eggs",
+       1.6
+      ],
+      [
+       "fish",
+       43.2
+      ]
+     ],
+     "centreMoved": 21.5
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 214.5,
+     "arrows": [],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": 60,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 8,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 228.1,
+     "arrows": []
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 lượt 1",
+      "potions:2 lượt 2",
+      "eggs:4 lượt 3",
+      "fish:3 lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": 228.5,
+     "arrows": [],
+     "grew": [
+      [
+       "wood",
+       -2.0
+      ],
+      [
+       "potions",
+       42.4
+      ],
+      [
+       "eggs",
+       1.6
+      ],
+      [
+       "fish",
+       43.2
+      ]
+     ],
+     "centreMoved": 21.5
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 228.8,
+     "arrows": [],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": 90,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 8,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 236.7,
+     "arrows": []
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 lượt 1",
+      "potions:2 lượt 2",
+      "eggs:4 lượt 3",
+      "fish:3 lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": 237,
+     "arrows": [],
+     "grew": [
+      [
+       "wood",
+       -2.0
+      ],
+      [
+       "potions",
+       42.4
+      ],
+      [
+       "eggs",
+       1.6
+      ],
+      [
+       "fish",
+       43.2
+      ]
+     ],
+     "centreMoved": 21.5
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 237.1,
+     "arrows": [],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": 120,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 8,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 240.3,
+     "arrows": []
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 lượt 1",
+      "potions:2 lượt 2",
+      "eggs:4 lượt 3",
+      "fish:3 lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": 240.8,
+     "arrows": [],
+     "grew": [
+      [
+       "wood",
+       -2.0
+      ],
+      [
+       "potions",
+       42.4
+      ],
+      [
+       "eggs",
+       1.6
+      ],
+      [
+       "fish",
+       43.2
+      ]
+     ],
+     "centreMoved": 1.6
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 241.1,
+     "arrows": [],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   },
+   {
+    "yaw": 150,
+    "swept": [
+     "wood",
+     "potions",
+     "eggs",
+     "fish"
+    ],
+    "problems": [],
+    "edge": 8,
+    "before": {
+     "overlaps": [],
+     "leastMargin": 224.3,
+     "arrows": []
+    },
+    "held": {
+     "hold": true,
+     "asked": [
+      "wood:19 lượt 1",
+      "potions:2 lượt 2",
+      "eggs:4 lượt 3",
+      "fish:3 lượt 4"
+     ],
+     "overlaps": [],
+     "leastMargin": 224.2,
+     "arrows": [],
+     "grew": [
+      [
+       "wood",
+       -2.0
+      ],
+      [
+       "potions",
+       42.4
+      ],
+      [
+       "eggs",
+       1.6
+      ],
+      [
+       "fish",
+       43.2
+      ]
+     ],
+     "centreMoved": 0.8
+    },
+    "after": {
+     "overlaps": [],
+     "leastMargin": 224,
+     "arrows": [],
+     "q": [
+      "potions",
+      "eggs",
+      "fish"
+     ]
+    }
+   }
+  ]
+ }
+}

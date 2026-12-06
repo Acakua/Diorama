@@ -1,0 +1,213 @@
+[
+ {
+  "name": "slip: button names what fits (min of waiting and room)",
+  "ok": true,
+  "seen": {
+   "button": "Thu 5 khúc củi",
+   "fit": 5,
+   "avail": 13,
+   "wood": "19/24",
+   "row": "13 khúc củi chờ thu Kho củi còn 5 chỗ"
+  }
+ },
+ {
+  "name": "slip: the store really got that many",
+  "ok": true,
+  "seen": {
+   "wood": 5
+  }
+ },
+ {
+  "name": "slip: receipt says what went in and what stayed",
+  "ok": true,
+  "seen": "Đã cất 5 · Còn 8 ở đống củi Kho củi đã đầy 24/24"
+ },
+ {
+  "name": "HUD: wood shows the full store and +n",
+  "ok": true,
+  "seen": "24/24 củi +5"
+ },
+ {
+  "name": "sign: what is left, «kho đầy», not inviting",
+  "ok": true,
+  "seen": {
+   "sign": "8 kho đầy",
+   "aria": "8 khúc củi còn ở đống củi, kho đầy, chưa cất được"
+  }
+ },
+ {
+  "name": "slip: nothing fits now, the button is shut with the reason, no amber",
+  "ok": true,
+  "seen": "Thu củi Kho củi đã đầy 24/24 Xem bản tin sáng"
+ },
+ {
+  "name": "held sign: a press moves nothing and opens the place card with the reason",
+  "ok": true,
+  "seen": {
+   "card": "Đống củi 8 khúc củi chưa cất được. Bán hoặc dùng bớt củi thì thu tiếp được. Kho củi đã đầy 24/24 Thu củi Tomori đang ưu tiên chỗ này Mỗi giỏ khoảng 20 khúc củi, đầy trong 2 giờ."
+  }
+ },
+ {
+  "name": "slip (many): the button counts the places that will give something",
+  "ok": true,
+  "seen": {
+   "button": "Thu cả 3 chỗ",
+   "fits": {
+    "potions": 2,
+    "eggs": 4,
+    "fish": 3
+   },
+   "rows": [
+    "8 khúc củi chờ thu Kho củi đã đầy 24/24",
+    "2 chai thuốc chờ thu Tháp nấu thuốc",
+    "4 quả trứng chờ thu Chuồng gà · giỏ đã đầy",
+    "3 con cá chờ thu Bến câu",
+    "6 mảnh tinh thể ở mép đảo Bấm vào biển của từng mảnh để nhặt"
+   ]
+  }
+ },
+ {
+  "name": "slip (many): the place whose store is full says so in its own row",
+  "ok": true,
+  "seen": "8 khúc củi chờ thu Kho củi đã đầy 24/24"
+ },
+ {
+  "name": "slip (many): each store got exactly what its place could give; wood got none",
+  "ok": true,
+  "seen": {
+   "got": {
+    "eggs": 4,
+    "fish": 3,
+    "potions": 2
+   },
+   "want": {
+    "potions": 2,
+    "eggs": 4,
+    "fish": 3
+   }
+  }
+ },
+ {
+  "name": "slip (many): receipt lists what went in and the logs that stayed",
+  "ok": true,
+  "seen": "Đã cất 2 chai thuốc, 4 quả trứng, 3 con cá Còn 8 ở đống củi · Kho củi đã đầy 24/24"
+ },
+ {
+  "name": "slip (many): afterwards only the wood row is left and the button is shut",
+  "ok": true,
+  "seen": "Đã cất 2 chai thuốc, 4 quả trứng, 3 con cá Còn 8 ở đống củi · Kho củi đã đầy 24/24 8 khúc củi chờ thu Kho củi đã đầy 24/24 6 mảnh tinh thể ở mép đảo Bấm vào biển của từng mảnh để nhặt Thu củi Kho củi đã đầy 24/24 Xem bản tin sáng"
+ },
+ {
+  "name": "slip (many, part): wood got 5 of 13, the others all",
+  "ok": true,
+  "seen": {
+   "got": {
+    "wood": 5,
+    "eggs": 4,
+    "fish": 3
+   },
+   "want": {
+    "wood": 5,
+    "eggs": 4,
+    "fish": 3
+   },
+   "receipt": "Đã cất 5 khúc củi, 4 quả trứng, 3 con cá Còn 8 ở đống củi · Kho củi đã đầy 24/24"
+  }
+ },
+ {
+  "name": "orders: full, every «Nhận đơn» is shut, one reason with a lock at the head",
+  "ok": true,
+  "seen": {
+   "count": "3/3",
+   "note": "Sổ đang nhận đủ 3 đơn. Gửi hoặc bỏ một đơn thì nhận thêm được.",
+   "disabled": [
+    true,
+    true
+   ]
+  }
+ },
+ {
+  "name": "orders: the game refuses on the same condition (press and direct call change nothing)",
+  "ok": true,
+  "seen": {
+   "orders": 3,
+   "offers": 2,
+   "refused": false
+  }
+ },
+ {
+  "name": "orders: drop one (asked «Bỏ thật?») → room for one, both buttons open, the note loses its lock",
+  "ok": true,
+  "seen": {
+   "count": "2/3",
+   "note": "Sổ còn chỗ cho 1 đơn nữa.",
+   "classes": [
+    "take ink",
+    "take ink"
+   ]
+  }
+ },
+ {
+  "name": "orders: 2/3 → take one → 3/3, the remaining «Nhận đơn» shuts",
+  "ok": true,
+  "seen": {
+   "count": "3/3",
+   "note": "Sổ đang nhận đủ 3 đơn. Gửi hoặc bỏ một đơn thì nhận thêm được.",
+   "disabled": [
+    true
+   ],
+   "offers": 1
+  }
+ },
+ {
+  "name": "orders: exactly one amber button in the tab, on an order that can be sent",
+  "ok": true,
+  "seen": {
+   "amber": 1
+  }
+ },
+ {
+  "name": "orders: send → coins rise by the order's pay, goods leave, receipt stands in its place, HUD shows +n",
+  "ok": true,
+  "seen": {
+   "delta": {
+    "eggs": -3,
+    "coins": 16
+   },
+   "pay": 16,
+   "receipt": "+16 xu đã gửi 3 quả trứng cho Bà Sáu đảo Mây Thấp",
+   "chip": "478 xu +16",
+   "count": "2/3"
+  }
+ },
+ {
+  "name": "sign: a press puts the eggs in the store and answers on the sign",
+  "ok": true,
+  "seen": {
+   "delta": {
+    "eggs": 4
+   },
+   "said": [
+    "+4 trứng"
+   ]
+  }
+ },
+ {
+  "name": "no notice at the top about the collection",
+  "ok": true,
+  "seen": "Cối xay gió đứng im cả ngày: một đôi chim sẻ gió vừa làm tổ giữa cánh quạt. Tomori để yên cho chúng."
+ },
+ {
+  "name": "market: «3 ấm trà sương 74 xu» pays what it says and takes that many",
+  "ok": true,
+  "seen": {
+   "label": "3 ấm trà sương 74 xu",
+   "aria": "Bán 3 ấm trà sương lấy 74 xu",
+   "delta": {
+    "coins": 74,
+    "tea": -3
+   },
+   "receipt": "+74 xu đã bán 3 ấm trà sương"
+  }
+ }
+]

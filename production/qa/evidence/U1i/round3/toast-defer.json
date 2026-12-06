@@ -1,0 +1,69 @@
+{
+ "what": "Papers and the notice, one thing at a time (412 x 860, scenario 'multi', Nao back after a night away). A: a notice that is up when Nao's tab opens goes back to the head of the queue (Toast.defer); an errand asked while the tab is up opens no paper and leaves the tab; the x puts the tab away without the morning news opening in its place (last night's news counts as read), and the notice comes back. B: pressing the tab opens the morning news; «Đã đọc» puts both away.",
+ "rows": [
+  {
+   "slip": false,
+   "news": false,
+   "newsLines": 0,
+   "notice": true,
+   "waiting": 0,
+   "errands": [],
+   "nightRead": 1,
+   "step": "A1 a notice is up"
+  },
+  {
+   "slip": true,
+   "news": false,
+   "newsLines": 0,
+   "notice": false,
+   "waiting": 1,
+   "errands": [],
+   "nightRead": 0,
+   "step": "A2 Nao comes back: her tab opens, the notice waits"
+  },
+  {
+   "slip": true,
+   "news": false,
+   "newsLines": 0,
+   "notice": false,
+   "waiting": 1,
+   "errands": [
+    "fish"
+   ],
+   "nightRead": 0,
+   "step": "A3 an errand is asked while the tab is up: no paper opens"
+  },
+  {
+   "slip": false,
+   "news": false,
+   "newsLines": 0,
+   "notice": true,
+   "waiting": 0,
+   "errands": [
+    "fish"
+   ],
+   "nightRead": 1,
+   "step": "A4 the tab is put away at its x: no news paper in its place, the notice comes back"
+  },
+  {
+   "slip": false,
+   "news": true,
+   "newsLines": 6,
+   "notice": false,
+   "waiting": 1,
+   "errands": [],
+   "nightRead": 0,
+   "step": "B1 the tab is pressed: the morning news opens"
+  },
+  {
+   "slip": false,
+   "news": false,
+   "newsLines": 0,
+   "notice": false,
+   "waiting": 1,
+   "errands": [],
+   "nightRead": 1,
+   "step": "B2 «Đã đọc»: both are put away"
+  }
+ ]
+}

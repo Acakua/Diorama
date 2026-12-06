@@ -1,0 +1,817 @@
+{
+ "what": "U1i-03: scenario 'multi' (wood store 24/24; potions, eggs, fish waiting), Nao back after an absence. For each camera pose, three states at the same angle (cam = camera position read in each state): Nao's slip up (one line in round 3), the morning news open (the large paper), both put away. tools/sign-anchor.js after each, 1.8 s after the change. Made by tools/u1i03_pairs.py on the final round-3 page.",
+ "poses": {
+  "vừa mở": "the opening view",
+  "kéo trái/lên": "a real mouse drag left and up over open water",
+  "góc 0°": "view_js(0)",
+  "gần 90°": "view_js(90)"
+ },
+ "rows": [
+  {
+   "size": [
+    412,
+    860
+   ],
+   "pose": "vừa mở",
+   "state": "phiếu của Nao mở (một dòng)",
+   "shot": "u1i-03/412-vua-mo-1-phieu-mo.jpg",
+   "cam": [
+    -32.61,
+    30.46,
+    36.3
+   ],
+   "papers": [
+    "slip"
+   ],
+   "signs": 6,
+   "tips": 4,
+   "worstTip": 0.2,
+   "badges": 2,
+   "worstSlide": 5.1,
+   "worstBearing": 0.3,
+   "underUI": 0,
+   "overlap": 0,
+   "stemCross": 0,
+   "stemUnderUI": 0,
+   "onPoint": 0,
+   "tipsUnder": 0,
+   "leastMargin": 12,
+   "leastHeight": 44,
+   "noSign": [],
+   "after": "{\"q\":0,\"focus\":\"wood\"}"
+  },
+  {
+   "size": [
+    412,
+    860
+   ],
+   "pose": "vừa mở",
+   "state": "bản tin sáng mở",
+   "shot": "u1i-03/412-vua-mo-2-ban-tin-mo.jpg",
+   "cam": [
+    -32.61,
+    30.46,
+    36.3
+   ],
+   "papers": [
+    "dawn"
+   ],
+   "signs": 2,
+   "tips": 2,
+   "worstTip": 0.5,
+   "badges": 0,
+   "worstSlide": 0,
+   "worstBearing": 0,
+   "underUI": 0,
+   "overlap": 0,
+   "stemCross": 0,
+   "stemUnderUI": 0,
+   "onPoint": 0,
+   "tipsUnder": 0,
+   "leastMargin": 53.1,
+   "leastHeight": 44,
+   "noSign": [
+    "wood: under dawnLines",
+    "potions: under dawnLines",
+    "eggs: outside the view, and no room within 44 px of its point of the edge",
+    "fish: outside the view, and no room within 44 px of its point of the edge"
+   ],
+   "after": "{\"q\":0,\"focus\":\"wood\"}"
+  },
+  {
+   "size": [
+    412,
+    860
+   ],
+   "pose": "vừa mở",
+   "state": "đã đóng",
+   "shot": "u1i-03/412-vua-mo-3-dong.jpg",
+   "cam": [
+    -32.61,
+    30.46,
+    36.3
+   ],
+   "papers": [],
+   "signs": 6,
+   "tips": 4,
+   "worstTip": 0.2,
+   "badges": 2,
+   "worstSlide": 5.1,
+   "worstBearing": 0.3,
+   "underUI": 0,
+   "overlap": 0,
+   "stemCross": 0,
+   "stemUnderUI": 0,
+   "onPoint": 0,
+   "tipsUnder": 0,
+   "leastMargin": 12,
+   "leastHeight": 44,
+   "noSign": [],
+   "after": "{\"q\":0,\"focus\":\"wood\"}"
+  },
+  {
+   "size": [
+    412,
+    860
+   ],
+   "pose": "kéo trái/lên",
+   "state": "phiếu của Nao mở (một dòng)",
+   "shot": "u1i-03/412-trai-len-1-phieu-mo.jpg",
+   "cam": [
+    -12.67,
+    15.55,
+    53.63
+   ],
+   "papers": [
+    "slip"
+   ],
+   "signs": 5,
+   "tips": 3,
+   "worstTip": 0.5,
+   "badges": 2,
+   "worstSlide": 0.4,
+   "worstBearing": 0.2,
+   "underUI": 0,
+   "overlap": 0,
+   "stemCross": 0,
+   "stemUnderUI": 0,
+   "onPoint": 0,
+   "tipsUnder": 0,
+   "leastMargin": 12,
+   "leastHeight": 44,
+   "noSign": [],
+   "after": "{\"q\":0,\"focus\":\"wood\"}"
+  },
+  {
+   "size": [
+    412,
+    860
+   ],
+   "pose": "kéo trái/lên",
+   "state": "bản tin sáng mở",
+   "shot": "u1i-03/412-trai-len-2-ban-tin-mo.jpg",
+   "cam": [
+    -12.67,
+    15.55,
+    53.63
+   ],
+   "papers": [
+    "dawn"
+   ],
+   "signs": 0,
+   "tips": 0,
+   "worstTip": 0,
+   "badges": 0,
+   "worstSlide": 0,
+   "worstBearing": 0,
+   "underUI": 0,
+   "overlap": 0,
+   "stemCross": 0,
+   "stemUnderUI": 0,
+   "onPoint": 0,
+   "tipsUnder": 0,
+   "leastMargin": 1000000000,
+   "leastHeight": 1000000000,
+   "noSign": [
+    "wood: outside the view, and no room within 44 px of its point of the edge",
+    "potions: under dawnLines",
+    "eggs: outside the view, and no room within 44 px of its point of the edge",
+    "fish: in view, no clean place"
+   ],
+   "after": "{\"q\":0,\"focus\":\"wood\"}"
+  },
+  {
+   "size": [
+    412,
+    860
+   ],
+   "pose": "kéo trái/lên",
+   "state": "đã đóng",
+   "shot": "u1i-03/412-trai-len-3-dong.jpg",
+   "cam": [
+    -12.67,
+    15.55,
+    53.63
+   ],
+   "papers": [],
+   "signs": 5,
+   "tips": 3,
+   "worstTip": 0.2,
+   "badges": 2,
+   "worstSlide": 0.1,
+   "worstBearing": 0.1,
+   "underUI": 0,
+   "overlap": 0,
+   "stemCross": 0,
+   "stemUnderUI": 0,
+   "onPoint": 0,
+   "tipsUnder": 0,
+   "leastMargin": 12,
+   "leastHeight": 44,
+   "noSign": [],
+   "after": "{\"q\":0,\"focus\":\"wood\"}"
+  },
+  {
+   "size": [
+    412,
+    860
+   ],
+   "pose": "góc 0°",
+   "state": "phiếu của Nao mở (một dòng)",
+   "shot": "u1i-03/412-goc-0-1-phieu-mo.jpg",
+   "cam": [
+    -32.61,
+    29.46,
+    36.3
+   ],
+   "papers": [
+    "slip"
+   ],
+   "signs": 6,
+   "tips": 4,
+   "worstTip": 0.3,
+   "badges": 2,
+   "worstSlide": 5.4,
+   "worstBearing": 0.4,
+   "underUI": 0,
+   "overlap": 0,
+   "stemCross": 0,
+   "stemUnderUI": 0,
+   "onPoint": 0,
+   "tipsUnder": 0,
+   "leastMargin": 12,
+   "leastHeight": 44,
+   "noSign": [],
+   "after": "{\"q\":0,\"focus\":\"wood\"}"
+  },
+  {
+   "size": [
+    412,
+    860
+   ],
+   "pose": "góc 0°",
+   "state": "bản tin sáng mở",
+   "shot": "u1i-03/412-goc-0-2-ban-tin-mo.jpg",
+   "cam": [
+    -32.61,
+    29.46,
+    36.3
+   ],
+   "papers": [
+    "dawn"
+   ],
+   "signs": 2,
+   "tips": 2,
+   "worstTip": 0.2,
+   "badges": 0,
+   "worstSlide": 0,
+   "worstBearing": 0,
+   "underUI": 0,
+   "overlap": 0,
+   "stemCross": 0,
+   "stemUnderUI": 0,
+   "onPoint": 0,
+   "tipsUnder": 0,
+   "leastMargin": 51.5,
+   "leastHeight": 44,
+   "noSign": [
+    "wood: under dawnLines",
+    "potions: under dawnLines",
+    "eggs: outside the view, and no room within 44 px of its point of the edge",
+    "fish: outside the view, and no room within 44 px of its point of the edge"
+   ],
+   "after": "{\"q\":0,\"focus\":\"wood\"}"
+  },
+  {
+   "size": [
+    412,
+    860
+   ],
+   "pose": "góc 0°",
+   "state": "đã đóng",
+   "shot": "u1i-03/412-goc-0-3-dong.jpg",
+   "cam": [
+    -32.61,
+    29.46,
+    36.3
+   ],
+   "papers": [],
+   "signs": 6,
+   "tips": 4,
+   "worstTip": 0.5,
+   "badges": 2,
+   "worstSlide": 5.6,
+   "worstBearing": 0.3,
+   "underUI": 0,
+   "overlap": 0,
+   "stemCross": 0,
+   "stemUnderUI": 0,
+   "onPoint": 0,
+   "tipsUnder": 0,
+   "leastMargin": 12,
+   "leastHeight": 44,
+   "noSign": [],
+   "after": "{\"q\":0,\"focus\":\"wood\"}"
+  },
+  {
+   "size": [
+    412,
+    860
+   ],
+   "pose": "gần 90°",
+   "state": "phiếu của Nao mở (một dòng)",
+   "shot": "u1i-03/412-gan-90-1-phieu-mo.jpg",
+   "cam": [
+    36.3,
+    29.46,
+    32.61
+   ],
+   "papers": [
+    "slip"
+   ],
+   "signs": 5,
+   "tips": 3,
+   "worstTip": 0.5,
+   "badges": 2,
+   "worstSlide": 0.3,
+   "worstBearing": 0.3,
+   "underUI": 0,
+   "overlap": 0,
+   "stemCross": 0,
+   "stemUnderUI": 0,
+   "onPoint": 0,
+   "tipsUnder": 0,
+   "leastMargin": 12,
+   "leastHeight": 44,
+   "noSign": [],
+   "after": "{\"q\":0,\"focus\":\"wood\"}"
+  },
+  {
+   "size": [
+    412,
+    860
+   ],
+   "pose": "gần 90°",
+   "state": "bản tin sáng mở",
+   "shot": "u1i-03/412-gan-90-2-ban-tin-mo.jpg",
+   "cam": [
+    36.3,
+    29.46,
+    32.61
+   ],
+   "papers": [
+    "dawn"
+   ],
+   "signs": 1,
+   "tips": 1,
+   "worstTip": 0.4,
+   "badges": 0,
+   "worstSlide": 0,
+   "worstBearing": 0,
+   "underUI": 0,
+   "overlap": 0,
+   "stemCross": 0,
+   "stemUnderUI": 0,
+   "onPoint": 0,
+   "tipsUnder": 0,
+   "leastMargin": 152.9,
+   "leastHeight": 44,
+   "noSign": [
+    "wood: outside the view, and no room within 44 px of its point of the edge",
+    "potions: outside the view, and no room within 44 px of its point of the edge",
+    "eggs: under dawn",
+    "fish: under dawn"
+   ],
+   "after": "{\"q\":0,\"focus\":\"wood\"}"
+  },
+  {
+   "size": [
+    412,
+    860
+   ],
+   "pose": "gần 90°",
+   "state": "đã đóng",
+   "shot": "u1i-03/412-gan-90-3-dong.jpg",
+   "cam": [
+    36.3,
+    29.46,
+    32.61
+   ],
+   "papers": [],
+   "signs": 5,
+   "tips": 3,
+   "worstTip": 0.4,
+   "badges": 2,
+   "worstSlide": 0.3,
+   "worstBearing": 0.3,
+   "underUI": 0,
+   "overlap": 0,
+   "stemCross": 0,
+   "stemUnderUI": 0,
+   "onPoint": 0,
+   "tipsUnder": 0,
+   "leastMargin": 12,
+   "leastHeight": 44,
+   "noSign": [],
+   "after": "{\"q\":0,\"focus\":\"wood\"}"
+  },
+  {
+   "size": [
+    768,
+    1024
+   ],
+   "pose": "vừa mở",
+   "state": "phiếu của Nao mở (một dòng)",
+   "shot": "u1i-03/768-vua-mo-1-phieu-mo.jpg",
+   "cam": [
+    -32.61,
+    30.46,
+    36.3
+   ],
+   "papers": [
+    "slip"
+   ],
+   "signs": 8,
+   "tips": 8,
+   "worstTip": 0.3,
+   "badges": 0,
+   "worstSlide": 0,
+   "worstBearing": 0,
+   "underUI": 0,
+   "overlap": 0,
+   "stemCross": 0,
+   "stemUnderUI": 0,
+   "onPoint": 0,
+   "tipsUnder": 0,
+   "leastMargin": 29.9,
+   "leastHeight": 36,
+   "noSign": [],
+   "after": "{\"q\":0,\"focus\":\"wood\"}"
+  },
+  {
+   "size": [
+    768,
+    1024
+   ],
+   "pose": "vừa mở",
+   "state": "bản tin sáng mở",
+   "shot": "u1i-03/768-vua-mo-2-ban-tin-mo.jpg",
+   "cam": [
+    -32.61,
+    30.46,
+    36.3
+   ],
+   "papers": [
+    "dawn"
+   ],
+   "signs": 7,
+   "tips": 7,
+   "worstTip": 0.2,
+   "badges": 0,
+   "worstSlide": 0,
+   "worstBearing": 0,
+   "underUI": 0,
+   "overlap": 0,
+   "stemCross": 0,
+   "stemUnderUI": 0,
+   "onPoint": 0,
+   "tipsUnder": 0,
+   "leastMargin": 29.8,
+   "leastHeight": 36,
+   "noSign": [
+    "potions: under dawnLines"
+   ],
+   "after": "{\"q\":0,\"focus\":\"wood\"}"
+  },
+  {
+   "size": [
+    768,
+    1024
+   ],
+   "pose": "vừa mở",
+   "state": "đã đóng",
+   "shot": "u1i-03/768-vua-mo-3-dong.jpg",
+   "cam": [
+    -32.61,
+    30.46,
+    36.3
+   ],
+   "papers": [],
+   "signs": 8,
+   "tips": 8,
+   "worstTip": 0.2,
+   "badges": 0,
+   "worstSlide": 0,
+   "worstBearing": 0,
+   "underUI": 0,
+   "overlap": 0,
+   "stemCross": 0,
+   "stemUnderUI": 0,
+   "onPoint": 0,
+   "tipsUnder": 0,
+   "leastMargin": 29.7,
+   "leastHeight": 36,
+   "noSign": [],
+   "after": "{\"q\":0,\"focus\":\"wood\"}"
+  },
+  {
+   "size": [
+    768,
+    1024
+   ],
+   "pose": "kéo trái/lên",
+   "state": "phiếu của Nao mở (một dòng)",
+   "shot": "u1i-03/768-trai-len-1-phieu-mo.jpg",
+   "cam": [
+    -12.51,
+    18.05,
+    52.93
+   ],
+   "papers": [
+    "slip"
+   ],
+   "signs": 8,
+   "tips": 8,
+   "worstTip": 0.3,
+   "badges": 0,
+   "worstSlide": 0,
+   "worstBearing": 0,
+   "underUI": 0,
+   "overlap": 0,
+   "stemCross": 0,
+   "stemUnderUI": 0,
+   "onPoint": 0,
+   "tipsUnder": 0,
+   "leastMargin": 30.8,
+   "leastHeight": 36,
+   "noSign": [],
+   "after": "{\"q\":0,\"focus\":\"wood\"}"
+  },
+  {
+   "size": [
+    768,
+    1024
+   ],
+   "pose": "kéo trái/lên",
+   "state": "bản tin sáng mở",
+   "shot": "u1i-03/768-trai-len-2-ban-tin-mo.jpg",
+   "cam": [
+    -12.51,
+    18.05,
+    52.93
+   ],
+   "papers": [
+    "dawn"
+   ],
+   "signs": 8,
+   "tips": 8,
+   "worstTip": 0.2,
+   "badges": 0,
+   "worstSlide": 0,
+   "worstBearing": 0,
+   "underUI": 0,
+   "overlap": 0,
+   "stemCross": 0,
+   "stemUnderUI": 0,
+   "onPoint": 0,
+   "tipsUnder": 0,
+   "leastMargin": 30.8,
+   "leastHeight": 36,
+   "noSign": [],
+   "after": "{\"q\":0,\"focus\":\"wood\"}"
+  },
+  {
+   "size": [
+    768,
+    1024
+   ],
+   "pose": "kéo trái/lên",
+   "state": "đã đóng",
+   "shot": "u1i-03/768-trai-len-3-dong.jpg",
+   "cam": [
+    -12.51,
+    18.05,
+    52.93
+   ],
+   "papers": [
+    "notice"
+   ],
+   "signs": 8,
+   "tips": 8,
+   "worstTip": 0.5,
+   "badges": 0,
+   "worstSlide": 0,
+   "worstBearing": 0,
+   "underUI": 0,
+   "overlap": 0,
+   "stemCross": 0,
+   "stemUnderUI": 0,
+   "onPoint": 0,
+   "tipsUnder": 0,
+   "leastMargin": 30.9,
+   "leastHeight": 36,
+   "noSign": [],
+   "after": "{\"q\":0,\"focus\":\"wood\"}"
+  },
+  {
+   "size": [
+    768,
+    1024
+   ],
+   "pose": "góc 0°",
+   "state": "phiếu của Nao mở (một dòng)",
+   "shot": "u1i-03/768-goc-0-1-phieu-mo.jpg",
+   "cam": [
+    -32.61,
+    29.46,
+    36.3
+   ],
+   "papers": [
+    "slip"
+   ],
+   "signs": 8,
+   "tips": 8,
+   "worstTip": 0.3,
+   "badges": 0,
+   "worstSlide": 0,
+   "worstBearing": 0,
+   "underUI": 0,
+   "overlap": 0,
+   "stemCross": 0,
+   "stemUnderUI": 0,
+   "onPoint": 0,
+   "tipsUnder": 0,
+   "leastMargin": 25.9,
+   "leastHeight": 36,
+   "noSign": [],
+   "after": "{\"q\":0,\"focus\":\"wood\"}"
+  },
+  {
+   "size": [
+    768,
+    1024
+   ],
+   "pose": "góc 0°",
+   "state": "bản tin sáng mở",
+   "shot": "u1i-03/768-goc-0-2-ban-tin-mo.jpg",
+   "cam": [
+    -32.61,
+    29.46,
+    36.3
+   ],
+   "papers": [
+    "dawn"
+   ],
+   "signs": 7,
+   "tips": 7,
+   "worstTip": 0.3,
+   "badges": 0,
+   "worstSlide": 0,
+   "worstBearing": 0,
+   "underUI": 0,
+   "overlap": 0,
+   "stemCross": 0,
+   "stemUnderUI": 0,
+   "onPoint": 0,
+   "tipsUnder": 0,
+   "leastMargin": 25.7,
+   "leastHeight": 36,
+   "noSign": [
+    "potions: under dawnLines"
+   ],
+   "after": "{\"q\":0,\"focus\":\"wood\"}"
+  },
+  {
+   "size": [
+    768,
+    1024
+   ],
+   "pose": "góc 0°",
+   "state": "đã đóng",
+   "shot": "u1i-03/768-goc-0-3-dong.jpg",
+   "cam": [
+    -32.61,
+    29.46,
+    36.3
+   ],
+   "papers": [
+    "notice"
+   ],
+   "signs": 8,
+   "tips": 8,
+   "worstTip": 0.2,
+   "badges": 0,
+   "worstSlide": 0,
+   "worstBearing": 0,
+   "underUI": 0,
+   "overlap": 0,
+   "stemCross": 0,
+   "stemUnderUI": 0,
+   "onPoint": 0,
+   "tipsUnder": 0,
+   "leastMargin": 25.6,
+   "leastHeight": 36,
+   "noSign": [],
+   "after": "{\"q\":0,\"focus\":\"wood\"}"
+  },
+  {
+   "size": [
+    768,
+    1024
+   ],
+   "pose": "gần 90°",
+   "state": "phiếu của Nao mở (một dòng)",
+   "shot": "u1i-03/768-gan-90-1-phieu-mo.jpg",
+   "cam": [
+    36.3,
+    29.46,
+    32.61
+   ],
+   "papers": [
+    "slip"
+   ],
+   "signs": 8,
+   "tips": 8,
+   "worstTip": 0.3,
+   "badges": 0,
+   "worstSlide": 0,
+   "worstBearing": 0,
+   "underUI": 0,
+   "overlap": 0,
+   "stemCross": 0,
+   "stemUnderUI": 0,
+   "onPoint": 0,
+   "tipsUnder": 0,
+   "leastMargin": 35.8,
+   "leastHeight": 36,
+   "noSign": [],
+   "after": "{\"q\":0,\"focus\":\"wood\"}"
+  },
+  {
+   "size": [
+    768,
+    1024
+   ],
+   "pose": "gần 90°",
+   "state": "bản tin sáng mở",
+   "shot": "u1i-03/768-gan-90-2-ban-tin-mo.jpg",
+   "cam": [
+    36.3,
+    29.46,
+    32.61
+   ],
+   "papers": [
+    "dawn"
+   ],
+   "signs": 7,
+   "tips": 7,
+   "worstTip": 0.3,
+   "badges": 0,
+   "worstSlide": 0,
+   "worstBearing": 0,
+   "underUI": 0,
+   "overlap": 0,
+   "stemCross": 0,
+   "stemUnderUI": 0,
+   "onPoint": 0,
+   "tipsUnder": 0,
+   "leastMargin": 35.9,
+   "leastHeight": 36,
+   "noSign": [],
+   "after": "{\"q\":0,\"focus\":\"wood\"}"
+  },
+  {
+   "size": [
+    768,
+    1024
+   ],
+   "pose": "gần 90°",
+   "state": "đã đóng",
+   "shot": "u1i-03/768-gan-90-3-dong.jpg",
+   "cam": [
+    36.3,
+    29.46,
+    32.61
+   ],
+   "papers": [
+    "notice"
+   ],
+   "signs": 8,
+   "tips": 8,
+   "worstTip": 0.4,
+   "badges": 0,
+   "worstSlide": 0,
+   "worstBearing": 0,
+   "underUI": 0,
+   "overlap": 0,
+   "stemCross": 0,
+   "stemUnderUI": 0,
+   "onPoint": 0,
+   "tipsUnder": 0,
+   "leastMargin": 36,
+   "leastHeight": 36,
+   "noSign": [],
+   "after": "{\"q\":0,\"focus\":\"wood\"}"
+  }
+ ]
+}

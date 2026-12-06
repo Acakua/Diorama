@@ -1,0 +1,582 @@
+{
+ "what": "the status glass against the buttons at eight window widths, scenario 'hud': chips of the stores row, how many rows they take, chips under a button, chips outside the glass, least gap from the glass to a button (px), height of the «Cấp 10» chip (20 = one line)",
+ "before (round 2 layout)": [
+  {
+   "w": 701,
+   "status": [
+    16,
+    16,
+    553,
+    104
+   ],
+   "chips": [
+    "coins 462 xu",
+    "cry 227 tinh thể",
+    "stLv Cấp 10 đảo",
+    "wood 5/24 củi",
+    "stock 9 bí",
+    "fish 4 cá",
+    "eggs 7 trứng",
+    "potions 3 thuốc"
+   ],
+   "chipsOut": [],
+   "chipsUnderButton": [
+    "fish",
+    "eggs",
+    "potions"
+   ],
+   "gapToButtons": 0,
+   "rows": 1,
+   "lvLines": 20
+  },
+  {
+   "w": 768,
+   "status": [
+    16,
+    16,
+    553,
+    104
+   ],
+   "chips": [
+    "coins 462 xu",
+    "cry 227 tinh thể",
+    "stLv Cấp 10 đảo",
+    "wood 5/24 củi",
+    "stock 9 bí",
+    "fish 4 cá",
+    "eggs 7 trứng",
+    "potions 3 thuốc"
+   ],
+   "chipsOut": [],
+   "chipsUnderButton": [
+    "eggs",
+    "potions"
+   ],
+   "gapToButtons": 0,
+   "rows": 1,
+   "lvLines": 20
+  },
+  {
+   "w": 820,
+   "status": [
+    16,
+    16,
+    553,
+    104
+   ],
+   "chips": [
+    "coins 462 xu",
+    "cry 227 tinh thể",
+    "stLv Cấp 10 đảo",
+    "wood 5/24 củi",
+    "stock 9 bí",
+    "fish 4 cá",
+    "eggs 7 trứng",
+    "potions 3 thuốc"
+   ],
+   "chipsOut": [],
+   "chipsUnderButton": [
+    "potions"
+   ],
+   "gapToButtons": 0,
+   "rows": 1,
+   "lvLines": 20
+  },
+  {
+   "w": 900,
+   "status": [
+    16,
+    16,
+    553,
+    104
+   ],
+   "chips": [
+    "coins 462 xu",
+    "cry 227 tinh thể",
+    "stLv Cấp 10 đảo",
+    "wood 5/24 củi",
+    "stock 9 bí",
+    "fish 4 cá",
+    "eggs 7 trứng",
+    "potions 3 thuốc"
+   ],
+   "chipsOut": [],
+   "chipsUnderButton": [],
+   "gapToButtons": 58,
+   "rows": 1,
+   "lvLines": 20
+  },
+  {
+   "w": 1024,
+   "status": [
+    16,
+    16,
+    553,
+    104
+   ],
+   "chips": [
+    "coins 462 xu",
+    "cry 227 tinh thể",
+    "stLv Cấp 10 đảo",
+    "wood 5/24 củi",
+    "stock 9 bí",
+    "fish 4 cá",
+    "eggs 7 trứng",
+    "potions 3 thuốc"
+   ],
+   "chipsOut": [],
+   "chipsUnderButton": [],
+   "gapToButtons": 182,
+   "rows": 1,
+   "lvLines": 20
+  },
+  {
+   "w": 1280,
+   "status": [
+    16,
+    16,
+    553,
+    104
+   ],
+   "chips": [
+    "coins 462 xu",
+    "cry 227 tinh thể",
+    "stLv Cấp 10 đảo",
+    "wood 5/24 củi",
+    "stock 9 bí",
+    "fish 4 cá",
+    "eggs 7 trứng",
+    "potions 3 thuốc"
+   ],
+   "chipsOut": [],
+   "chipsUnderButton": [],
+   "gapToButtons": 438,
+   "rows": 1,
+   "lvLines": 20
+  },
+  {
+   "w": 1600,
+   "status": [
+    16,
+    16,
+    553,
+    104
+   ],
+   "chips": [
+    "coins 462 xu",
+    "cry 227 tinh thể",
+    "stLv Cấp 10 đảo",
+    "wood 5/24 củi",
+    "stock 9 bí",
+    "fish 4 cá",
+    "eggs 7 trứng",
+    "potions 3 thuốc"
+   ],
+   "chipsOut": [],
+   "chipsUnderButton": [],
+   "gapToButtons": 758,
+   "rows": 1,
+   "lvLines": 20
+  },
+  {
+   "w": 412,
+   "status": [
+    12,
+    12,
+    400,
+    100
+   ],
+   "chips": [
+    "coins 462 xu",
+    "cry 227 tinh thể",
+    "stLv Cấp 10 đảo",
+    "wood 5/24 củi"
+   ],
+   "chipsOut": [],
+   "chipsUnderButton": [],
+   "gapToButtons": 8,
+   "rows": 1,
+   "lvLines": 20
+  }
+ ],
+ "after": [
+  {
+   "w": 701,
+   "status": [
+    16,
+    16,
+    388,
+    180
+   ],
+   "chips": [
+    "coins 462 xu",
+    "cry 227 tinh thể",
+    "stLv Cấp 10 đảo",
+    "wood 5/24 củi",
+    "stock 9 bí",
+    "fish 4 cá",
+    "eggs 7 trứng",
+    "potions 3 thuốc"
+   ],
+   "chipsOut": [],
+   "chipsUnderButton": [],
+   "gapToButtons": 24,
+   "rows": 2,
+   "lvLines": 20
+  },
+  {
+   "w": 768,
+   "status": [
+    16,
+    16,
+    455,
+    157
+   ],
+   "chips": [
+    "coins 462 xu",
+    "cry 227 tinh thể",
+    "stLv Cấp 10 đảo",
+    "wood 5/24 củi",
+    "stock 9 bí",
+    "fish 4 cá",
+    "eggs 7 trứng",
+    "potions 3 thuốc"
+   ],
+   "chipsOut": [],
+   "chipsUnderButton": [],
+   "gapToButtons": 24,
+   "rows": 2,
+   "lvLines": 20
+  },
+  {
+   "w": 820,
+   "status": [
+    16,
+    16,
+    507,
+    130
+   ],
+   "chips": [
+    "coins 462 xu",
+    "cry 227 tinh thể",
+    "stLv Cấp 10 đảo",
+    "wood 5/24 củi",
+    "stock 9 bí",
+    "fish 4 cá",
+    "eggs 7 trứng",
+    "potions 3 thuốc"
+   ],
+   "chipsOut": [],
+   "chipsUnderButton": [],
+   "gapToButtons": 24,
+   "rows": 2,
+   "lvLines": 20
+  },
+  {
+   "w": 900,
+   "status": [
+    16,
+    16,
+    553,
+    104
+   ],
+   "chips": [
+    "coins 462 xu",
+    "cry 227 tinh thể",
+    "stLv Cấp 10 đảo",
+    "wood 5/24 củi",
+    "stock 9 bí",
+    "fish 4 cá",
+    "eggs 7 trứng",
+    "potions 3 thuốc"
+   ],
+   "chipsOut": [],
+   "chipsUnderButton": [],
+   "gapToButtons": 58,
+   "rows": 1,
+   "lvLines": 20
+  },
+  {
+   "w": 1024,
+   "status": [
+    16,
+    16,
+    553,
+    104
+   ],
+   "chips": [
+    "coins 462 xu",
+    "cry 227 tinh thể",
+    "stLv Cấp 10 đảo",
+    "wood 5/24 củi",
+    "stock 9 bí",
+    "fish 4 cá",
+    "eggs 7 trứng",
+    "potions 3 thuốc"
+   ],
+   "chipsOut": [],
+   "chipsUnderButton": [],
+   "gapToButtons": 182,
+   "rows": 1,
+   "lvLines": 20
+  },
+  {
+   "w": 1280,
+   "status": [
+    16,
+    16,
+    553,
+    104
+   ],
+   "chips": [
+    "coins 462 xu",
+    "cry 227 tinh thể",
+    "stLv Cấp 10 đảo",
+    "wood 5/24 củi",
+    "stock 9 bí",
+    "fish 4 cá",
+    "eggs 7 trứng",
+    "potions 3 thuốc"
+   ],
+   "chipsOut": [],
+   "chipsUnderButton": [],
+   "gapToButtons": 438,
+   "rows": 1,
+   "lvLines": 20
+  },
+  {
+   "w": 1600,
+   "status": [
+    16,
+    16,
+    553,
+    104
+   ],
+   "chips": [
+    "coins 462 xu",
+    "cry 227 tinh thể",
+    "stLv Cấp 10 đảo",
+    "wood 5/24 củi",
+    "stock 9 bí",
+    "fish 4 cá",
+    "eggs 7 trứng",
+    "potions 3 thuốc"
+   ],
+   "chipsOut": [],
+   "chipsUnderButton": [],
+   "gapToButtons": 758,
+   "rows": 1,
+   "lvLines": 20
+  },
+  {
+   "w": 412,
+   "status": [
+    12,
+    12,
+    400,
+    100
+   ],
+   "chips": [
+    "coins 462 xu",
+    "cry 227 tinh thể",
+    "stLv Cấp 10 đảo",
+    "wood 5/24 củi"
+   ],
+   "chipsOut": [],
+   "chipsUnderButton": [],
+   "gapToButtons": 8,
+   "rows": 1,
+   "lvLines": 20
+  }
+ ],
+ "after, measured again on the final page": [
+  {
+   "w": 701,
+   "status": [
+    16,
+    16,
+    388.3,
+    179.7
+   ],
+   "chips": [
+    "coins",
+    "cry",
+    "chip",
+    "wood",
+    "stock",
+    "fish",
+    "eggs",
+    "potions"
+   ],
+   "chipsOut": [],
+   "chipsUnderButton": [],
+   "gapToButtons": 24,
+   "rows": 2,
+   "lvLines": 20
+  },
+  {
+   "w": 768,
+   "status": [
+    16,
+    16,
+    455.3,
+    156.8
+   ],
+   "chips": [
+    "coins",
+    "cry",
+    "chip",
+    "wood",
+    "stock",
+    "fish",
+    "eggs",
+    "potions"
+   ],
+   "chipsOut": [],
+   "chipsUnderButton": [],
+   "gapToButtons": 24,
+   "rows": 2,
+   "lvLines": 20
+  },
+  {
+   "w": 820,
+   "status": [
+    16,
+    16,
+    507.3,
+    129.9
+   ],
+   "chips": [
+    "coins",
+    "cry",
+    "chip",
+    "wood",
+    "stock",
+    "fish",
+    "eggs",
+    "potions"
+   ],
+   "chipsOut": [],
+   "chipsUnderButton": [],
+   "gapToButtons": 24,
+   "rows": 2,
+   "lvLines": 20
+  },
+  {
+   "w": 900,
+   "status": [
+    16,
+    16,
+    553.3,
+    103.9
+   ],
+   "chips": [
+    "coins",
+    "cry",
+    "chip",
+    "wood",
+    "stock",
+    "fish",
+    "eggs",
+    "potions"
+   ],
+   "chipsOut": [],
+   "chipsUnderButton": [],
+   "gapToButtons": 58,
+   "rows": 1,
+   "lvLines": 20
+  },
+  {
+   "w": 1024,
+   "status": [
+    16,
+    16,
+    553.3,
+    103.9
+   ],
+   "chips": [
+    "coins",
+    "cry",
+    "chip",
+    "wood",
+    "stock",
+    "fish",
+    "eggs",
+    "potions"
+   ],
+   "chipsOut": [],
+   "chipsUnderButton": [],
+   "gapToButtons": 182,
+   "rows": 1,
+   "lvLines": 20
+  },
+  {
+   "w": 1280,
+   "status": [
+    16,
+    16,
+    553.3,
+    103.9
+   ],
+   "chips": [
+    "coins",
+    "cry",
+    "chip",
+    "wood",
+    "stock",
+    "fish",
+    "eggs",
+    "potions"
+   ],
+   "chipsOut": [],
+   "chipsUnderButton": [],
+   "gapToButtons": 438,
+   "rows": 1,
+   "lvLines": 20
+  },
+  {
+   "w": 1600,
+   "status": [
+    16,
+    16,
+    553.3,
+    103.9
+   ],
+   "chips": [
+    "coins",
+    "cry",
+    "chip",
+    "wood",
+    "stock",
+    "fish",
+    "eggs",
+    "potions"
+   ],
+   "chipsOut": [],
+   "chipsUnderButton": [],
+   "gapToButtons": 758,
+   "rows": 1,
+   "lvLines": 20
+  },
+  {
+   "w": 412,
+   "status": [
+    12,
+    12,
+    400,
+    99.9
+   ],
+   "chips": [
+    "coins",
+    "cry",
+    "chip",
+    "wood"
+   ],
+   "chipsOut": [],
+   "chipsUnderButton": [],
+   "gapToButtons": null,
+   "rows": 1,
+   "lvLines": 20
+  }
+ ]
+}

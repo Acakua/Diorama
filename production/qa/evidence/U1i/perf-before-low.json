@@ -1,0 +1,89 @@
+[
+ {
+  "report": {
+   "benchMs": 4.83,
+   "calls": 128,
+   "tris": 366957,
+   "gpuFrame": 0.629,
+   "cpuFrame": 1.764,
+   "canvas": {
+    "w": 1600,
+    "h": 900,
+    "dpr": 1,
+    "pr": 0.75
+   }
+  },
+  "rafClosed": {
+   "frames": 721,
+   "mean": 5.56,
+   "p50": 5.6,
+   "p95": 5.6
+  },
+  "rafLedgerOpen": {
+   "frames": 718,
+   "mean": 5.58,
+   "p50": 5.6,
+   "p95": 5.6
+  },
+  "drawsLive": 105,
+  "dom": 941
+ },
+ {
+  "report": {
+   "benchMs": 4.42,
+   "calls": 128,
+   "tris": 364409,
+   "gpuFrame": 1.006,
+   "cpuFrame": 1.971,
+   "canvas": {
+    "w": 1600,
+    "h": 900,
+    "dpr": 1,
+    "pr": 0.75
+   }
+  },
+  "rafClosed": {
+   "frames": 717,
+   "mean": 5.58,
+   "p50": 5.6,
+   "p95": 5.6
+  },
+  "rafLedgerOpen": {
+   "frames": 721,
+   "mean": 5.56,
+   "p50": 5.6,
+   "p95": 5.6
+  },
+  "drawsLive": 104,
+  "dom": 941
+ },
+ {
+  "report": {
+   "benchMs": 4.47,
+   "calls": 127,
+   "tris": 364345,
+   "gpuFrame": 0.878,
+   "cpuFrame": 1.971,
+   "canvas": {
+    "w": 1600,
+    "h": 900,
+    "dpr": 1,
+    "pr": 0.75
+   }
+  },
+  "rafClosed": {
+   "frames": 719,
+   "mean": 5.56,
+   "p50": 5.6,
+   "p95": 5.6
+  },
+  "rafLedgerOpen": {
+   "frames": 721,
+   "mean": 5.56,
+   "p50": 5.6,
+   "p95": 5.6
+  },
+  "drawsLive": 129,
+  "dom": 941
+ }
+]

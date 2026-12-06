@@ -1,0 +1,199 @@
+{
+ "what": "Tomori waters the garden, rain starts, she walks to shelter under her rain shield; High, 1600x900; 360 frames drawn by the game's own frame function; scene target read back for NaN texels, canvas for black (tools/black-repro.js)",
+ "beforeFix": [
+  {
+   "q": "high",
+   "buf": [
+    1600,
+    900
+   ],
+   "start": {
+    "act": "water",
+    "inside": false,
+    "at": [
+     6.95,
+     1.06
+    ]
+   },
+   "frames": 360,
+   "nanFrames": 187,
+   "nanTexels": 505,
+   "blackFrames": 187,
+   "worstBlack": 0.62,
+   "firstBlack": 1,
+   "lastBlack": 227,
+   "outside": 252,
+   "rt": [
+    1600,
+    900,
+    4
+   ],
+   "end": {
+    "act": "shelter",
+    "inside": true
+   }
+  },
+  {
+   "q": "high",
+   "buf": [
+    1600,
+    900
+   ],
+   "start": {
+    "act": "water",
+    "inside": false,
+    "at": [
+     6.95,
+     1.06
+    ]
+   },
+   "frames": 360,
+   "nanFrames": 184,
+   "nanTexels": 484,
+   "blackFrames": 184,
+   "worstBlack": 0.623,
+   "firstBlack": 4,
+   "lastBlack": 234,
+   "outside": 255,
+   "rt": [
+    1600,
+    900,
+    4
+   ],
+   "end": {
+    "act": "shelter",
+    "inside": true
+   }
+  },
+  {
+   "q": "high",
+   "buf": [
+    1600,
+    900
+   ],
+   "start": {
+    "act": "water",
+    "inside": false,
+    "at": [
+     6.95,
+     1.06
+    ]
+   },
+   "frames": 360,
+   "nanFrames": 194,
+   "nanTexels": 575,
+   "blackFrames": 194,
+   "worstBlack": 0.618,
+   "firstBlack": 1,
+   "lastBlack": 228,
+   "outside": 252,
+   "rt": [
+    1600,
+    900,
+    4
+   ],
+   "end": {
+    "act": "shelter",
+    "inside": true
+   }
+  }
+ ],
+ "afterFix": [
+  {
+   "q": "high",
+   "buf": [
+    1600,
+    900
+   ],
+   "start": {
+    "act": "water",
+    "inside": false,
+    "at": [
+     6.95,
+     1.06
+    ]
+   },
+   "frames": 360,
+   "nanFrames": 0,
+   "nanTexels": 0,
+   "blackFrames": 0,
+   "worstBlack": 0,
+   "firstBlack": -1,
+   "lastBlack": -1,
+   "outside": 252,
+   "rt": [
+    1600,
+    900,
+    4
+   ],
+   "end": {
+    "act": "shelter",
+    "inside": true
+   }
+  },
+  {
+   "q": "high",
+   "buf": [
+    1600,
+    900
+   ],
+   "start": {
+    "act": "water",
+    "inside": false,
+    "at": [
+     6.95,
+     1.06
+    ]
+   },
+   "frames": 360,
+   "nanFrames": 0,
+   "nanTexels": 0,
+   "blackFrames": 0,
+   "worstBlack": 0,
+   "firstBlack": -1,
+   "lastBlack": -1,
+   "outside": 252,
+   "rt": [
+    1600,
+    900,
+    4
+   ],
+   "end": {
+    "act": "shelter",
+    "inside": true
+   }
+  },
+  {
+   "q": "high",
+   "buf": [
+    1600,
+    900
+   ],
+   "start": {
+    "act": "water",
+    "inside": false,
+    "at": [
+     6.95,
+     1.06
+    ]
+   },
+   "frames": 360,
+   "nanFrames": 0,
+   "nanTexels": 0,
+   "blackFrames": 0,
+   "worstBlack": 0.001,
+   "firstBlack": -1,
+   "lastBlack": -1,
+   "outside": 252,
+   "rt": [
+    1600,
+    900,
+    4
+   ],
+   "end": {
+    "act": "shelter",
+    "inside": true
+   }
+  }
+ ]
+}

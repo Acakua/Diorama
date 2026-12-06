@@ -1,0 +1,207 @@
+{
+ "what": "tools/sign-hop.js: one full turn in 1-degree steps (one game frame each) at the opening distance, scenario 'hud'; once with no notice and once with a notice held up. jumpsOver60: a plank that moved more than 60 px in a step in which its place moved less than 15 px. changes: why signs changed places, as the page counts it. Re-run on the final round-3 page (after the middle column of the HUD was moved under the status glass up to 1200 px).",
+ "round3": {
+  "412": {
+   "không có tin nổi": {
+    "size": [
+     412,
+     860
+    ],
+    "notice": false,
+    "steps": 361,
+    "signSteps": 2177,
+    "jumpsOver60": 0,
+    "biggestJump": 0,
+    "biggestPlankStepWhilePlaceMovedUnder15": 28,
+    "changes": {
+     "byChoice": 7,
+     "forced": 61,
+     "acrossTheEdge": 16,
+     "appeared": 13,
+     "hidden": 13
+    },
+    "signFrames": {
+     "top": 114,
+     "far": 817,
+     "edge": 563,
+     "left": 302,
+     "below": 46,
+     "right": 354
+    }
+   },
+   "có một tin nổi đang hiện": {
+    "size": [
+     412,
+     860
+    ],
+    "notice": true,
+    "steps": 361,
+    "signSteps": 2176,
+    "jumpsOver60": 0,
+    "biggestJump": 0,
+    "biggestPlankStepWhilePlaceMovedUnder15": 34,
+    "changes": {
+     "byChoice": 5,
+     "forced": 65,
+     "acrossTheEdge": 16,
+     "appeared": 13,
+     "hidden": 13
+    },
+    "signFrames": {
+     "far": 794,
+     "right": 433,
+     "edge": 561,
+     "left": 298,
+     "top": 57,
+     "below": 52
+    }
+   }
+  },
+  "768": {
+   "không có tin nổi": {
+    "size": [
+     768,
+     1024
+    ],
+    "notice": false,
+    "steps": 361,
+    "signSteps": 2777,
+    "jumpsOver60": 0,
+    "biggestJump": 0,
+    "biggestPlankStepWhilePlaceMovedUnder15": 18,
+    "changes": {
+     "byChoice": 18,
+     "forced": 25,
+     "acrossTheEdge": 0,
+     "appeared": 12,
+     "hidden": 12
+    },
+    "signFrames": {
+     "top": 1170,
+     "right": 469,
+     "left": 513,
+     "far": 491,
+     "below": 154
+    }
+   },
+   "có một tin nổi đang hiện": {
+    "size": [
+     768,
+     1024
+    ],
+    "notice": true,
+    "steps": 361,
+    "signSteps": 2778,
+    "jumpsOver60": 0,
+    "biggestJump": 0,
+    "biggestPlankStepWhilePlaceMovedUnder15": 18,
+    "changes": {
+     "byChoice": 18,
+     "forced": 25,
+     "acrossTheEdge": 0,
+     "appeared": 12,
+     "hidden": 12
+    },
+    "signFrames": {
+     "top": 1173,
+     "right": 467,
+     "left": 512,
+     "far": 492,
+     "below": 154
+    }
+   }
+  },
+  "1600": {
+   "không có tin nổi": {
+    "size": [
+     1600,
+     900
+    ],
+    "notice": false,
+    "steps": 361,
+    "signSteps": 3600,
+    "jumpsOver60": 0,
+    "biggestJump": 0,
+    "biggestPlankStepWhilePlaceMovedUnder15": 20,
+    "changes": {
+     "byChoice": 11,
+     "forced": 18,
+     "acrossTheEdge": 0,
+     "appeared": 0,
+     "hidden": 0
+    },
+    "signFrames": {
+     "top": 2409,
+     "right": 471,
+     "far": 373,
+     "below": 117,
+     "left": 240
+    }
+   },
+   "có một tin nổi đang hiện": {
+    "size": [
+     1600,
+     900
+    ],
+    "notice": true,
+    "steps": 361,
+    "signSteps": 3600,
+    "jumpsOver60": 0,
+    "biggestJump": 0,
+    "biggestPlankStepWhilePlaceMovedUnder15": 20,
+    "changes": {
+     "byChoice": 11,
+     "forced": 18,
+     "acrossTheEdge": 0,
+     "appeared": 0,
+     "hidden": 0
+    },
+    "signFrames": {
+     "top": 2409,
+     "right": 471,
+     "far": 373,
+     "below": 117,
+     "left": 240
+    }
+   }
+  }
+ },
+ "round2 for comparison (side changes of any kind / jumps over 60 px / biggest jump)": {
+  "412": [
+   [
+    92,
+    47,
+    208
+   ],
+   [
+    81,
+    32,
+    147
+   ]
+  ],
+  "768": [
+   [
+    53,
+    10,
+    114
+   ],
+   [
+    53,
+    10,
+    114
+   ]
+  ],
+  "1600": [
+   [
+    32,
+    6,
+    117
+   ],
+   [
+    32,
+    6,
+    117
+   ]
+  ]
+ }
+}

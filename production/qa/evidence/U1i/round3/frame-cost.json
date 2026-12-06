@@ -1,0 +1,87 @@
+{
+ "what": "3000 calls in a row on the live page (Low): Signs.place() and Job.frame(), ms per call; with nothing asked and with four errands asked",
+ "runs": [
+  {
+   "size": [
+    412,
+    860
+   ],
+   "msPerPlace": 0.0125,
+   "msPerJobFrame": 0.0011,
+   "q": 0,
+   "rings": 0
+  },
+  {
+   "size": [
+    412,
+    860
+   ],
+   "msPerPlace": 0.0183,
+   "msPerJobFrame": 0.0018,
+   "q": 3,
+   "rings": 3
+  },
+  {
+   "size": [
+    1600,
+    900
+   ],
+   "msPerPlace": 0.0183,
+   "msPerJobFrame": 0.0007,
+   "q": 0,
+   "rings": 0
+  },
+  {
+   "size": [
+    1600,
+    900
+   ],
+   "msPerPlace": 0.0235,
+   "msPerJobFrame": 0.0011,
+   "q": 3,
+   "rings": 3
+  }
+ ],
+ "final page (measured again after the rules of 0.9 and 0.10 went in)": [
+  {
+   "size": [
+    412,
+    860
+   ],
+   "msPerPlace": 0.0113,
+   "msPerJobFrame": 0.001,
+   "q": 0,
+   "state": "nothing asked"
+  },
+  {
+   "size": [
+    412,
+    860
+   ],
+   "msPerPlace": 0.0162,
+   "msPerJobFrame": 0.0019,
+   "q": 3,
+   "state": "three errands asked"
+  },
+  {
+   "size": [
+    1600,
+    900
+   ],
+   "msPerPlace": 0.0128,
+   "msPerJobFrame": 0.0008,
+   "q": 0,
+   "state": "nothing asked"
+  },
+  {
+   "size": [
+    1600,
+    900
+   ],
+   "msPerPlace": 0.0113,
+   "msPerJobFrame": 0.0012,
+   "q": 3,
+   "state": "three errands asked"
+  }
+ ]
+}

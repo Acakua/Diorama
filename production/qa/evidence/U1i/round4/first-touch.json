@@ -1,0 +1,1027 @@
+{
+ "page": "dao-coi-nuoc.html sha256 19dc822df53231cacf0ad9062a82711f85b613921b87371e751ea057da46b48b",
+ "note": "Observations, no verdict. 412 and 1600: a save cleared from another page of the same origin, the game opened, «Đã hiểu» pressed, then one real press on the sign that carries the sentence. Help was not opened. hand is the save's mark (localStorage dao-hand): null = never called Tomori, 1 = called once, 2 = both sentences done. 412-badge: injected state (see its 'state'). before-r3-412: round 3's page on the same new save, shot before round 4's last edit of the page.",
+ "412": {
+  "run": "412",
+  "window": [
+   412,
+   860
+  ],
+  "input": "finger (CDP touch events)",
+  "saveAtLoad": {
+   "day": 1,
+   "hand": null,
+   "guide": 0
+  },
+  "steps": {
+   "0 the new save as it opens": {
+    "hint": 0,
+    "hand": null,
+    "q": [],
+    "crop": "normal",
+    "focus": "wood",
+    "bed": [
+     [
+      383,
+      376,
+      0
+     ],
+     [
+      445,
+      346,
+      0
+     ]
+    ],
+    "says": [],
+    "rows": [],
+    "signs": [],
+    "store": {
+     "wood": 6,
+     "fish": 0,
+     "eggs": 0,
+     "potions": 0,
+     "stock": 0
+    },
+    "cam": [
+     -32.61,
+     29.46,
+     36.3
+    ],
+    "yaw": 0,
+    "clock": "08:07"
+   },
+   "1 before the first touch": {
+    "hint": 0,
+    "hand": null,
+    "q": [],
+    "crop": "normal",
+    "focus": "wood",
+    "bed": [
+     [
+      383,
+      376,
+      0
+     ],
+     [
+      445,
+      346,
+      0
+     ]
+    ],
+    "says": [
+     [
+      "Chạm đống củi để gọi Tomori",
+      [
+       196,
+       161,
+       204,
+       62
+      ]
+     ]
+    ],
+    "rows": [],
+    "signs": [
+     [
+      "wood:8",
+      [
+       293,
+       230,
+       57,
+       44
+      ],
+      ""
+     ],
+     [
+      "potions:2 đầy",
+      [
+       226,
+       295,
+       98,
+       44
+      ],
+      ""
+     ]
+    ],
+    "store": {
+     "wood": 6,
+     "fish": 0,
+     "eggs": 0,
+     "potions": 0,
+     "stock": 0
+    },
+    "cam": [
+     -32.61,
+     29.46,
+     36.3
+    ],
+    "yaw": 0,
+    "clock": "08:12"
+   },
+   "2 just touched": {
+    "hint": 1,
+    "hand": "1",
+    "q": [
+     "wood"
+    ],
+    "crop": "normal",
+    "focus": "wood",
+    "bed": [
+     [
+      383,
+      376,
+      0
+     ],
+     [
+      445,
+      346,
+      0
+     ]
+    ],
+    "says": [],
+    "rows": [],
+    "signs": [
+     [
+      "wood:8 Tomori đang tới [asked]",
+      [
+       172,
+       254,
+       164,
+       44
+      ],
+      "far"
+     ],
+     [
+      "potions:2 đầy",
+      [
+       226,
+       341,
+       98,
+       44
+      ],
+      "far"
+     ]
+    ],
+    "store": {
+     "wood": 6,
+     "fish": 0,
+     "eggs": 0,
+     "potions": 0,
+     "stock": 0
+    },
+    "cam": [
+     -32.61,
+     29.46,
+     36.3
+    ],
+    "yaw": 0,
+    "clock": "08:12"
+   },
+   "3 1.3 s later": {
+    "hint": 2,
+    "hand": "2",
+    "q": [
+     "wood"
+    ],
+    "crop": "normal",
+    "focus": "wood",
+    "bed": [
+     [
+      383,
+      376,
+      0
+     ],
+     [
+      445,
+      346,
+      0
+     ]
+    ],
+    "says": [
+     [
+      "Vuốt qua biển khác để gọi tiếp",
+      [
+       129,
+       192,
+       204,
+       62
+      ]
+     ]
+    ],
+    "rows": [],
+    "signs": [
+     [
+      "wood:8 Tomori đang tới [asked]",
+      [
+       148,
+       262,
+       164,
+       44
+      ],
+      "left"
+     ],
+     [
+      "potions:2 đầy",
+      [
+       284,
+       327,
+       98,
+       44
+      ],
+      "right"
+     ]
+    ],
+    "store": {
+     "wood": 6,
+     "fish": 0,
+     "eggs": 0,
+     "potions": 0,
+     "stock": 0
+    },
+    "cam": [
+     -32.61,
+     29.46,
+     36.3
+    ],
+    "yaw": 0,
+    "clock": "08:14"
+   },
+   "4 10 s later": {
+    "hint": 2,
+    "hand": "2",
+    "q": [],
+    "crop": "normal",
+    "focus": "wood",
+    "bed": [
+     [
+      383,
+      376,
+      0
+     ],
+     [
+      445,
+      346,
+      0
+     ]
+    ],
+    "says": [],
+    "rows": [],
+    "signs": [
+     [
+      "potions:2 đầy",
+      [
+       226,
+       297,
+       98,
+       44
+      ],
+      ""
+     ]
+    ],
+    "store": {
+     "wood": 14,
+     "fish": 0,
+     "eggs": 0,
+     "potions": 0,
+     "stock": 0
+    },
+    "cam": [
+     -32.61,
+     29.46,
+     36.3
+    ],
+    "yaw": 0,
+    "clock": "08:28"
+   }
+  },
+  "problems": []
+ },
+ "1600": {
+  "run": "1600",
+  "window": [
+   1600,
+   900
+  ],
+  "input": "mouse (CDP mouse events)",
+  "saveAtLoad": {
+   "day": 1,
+   "hand": null,
+   "guide": 0
+  },
+  "steps": {
+   "0 the new save as it opens": {
+    "hint": 0,
+    "hand": null,
+    "q": [],
+    "crop": "normal",
+    "focus": "wood",
+    "bed": [
+     [
+      985,
+      393,
+      0
+     ],
+     [
+      1051,
+      362,
+      0
+     ]
+    ],
+    "says": [],
+    "rows": [],
+    "signs": [
+     [
+      "wood:8",
+      [
+       892,
+       251,
+       57,
+       36
+      ],
+      ""
+     ],
+     [
+      "potions:2 đầy",
+      [
+       823,
+       318,
+       98,
+       36
+      ],
+      ""
+     ]
+    ],
+    "store": {
+     "wood": 6,
+     "fish": 0,
+     "eggs": 0,
+     "potions": 0,
+     "stock": 0
+    },
+    "cam": [
+     -32.61,
+     29.46,
+     36.3
+    ],
+    "yaw": 0,
+    "clock": "08:08"
+   },
+   "1 before the first touch": {
+    "hint": 0,
+    "hand": null,
+    "q": [],
+    "crop": "normal",
+    "focus": "wood",
+    "bed": [
+     [
+      985,
+      393,
+      0
+     ],
+     [
+      1051,
+      362,
+      0
+     ]
+    ],
+    "says": [
+     [
+      "Chạm đống củi để gọi Tomori",
+      [
+       819,
+       182,
+       204,
+       62
+      ]
+     ]
+    ],
+    "rows": [],
+    "signs": [
+     [
+      "wood:8",
+      [
+       892,
+       251,
+       57,
+       36
+      ],
+      ""
+     ],
+     [
+      "potions:2 đầy",
+      [
+       823,
+       319,
+       98,
+       36
+      ],
+      ""
+     ]
+    ],
+    "store": {
+     "wood": 6,
+     "fish": 0,
+     "eggs": 0,
+     "potions": 0,
+     "stock": 0
+    },
+    "cam": [
+     -32.61,
+     29.46,
+     36.3
+    ],
+    "yaw": 0,
+    "clock": "08:12"
+   },
+   "2 just touched": {
+    "hint": 1,
+    "hand": "1",
+    "q": [
+     "wood"
+    ],
+    "crop": "normal",
+    "focus": "wood",
+    "bed": [
+     [
+      985,
+      393,
+      0
+     ],
+     [
+      1051,
+      362,
+      0
+     ]
+    ],
+    "says": [],
+    "rows": [],
+    "signs": [
+     [
+      "wood:8 Tomori đang tới [asked]",
+      [
+       839,
+       252,
+       164,
+       36
+      ],
+      ""
+     ],
+     [
+      "potions:2 đầy",
+      [
+       823,
+       319,
+       98,
+       36
+      ],
+      ""
+     ]
+    ],
+    "store": {
+     "wood": 6,
+     "fish": 0,
+     "eggs": 0,
+     "potions": 0,
+     "stock": 0
+    },
+    "cam": [
+     -32.61,
+     29.46,
+     36.3
+    ],
+    "yaw": 0,
+    "clock": "08:12"
+   },
+   "3 1.3 s later": {
+    "hint": 2,
+    "hand": "2",
+    "q": [
+     "wood"
+    ],
+    "crop": "normal",
+    "focus": "wood",
+    "bed": [
+     [
+      985,
+      393,
+      0
+     ],
+     [
+      1051,
+      362,
+      0
+     ]
+    ],
+    "says": [
+     [
+      "Vuốt qua biển khác để gọi tiếp",
+      [
+       819,
+       183,
+       204,
+       62
+      ]
+     ]
+    ],
+    "rows": [],
+    "signs": [
+     [
+      "wood:8 Tomori đang tới [asked]",
+      [
+       839,
+       252,
+       164,
+       36
+      ],
+      ""
+     ],
+     [
+      "potions:2 đầy",
+      [
+       823,
+       320,
+       98,
+       36
+      ],
+      ""
+     ]
+    ],
+    "store": {
+     "wood": 6,
+     "fish": 0,
+     "eggs": 0,
+     "potions": 0,
+     "stock": 0
+    },
+    "cam": [
+     -32.61,
+     29.46,
+     36.3
+    ],
+    "yaw": 0,
+    "clock": "08:14"
+   },
+   "4 10 s later": {
+    "hint": 2,
+    "hand": "2",
+    "q": [],
+    "crop": "normal",
+    "focus": "wood",
+    "bed": [
+     [
+      985,
+      393,
+      0
+     ],
+     [
+      1051,
+      362,
+      0
+     ]
+    ],
+    "says": [],
+    "rows": [],
+    "signs": [
+     [
+      "potions:2 đầy",
+      [
+       823,
+       321,
+       98,
+       36
+      ],
+      ""
+     ]
+    ],
+    "store": {
+     "wood": 14,
+     "fish": 0,
+     "eggs": 0,
+     "potions": 0,
+     "stock": 0
+    },
+    "cam": [
+     -32.61,
+     29.46,
+     36.3
+    ],
+    "yaw": 0,
+    "clock": "08:28"
+   }
+  },
+  "problems": []
+ },
+ "412-badge": {
+  "run": "412-badge",
+  "window": [
+   412,
+   860
+  ],
+  "input": "finger (CDP touch events)",
+  "state": "injected: grown test island, wood and potion baskets emptied, dao-hand removed",
+  "sentenceOn": "eggs",
+  "steps": {
+   "1 before the first touch": {
+    "hint": 0,
+    "hand": null,
+    "q": [],
+    "crop": "normal",
+    "focus": "wood",
+    "bed": [
+     [
+      383,
+      376,
+      0
+     ],
+     [
+      445,
+      346,
+      0
+     ]
+    ],
+    "says": [
+     [
+      "Chạm chuồng gà để gọi Tomori",
+      [
+       196,
+       280,
+       204,
+       62
+      ]
+     ]
+    ],
+    "rows": [],
+    "signs": [
+     [
+      "eggs:4 đầy [arrow]",
+      [
+       278,
+       350,
+       122,
+       44
+      ],
+      "edge"
+     ],
+     [
+      "fish:3 [arrow]",
+      [
+       319,
+       400,
+       81,
+       44
+      ],
+      "edge"
+     ]
+    ],
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9
+    },
+    "cam": [
+     -32.61,
+     29.46,
+     36.3
+    ],
+    "yaw": 0,
+    "clock": "10:35"
+   },
+   "2 just touched": {
+    "hint": 1,
+    "hand": "1",
+    "q": [
+     "eggs"
+    ],
+    "crop": "normal",
+    "focus": "wood",
+    "bed": [
+     [
+      383,
+      376,
+      0
+     ],
+     [
+      445,
+      346,
+      0
+     ]
+    ],
+    "says": [],
+    "rows": [],
+    "signs": [
+     [
+      "eggs:4 Tomori đang tới [asked] [arrow]",
+      [
+       212,
+       350,
+       188,
+       44
+      ],
+      "edge"
+     ],
+     [
+      "fish:3 [arrow]",
+      [
+       319,
+       400,
+       81,
+       44
+      ],
+      "edge"
+     ]
+    ],
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9
+    },
+    "cam": [
+     -32.61,
+     29.46,
+     36.3
+    ],
+    "yaw": 0,
+    "clock": "10:35"
+   },
+   "3 1.3 s later": {
+    "hint": 2,
+    "hand": "2",
+    "q": [
+     "eggs"
+    ],
+    "crop": "normal",
+    "focus": "wood",
+    "bed": [
+     [
+      383,
+      376,
+      0
+     ],
+     [
+      445,
+      346,
+      0
+     ]
+    ],
+    "says": [
+     [
+      "Vuốt qua biển khác để gọi tiếp",
+      [
+       196,
+       280,
+       204,
+       62
+      ]
+     ]
+    ],
+    "rows": [],
+    "signs": [
+     [
+      "eggs:4 Tomori đang tới [asked] [arrow]",
+      [
+       212,
+       350,
+       188,
+       44
+      ],
+      "edge"
+     ],
+     [
+      "fish:3 [arrow]",
+      [
+       319,
+       400,
+       81,
+       44
+      ],
+      "edge"
+     ]
+    ],
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9
+    },
+    "cam": [
+     -32.61,
+     29.46,
+     36.3
+    ],
+    "yaw": 0,
+    "clock": "10:38"
+   }
+  },
+  "problems": []
+ },
+ "before-r3-412": {
+  "run": "round 3's page, new save, 412",
+  "saveAtLoad": {
+   "day": 1,
+   "hand": null,
+   "guide": 0
+  },
+  "steps": {
+   "1 before the first touch": {
+    "hint": null,
+    "hand": null,
+    "q": [],
+    "crop": "normal",
+    "focus": "wood",
+    "bed": [
+     [
+      383,
+      376,
+      0
+     ],
+     [
+      445,
+      346,
+      0
+     ]
+    ],
+    "says": [
+     [
+      "Bấm vào đây | Tomori sẽ ra thu. Vuốt qua nhiều biển để gọi một lượt.",
+      [
+       128,
+       350,
+       272,
+       79
+      ]
+     ]
+    ],
+    "rows": [],
+    "signs": [
+     [
+      "wood:8",
+      [
+       293,
+       231,
+       57,
+       44
+      ],
+      ""
+     ],
+     [
+      "potions:2 đầy",
+      [
+       226,
+       296,
+       98,
+       44
+      ],
+      ""
+     ]
+    ],
+    "store": {
+     "wood": 6,
+     "fish": 0,
+     "eggs": 0,
+     "potions": 0,
+     "stock": 0
+    },
+    "cam": [
+     -32.61,
+     29.46,
+     36.3
+    ],
+    "yaw": 0,
+    "clock": "08:15"
+   },
+   "2 just touched": {
+    "hint": null,
+    "hand": "1",
+    "q": [
+     "wood"
+    ],
+    "crop": "normal",
+    "focus": "wood",
+    "bed": [
+     [
+      383,
+      376,
+      0
+     ],
+     [
+      445,
+      346,
+      0
+     ]
+    ],
+    "says": [
+     [
+      "Bấm vào đây | Tomori sẽ ra thu. Vuốt qua nhiều biển để gọi một lượt.",
+      [
+       118,
+       176,
+       272,
+       79
+      ]
+     ]
+    ],
+    "rows": [],
+    "signs": [
+     [
+      "wood:8 Tomori đang tới [asked]",
+      [
+       172,
+       255,
+       164,
+       44
+      ],
+      "far"
+     ],
+     [
+      "potions:2 đầy",
+      [
+       226,
+       342,
+       98,
+       44
+      ],
+      "far"
+     ]
+    ],
+    "store": {
+     "wood": 6,
+     "fish": 0,
+     "eggs": 0,
+     "potions": 0,
+     "stock": 0
+    },
+    "cam": [
+     -32.61,
+     29.46,
+     36.3
+    ],
+    "yaw": 0,
+    "clock": "08:15"
+   },
+   "3 1.3 s later": {
+    "hint": null,
+    "hand": "1",
+    "q": [
+     "wood"
+    ],
+    "crop": "normal",
+    "focus": "wood",
+    "bed": [
+     [
+      383,
+      376,
+      0
+     ],
+     [
+      445,
+      346,
+      0
+     ]
+    ],
+    "says": [],
+    "rows": [],
+    "signs": [
+     [
+      "wood:8 đang thu [asked]",
+      [
+       238,
+       243,
+       120,
+       44
+      ],
+      "far"
+     ],
+     [
+      "potions:2 đầy",
+      [
+       284,
+       328,
+       98,
+       44
+      ],
+      "right"
+     ]
+    ],
+    "store": {
+     "wood": 6,
+     "fish": 0,
+     "eggs": 0,
+     "potions": 0,
+     "stock": 0
+    },
+    "cam": [
+     -32.61,
+     29.46,
+     36.3
+    ],
+    "yaw": 0,
+    "clock": "08:17"
+   }
+  },
+  "problems": []
+ }
+}

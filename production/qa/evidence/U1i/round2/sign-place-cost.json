@@ -1,0 +1,93 @@
+{
+ "what": "3000 calls of Signs.place() in a row on the live page (Low); ms per call. Each call projects every sign and writes styles only when they change.",
+ "runs": [
+  {
+   "size": [
+    412,
+    860
+   ],
+   "signsShown": 6,
+   "stems": 0,
+   "edge": 2,
+   "msPerPlace": 0.0282,
+   "scenario": "hud"
+  },
+  {
+   "size": [
+    412,
+    860
+   ],
+   "signsShown": 6,
+   "stems": 0,
+   "edge": 2,
+   "msPerPlace": 0.0182,
+   "scenario": "hud"
+  },
+  {
+   "size": [
+    412,
+    860
+   ],
+   "signsShown": 6,
+   "stems": 0,
+   "edge": 4,
+   "msPerPlace": 0.0257,
+   "scenario": "multi+slip"
+  },
+  {
+   "size": [
+    412,
+    860
+   ],
+   "signsShown": 6,
+   "stems": 0,
+   "edge": 4,
+   "msPerPlace": 0.0218,
+   "scenario": "multi+slip"
+  },
+  {
+   "size": [
+    1600,
+    900
+   ],
+   "signsShown": 10,
+   "stems": 0,
+   "edge": 0,
+   "msPerPlace": 0.0172,
+   "scenario": "hud"
+  },
+  {
+   "size": [
+    1600,
+    900
+   ],
+   "signsShown": 10,
+   "stems": 0,
+   "edge": 0,
+   "msPerPlace": 0.0175,
+   "scenario": "hud"
+  },
+  {
+   "size": [
+    1600,
+    900
+   ],
+   "signsShown": 10,
+   "stems": 0,
+   "edge": 0,
+   "msPerPlace": 0.0155,
+   "scenario": "multi+slip"
+  },
+  {
+   "size": [
+    1600,
+    900
+   ],
+   "signsShown": 10,
+   "stems": 0,
+   "edge": 0,
+   "msPerPlace": 0.018,
+   "scenario": "multi+slip"
+  }
+ ]
+}

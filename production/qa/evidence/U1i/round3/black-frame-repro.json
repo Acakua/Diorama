@@ -1,0 +1,69 @@
+{
+ "what": "tools/black-repro.js on the final round-3 page (rings and flag in the scene)",
+ "runs": [
+  {
+   "q": "high",
+   "buf": [
+    1600,
+    900
+   ],
+   "start": {
+    "act": "water",
+    "inside": false,
+    "at": [
+     6.95,
+     1.06
+    ]
+   },
+   "frames": 360,
+   "nanFrames": 0,
+   "nanTexels": 0,
+   "blackFrames": 0,
+   "worstBlack": 0,
+   "firstBlack": -1,
+   "lastBlack": -1,
+   "outside": 252,
+   "rt": [
+    1600,
+    900,
+    4
+   ],
+   "end": {
+    "act": "shelter",
+    "inside": true
+   }
+  },
+  {
+   "q": "high",
+   "buf": [
+    1600,
+    900
+   ],
+   "start": {
+    "act": "water",
+    "inside": false,
+    "at": [
+     6.95,
+     1.06
+    ]
+   },
+   "frames": 360,
+   "nanFrames": 0,
+   "nanTexels": 0,
+   "blackFrames": 0,
+   "worstBlack": 0.001,
+   "firstBlack": -1,
+   "lastBlack": -1,
+   "outside": 252,
+   "rt": [
+    1600,
+    900,
+    4
+   ],
+   "end": {
+    "act": "shelter",
+    "inside": true
+   }
+  }
+ ]
+}

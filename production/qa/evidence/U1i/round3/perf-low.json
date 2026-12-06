@@ -1,0 +1,180 @@
+{
+ "what": "tools/perf.js at Low, 1600 x 900, scenario 'hud'. The save of the test profile now has a guest at the island and six shards on the rim, which the runs of 17:23 did not (118-119 calls then). 'same save' loads the round-2 page and the final page one after the other on that save.",
+ "final page, three runs": [
+  {
+   "report": {
+    "benchMs": 6.08,
+    "calls": 129,
+    "tris": 364434,
+    "gpuFrame": 1.349,
+    "cpuFrame": 2.579,
+    "canvas": {
+     "w": 1600,
+     "h": 900,
+     "dpr": 1,
+     "pr": 0.75
+    }
+   },
+   "rafClosed": {
+    "frames": 720,
+    "mean": 5.56,
+    "p50": 5.6,
+    "p95": 5.6
+   },
+   "rafLedgerOpen": {
+    "frames": 719,
+    "mean": 5.57,
+    "p50": 5.6,
+    "p95": 5.7
+   },
+   "drawsLive": 106,
+   "dom": 2685
+  },
+  {
+   "report": {
+    "benchMs": 5.82,
+    "calls": 128,
+    "tris": 364402,
+    "gpuFrame": 1.265,
+    "cpuFrame": 2.452,
+    "canvas": {
+     "w": 1600,
+     "h": 900,
+     "dpr": 1,
+     "pr": 0.75
+    }
+   },
+   "rafClosed": {
+    "frames": 719,
+    "mean": 5.57,
+    "p50": 5.6,
+    "p95": 5.6
+   },
+   "rafLedgerOpen": {
+    "frames": 718,
+    "mean": 5.58,
+    "p50": 5.6,
+    "p95": 5.6
+   },
+   "drawsLive": 105,
+   "dom": 2685
+  },
+  {
+   "report": {
+    "benchMs": 5.72,
+    "calls": 128,
+    "tris": 364370,
+    "gpuFrame": 1.388,
+    "cpuFrame": 2.46,
+    "canvas": {
+     "w": 1600,
+     "h": 900,
+     "dpr": 1,
+     "pr": 0.75
+    }
+   },
+   "rafClosed": {
+    "frames": 718,
+    "mean": 5.57,
+    "p50": 5.6,
+    "p95": 5.7
+   },
+   "rafLedgerOpen": {
+    "frames": 717,
+    "mean": 5.58,
+    "p50": 5.6,
+    "p95": 5.7
+   },
+   "drawsLive": 129,
+   "dom": 2685
+  }
+ ],
+ "same save": {
+  "round 2 page": {
+   "perf": {
+    "report": {
+     "benchMs": 5.7,
+     "calls": 128,
+     "tris": 366957,
+     "gpuFrame": 0.701,
+     "cpuFrame": 2.112,
+     "canvas": {
+      "w": 1600,
+      "h": 900,
+      "dpr": 1,
+      "pr": 0.75
+     }
+    },
+    "rafClosed": {
+     "frames": 721,
+     "mean": 5.56,
+     "p50": 5.6,
+     "p95": 5.7
+    },
+    "rafLedgerOpen": {
+     "frames": 719,
+     "mean": 5.57,
+     "p50": 5.6,
+     "p95": 5.7
+    },
+    "drawsLive": 105,
+    "dom": 2689
+   },
+   "state": {
+    "wx": {
+     "t": "fog",
+     "a": 0,
+     "b": 10.276609408741098
+    },
+    "want": "clear",
+    "hour": 0,
+    "focus": "wood",
+    "shards": 6,
+    "guest": true
+   }
+  },
+  "final page": {
+   "perf": {
+    "report": {
+     "benchMs": 7.07,
+     "calls": 130,
+     "tris": 368582,
+     "gpuFrame": 0.908,
+     "cpuFrame": 2.181,
+     "canvas": {
+      "w": 1600,
+      "h": 900,
+      "dpr": 1,
+      "pr": 0.75
+     }
+    },
+    "rafClosed": {
+     "frames": 718,
+     "mean": 5.58,
+     "p50": 5.6,
+     "p95": 5.7
+    },
+    "rafLedgerOpen": {
+     "frames": 719,
+     "mean": 5.56,
+     "p50": 5.6,
+     "p95": 5.7
+    },
+    "drawsLive": 129,
+    "dom": 2669
+   },
+   "state": {
+    "wx": {
+     "t": "clear",
+     "a": 14.739002314687932,
+     "b": 17.928020552037026
+    },
+    "want": "clear",
+    "hour": 0,
+    "focus": "wood",
+    "shards": 6,
+    "guest": true
+   }
+  }
+ }
+}

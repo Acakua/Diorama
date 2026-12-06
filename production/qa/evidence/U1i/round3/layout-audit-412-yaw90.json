@@ -1,0 +1,14 @@
+{
+ "what": "the same 23 screens at 412 px with the camera left at yaw 90 (the view in which the answer over the garden covered three signs before the fix)",
+ "layout": [
+  23,
+  23
+ ],
+ "contrast": [
+  23,
+  23
+ ],
+ "problems": [],
+ "layoutFail": {},
+ "contrastFail": []
+}

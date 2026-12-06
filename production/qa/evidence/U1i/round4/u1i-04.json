@@ -1,0 +1,1776 @@
+{
+ "page": "dao-coi-nuoc.html sha256 19dc822df53231cacf0ad9062a82711f85b613921b87371e751ea057da46b48b",
+ "window": "412 x 860",
+ "note": "Observations, no verdict. everyFrame counts animation frames while the chain ran: invite = the words «Bấm một hàng…» on screen; inviteWithRows = three seed rows on screen at the same time, each inside the window and taking a press at its middle; way = the words «Luống ở …» on screen; neither = the garden's answer open with neither. yaw is read back from the camera, in degrees from the opening view. fullTurn: the island turned once round by script (one degree every two frames) with the answer raised again every two seconds by the QA hook; the round-3 page ran the same script before round 4's last edit to the page (that edit does not touch the garden's answer).",
+ "open": {
+  "chain": "open",
+  "input": "finger (CDP touch events)",
+  "bedTouchedAt": [
+   390,
+   338
+  ],
+  "steps": {
+   "0 before": {
+    "hint": 2,
+    "hand": "2",
+    "q": [],
+    "crop": "normal",
+    "focus": "wood",
+    "bed": [
+     [
+      383,
+      376,
+      0
+     ],
+     [
+      445,
+      346,
+      0
+     ]
+    ],
+    "says": [],
+    "rows": [],
+    "signs": [
+     [
+      "wood:19 đầy",
+      [
+       267,
+       232,
+       109,
+       44
+      ],
+      ""
+     ],
+     [
+      "potions:2",
+      [
+       125,
+       195,
+       57,
+       44
+      ],
+      ""
+     ],
+     [
+      "eggs:4 đầy [arrow]",
+      [
+       278,
+       353,
+       122,
+       44
+      ],
+      "edge"
+     ],
+     [
+      "fish:3 [arrow]",
+      [
+       319,
+       403,
+       81,
+       44
+      ],
+      "edge"
+     ]
+    ],
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9
+    },
+    "cam": [
+     -32.61,
+     29.46,
+     36.3
+    ],
+    "yaw": 0,
+    "clock": "10:33"
+   },
+   "1 finger on the bed": {
+    "hint": 2,
+    "hand": "2",
+    "q": [],
+    "crop": "normal",
+    "focus": "wood",
+    "bed": [
+     [
+      383,
+      376,
+      0
+     ],
+     [
+      445,
+      346,
+      0
+     ]
+    ],
+    "says": [
+     [
+      "Vườn bí | Luống đang lớn. Bí vườn chín sau 1 giờ 48 phút. Bấm một hàng bên dưới để đổi giống. | Bí non | 1 giờ | Bí vườn | 3 giờ | đang trồng | Bí khổng lồ | 8 giờ",
+      [
+       16,
+       404,
+       272,
+       246
+      ]
+     ]
+    ],
+    "rows": [
+     [
+      "Bí non 1 giờ",
+      [
+       21,
+       509,
+       262,
+       44
+      ],
+      true,
+      true
+     ],
+     [
+      "Bí vườn 3 giờ đang trồng",
+      [
+       21,
+       555,
+       262,
+       44
+      ],
+      true,
+      true
+     ],
+     [
+      "Bí khổng lồ 8 giờ",
+      [
+       21,
+       601,
+       262,
+       44
+      ],
+      true,
+      true
+     ]
+    ],
+    "signs": [
+     [
+      "wood:19 đầy",
+      [
+       267,
+       232,
+       109,
+       44
+      ],
+      ""
+     ],
+     [
+      "potions:2",
+      [
+       125,
+       195,
+       57,
+       44
+      ],
+      ""
+     ],
+     [
+      "eggs:4 đầy [arrow]",
+      [
+       278,
+       353,
+       122,
+       44
+      ],
+      "edge"
+     ],
+     [
+      "fish:3 [arrow]",
+      [
+       319,
+       403,
+       81,
+       44
+      ],
+      "edge"
+     ]
+    ],
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9
+    },
+    "cam": [
+     -32.61,
+     29.46,
+     36.3
+    ],
+    "yaw": 0,
+    "clock": "10:33"
+   },
+   "2 finger on «Bí non»": {
+    "hint": 2,
+    "hand": "2",
+    "q": [
+     "stock:sow"
+    ],
+    "crop": "quick",
+    "focus": "wood",
+    "bed": [
+     [
+      383,
+      376,
+      0
+     ],
+     [
+      445,
+      346,
+      0
+     ]
+    ],
+    "says": [
+     [
+      "Gieo bí non | Chín sau 1 giờ. Thu xong luống tự gieo lại.",
+      [
+       16,
+       404,
+       272,
+       79
+      ]
+     ]
+    ],
+    "rows": [],
+    "signs": [
+     [
+      "wood:19 đầy",
+      [
+       267,
+       232,
+       109,
+       44
+      ],
+      ""
+     ],
+     [
+      "potions:2",
+      [
+       125,
+       194,
+       57,
+       44
+      ],
+      ""
+     ],
+     [
+      "eggs:4 đầy [arrow]",
+      [
+       278,
+       352,
+       122,
+       44
+      ],
+      "edge"
+     ],
+     [
+      "fish:3 [arrow]",
+      [
+       319,
+       402,
+       81,
+       44
+      ],
+      "edge"
+     ]
+    ],
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9
+    },
+    "cam": [
+     -32.61,
+     29.46,
+     36.3
+    ],
+    "yaw": 0,
+    "clock": "10:35"
+   },
+   "3 five seconds later": {
+    "hint": 2,
+    "hand": "2",
+    "q": [],
+    "crop": "quick",
+    "focus": "wood",
+    "bed": [
+     [
+      383,
+      376,
+      0
+     ],
+     [
+      445,
+      346,
+      0
+     ]
+    ],
+    "says": [],
+    "rows": [],
+    "signs": [
+     [
+      "wood:19 đầy",
+      [
+       267,
+       230,
+       109,
+       44
+      ],
+      ""
+     ],
+     [
+      "potions:2",
+      [
+       125,
+       192,
+       57,
+       44
+      ],
+      ""
+     ],
+     [
+      "eggs:4 đầy [arrow]",
+      [
+       278,
+       350,
+       122,
+       44
+      ],
+      "edge"
+     ],
+     [
+      "fish:3 [arrow]",
+      [
+       319,
+       400,
+       81,
+       44
+      ],
+      "edge"
+     ]
+    ],
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9
+    },
+    "cam": [
+     -32.61,
+     29.46,
+     36.3
+    ],
+    "yaw": 0,
+    "clock": "10:43"
+   }
+  },
+  "everyFrame": {
+   "n": 1273,
+   "open": 249,
+   "invite": 249,
+   "inviteWithRows": 249,
+   "inviteNoRows": 0,
+   "way": 0,
+   "wayWithRows": 0,
+   "neither": 0,
+   "bedIn": 249,
+   "bedOutInvite": 0,
+   "minRowH": 43.999969482421875,
+   "rowOut": 0,
+   "rowMiss": 0,
+   "flips": 0,
+   "last": "tray",
+   "stop": true,
+   "firstBad": null
+  },
+  "problems": []
+ },
+ "yaw90": {
+  "chain": "yaw90",
+  "input": "finger (CDP touch events)",
+  "bedTouchedAt": [
+   370,
+   555
+  ],
+  "steps": {
+   "0 before": {
+    "hint": 2,
+    "hand": "2",
+    "q": [],
+    "crop": "normal",
+    "focus": "wood",
+    "bed": [
+     [
+      331,
+      532,
+      0
+     ],
+     [
+      410,
+      579,
+      0
+     ]
+    ],
+    "says": [],
+    "rows": [],
+    "signs": [
+     [
+      "wood:19 đầy [flag] [arrow]",
+      [
+       245,
+       443,
+       155,
+       44
+      ],
+      "edge"
+     ],
+     [
+      "potions:2 [arrow]",
+      [
+       319,
+       293,
+       81,
+       44
+      ],
+      "edge"
+     ],
+     [
+      "eggs:4 đầy",
+      [
+       265,
+       501,
+       98,
+       44
+      ],
+      "right"
+     ],
+     [
+      "fish:3",
+      [
+       144,
+       476,
+       57,
+       44
+      ],
+      ""
+     ]
+    ],
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9
+    },
+    "cam": [
+     36.3,
+     29.46,
+     32.61
+    ],
+    "yaw": 90,
+    "clock": "10:32"
+   },
+   "1 finger on the bed": {
+    "hint": 2,
+    "hand": "2",
+    "q": [],
+    "crop": "normal",
+    "focus": "wood",
+    "bed": [
+     [
+      331,
+      532,
+      0
+     ],
+     [
+      410,
+      579,
+      0
+     ]
+    ],
+    "says": [
+     [
+      "Vườn bí | Luống đang lớn. Bí vườn chín sau 1 giờ 48 phút. Bấm một hàng bên dưới để đổi giống. | Bí non | 1 giờ | Bí vườn | 3 giờ | đang trồng | Bí khổng lồ | 8 giờ",
+      [
+       128,
+       266,
+       272,
+       246
+      ]
+     ]
+    ],
+    "rows": [
+     [
+      "Bí non 1 giờ",
+      [
+       133,
+       371,
+       262,
+       44
+      ],
+      true,
+      true
+     ],
+     [
+      "Bí vườn 3 giờ đang trồng",
+      [
+       133,
+       417,
+       262,
+       44
+      ],
+      true,
+      true
+     ],
+     [
+      "Bí khổng lồ 8 giờ",
+      [
+       133,
+       463,
+       262,
+       44
+      ],
+      true,
+      true
+     ]
+    ],
+    "signs": [],
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9
+    },
+    "cam": [
+     36.3,
+     29.46,
+     32.61
+    ],
+    "yaw": 90,
+    "clock": "10:33"
+   },
+   "2 finger on «Bí non»": {
+    "hint": 2,
+    "hand": "2",
+    "q": [
+     "stock:sow"
+    ],
+    "crop": "quick",
+    "focus": "wood",
+    "bed": [
+     [
+      331,
+      532,
+      0
+     ],
+     [
+      410,
+      579,
+      0
+     ]
+    ],
+    "says": [
+     [
+      "Gieo bí non | Chín sau 1 giờ. Thu xong luống tự gieo lại.",
+      [
+       128,
+       553,
+       272,
+       79
+      ]
+     ]
+    ],
+    "rows": [],
+    "signs": [
+     [
+      "wood:19 đầy [flag] [arrow]",
+      [
+       245,
+       444,
+       155,
+       44
+      ],
+      "edge"
+     ],
+     [
+      "potions:2 [arrow]",
+      [
+       319,
+       294,
+       81,
+       44
+      ],
+      "edge"
+     ],
+     [
+      "eggs:4 đầy",
+      [
+       265,
+       502,
+       98,
+       44
+      ],
+      "right"
+     ],
+     [
+      "fish:3",
+      [
+       144,
+       477,
+       57,
+       44
+      ],
+      ""
+     ]
+    ],
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9
+    },
+    "cam": [
+     36.3,
+     29.46,
+     32.61
+    ],
+    "yaw": 90,
+    "clock": "10:35"
+   },
+   "3 five seconds later": {
+    "hint": 2,
+    "hand": "2",
+    "q": [],
+    "crop": "quick",
+    "focus": "wood",
+    "bed": [
+     [
+      331,
+      532,
+      0
+     ],
+     [
+      410,
+      579,
+      0
+     ]
+    ],
+    "says": [],
+    "rows": [],
+    "signs": [
+     [
+      "wood:19 đầy [flag] [arrow]",
+      [
+       245,
+       445,
+       155,
+       44
+      ],
+      "edge"
+     ],
+     [
+      "potions:2 [arrow]",
+      [
+       319,
+       295,
+       81,
+       44
+      ],
+      "edge"
+     ],
+     [
+      "eggs:4 đầy",
+      [
+       265,
+       504,
+       98,
+       44
+      ],
+      "right"
+     ],
+     [
+      "fish:3",
+      [
+       144,
+       478,
+       57,
+       44
+      ],
+      ""
+     ]
+    ],
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9
+    },
+    "cam": [
+     36.3,
+     29.46,
+     32.61
+    ],
+    "yaw": 90,
+    "clock": "10:43"
+   }
+  },
+  "everyFrame": {
+   "n": 1268,
+   "open": 245,
+   "invite": 245,
+   "inviteWithRows": 245,
+   "inviteNoRows": 0,
+   "way": 0,
+   "wayWithRows": 0,
+   "neither": 0,
+   "bedIn": 245,
+   "bedOutInvite": 0,
+   "minRowH": 44,
+   "rowOut": 0,
+   "rowMiss": 0,
+   "flips": 0,
+   "last": "tray",
+   "stop": true,
+   "firstBad": null
+  },
+  "problems": []
+ },
+ "yaw29": {
+  "chain": "yaw29",
+  "input": "QA hook job.ask('stock') for the answer; finger (CDP touch events) for the turn and the row",
+  "steps": {
+   "0 before": {
+    "hint": 2,
+    "hand": "2",
+    "q": [],
+    "crop": "normal",
+    "focus": "wood",
+    "bed": [
+     [
+      423,
+      425,
+      0
+     ],
+     [
+      515,
+      413,
+      0
+     ]
+    ],
+    "says": [],
+    "rows": [],
+    "signs": [
+     [
+      "wood:19 đầy [flag] [arrow]",
+      [
+       245,
+       301,
+       155,
+       44
+      ],
+      "edge"
+     ],
+     [
+      "potions:2",
+      [
+       229,
+       194,
+       57,
+       44
+      ],
+      ""
+     ],
+     [
+      "eggs:4 đầy [arrow]",
+      [
+       278,
+       414,
+       122,
+       44
+      ],
+      "edge"
+     ],
+     [
+      "fish:3",
+      [
+       330,
+       479,
+       57,
+       44
+      ],
+      "far"
+     ]
+    ],
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9
+    },
+    "cam": [
+     -11.25,
+     29.46,
+     47.48
+    ],
+    "yaw": 28.6,
+    "clock": "10:32"
+   },
+   "1 answer raised by the QA hook, bed outside the view": {
+    "hint": 2,
+    "hand": "2",
+    "q": [],
+    "crop": "normal",
+    "focus": "wood",
+    "bed": [
+     [
+      423,
+      425,
+      0
+     ],
+     [
+      515,
+      413,
+      0
+     ]
+    ],
+    "says": [
+     [
+      "Vườn bí | Luống đang lớn. Bí vườn chín sau 1 giờ 48 phút. | Luống ở bên phải. Xoay đảo để chọn giống.",
+      [
+       128,
+       530,
+       272,
+       120
+      ]
+     ]
+    ],
+    "rows": [],
+    "signs": [
+     [
+      "wood:19 đầy [flag] [arrow]",
+      [
+       245,
+       301,
+       155,
+       44
+      ],
+      "edge"
+     ],
+     [
+      "potions:2",
+      [
+       229,
+       194,
+       57,
+       44
+      ],
+      ""
+     ],
+     [
+      "eggs:4 đầy [arrow]",
+      [
+       278,
+       413,
+       122,
+       44
+      ],
+      "edge"
+     ],
+     [
+      "fish:3",
+      [
+       330,
+       479,
+       57,
+       44
+      ],
+      "far"
+     ]
+    ],
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9
+    },
+    "cam": [
+     -11.25,
+     29.46,
+     47.48
+    ],
+    "yaw": 28.6,
+    "clock": "10:33"
+   },
+   "2 finger turned the island": {
+    "hint": 2,
+    "hand": "2",
+    "q": [],
+    "crop": "normal",
+    "focus": "wood",
+    "bed": [
+     [
+      357,
+      361,
+      0
+     ],
+     [
+      406,
+      327,
+      0
+     ]
+    ],
+    "says": [
+     [
+      "Vườn bí | Luống đang lớn. Bí vườn chín sau 1 giờ 48 phút. Bấm một hàng bên dưới để đổi giống. | Bí non | 1 giờ | Bí vườn | 3 giờ | đang trồng | Bí khổng lồ | 8 giờ",
+      [
+       16,
+       386,
+       272,
+       246
+      ]
+     ]
+    ],
+    "rows": [
+     [
+      "Bí non 1 giờ",
+      [
+       21,
+       491,
+       262,
+       44
+      ],
+      true,
+      true
+     ],
+     [
+      "Bí vườn 3 giờ đang trồng",
+      [
+       21,
+       537,
+       262,
+       44
+      ],
+      true,
+      true
+     ],
+     [
+      "Bí khổng lồ 8 giờ",
+      [
+       21,
+       583,
+       262,
+       44
+      ],
+      true,
+      true
+     ]
+    ],
+    "signs": [
+     [
+      "wood:19 đầy",
+      [
+       159,
+       254,
+       109,
+       44
+      ],
+      "left"
+     ],
+     [
+      "potions:2",
+      [
+       90,
+       199,
+       57,
+       44
+      ],
+      ""
+     ],
+     [
+      "eggs:4 đầy [arrow]",
+      [
+       278,
+       331,
+       122,
+       44
+      ],
+      "edge"
+     ],
+     [
+      "fish:3 [arrow]",
+      [
+       319,
+       381,
+       81,
+       44
+      ],
+      "edge"
+     ]
+    ],
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9
+    },
+    "cam": [
+     -38.9,
+     29.46,
+     29.46
+    ],
+    "yaw": -10.9,
+    "clock": "10:35"
+   },
+   "3 finger on «Bí non»": {
+    "hint": 2,
+    "hand": "2",
+    "q": [
+     "stock:sow"
+    ],
+    "crop": "quick",
+    "focus": "wood",
+    "bed": [
+     [
+      354,
+      359,
+      0
+     ],
+     [
+      402,
+      325,
+      0
+     ]
+    ],
+    "says": [
+     [
+      "Gieo bí non | Chín sau 1 giờ. Thu xong luống tự gieo lại.",
+      [
+       16,
+       384,
+       272,
+       79
+      ]
+     ]
+    ],
+    "rows": [],
+    "signs": [
+     [
+      "wood:19 đầy",
+      [
+       216,
+       222,
+       109,
+       44
+      ],
+      ""
+     ],
+     [
+      "potions:2",
+      [
+       84,
+       199,
+       57,
+       44
+      ],
+      ""
+     ],
+     [
+      "eggs:4 đầy [arrow]",
+      [
+       278,
+       328,
+       122,
+       44
+      ],
+      "edge"
+     ],
+     [
+      "fish:3 [arrow]",
+      [
+       319,
+       378,
+       81,
+       44
+      ],
+      "edge"
+     ]
+    ],
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9
+    },
+    "cam": [
+     -39.44,
+     29.46,
+     28.74
+    ],
+    "yaw": -12,
+    "clock": "10:36"
+   }
+  },
+  "everyFrame": {
+   "n": 404,
+   "open": 324,
+   "invite": 75,
+   "inviteWithRows": 75,
+   "inviteNoRows": 0,
+   "way": 249,
+   "wayWithRows": 0,
+   "neither": 0,
+   "bedIn": 176,
+   "bedOutInvite": 0,
+   "minRowH": 44,
+   "rowOut": 0,
+   "rowMiss": 0,
+   "flips": 1,
+   "last": "tray",
+   "stop": true,
+   "firstBad": null
+  },
+  "problems": []
+ },
+ "player": {
+  "chain": "player",
+  "input": "finger (CDP touch events) throughout",
+  "bedTouchedAt": [
+   390,
+   338
+  ],
+  "turnedAlongY": 180,
+  "freeBandFoundByThePage": 760,
+  "steps": {
+   "1 finger on the bed": {
+    "hint": 2,
+    "hand": "2",
+    "q": [],
+    "crop": "normal",
+    "focus": "wood",
+    "bed": [
+     [
+      383,
+      376,
+      0
+     ],
+     [
+      445,
+      346,
+      0
+     ]
+    ],
+    "says": [
+     [
+      "Vườn bí | Luống đang lớn. Bí vườn chín sau 1 giờ 48 phút. Bấm một hàng bên dưới để đổi giống. | Bí non | 1 giờ | Bí vườn | 3 giờ | đang trồng | Bí khổng lồ | 8 giờ",
+      [
+       16,
+       401,
+       272,
+       246
+      ]
+     ]
+    ],
+    "rows": [
+     [
+      "Bí non 1 giờ",
+      [
+       21,
+       506,
+       262,
+       44
+      ],
+      true,
+      true
+     ],
+     [
+      "Bí vườn 3 giờ đang trồng",
+      [
+       21,
+       552,
+       262,
+       44
+      ],
+      true,
+      true
+     ],
+     [
+      "Bí khổng lồ 8 giờ",
+      [
+       21,
+       598,
+       262,
+       44
+      ],
+      true,
+      true
+     ]
+    ],
+    "signs": [
+     [
+      "wood:19 đầy",
+      [
+       267,
+       230,
+       109,
+       44
+      ],
+      ""
+     ],
+     [
+      "potions:2",
+      [
+       125,
+       192,
+       57,
+       44
+      ],
+      ""
+     ],
+     [
+      "eggs:4 đầy [arrow]",
+      [
+       278,
+       350,
+       122,
+       44
+      ],
+      "edge"
+     ],
+     [
+      "fish:3 [arrow]",
+      [
+       319,
+       400,
+       81,
+       44
+      ],
+      "edge"
+     ]
+    ],
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9
+    },
+    "cam": [
+     -32.61,
+     29.46,
+     36.3
+    ],
+    "yaw": 0,
+    "clock": "10:33"
+   },
+   "2 finger turned the island, bed outside the view": {
+    "hint": 2,
+    "hand": "2",
+    "q": [],
+    "crop": "normal",
+    "focus": "wood",
+    "bed": [
+     [
+      423,
+      425,
+      0
+     ],
+     [
+      515,
+      414,
+      0
+     ]
+    ],
+    "says": [
+     [
+      "Vườn bí | Luống đang lớn. Bí vườn chín sau 1 giờ 48 phút. | Luống ở bên phải. Xoay đảo để chọn giống.",
+      [
+       16,
+       458,
+       272,
+       120
+      ]
+     ]
+    ],
+    "rows": [],
+    "signs": [
+     [
+      "wood:19 đầy [flag] [arrow]",
+      [
+       245,
+       299,
+       155,
+       44
+      ],
+      "edge"
+     ],
+     [
+      "potions:2",
+      [
+       228,
+       192,
+       57,
+       44
+      ],
+      ""
+     ],
+     [
+      "eggs:4 đầy [arrow]",
+      [
+       278,
+       406,
+       122,
+       44
+      ],
+      "edge"
+     ],
+     [
+      "fish:3 [arrow]",
+      [
+       319,
+       456,
+       81,
+       44
+      ],
+      "edge"
+     ]
+    ],
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9
+    },
+    "cam": [
+     -11.09,
+     29.46,
+     47.52
+    ],
+    "yaw": 28.8,
+    "clock": "10:35"
+   },
+   "3 finger turned back": {
+    "hint": 2,
+    "hand": "2",
+    "q": [],
+    "crop": "normal",
+    "focus": "wood",
+    "bed": [
+     [
+      367,
+      366,
+      0
+     ],
+     [
+      421,
+      334,
+      0
+     ]
+    ],
+    "says": [
+     [
+      "Vườn bí | Luống đang lớn. Bí vườn chín sau 1 giờ 48 phút. Bấm một hàng bên dưới để đổi giống. | Bí non | 1 giờ | Bí vườn | 3 giờ | đang trồng | Bí khổng lồ | 8 giờ",
+      [
+       16,
+       390,
+       272,
+       246
+      ]
+     ]
+    ],
+    "rows": [
+     [
+      "Bí non 1 giờ",
+      [
+       21,
+       495,
+       262,
+       44
+      ],
+      true,
+      true
+     ],
+     [
+      "Bí vườn 3 giờ đang trồng",
+      [
+       21,
+       541,
+       262,
+       44
+      ],
+      true,
+      true
+     ],
+     [
+      "Bí khổng lồ 8 giờ",
+      [
+       21,
+       587,
+       262,
+       44
+      ],
+      true,
+      true
+     ]
+    ],
+    "signs": [
+     [
+      "wood:19 đầy",
+      [
+       177,
+       255,
+       109,
+       44
+      ],
+      "left"
+     ],
+     [
+      "potions:2",
+      [
+       103,
+       195,
+       57,
+       44
+      ],
+      ""
+     ],
+     [
+      "eggs:4 đầy [arrow]",
+      [
+       278,
+       337,
+       122,
+       44
+      ],
+      "edge"
+     ],
+     [
+      "fish:3 [arrow]",
+      [
+       319,
+       387,
+       81,
+       44
+      ],
+      "edge"
+     ]
+    ],
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9
+    },
+    "cam": [
+     -36.75,
+     29.46,
+     32.1
+    ],
+    "yaw": -6.9,
+    "clock": "10:37"
+   },
+   "4 finger on «Bí non»": {
+    "hint": 2,
+    "hand": "2",
+    "q": [
+     "stock:sow"
+    ],
+    "crop": "quick",
+    "focus": "wood",
+    "bed": [
+     [
+      364,
+      364,
+      0
+     ],
+     [
+      417,
+      332,
+      0
+     ]
+    ],
+    "says": [
+     [
+      "Gieo bí non | Chín sau 1 giờ. Thu xong luống tự gieo lại.",
+      [
+       16,
+       389,
+       272,
+       79
+      ]
+     ]
+    ],
+    "rows": [],
+    "signs": [
+     [
+      "wood:19 đầy",
+      [
+       234,
+       224,
+       109,
+       44
+      ],
+      ""
+     ],
+     [
+      "potions:2",
+      [
+       98,
+       196,
+       57,
+       44
+      ],
+      ""
+     ],
+     [
+      "eggs:4 đầy [arrow]",
+      [
+       278,
+       335,
+       122,
+       44
+      ],
+      "edge"
+     ],
+     [
+      "fish:3 [arrow]",
+      [
+       319,
+       385,
+       81,
+       44
+      ],
+      "edge"
+     ]
+    ],
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9
+    },
+    "cam": [
+     -37.32,
+     29.46,
+     31.44
+    ],
+    "yaw": -7.9,
+    "clock": "10:38"
+   }
+  },
+  "everyFrame": {
+   "n": 650,
+   "open": 570,
+   "invite": 231,
+   "inviteWithRows": 231,
+   "inviteNoRows": 0,
+   "way": 339,
+   "wayWithRows": 0,
+   "neither": 0,
+   "bedIn": 363,
+   "bedOutInvite": 0,
+   "minRowH": 43.999969482421875,
+   "rowOut": 0,
+   "rowMiss": 0,
+   "flips": 2,
+   "last": "tray",
+   "stop": true,
+   "firstBad": null
+  },
+  "problems": []
+ },
+ "fullTurnRound4": {
+  "everyFrame": {
+   "n": 722,
+   "open": 722,
+   "invite": 468,
+   "inviteWithRows": 468,
+   "inviteNoRows": 0,
+   "way": 254,
+   "wayWithRows": 0,
+   "neither": 0,
+   "bedIn": 572,
+   "bedOutInvite": 12,
+   "minRowH": 43.999969482421875,
+   "rowOut": 0,
+   "rowMiss": 0,
+   "flips": 4,
+   "last": "tray",
+   "stop": true,
+   "firstBad": null
+  },
+  "problems": []
+ },
+ "fullTurnRound3Page": {
+  "everyFrame": {
+   "n": 723,
+   "open": 722,
+   "invite": 722,
+   "inviteWithRows": 253,
+   "inviteNoRows": 469,
+   "way": 0,
+   "wayWithRows": 0,
+   "neither": 0,
+   "bedIn": 571,
+   "bedOutInvite": 151,
+   "minRowH": 44,
+   "rowOut": 0,
+   "rowMiss": 0,
+   "flips": 0,
+   "last": "tray",
+   "stop": true,
+   "firstBad": {
+    "frame": 2,
+    "text": "Vườn bí\nLuống đang lớn. Bí vườn chín sau 1 giờ 48 phút. Bấm một hàng trên khay hạt để đổi giống.",
+    "rows": 0,
+    "good": 0
+   }
+  }
+ },
+ "round3PageSameViews": {
+  "before-r3-open": {
+   "yaw": 0,
+   "bed": [
+    [
+     383,
+     376,
+     0
+    ],
+    [
+     445,
+     346,
+     0
+    ]
+   ],
+   "says": [
+    [
+     "Vườn bí | Luống đang lớn. Bí vườn chín sau 1 giờ 48 phút. Bấm một hàng trên khay hạt để đổi giống.",
+     [
+      16,
+      404,
+      272,
+      97
+     ]
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      87,
+      350,
+      230,
+      44
+     ],
+     false,
+     true
+    ],
+    [
+     "",
+     [
+      87,
+      396,
+      230,
+      44
+     ],
+     false,
+     true
+    ],
+    [
+     "",
+     [
+      87,
+      442,
+      230,
+      44
+     ],
+     false,
+     true
+    ]
+   ],
+   "problems": []
+  },
+  "before-r3-yaw29": {
+   "yaw": 28.6,
+   "bed": [
+    [
+     423,
+     425,
+     0
+    ],
+    [
+     515,
+     413,
+     0
+    ]
+   ],
+   "says": [
+    [
+     "Vườn bí | Luống đang lớn. Bí vườn chín sau 1 giờ 48 phút. Bấm một hàng trên khay hạt để đổi giống.",
+     [
+      16,
+      461,
+      272,
+      97
+     ]
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      996,
+      176,
+      230,
+      44
+     ],
+     false,
+     false
+    ],
+    [
+     "",
+     [
+      996,
+      222,
+      230,
+      44
+     ],
+     false,
+     false
+    ],
+    [
+     "",
+     [
+      996,
+      268,
+      230,
+      44
+     ],
+     false,
+     false
+    ]
+   ],
+   "problems": []
+  }
+ }
+}

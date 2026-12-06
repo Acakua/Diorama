@@ -1,0 +1,2676 @@
+[
+ {
+  "size": [
+   1600,
+   900
+  ],
+  "cam": [
+   -32.61,
+   30.46,
+   36.3
+  ],
+  "signs": [
+   {
+    "k": "wood",
+    "side": "left",
+    "away": "",
+    "err": 0.1,
+    "inside": true,
+    "rect": [
+     800,
+     277,
+     909,
+     313
+    ]
+   },
+   {
+    "k": "potions",
+    "side": "",
+    "away": "",
+    "err": 0.4,
+    "inside": true,
+    "rect": [
+     717,
+     212,
+     775,
+     248
+    ]
+   },
+   {
+    "k": "eggs",
+    "side": "",
+    "away": "",
+    "err": 0.3,
+    "inside": true,
+    "rect": [
+     981,
+     351,
+     1079,
+     387
+    ]
+   },
+   {
+    "k": "fish",
+    "side": "right",
+    "away": "",
+    "err": 0.6,
+    "inside": true,
+    "rect": [
+     1051,
+     420,
+     1109,
+     456
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     1166,
+     401,
+     1223,
+     437
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     1142,
+     505,
+     1199,
+     541
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "right",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     1130,
+     579,
+     1188,
+     615
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "left",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     748,
+     666,
+     805,
+     702
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     641,
+     616,
+     699,
+     652
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     534,
+     590,
+     592,
+     626
+    ]
+   }
+  ],
+  "worst": 0.6,
+  "slid": 0,
+  "overlap": 0,
+  "outside": 0,
+  "step": "as opened"
+ },
+ {
+  "size": [
+   1280,
+   720
+  ],
+  "cam": [
+   -32.61,
+   30.46,
+   36.3
+  ],
+  "signs": [
+   {
+    "k": "wood",
+    "side": "left",
+    "away": "",
+    "err": 0.5,
+    "inside": true,
+    "rect": [
+     616,
+     218,
+     725,
+     254
+    ]
+   },
+   {
+    "k": "potions",
+    "side": "",
+    "away": "",
+    "err": 0.1,
+    "inside": true,
+    "rect": [
+     568,
+     160,
+     626,
+     196
+    ]
+   },
+   {
+    "k": "eggs",
+    "side": "",
+    "away": "",
+    "err": 0.1,
+    "inside": true,
+    "rect": [
+     775,
+     271,
+     873,
+     307
+    ]
+   },
+   {
+    "k": "fish",
+    "side": "right",
+    "away": "",
+    "err": 0.6,
+    "inside": true,
+    "rect": [
+     843,
+     332,
+     901,
+     368
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     927,
+     312,
+     985,
+     348
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     908,
+     394,
+     965,
+     430
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "right",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     906,
+     459,
+     964,
+     495
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "left",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     584,
+     529,
+     642,
+     565
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     507,
+     483,
+     565,
+     519
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     422,
+     463,
+     479,
+     499
+    ]
+   }
+  ],
+  "worst": 0.6,
+  "slid": 0,
+  "overlap": 0,
+  "outside": 0,
+  "step": "as opened"
+ },
+ {
+  "size": [
+   412,
+   860
+  ],
+  "cam": [
+   -32.61,
+   30.46,
+   36.3
+  ],
+  "signs": [
+   {
+    "k": "wood",
+    "side": "left",
+    "away": "",
+    "err": 0.2,
+    "inside": true,
+    "rect": [
+     201,
+     259,
+     310,
+     303
+    ]
+   },
+   {
+    "k": "potions",
+    "side": "",
+    "away": "",
+    "err": 0.6,
+    "inside": true,
+    "rect": [
+     126,
+     191,
+     183,
+     235
+    ]
+   },
+   {
+    "k": "eggs",
+    "side": "",
+    "away": "",
+    "err": 75,
+    "inside": true,
+    "rect": [
+     302,
+     324,
+     400,
+     368
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     193,
+     599,
+     250,
+     643
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "right",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     93,
+     609,
+     150,
+     653
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     12,
+     553,
+     69,
+     597
+    ]
+   }
+  ],
+  "worst": 75,
+  "slid": 1,
+  "overlap": 0,
+  "outside": 0,
+  "step": "as opened"
+ },
+ {
+  "size": [
+   1000,
+   600
+  ],
+  "cam": [
+   -32.61,
+   30.46,
+   36.3
+  ],
+  "signs": [
+   {
+    "k": "wood",
+    "side": "left",
+    "away": "",
+    "err": 0.1,
+    "inside": true,
+    "rect": [
+     460,
+     178,
+     569,
+     214
+    ]
+   },
+   {
+    "k": "potions",
+    "side": "",
+    "away": "",
+    "err": 0.4,
+    "inside": true,
+    "rect": [
+     435,
+     125,
+     493,
+     161
+    ]
+   },
+   {
+    "k": "eggs",
+    "side": "",
+    "away": "",
+    "err": 0.4,
+    "inside": true,
+    "rect": [
+     604,
+     218,
+     703,
+     254
+    ]
+   },
+   {
+    "k": "fish",
+    "side": "right",
+    "away": "",
+    "err": 0.3,
+    "inside": true,
+    "rect": [
+     671,
+     273,
+     729,
+     309
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     734,
+     252,
+     792,
+     288
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     718,
+     321,
+     776,
+     357
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "right",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     724,
+     380,
+     781,
+     416
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "right",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     522,
+     437,
+     579,
+     473
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "right",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     424,
+     422,
+     482,
+     458
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     313,
+     378,
+     371,
+     414
+    ]
+   }
+  ],
+  "worst": 0.4,
+  "slid": 0,
+  "overlap": 0,
+  "outside": 0,
+  "step": "as opened"
+ },
+ {
+  "size": [
+   1600,
+   900
+  ],
+  "cam": [
+   -42.98,
+   35.23,
+   15.15
+  ],
+  "signs": [
+   {
+    "k": "wood",
+    "side": "",
+    "away": "",
+    "err": 0.3,
+    "inside": true,
+    "rect": [
+     735,
+     215,
+     843,
+     251
+    ]
+   },
+   {
+    "k": "potions",
+    "side": "",
+    "away": "",
+    "err": 0.4,
+    "inside": true,
+    "rect": [
+     618,
+     224,
+     675,
+     260
+    ]
+   },
+   {
+    "k": "eggs",
+    "side": "",
+    "away": "",
+    "err": 0.3,
+    "inside": true,
+    "rect": [
+     924,
+     290,
+     1022,
+     326
+    ]
+   },
+   {
+    "k": "fish",
+    "side": "right",
+    "away": "",
+    "err": 0.6,
+    "inside": true,
+    "rect": [
+     1026,
+     356,
+     1084,
+     392
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     1102,
+     297,
+     1159,
+     333
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     1164,
+     401,
+     1222,
+     437
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "right",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     1205,
+     486,
+     1263,
+     522
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "right",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     1042,
+     657,
+     1099,
+     693
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "right",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     913,
+     684,
+     970,
+     720
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     752,
+     667,
+     809,
+     703
+    ]
+   }
+  ],
+  "worst": 0.6,
+  "slid": 0,
+  "overlap": 0,
+  "outside": 0,
+  "step": "dragged right"
+ },
+ {
+  "size": [
+   1280,
+   720
+  ],
+  "cam": [
+   -42.97,
+   35.25,
+   15.14
+  ],
+  "signs": [
+   {
+    "k": "wood",
+    "side": "",
+    "away": "",
+    "err": 0.2,
+    "inside": true,
+    "rect": [
+     577,
+     163,
+     686,
+     199
+    ]
+   },
+   {
+    "k": "potions",
+    "side": "",
+    "away": "",
+    "err": 0.2,
+    "inside": true,
+    "rect": [
+     488,
+     171,
+     546,
+     207
+    ]
+   },
+   {
+    "k": "eggs",
+    "side": "",
+    "away": "",
+    "err": 0.5,
+    "inside": true,
+    "rect": [
+     729,
+     223,
+     828,
+     259
+    ]
+   },
+   {
+    "k": "fish",
+    "side": "right",
+    "away": "",
+    "err": 0.2,
+    "inside": true,
+    "rect": [
+     823,
+     281,
+     881,
+     317
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     876,
+     229,
+     933,
+     265
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     925,
+     312,
+     983,
+     348
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "right",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     966,
+     386,
+     1024,
+     422
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "right",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     836,
+     522,
+     893,
+     558
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "right",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     732,
+     544,
+     790,
+     580
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     596,
+     525,
+     653,
+     561
+    ]
+   }
+  ],
+  "worst": 0.5,
+  "slid": 0,
+  "overlap": 0,
+  "outside": 0,
+  "step": "dragged right"
+ },
+ {
+  "size": [
+   412,
+   860
+  ],
+  "cam": [
+   -42.97,
+   35.25,
+   15.14
+  ],
+  "signs": [
+   {
+    "k": "wood",
+    "side": "",
+    "away": "",
+    "err": 0.5,
+    "inside": true,
+    "rect": [
+     141,
+     196,
+     250,
+     240
+    ]
+   },
+   {
+    "k": "potions",
+    "side": "",
+    "away": "",
+    "err": 0.4,
+    "inside": true,
+    "rect": [
+     30,
+     205,
+     88,
+     249
+    ]
+   },
+   {
+    "k": "eggs",
+    "side": "left",
+    "away": "",
+    "err": 0.4,
+    "inside": true,
+    "rect": [
+     262,
+     299,
+     361,
+     343
+    ]
+   },
+   {
+    "k": "fish",
+    "side": "",
+    "away": "",
+    "err": 62.7,
+    "inside": true,
+    "rect": [
+     343,
+     353,
+     400,
+     397
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     343,
+     593,
+     400,
+     637
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "right",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     314,
+     650,
+     371,
+     694
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     158,
+     629,
+     216,
+     673
+    ]
+   }
+  ],
+  "worst": 62.7,
+  "slid": 1,
+  "overlap": 0,
+  "outside": 0,
+  "step": "dragged right"
+ },
+ {
+  "size": [
+   1000,
+   600
+  ],
+  "cam": [
+   -42.97,
+   35.25,
+   15.14
+  ],
+  "signs": [
+   {
+    "k": "wood",
+    "side": "",
+    "away": "",
+    "err": 0.4,
+    "inside": true,
+    "rect": [
+     438,
+     129,
+     547,
+     165
+    ]
+   },
+   {
+    "k": "potions",
+    "side": "",
+    "away": "",
+    "err": 0.5,
+    "inside": true,
+    "rect": [
+     369,
+     136,
+     426,
+     172
+    ]
+   },
+   {
+    "k": "eggs",
+    "side": "left",
+    "away": "",
+    "err": 0.6,
+    "inside": true,
+    "rect": [
+     506,
+     206,
+     605,
+     242
+    ]
+   },
+   {
+    "k": "fish",
+    "side": "",
+    "away": "",
+    "err": 0.5,
+    "inside": true,
+    "rect": [
+     615,
+     205,
+     672,
+     241
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     691,
+     184,
+     749,
+     220
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     733,
+     253,
+     790,
+     289
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "right",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     774,
+     319,
+     831,
+     355
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     625,
+     406,
+     683,
+     442
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "right",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     579,
+     451,
+     636,
+     487
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     458,
+     431,
+     516,
+     467
+    ]
+   }
+  ],
+  "worst": 0.6,
+  "slid": 0,
+  "overlap": 0,
+  "outside": 0,
+  "step": "dragged right"
+ },
+ {
+  "size": [
+   1600,
+   900
+  ],
+  "cam": [
+   -12.35,
+   20.07,
+   52.28
+  ],
+  "signs": [
+   {
+    "k": "wood",
+    "side": "",
+    "away": "",
+    "err": 0.2,
+    "inside": true,
+    "rect": [
+     974,
+     320,
+     1083,
+     356
+    ]
+   },
+   {
+    "k": "potions",
+    "side": "",
+    "away": "",
+    "err": 0.3,
+    "inside": true,
+    "rect": [
+     824,
+     247,
+     882,
+     283
+    ]
+   },
+   {
+    "k": "eggs",
+    "side": "",
+    "away": "",
+    "err": 0.4,
+    "inside": true,
+    "rect": [
+     986,
+     396,
+     1085,
+     432
+    ]
+   },
+   {
+    "k": "fish",
+    "side": "right",
+    "away": "",
+    "err": 0.6,
+    "inside": true,
+    "rect": [
+     1018,
+     451,
+     1075,
+     487
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     1140,
+     466,
+     1198,
+     502
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     1013,
+     527,
+     1071,
+     563
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "right",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     953,
+     572,
+     1010,
+     608
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "right",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     600,
+     564,
+     657,
+     600
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "right",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     493,
+     518,
+     551,
+     554
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     398,
+     461,
+     456,
+     497
+    ]
+   }
+  ],
+  "worst": 0.6,
+  "slid": 0,
+  "overlap": 0,
+  "outside": 0,
+  "step": "dragged left and up"
+ },
+ {
+  "size": [
+   1280,
+   720
+  ],
+  "cam": [
+   -12.36,
+   20.02,
+   52.29
+  ],
+  "signs": [
+   {
+    "k": "wood",
+    "side": "",
+    "away": "",
+    "err": 0.6,
+    "inside": true,
+    "rect": [
+     768,
+     247,
+     877,
+     283
+    ]
+   },
+   {
+    "k": "potions",
+    "side": "",
+    "away": "",
+    "err": 0.4,
+    "inside": true,
+    "rect": [
+     654,
+     189,
+     711,
+     225
+    ]
+   },
+   {
+    "k": "eggs",
+    "side": "",
+    "away": "",
+    "err": 0.4,
+    "inside": true,
+    "rect": [
+     779,
+     308,
+     877,
+     344
+    ]
+   },
+   {
+    "k": "fish",
+    "side": "right",
+    "away": "",
+    "err": 0.5,
+    "inside": true,
+    "rect": [
+     817,
+     358,
+     874,
+     394
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     907,
+     364,
+     964,
+     400
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     805,
+     413,
+     862,
+     449
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "right",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     764,
+     454,
+     822,
+     490
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "right",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     482,
+     448,
+     540,
+     484
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "right",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     397,
+     411,
+     454,
+     447
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     313,
+     360,
+     370,
+     396
+    ]
+   }
+  ],
+  "worst": 0.6,
+  "slid": 0,
+  "overlap": 0,
+  "outside": 0,
+  "step": "dragged left and up"
+ },
+ {
+  "size": [
+   412,
+   860
+  ],
+  "cam": [
+   -12.36,
+   20.02,
+   52.29
+  ],
+  "signs": [
+   {
+    "k": "wood",
+    "side": "",
+    "away": "",
+    "err": 78.5,
+    "inside": true,
+    "rect": [
+     291,
+     296,
+     400,
+     340
+    ]
+   },
+   {
+    "k": "potions",
+    "side": "",
+    "away": "",
+    "err": 0.4,
+    "inside": true,
+    "rect": [
+     228,
+     226,
+     286,
+     270
+    ]
+   },
+   {
+    "k": "eggs",
+    "side": "",
+    "away": "",
+    "err": 80,
+    "inside": true,
+    "rect": [
+     302,
+     369,
+     400,
+     413
+    ]
+   },
+   {
+    "k": "fish",
+    "side": "left",
+    "away": "",
+    "err": 0.4,
+    "inside": true,
+    "rect": [
+     335,
+     427,
+     393,
+     471
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     313,
+     511,
+     370,
+     555
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "right",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     15,
+     534,
+     73,
+     578
+    ]
+   }
+  ],
+  "worst": 80,
+  "slid": 2,
+  "overlap": 0,
+  "outside": 0,
+  "step": "dragged left and up"
+ },
+ {
+  "size": [
+   1000,
+   600
+  ],
+  "cam": [
+   -12.36,
+   20.02,
+   52.29
+  ],
+  "signs": [
+   {
+    "k": "wood",
+    "side": "",
+    "away": "",
+    "err": 0.3,
+    "inside": true,
+    "rect": [
+     598,
+     198,
+     707,
+     234
+    ]
+   },
+   {
+    "k": "potions",
+    "side": "",
+    "away": "",
+    "err": 0.6,
+    "inside": true,
+    "rect": [
+     507,
+     150,
+     564,
+     186
+    ]
+   },
+   {
+    "k": "eggs",
+    "side": "",
+    "away": "",
+    "err": 0.1,
+    "inside": true,
+    "rect": [
+     608,
+     249,
+     706,
+     285
+    ]
+   },
+   {
+    "k": "fish",
+    "side": "left",
+    "away": "",
+    "err": 0.1,
+    "inside": true,
+    "rect": [
+     569,
+     295,
+     627,
+     331
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     717,
+     296,
+     775,
+     332
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     632,
+     336,
+     690,
+     372
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     566,
+     348,
+     623,
+     384
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "right",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     370,
+     370,
+     428,
+     406
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "right",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     299,
+     340,
+     357,
+     376
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     223,
+     293,
+     280,
+     329
+    ]
+   }
+  ],
+  "worst": 0.6,
+  "slid": 0,
+  "overlap": 0,
+  "outside": 0,
+  "step": "dragged left and up"
+ },
+ {
+  "size": [
+   1600,
+   900
+  ],
+  "cam": [
+   -10.49,
+   17.14,
+   44.38
+  ],
+  "signs": [
+   {
+    "k": "wood",
+    "side": "",
+    "away": "",
+    "err": 0.4,
+    "inside": true,
+    "rect": [
+     1011,
+     305,
+     1120,
+     341
+    ]
+   },
+   {
+    "k": "potions",
+    "side": "",
+    "away": "",
+    "err": 0.4,
+    "inside": true,
+    "rect": [
+     833,
+     221,
+     891,
+     257
+    ]
+   },
+   {
+    "k": "eggs",
+    "side": "",
+    "away": "",
+    "err": 0.6,
+    "inside": true,
+    "rect": [
+     1030,
+     393,
+     1129,
+     429
+    ]
+   },
+   {
+    "k": "fish",
+    "side": "left",
+    "away": "",
+    "err": 0.3,
+    "inside": true,
+    "rect": [
+     979,
+     454,
+     1036,
+     490
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     1215,
+     477,
+     1273,
+     513
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     1067,
+     553,
+     1124,
+     589
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     945,
+     575,
+     1003,
+     611
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "right",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     553,
+     592,
+     610,
+     628
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "right",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     425,
+     535,
+     483,
+     571
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     323,
+     471,
+     380,
+     507
+    ]
+   }
+  ],
+  "worst": 0.6,
+  "slid": 0,
+  "overlap": 0,
+  "outside": 0,
+  "step": "zoomed in"
+ },
+ {
+  "size": [
+   1280,
+   720
+  ],
+  "cam": [
+   -10.49,
+   17.14,
+   44.38
+  ],
+  "signs": [
+   {
+    "k": "wood",
+    "side": "",
+    "away": "",
+    "err": 0.6,
+    "inside": true,
+    "rect": [
+     798,
+     234,
+     907,
+     270
+    ]
+   },
+   {
+    "k": "potions",
+    "side": "",
+    "away": "",
+    "err": 0.5,
+    "inside": true,
+    "rect": [
+     661,
+     167,
+     718,
+     203
+    ]
+   },
+   {
+    "k": "eggs",
+    "side": "",
+    "away": "",
+    "err": 0.3,
+    "inside": true,
+    "rect": [
+     815,
+     305,
+     913,
+     341
+    ]
+   },
+   {
+    "k": "fish",
+    "side": "left",
+    "away": "",
+    "err": 0.4,
+    "inside": true,
+    "rect": [
+     769,
+     359,
+     827,
+     395
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     967,
+     372,
+     1024,
+     408
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     848,
+     432,
+     905,
+     468
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     750,
+     451,
+     808,
+     487
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "right",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     445,
+     469,
+     502,
+     505
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "right",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     343,
+     424,
+     400,
+     460
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     252,
+     367,
+     310,
+     403
+    ]
+   }
+  ],
+  "worst": 0.6,
+  "slid": 0,
+  "overlap": 0,
+  "outside": 0,
+  "step": "zoomed in"
+ },
+ {
+  "size": [
+   412,
+   860
+  ],
+  "cam": [
+   -10.49,
+   17.14,
+   44.38
+  ],
+  "signs": [
+   {
+    "k": "potions",
+    "side": "",
+    "away": "",
+    "err": 0.3,
+    "inside": true,
+    "rect": [
+     236,
+     199,
+     294,
+     243
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "left",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     304,
+     569,
+     361,
+     613
+    ]
+   }
+  ],
+  "worst": 0.3,
+  "slid": 0,
+  "overlap": 0,
+  "outside": 0,
+  "step": "zoomed in"
+ },
+ {
+  "size": [
+   1000,
+   600
+  ],
+  "cam": [
+   -10.49,
+   17.14,
+   44.38
+  ],
+  "signs": [
+   {
+    "k": "wood",
+    "side": "",
+    "away": "",
+    "err": 0.1,
+    "inside": true,
+    "rect": [
+     623,
+     187,
+     731,
+     223
+    ]
+   },
+   {
+    "k": "potions",
+    "side": "",
+    "away": "",
+    "err": 0.4,
+    "inside": true,
+    "rect": [
+     512,
+     131,
+     570,
+     167
+    ]
+   },
+   {
+    "k": "eggs",
+    "side": "",
+    "away": "",
+    "err": 0.6,
+    "inside": true,
+    "rect": [
+     637,
+     246,
+     736,
+     282
+    ]
+   },
+   {
+    "k": "fish",
+    "side": "left",
+    "away": "",
+    "err": 0.1,
+    "inside": true,
+    "rect": [
+     596,
+     295,
+     654,
+     331
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     767,
+     301,
+     825,
+     337
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     668,
+     352,
+     726,
+     388
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "left",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     547,
+     394,
+     605,
+     430
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "right",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     339,
+     387,
+     396,
+     423
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "right",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     254,
+     349,
+     311,
+     385
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     172,
+     298,
+     230,
+     334
+    ]
+   }
+  ],
+  "worst": 0.6,
+  "slid": 0,
+  "overlap": 0,
+  "outside": 0,
+  "step": "zoomed in"
+ },
+ {
+  "size": [
+   1600,
+   900
+  ],
+  "cam": [
+   -15.17,
+   24.35,
+   64.2
+  ],
+  "signs": [
+   {
+    "k": "wood",
+    "side": "",
+    "away": "",
+    "err": 0.4,
+    "inside": true,
+    "rect": [
+     934,
+     332,
+     1043,
+     368
+    ]
+   },
+   {
+    "k": "potions",
+    "side": "",
+    "away": "",
+    "err": 0.3,
+    "inside": true,
+    "rect": [
+     815,
+     272,
+     873,
+     308
+    ]
+   },
+   {
+    "k": "eggs",
+    "side": "",
+    "away": "",
+    "err": 0.4,
+    "inside": true,
+    "rect": [
+     941,
+     395,
+     1040,
+     431
+    ]
+   },
+   {
+    "k": "fish",
+    "side": "left",
+    "away": "",
+    "err": 0.4,
+    "inside": true,
+    "rect": [
+     898,
+     445,
+     955,
+     481
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     1066,
+     451,
+     1123,
+     487
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     961,
+     498,
+     1019,
+     534
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "left",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     842,
+     538,
+     900,
+     574
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "right",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     645,
+     532,
+     703,
+     568
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "right",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     559,
+     497,
+     617,
+     533
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     473,
+     447,
+     531,
+     483
+    ]
+   }
+  ],
+  "worst": 0.4,
+  "slid": 0,
+  "overlap": 0,
+  "outside": 0,
+  "step": "zoomed out"
+ },
+ {
+  "size": [
+   1280,
+   720
+  ],
+  "cam": [
+   -15.17,
+   24.35,
+   64.2
+  ],
+  "signs": [
+   {
+    "k": "wood",
+    "side": "",
+    "away": "",
+    "err": 0.4,
+    "inside": true,
+    "rect": [
+     736,
+     257,
+     845,
+     293
+    ]
+   },
+   {
+    "k": "potions",
+    "side": "",
+    "away": "",
+    "err": 0.4,
+    "inside": true,
+    "rect": [
+     647,
+     208,
+     704,
+     244
+    ]
+   },
+   {
+    "k": "eggs",
+    "side": "",
+    "away": "",
+    "err": 0.3,
+    "inside": true,
+    "rect": [
+     743,
+     307,
+     841,
+     343
+    ]
+   },
+   {
+    "k": "fish",
+    "side": "left",
+    "away": "",
+    "err": 0.1,
+    "inside": true,
+    "rect": [
+     704,
+     352,
+     762,
+     388
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     847,
+     352,
+     904,
+     388
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "right",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     803,
+     416,
+     861,
+     452
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "left",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     660,
+     427,
+     718,
+     463
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "right",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     519,
+     422,
+     576,
+     458
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "right",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     450,
+     394,
+     507,
+     430
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     373,
+     349,
+     430,
+     385
+    ]
+   }
+  ],
+  "worst": 0.4,
+  "slid": 0,
+  "overlap": 0,
+  "outside": 0,
+  "step": "zoomed out"
+ },
+ {
+  "size": [
+   412,
+   860
+  ],
+  "cam": [
+   -15.17,
+   24.35,
+   64.2
+  ],
+  "signs": [
+   {
+    "k": "wood",
+    "side": "left",
+    "away": "",
+    "err": 0.3,
+    "inside": true,
+    "rect": [
+     266,
+     339,
+     375,
+     383
+    ]
+   },
+   {
+    "k": "potions",
+    "side": "",
+    "away": "",
+    "err": 0.2,
+    "inside": true,
+    "rect": [
+     219,
+     250,
+     277,
+     294
+    ]
+   },
+   {
+    "k": "eggs",
+    "side": "left",
+    "away": "",
+    "err": 0.3,
+    "inside": true,
+    "rect": [
+     279,
+     399,
+     377,
+     443
+    ]
+   },
+   {
+    "k": "fish",
+    "side": "",
+    "away": "",
+    "err": 64.3,
+    "inside": true,
+    "rect": [
+     336,
+     453,
+     394,
+     497
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     343,
+     506,
+     400,
+     550
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "left",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     243,
+     510,
+     301,
+     554
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "right",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     59,
+     504,
+     116,
+     548
+    ]
+   }
+  ],
+  "worst": 64.3,
+  "slid": 1,
+  "overlap": 0,
+  "outside": 0,
+  "step": "zoomed out"
+ },
+ {
+  "size": [
+   1000,
+   600
+  ],
+  "cam": [
+   -15.17,
+   24.35,
+   64.2
+  ],
+  "signs": [
+   {
+    "k": "wood",
+    "side": "left",
+    "away": "",
+    "err": 0.4,
+    "inside": true,
+    "rect": [
+     506,
+     234,
+     615,
+     270
+    ]
+   },
+   {
+    "k": "potions",
+    "side": "",
+    "away": "",
+    "err": 0.6,
+    "inside": true,
+    "rect": [
+     501,
+     167,
+     558,
+     203
+    ]
+   },
+   {
+    "k": "eggs",
+    "side": "right",
+    "away": "",
+    "err": 0.2,
+    "inside": true,
+    "rect": [
+     638,
+     276,
+     736,
+     312
+    ]
+   },
+   {
+    "k": "fish",
+    "side": "left",
+    "away": "",
+    "err": 0.2,
+    "inside": true,
+    "rect": [
+     542,
+     291,
+     600,
+     327
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     668,
+     318,
+     725,
+     354
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "left",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     558,
+     344,
+     616,
+     380
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     545,
+     390,
+     603,
+     426
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "right",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     401,
+     349,
+     458,
+     385
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "left",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     264,
+     326,
+     321,
+     362
+    ]
+   },
+   {
+    "k": "mark",
+    "side": "",
+    "away": "",
+    "err": null,
+    "inside": true,
+    "rect": [
+     273,
+     284,
+     330,
+     320
+    ]
+   }
+  ],
+  "worst": 0.6,
+  "slid": 0,
+  "overlap": 0,
+  "outside": 0,
+  "step": "zoomed out"
+ }
+]

@@ -1,0 +1,110 @@
+{
+ "what": "tools/sign-hop.js: one full turn in 1-degree steps at the opening distance, scenario 'hud'. sideChanges: a plank changed side or mode; jumpsOver60: a plank moved more than 60 px in a step in which its place moved less than 15 px. A story notice that happens to be showing takes room and changes the figures, so two runs are kept.",
+ "run1": {
+  "412": {
+   "size": [
+    412,
+    860
+   ],
+   "steps": 361,
+   "sideChanges": 92,
+   "jumpsOver60": 47,
+   "biggestJump": 208,
+   "signFrames": {
+    "left": 190,
+    "below": 381,
+    "edge": 595,
+    "top": 434,
+    "right": 237,
+    "far": 366
+   }
+  },
+  "768": {
+   "size": [
+    768,
+    1024
+   ],
+   "steps": 361,
+   "sideChanges": 53,
+   "jumpsOver60": 10,
+   "biggestJump": 114,
+   "signFrames": {
+    "top": 2123,
+    "right": 462,
+    "left": 186,
+    "below": 23,
+    "far": 4
+   }
+  },
+  "1600": {
+   "size": [
+    1600,
+    900
+   ],
+   "steps": 361,
+   "sideChanges": 32,
+   "jumpsOver60": 6,
+   "biggestJump": 117,
+   "signFrames": {
+    "top": 2944,
+    "right": 577,
+    "left": 89
+   }
+  }
+ },
+ "run2": {
+  "412": {
+   "size": [
+    412,
+    860
+   ],
+   "steps": 361,
+   "sideChanges": 81,
+   "jumpsOver60": 32,
+   "biggestJump": 147,
+   "signFrames": {
+    "top": 945,
+    "edge": 594,
+    "left": 166,
+    "right": 190,
+    "below": 60,
+    "far": 248
+   },
+   "noticeShowingAfter": ""
+  },
+  "768": {
+   "size": [
+    768,
+    1024
+   ],
+   "steps": 361,
+   "sideChanges": 53,
+   "jumpsOver60": 10,
+   "biggestJump": 114,
+   "signFrames": {
+    "top": 2120,
+    "right": 464,
+    "left": 186,
+    "below": 23,
+    "far": 4
+   },
+   "noticeShowingAfter": ""
+  },
+  "1600": {
+   "size": [
+    1600,
+    900
+   ],
+   "steps": 361,
+   "sideChanges": 32,
+   "jumpsOver60": 6,
+   "biggestJump": 117,
+   "signFrames": {
+    "top": 2947,
+    "right": 574,
+    "left": 89
+   },
+   "noticeShowingAfter": ""
+  }
+ }
+}

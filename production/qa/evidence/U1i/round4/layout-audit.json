@@ -1,0 +1,8492 @@
+{
+ "page": "dao-coi-nuoc.html sha256 19dc822df53231cacf0ad9062a82711f85b613921b87371e751ea057da46b48b",
+ "runs": 144,
+ "passed": 144,
+ "rules": {
+  "primary": [
+   144,
+   144
+  ],
+  "strip": [
+   144,
+   144
+  ],
+  "signs": [
+   144,
+   144
+  ],
+  "inside": [
+   144,
+   144
+  ],
+  "targets": [
+   144,
+   144
+  ],
+  "type": [
+   144,
+   144
+  ],
+  "clip": [
+   144,
+   144
+  ],
+  "locked": [
+   144,
+   144
+  ],
+  "book": [
+   21,
+   21
+  ],
+  "sheet": [
+   6,
+   6
+  ]
+ },
+ "leastType": 13,
+ "maxAmber": 1,
+ "lockedButtons": 48,
+ "screens": {
+  "hud@412": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 6,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "ledger-today@412": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 1,
+    "which": [
+     "button.go «Nhận quà»"
+    ],
+    "pass": true
+   },
+   "strip": {
+    "shown": [],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 1,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "book": {
+    "share": 0.7,
+    "sceneKept": 258,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "ledger-trade-full@412": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 0,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "book": {
+    "share": 0.7,
+    "sceneKept": 258,
+    "pass": true
+   },
+   "locked": {
+    "shut": 3,
+    "closedLists": [
+     "ledger-full"
+    ],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "ledger-kitchen@412": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 1,
+    "which": [
+     "button.go «Nấu»"
+    ],
+    "pass": true
+   },
+   "strip": {
+    "shown": [],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 1,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "book": {
+    "share": 0.7,
+    "sceneKept": 258,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "ledger-build@412": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 1,
+    "which": [
+     "button.go «Sửa»"
+    ],
+    "pass": true
+   },
+   "strip": {
+    "shown": [],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 1,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "book": {
+    "share": 0.7,
+    "sceneKept": 258,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "ledger-defence@412": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 1,
+    "which": [
+     "button.go «Nâng»"
+    ],
+    "pass": true
+   },
+   "strip": {
+    "shown": [],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 1,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "book": {
+    "share": 0.7,
+    "sceneKept": 258,
+    "pass": true
+   },
+   "locked": {
+    "shut": 2,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "return-tab@412": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 3,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "return-tab-multi@412": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 6,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "news@412": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 2,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "errand-asked@412": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 6,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "errand-queue@412": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 6,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "garden-seeds@412": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 3,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "store-full@412": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 7,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "tomori-hello@412": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 7,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "tomori-kept@412": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 7,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "merchant@412": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 1,
+    "which": [
+     "button.go «8 củi 336 xu»"
+    ],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock"
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 2,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [
+     "button.sign «7» under #guest «Lái buôn thuyền mây Thuyền m»",
+     "button.sign «7» under #guest «Lái buôn thuyền mây Thuyền m»"
+    ],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "sheet": {
+    "share": 0.45,
+    "limit": 0.45,
+    "top": 473,
+    "close": true,
+    "lineFolded": true,
+    "scrolls": true,
+    "pass": true
+   },
+   "locked": {
+    "shut": 1,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "crane@412": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock"
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 2,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [
+     "button.sign «7» under #guest «Hạc đưa thư đường xa Hạc đã »"
+    ],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "sheet": {
+    "share": 0.249,
+    "limit": 0.45,
+    "top": 646,
+    "close": true,
+    "lineFolded": true,
+    "scrolls": false,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "menu@412": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 6,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [
+     "button.sign.kept «19 đầy» under #menu «Cài đặt Mùa và thời tiết Hiệ»",
+     "button.sign «2» under #menu «Cài đặt Mùa và thời tiết Hiệ»",
+     "button.sign.rim «4 đầy» under #menu «Cài đặt Mùa và thời tiết Hiệ»",
+     "button.sign.rim «3» under #menu «Cài đặt Mùa và thời tiết Hiệ»",
+     "button.sign «7» under #menu «Cài đặt Mùa và thời tiết Hiệ»",
+     "button.sign «7» under #menu «Cài đặt Mùa và thời tiết Hiệ»"
+    ],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "help@412": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 6,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [
+     "button.sign.kept «19 đầy» under #help «Điều khiển Bấm vào một chỗ l»",
+     "button.sign «2» under #help «Điều khiển Bấm vào một chỗ l»",
+     "button.sign.rim «4 đầy» under #help «Điều khiển Bấm vào một chỗ l»"
+    ],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "journal@412": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 1,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "book": {
+    "share": 0.7,
+    "sceneKept": 258,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "perf@412": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 6,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [
+     "button.sign.kept «19 đầy» under #perf «Hiệu năng Giới hạn khung hìn»",
+     "button.sign «2» under #perf «Hiệu năng Giới hạn khung hìn»",
+     "button.sign.rim «4 đầy» under #perf «Hiệu năng Giới hạn khung hìn»",
+     "button.sign.rim «3» under #perf «Hiệu năng Giới hạn khung hìn»",
+     "button.sign «7» under #perf «Hiệu năng Giới hạn khung hìn»",
+     "button.sign «7» under #perf «Hiệu năng Giới hạn khung hìn»"
+    ],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "weather@412": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 6,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [
+     "button.sign.kept «19 đầy» under #wxp «Mùa và thời tiết Mùa Theo lị»",
+     "button.sign «2» under #wxp «Mùa và thời tiết Mùa Theo lị»",
+     "button.sign.rim «4 đầy» under #wxp «Mùa và thời tiết Mùa Theo lị»",
+     "button.sign.rim «3» under #wxp «Mùa và thời tiết Mùa Theo lị»"
+    ],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "night-ledger@412": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 1,
+    "which": [
+     "button.go «Nâng»"
+    ],
+    "pass": true
+   },
+   "strip": {
+    "shown": [],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 0,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "book": {
+    "share": 0.7,
+    "sceneKept": 258,
+    "pass": true
+   },
+   "locked": {
+    "shut": 2,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "asleep-nao@412": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 6,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "hud@1600": {
+   "view": [
+    1600,
+    900
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 10,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "ledger-today@1600": {
+   "view": [
+    1600,
+    900
+   ],
+   "primary": {
+    "n": 1,
+    "which": [
+     "button.go «Nhận quà»"
+    ],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 8,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "ledger-trade-full@1600": {
+   "view": [
+    1600,
+    900
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 4,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 3,
+    "closedLists": [
+     "ledger-full"
+    ],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "ledger-kitchen@1600": {
+   "view": [
+    1600,
+    900
+   ],
+   "primary": {
+    "n": 1,
+    "which": [
+     "button.go «Nấu»"
+    ],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 8,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "ledger-build@1600": {
+   "view": [
+    1600,
+    900
+   ],
+   "primary": {
+    "n": 1,
+    "which": [
+     "button.go «Sửa»"
+    ],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 8,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "ledger-defence@1600": {
+   "view": [
+    1600,
+    900
+   ],
+   "primary": {
+    "n": 1,
+    "which": [
+     "button.go «Nâng»"
+    ],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 8,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 2,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "return-tab@1600": {
+   "view": [
+    1600,
+    900
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 7,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "return-tab-multi@1600": {
+   "view": [
+    1600,
+    900
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 10,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "news@1600": {
+   "view": [
+    1600,
+    900
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 7,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "errand-asked@1600": {
+   "view": [
+    1600,
+    900
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 10,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "errand-queue@1600": {
+   "view": [
+    1600,
+    900
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 10,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "garden-seeds@1600": {
+   "view": [
+    1600,
+    900
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 11,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "store-full@1600": {
+   "view": [
+    1600,
+    900
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 11,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "tomori-hello@1600": {
+   "view": [
+    1600,
+    900
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 11,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "tomori-kept@1600": {
+   "view": [
+    1600,
+    900
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 11,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "merchant@1600": {
+   "view": [
+    1600,
+    900
+   ],
+   "primary": {
+    "n": 1,
+    "which": [
+     "button.go «8 củi 336 xu»"
+    ],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 7,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [
+     "button.sign «7» under #guest «Lái buôn thuyền mây Thuyền m»",
+     "button.sign «7» under #guest «Lái buôn thuyền mây Thuyền m»"
+    ],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 1,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "crane@1600": {
+   "view": [
+    1600,
+    900
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 6,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [
+     "button.sign «7» under #guest «Hạc đưa thư đường xa Hạc đã »",
+     "button.sign «7» under #guest «Hạc đưa thư đường xa Hạc đã »",
+     "button.sign «7» under #guest «Hạc đưa thư đường xa Hạc đã »"
+    ],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "menu@1600": {
+   "view": [
+    1600,
+    900
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 10,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "help@1600": {
+   "view": [
+    1600,
+    900
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 10,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "journal@1600": {
+   "view": [
+    1600,
+    900
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 10,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "perf@1600": {
+   "view": [
+    1600,
+    900
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 10,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "weather@1600": {
+   "view": [
+    1600,
+    900
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 10,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "night-ledger@1600": {
+   "view": [
+    1600,
+    900
+   ],
+   "primary": {
+    "n": 1,
+    "which": [
+     "button.go «Nâng»"
+    ],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 8,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 2,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "asleep-nao@1600": {
+   "view": [
+    1600,
+    900
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 10,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "hud@1280": {
+   "view": [
+    1280,
+    720
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 10,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "ledger-today@1280": {
+   "view": [
+    1280,
+    720
+   ],
+   "primary": {
+    "n": 1,
+    "which": [
+     "button.go «Nhận quà»"
+    ],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 7,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "ledger-trade-full@1280": {
+   "view": [
+    1280,
+    720
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 3,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 3,
+    "closedLists": [
+     "ledger-full"
+    ],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "ledger-kitchen@1280": {
+   "view": [
+    1280,
+    720
+   ],
+   "primary": {
+    "n": 1,
+    "which": [
+     "button.go «Nấu»"
+    ],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 7,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "ledger-build@1280": {
+   "view": [
+    1280,
+    720
+   ],
+   "primary": {
+    "n": 1,
+    "which": [
+     "button.go «Sửa»"
+    ],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 7,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "ledger-defence@1280": {
+   "view": [
+    1280,
+    720
+   ],
+   "primary": {
+    "n": 1,
+    "which": [
+     "button.go «Nâng»"
+    ],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 7,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 2,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "return-tab@1280": {
+   "view": [
+    1280,
+    720
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 7,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "return-tab-multi@1280": {
+   "view": [
+    1280,
+    720
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 10,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "news@1280": {
+   "view": [
+    1280,
+    720
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 7,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "errand-asked@1280": {
+   "view": [
+    1280,
+    720
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 10,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "errand-queue@1280": {
+   "view": [
+    1280,
+    720
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 10,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "garden-seeds@1280": {
+   "view": [
+    1280,
+    720
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 11,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "store-full@1280": {
+   "view": [
+    1280,
+    720
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 11,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "tomori-hello@1280": {
+   "view": [
+    1280,
+    720
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 11,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "tomori-kept@1280": {
+   "view": [
+    1280,
+    720
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 11,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "merchant@1280": {
+   "view": [
+    1280,
+    720
+   ],
+   "primary": {
+    "n": 1,
+    "which": [
+     "button.go «8 củi 336 xu»"
+    ],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 7,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [
+     "button.sign «7» under #guest «Lái buôn thuyền mây Thuyền m»",
+     "button.sign «7» under #guest «Lái buôn thuyền mây Thuyền m»",
+     "button.sign «7» under #guest «Lái buôn thuyền mây Thuyền m»"
+    ],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 1,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "crane@1280": {
+   "view": [
+    1280,
+    720
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 6,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [
+     "button.sign «7» under #guest «Hạc đưa thư đường xa Hạc đã »",
+     "button.sign «7» under #guest «Hạc đưa thư đường xa Hạc đã »",
+     "button.sign «7» under #guest «Hạc đưa thư đường xa Hạc đã »"
+    ],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "menu@1280": {
+   "view": [
+    1280,
+    720
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 10,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [
+     "button.sign «7» under #menu «Mùa và thời tiết Hiệu năng Â»"
+    ],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "help@1280": {
+   "view": [
+    1280,
+    720
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 10,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [
+     "button.sign «7» under #help «Điều khiển Bấm vào một chỗ l»",
+     "button.sign «7» under #help «Điều khiển Bấm vào một chỗ l»"
+    ],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "journal@1280": {
+   "view": [
+    1280,
+    720
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 8,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "perf@1280": {
+   "view": [
+    1280,
+    720
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 10,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [
+     "button.sign «7» under #perf «Hiệu năng Giới hạn khung hìn»",
+     "button.sign «7» under #perf «Hiệu năng Giới hạn khung hìn»",
+     "button.sign «7» under #perf «Hiệu năng Giới hạn khung hìn»"
+    ],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "weather@1280": {
+   "view": [
+    1280,
+    720
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 10,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [
+     "button.sign «7» under #wxp «Mùa và thời tiết Mùa Theo lị»",
+     "button.sign «7» under #wxp «Mùa và thời tiết Mùa Theo lị»"
+    ],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "night-ledger@1280": {
+   "view": [
+    1280,
+    720
+   ],
+   "primary": {
+    "n": 1,
+    "which": [
+     "button.go «Nâng»"
+    ],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 7,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 2,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "asleep-nao@1280": {
+   "view": [
+    1280,
+    720
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 10,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "hud@768": {
+   "view": [
+    768,
+    1024
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 8,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "ledger-today@768": {
+   "view": [
+    768,
+    1024
+   ],
+   "primary": {
+    "n": 1,
+    "which": [
+     "button.go «Nhận quà»"
+    ],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 3,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "ledger-trade-full@768": {
+   "view": [
+    768,
+    1024
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 2,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 3,
+    "closedLists": [
+     "ledger-full"
+    ],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "ledger-kitchen@768": {
+   "view": [
+    768,
+    1024
+   ],
+   "primary": {
+    "n": 1,
+    "which": [
+     "button.go «Nấu»"
+    ],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 3,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "ledger-build@768": {
+   "view": [
+    768,
+    1024
+   ],
+   "primary": {
+    "n": 1,
+    "which": [
+     "button.go «Sửa»"
+    ],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 3,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "ledger-defence@768": {
+   "view": [
+    768,
+    1024
+   ],
+   "primary": {
+    "n": 1,
+    "which": [
+     "button.go «Nâng»"
+    ],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 3,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 2,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "return-tab@768": {
+   "view": [
+    768,
+    1024
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 5,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "return-tab-multi@768": {
+   "view": [
+    768,
+    1024
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 8,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "news@768": {
+   "view": [
+    768,
+    1024
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 5,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "errand-asked@768": {
+   "view": [
+    768,
+    1024
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 8,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "errand-queue@768": {
+   "view": [
+    768,
+    1024
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 8,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "garden-seeds@768": {
+   "view": [
+    768,
+    1024
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 9,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "store-full@768": {
+   "view": [
+    768,
+    1024
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 9,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "tomori-hello@768": {
+   "view": [
+    768,
+    1024
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 9,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "tomori-kept@768": {
+   "view": [
+    768,
+    1024
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 9,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "merchant@768": {
+   "view": [
+    768,
+    1024
+   ],
+   "primary": {
+    "n": 1,
+    "which": [
+     "button.go «8 củi 336 xu»"
+    ],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 5,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [
+     "button.sign «7» under #guest «Lái buôn thuyền mây Thuyền m»",
+     "button.sign «7» under #guest «Lái buôn thuyền mây Thuyền m»",
+     "button.sign «7» under #guest «Lái buôn thuyền mây Thuyền m»"
+    ],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 1,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "crane@768": {
+   "view": [
+    768,
+    1024
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 4,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [
+     "button.sign «7» under #guest «Hạc đưa thư đường xa Hạc đã »",
+     "button.sign «7» under #guest «Hạc đưa thư đường xa Hạc đã »",
+     "button.sign «7» under #guest «Hạc đưa thư đường xa Hạc đã »"
+    ],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "menu@768": {
+   "view": [
+    768,
+    1024
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 8,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [
+     "button.sign.kept «19 đầy» under #menu «Mùa và thời tiết Hiệu năng Â»",
+     "button.sign «4 đầy» under #menu «Mùa và thời tiết Hiệu năng Â»",
+     "button.sign «3» under #menu «Mùa và thời tiết Hiệu năng Â»"
+    ],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "help@768": {
+   "view": [
+    768,
+    1024
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 8,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [
+     "button.sign.kept «19 đầy» under #help «Điều khiển Bấm vào một chỗ l»",
+     "button.sign «4 đầy» under #help «Điều khiển Bấm vào một chỗ l»",
+     "button.sign «3» under #help «Điều khiển Bấm vào một chỗ l»"
+    ],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "journal@768": {
+   "view": [
+    768,
+    1024
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 4,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "perf@768": {
+   "view": [
+    768,
+    1024
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 8,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [
+     "button.sign.kept «19 đầy» under #perf «Hiệu năng Giới hạn khung hìn»",
+     "button.sign «4 đầy» under #perf «Hiệu năng Giới hạn khung hìn»",
+     "button.sign «3» under #perf «Hiệu năng Giới hạn khung hìn»",
+     "button.sign «7» under #perf «Hiệu năng Giới hạn khung hìn»",
+     "button.sign «7» under #perf «Hiệu năng Giới hạn khung hìn»"
+    ],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "weather@768": {
+   "view": [
+    768,
+    1024
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 8,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [
+     "button.sign.kept «19 đầy» under #wxp «Mùa và thời tiết Mùa Theo lị»",
+     "button.sign «4 đầy» under #wxp «Mùa và thời tiết Mùa Theo lị»",
+     "button.sign «3» under #wxp «Mùa và thời tiết Mùa Theo lị»"
+    ],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "night-ledger@768": {
+   "view": [
+    768,
+    1024
+   ],
+   "primary": {
+    "n": 1,
+    "which": [
+     "button.go «Nâng»"
+    ],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 3,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 2,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "asleep-nao@768": {
+   "view": [
+    768,
+    1024
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 8,
+    "edge": 8,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 28,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "hud@412@yaw29": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 6,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "ledger-today@412@yaw29": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 1,
+    "which": [
+     "button.go «Nhận quà»"
+    ],
+    "pass": true
+   },
+   "strip": {
+    "shown": [],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 1,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "book": {
+    "share": 0.7,
+    "sceneKept": 258,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "ledger-trade-full@412@yaw29": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 0,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "book": {
+    "share": 0.7,
+    "sceneKept": 258,
+    "pass": true
+   },
+   "locked": {
+    "shut": 3,
+    "closedLists": [
+     "ledger-full"
+    ],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "ledger-kitchen@412@yaw29": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 1,
+    "which": [
+     "button.go «Nấu»"
+    ],
+    "pass": true
+   },
+   "strip": {
+    "shown": [],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 1,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "book": {
+    "share": 0.7,
+    "sceneKept": 258,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "ledger-build@412@yaw29": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 1,
+    "which": [
+     "button.go «Sửa»"
+    ],
+    "pass": true
+   },
+   "strip": {
+    "shown": [],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 1,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "book": {
+    "share": 0.7,
+    "sceneKept": 258,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "ledger-defence@412@yaw29": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 1,
+    "which": [
+     "button.go «Nâng»"
+    ],
+    "pass": true
+   },
+   "strip": {
+    "shown": [],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 1,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "book": {
+    "share": 0.7,
+    "sceneKept": 258,
+    "pass": true
+   },
+   "locked": {
+    "shut": 2,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "return-tab@412@yaw29": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 3,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "return-tab-multi@412@yaw29": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 6,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "news@412@yaw29": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 2,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "errand-asked@412@yaw29": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 6,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "errand-queue@412@yaw29": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 6,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "garden-seeds@412@yaw29": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 7,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "store-full@412@yaw29": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 6,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "tomori-hello@412@yaw29": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 5,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "tomori-kept@412@yaw29": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 7,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "merchant@412@yaw29": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 1,
+    "which": [
+     "button.go «8 củi 336 xu»"
+    ],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock"
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 3,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [
+     "button.sign «7» under #guest «Lái buôn thuyền mây Thuyền m»",
+     "button.sign «7» under #guest «Lái buôn thuyền mây Thuyền m»"
+    ],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "sheet": {
+    "share": 0.45,
+    "limit": 0.45,
+    "top": 473,
+    "close": true,
+    "lineFolded": true,
+    "scrolls": true,
+    "pass": true
+   },
+   "locked": {
+    "shut": 1,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "crane@412@yaw29": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock"
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 3,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [
+     "button.sign «7» under #guest «Hạc đưa thư đường xa Hạc đã »"
+    ],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "sheet": {
+    "share": 0.249,
+    "limit": 0.45,
+    "top": 646,
+    "close": true,
+    "lineFolded": true,
+    "scrolls": false,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "menu@412@yaw29": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 6,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [
+     "button.sign.rim.kept «19 đầy» under #menu «Cài đặt Mùa và thời tiết Hiệ»",
+     "button.sign «2» under #menu «Cài đặt Mùa và thời tiết Hiệ»",
+     "button.sign.rim «4 đầy» under #menu «Cài đặt Mùa và thời tiết Hiệ»",
+     "button.sign.rim «3» under #menu «Cài đặt Mùa và thời tiết Hiệ»",
+     "button.sign «7» under #menu «Cài đặt Mùa và thời tiết Hiệ»",
+     "button.sign «7» under #menu «Cài đặt Mùa và thời tiết Hiệ»"
+    ],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "help@412@yaw29": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 6,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [
+     "button.sign.rim.kept «19 đầy» under #help «Điều khiển Bấm vào một chỗ l»",
+     "button.sign «2» under #help «Điều khiển Bấm vào một chỗ l»",
+     "button.sign.rim «4 đầy» under #help «Điều khiển Bấm vào một chỗ l»"
+    ],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "journal@412@yaw29": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 1,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "book": {
+    "share": 0.7,
+    "sceneKept": 258,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "perf@412@yaw29": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 6,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [
+     "button.sign.rim.kept «19 đầy» under #perf «Hiệu năng Giới hạn khung hìn»",
+     "button.sign «2» under #perf «Hiệu năng Giới hạn khung hìn»",
+     "button.sign.rim «4 đầy» under #perf «Hiệu năng Giới hạn khung hìn»",
+     "button.sign.rim «3» under #perf «Hiệu năng Giới hạn khung hìn»",
+     "button.sign «7» under #perf «Hiệu năng Giới hạn khung hìn»",
+     "button.sign «7» under #perf «Hiệu năng Giới hạn khung hìn»"
+    ],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "weather@412@yaw29": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 6,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [
+     "button.sign.rim.kept «19 đầy» under #wxp «Mùa và thời tiết Mùa Theo lị»",
+     "button.sign «2» under #wxp «Mùa và thời tiết Mùa Theo lị»",
+     "button.sign.rim «4 đầy» under #wxp «Mùa và thời tiết Mùa Theo lị»",
+     "button.sign.rim «3» under #wxp «Mùa và thời tiết Mùa Theo lị»"
+    ],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "night-ledger@412@yaw29": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 1,
+    "which": [
+     "button.go «Nâng»"
+    ],
+    "pass": true
+   },
+   "strip": {
+    "shown": [],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 0,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "book": {
+    "share": 0.7,
+    "sceneKept": 258,
+    "pass": true
+   },
+   "locked": {
+    "shut": 2,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "asleep-nao@412@yaw29": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 6,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "hud@412@yaw90": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 5,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "ledger-today@412@yaw90": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 1,
+    "which": [
+     "button.go «Nhận quà»"
+    ],
+    "pass": true
+   },
+   "strip": {
+    "shown": [],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 0,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "book": {
+    "share": 0.7,
+    "sceneKept": 258,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "ledger-trade-full@412@yaw90": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 0,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "book": {
+    "share": 0.7,
+    "sceneKept": 258,
+    "pass": true
+   },
+   "locked": {
+    "shut": 3,
+    "closedLists": [
+     "ledger-full"
+    ],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "ledger-kitchen@412@yaw90": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 1,
+    "which": [
+     "button.go «Nấu»"
+    ],
+    "pass": true
+   },
+   "strip": {
+    "shown": [],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 0,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "book": {
+    "share": 0.7,
+    "sceneKept": 258,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "ledger-build@412@yaw90": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 1,
+    "which": [
+     "button.go «Sửa»"
+    ],
+    "pass": true
+   },
+   "strip": {
+    "shown": [],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 0,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "book": {
+    "share": 0.7,
+    "sceneKept": 258,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "ledger-defence@412@yaw90": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 1,
+    "which": [
+     "button.go «Nâng»"
+    ],
+    "pass": true
+   },
+   "strip": {
+    "shown": [],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 0,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "book": {
+    "share": 0.7,
+    "sceneKept": 258,
+    "pass": true
+   },
+   "locked": {
+    "shut": 2,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "return-tab@412@yaw90": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 2,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "return-tab-multi@412@yaw90": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 5,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "news@412@yaw90": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 1,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "errand-asked@412@yaw90": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 5,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "errand-queue@412@yaw90": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 5,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "garden-seeds@412@yaw90": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 2,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "store-full@412@yaw90": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 6,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "tomori-hello@412@yaw90": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 6,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "tomori-kept@412@yaw90": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 6,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "merchant@412@yaw90": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 1,
+    "which": [
+     "button.go «8 củi 336 xu»"
+    ],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock"
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 2,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [
+     "button.sign.rim.kept «Tomori ở lại đống củi» under #guest «Lái buôn thuyền mây Thuyền m»",
+     "button.sign «7» under #guest «Lái buôn thuyền mây Thuyền m»"
+    ],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "sheet": {
+    "share": 0.45,
+    "limit": 0.45,
+    "top": 473,
+    "close": true,
+    "lineFolded": true,
+    "scrolls": true,
+    "pass": true
+   },
+   "locked": {
+    "shut": 1,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "crane@412@yaw90": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock"
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 2,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "sheet": {
+    "share": 0.249,
+    "limit": 0.45,
+    "top": 646,
+    "close": true,
+    "lineFolded": true,
+    "scrolls": false,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "menu@412@yaw90": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 5,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [
+     "button.sign.rim.kept «19 đầy» under #menu «Cài đặt Mùa và thời tiết Hiệ»",
+     "button.sign.rim «2» under #menu «Cài đặt Mùa và thời tiết Hiệ»",
+     "button.sign «4 đầy» under #menu «Cài đặt Mùa và thời tiết Hiệ»",
+     "button.sign «3» under #menu «Cài đặt Mùa và thời tiết Hiệ»",
+     "button.sign «7» under #menu «Cài đặt Mùa và thời tiết Hiệ»"
+    ],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "help@412@yaw90": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 5,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [
+     "button.sign.rim.kept «19 đầy» under #help «Điều khiển Bấm vào một chỗ l»",
+     "button.sign «4 đầy» under #help «Điều khiển Bấm vào một chỗ l»",
+     "button.sign «3» under #help «Điều khiển Bấm vào một chỗ l»"
+    ],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "journal@412@yaw90": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 0,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "book": {
+    "share": 0.7,
+    "sceneKept": 258,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "perf@412@yaw90": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 5,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [
+     "button.sign.rim.kept «19 đầy» under #perf «Hiệu năng Giới hạn khung hìn»",
+     "button.sign.rim «2» under #perf «Hiệu năng Giới hạn khung hìn»",
+     "button.sign «4 đầy» under #perf «Hiệu năng Giới hạn khung hìn»",
+     "button.sign «3» under #perf «Hiệu năng Giới hạn khung hìn»",
+     "button.sign «7» under #perf «Hiệu năng Giới hạn khung hìn»"
+    ],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "weather@412@yaw90": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 5,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [
+     "button.sign.rim.kept «19 đầy» under #wxp «Mùa và thời tiết Mùa Theo lị»",
+     "button.sign.rim «2» under #wxp «Mùa và thời tiết Mùa Theo lị»",
+     "button.sign «4 đầy» under #wxp «Mùa và thời tiết Mùa Theo lị»",
+     "button.sign «3» under #wxp «Mùa và thời tiết Mùa Theo lị»"
+    ],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "night-ledger@412@yaw90": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 1,
+    "which": [
+     "button.go «Nâng»"
+    ],
+    "pass": true
+   },
+   "strip": {
+    "shown": [],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 0,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "book": {
+    "share": 0.7,
+    "sceneKept": 258,
+    "pass": true
+   },
+   "locked": {
+    "shut": 2,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "asleep-nao@412@yaw90": {
+   "view": [
+    412,
+    860
+   ],
+   "primary": {
+    "n": 0,
+    "which": [],
+    "pass": true
+   },
+   "strip": {
+    "shown": [
+     "clock",
+     "line",
+     ""
+    ],
+    "lying": [],
+    "pass": true
+   },
+   "signs": {
+    "n": 5,
+    "edge": 12,
+    "tight": [],
+    "cut": [],
+    "crossing": [],
+    "covered": [],
+    "underOpenPanel": [],
+    "pass": true
+   },
+   "inside": {
+    "outside": [],
+    "pass": true
+   },
+   "targets": {
+    "want": 44,
+    "small": [],
+    "pass": true
+   },
+   "type": {
+    "least": 13,
+    "tiny": [],
+    "pass": true
+   },
+   "clip": {
+    "clipped": [],
+    "sideways": 0,
+    "pass": true
+   },
+   "locked": {
+    "shut": 0,
+    "closedLists": [],
+    "open": [],
+    "unexplained": [],
+    "pass": true
+   },
+   "pass": true
+  }
+ }
+}

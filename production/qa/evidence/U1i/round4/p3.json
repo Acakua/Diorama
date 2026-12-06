@@ -1,0 +1,466 @@
+{
+ "page": "dao-coi-nuoc.html sha256 19dc822df53231cacf0ad9062a82711f85b613921b87371e751ea057da46b48b",
+ "note": "Observations, no verdict. guestLocked: hudNext is the status line of the glass at the top; hint, rows and buttons are read only while the guest's card is open.",
+ "flag": {
+  "run": "flag-412",
+  "window": [
+   412,
+   860
+  ],
+  "input": "QA hook job.keep('fish') (the real drag of Tomori onto a place is in hands-test, group E); the camera turned by script for the last picture",
+  "steps": {
+   "0 before: Tomori keeps to the wood pile": {
+    "hint": 2,
+    "hand": "2",
+    "q": [],
+    "crop": "normal",
+    "focus": "wood",
+    "bed": [
+     [
+      383,
+      376,
+      0
+     ],
+     [
+      445,
+      346,
+      0
+     ]
+    ],
+    "says": [],
+    "rows": [],
+    "signs": [
+     [
+      "wood:19 đầy",
+      [
+       267,
+       230,
+       109,
+       44
+      ],
+      ""
+     ],
+     [
+      "potions:2",
+      [
+       125,
+       193,
+       57,
+       44
+      ],
+      ""
+     ],
+     [
+      "eggs:4 đầy [arrow]",
+      [
+       278,
+       351,
+       122,
+       44
+      ],
+      "edge"
+     ],
+     [
+      "fish:3 [arrow]",
+      [
+       319,
+       401,
+       81,
+       44
+      ],
+      "edge"
+     ]
+    ],
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9
+    },
+    "cam": [
+     -32.61,
+     29.46,
+     36.3
+    ],
+    "yaw": 0,
+    "clock": "10:32"
+   },
+   "1 Tomori told to keep to the dock (QA hook job.keep)": {
+    "hint": 2,
+    "hand": "2",
+    "q": [
+     "fish:keep"
+    ],
+    "crop": "normal",
+    "focus": "fish",
+    "bed": [
+     [
+      383,
+      376,
+      0
+     ],
+     [
+      445,
+      346,
+      0
+     ]
+    ],
+    "says": [
+     [
+      "Tomori ở lại bến câu | Giỏ ở đây mỗi lần đầy được thêm một nửa.",
+      [
+       128,
+       477,
+       272,
+       79
+      ]
+     ]
+    ],
+    "rows": [],
+    "signs": [
+     [
+      "wood:19 đầy",
+      [
+       267,
+       231,
+       109,
+       44
+      ],
+      ""
+     ],
+     [
+      "potions:2",
+      [
+       125,
+       193,
+       57,
+       44
+      ],
+      ""
+     ],
+     [
+      "eggs:4 đầy [arrow]",
+      [
+       278,
+       351,
+       122,
+       44
+      ],
+      "edge"
+     ],
+     [
+      "fish:3 Tomori đang tới [asked] [flag] [arrow]",
+      [
+       190,
+       401,
+       210,
+       44
+      ],
+      "edge"
+     ]
+    ],
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9
+    },
+    "cam": [
+     -32.61,
+     29.46,
+     36.3
+    ],
+    "yaw": 0,
+    "clock": "10:33"
+   },
+   "2 the answer has gone": {
+    "hint": 2,
+    "hand": "2",
+    "q": [
+     "fish:keep"
+    ],
+    "crop": "normal",
+    "focus": "fish",
+    "bed": [
+     [
+      383,
+      376,
+      0
+     ],
+     [
+      445,
+      346,
+      0
+     ]
+    ],
+    "says": [],
+    "rows": [],
+    "signs": [
+     [
+      "wood:19 đầy",
+      [
+       267,
+       233,
+       109,
+       44
+      ],
+      ""
+     ],
+     [
+      "potions:2",
+      [
+       125,
+       195,
+       57,
+       44
+      ],
+      ""
+     ],
+     [
+      "eggs:4 đầy [arrow]",
+      [
+       278,
+       353,
+       122,
+       44
+      ],
+      "edge"
+     ],
+     [
+      "fish:3 Tomori đang tới [asked] [flag] [arrow]",
+      [
+       190,
+       403,
+       210,
+       44
+      ],
+      "edge"
+     ]
+    ],
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9
+    },
+    "cam": [
+     -32.61,
+     29.46,
+     36.3
+    ],
+    "yaw": 0,
+    "clock": "10:40"
+   },
+   "3 she has been and collected; nothing waits at the dock": {
+    "hint": 2,
+    "hand": "2",
+    "q": [],
+    "crop": "normal",
+    "focus": "fish",
+    "bed": [
+     [
+      383,
+      376,
+      0
+     ],
+     [
+      445,
+      346,
+      0
+     ]
+    ],
+    "says": [],
+    "rows": [],
+    "signs": [
+     [
+      "wood:19 đầy",
+      [
+       267,
+       230,
+       109,
+       44
+      ],
+      ""
+     ],
+     [
+      "potions:2",
+      [
+       125,
+       192,
+       57,
+       44
+      ],
+      ""
+     ],
+     [
+      "eggs:4 đầy [arrow]",
+      [
+       278,
+       350,
+       122,
+       44
+      ],
+      "edge"
+     ],
+     [
+      "fish: [flag] [arrow]",
+      [
+       313,
+       400,
+       87,
+       44
+      ],
+      "edge"
+     ]
+    ],
+    "store": {
+     "wood": 5,
+     "fish": 7,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9
+    },
+    "cam": [
+     -32.61,
+     29.46,
+     36.3
+    ],
+    "yaw": 0,
+    "clock": "12:02"
+   },
+   "4 the island turned so the dock is in view": {
+    "hint": 2,
+    "hand": "2",
+    "q": [],
+    "crop": "normal",
+    "focus": "fish",
+    "bed": [
+     [
+      269,
+      335,
+      0
+     ],
+     [
+      279,
+      296,
+      0
+     ]
+    ],
+    "says": [],
+    "rows": [],
+    "signs": [
+     [
+      "wood:19 đầy",
+      [
+       90,
+       221,
+       109,
+       44
+      ],
+      ""
+     ],
+     [
+      "potions:2",
+      [
+       23,
+       219,
+       57,
+       44
+      ],
+      "far"
+     ],
+     [
+      "eggs:4 đầy",
+      [
+       291,
+       264,
+       98,
+       44
+      ],
+      ""
+     ]
+    ],
+    "store": {
+     "wood": 5,
+     "fish": 7,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9
+    },
+    "cam": [
+     -48.31,
+     29.46,
+     6.85
+    ],
+    "yaw": -40,
+    "clock": "12:06"
+   }
+  },
+  "problems": []
+ },
+ "guestLocked": {
+  "run": "guest-locked-412",
+  "window": [
+   412,
+   860
+  ],
+  "state": "injected: the merchant at the landing wants pumpkins, the store has none, 3 coins (the curio costs 150, a chest 90), no basket ready, the garden 93% grown",
+  "guest": {
+   "here": "boat",
+   "left": 12004737.91381836,
+   "next": 0,
+   "n": 2,
+   "own": [],
+   "want": {
+    "k": "stock",
+    "n": 8,
+    "pay": 40
+   },
+   "item": "compass",
+   "chests": 2,
+   "need": null,
+   "cry": 0,
+   "box": null,
+   "done": 0
+  },
+  "closed": {
+   "hudNext": "Giỏ bí đầy sau 12 phút | ma sương tới lúc 21:00",
+   "open": false,
+   "hint": null,
+   "info": null,
+   "rows": [],
+   "buttons": [],
+   "clock": "10:40"
+  },
+  "open": {
+   "hudNext": "Chưa có đơn nào | ma sương tới lúc 21:00",
+   "open": true,
+   "hint": "Chưa đổi được gì lúc này. Vườn bí có thêm sau 12 phút.",
+   "info": "Thuyền mây neo ở mép đảo thêm 3 giờ 20 phút.",
+   "rows": [
+    "Bán quả bí | 40 | /món | Kho chưa có quả bí nào | Bán",
+    "La bàn mây | 150 | Còn thiếu 147 xu | Mua",
+    "Rương tinh thể | 90 | Còn thiếu 87 xu | Mua"
+   ],
+   "buttons": [
+    "Bán (khóa)",
+    "Mua (khóa)",
+    "Mua (khóa)"
+   ],
+   "clock": "10:41"
+  },
+  "closedAgain": {
+   "hudNext": "Giỏ bí đầy sau 12 phút | ma sương tới lúc 21:00",
+   "open": false,
+   "hint": null,
+   "info": null,
+   "rows": [],
+   "buttons": [],
+   "clock": "10:43"
+  },
+  "problems": []
+ }
+}
