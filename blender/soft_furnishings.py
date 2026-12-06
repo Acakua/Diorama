@@ -4,6 +4,10 @@
 # written as three.js (x, y-up, z-forward) and converted to Blender with B().
 import bpy, bmesh, math, random, sys
 from mathutils import Vector
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from soft_shapes import panel, bed_point
+
 
 out = sys.argv[sys.argv.index('--') + 1]
 random.seed(11)
@@ -264,20 +268,18 @@ keep.append(chair)
 
 # ---------------- curtains: pleated panels pulled to both sides of the front windows and the bed window ----------------
 def curtain(name, u0, u1, ytop, ybot, plane, axis, pleats, flare):
+    # The A1d panel uses three authored pleats; flare sign identifies the window half.
     nu, nv = 40, 26
     bm = bmesh.new()
     bmesh.ops.create_grid(bm, x_segments=nu, y_segments=nv, size=.5)
-    for v in bm.verts:
-        u, t = v.co.x + .5, .5 - v.co.y          # u across, t down from the rod
-        across = u0 + (u1 - u0) * u + flare * t * (u - .5)
-        y = ytop + (ybot - ytop) * t
-        depth = .022 * math.sin(u * pleats * math.tau) * (1 + .5 * t) + .006 * math.sin(t * 9 + u * 4)
-        x3, z3 = (across, plane + depth) if axis == 'x' else (plane + depth, across)
-        v.co = B(x3, y, z3)
+    # Store UVs before bending; do not infer a row number from a post-BMesh vertex index.
     uv = bm.loops.layers.uv.verify()
     for f in bm.faces:
-        for l in f.loops:
-            l[uv].uv = (l.vert.index % (nu + 1) / nu, l.vert.index // (nu + 1) / nv)
+        for loop in f.loops:
+            loop[uv].uv = (loop.vert.co.x + .5, loop.vert.co.y + .5)
+    for v in bm.verts:
+        u, t = v.co.x + .5, .5 - v.co.y
+        v.co = B(*panel(u, t, 1 if flare > 0 else -1, u0, u1, ytop, ybot, plane, axis))
     me = bpy.data.meshes.new(name)
     bm.to_mesh(me)
     bm.free()

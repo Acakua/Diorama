@@ -1,0 +1,7135 @@
+{
+  "status": "Technical checks completed; staged bundles promoted. Art review reserved for Astra.",
+  "snapshotSha256": {
+    "dao-coi-nuoc.html": "3a13123844a5727c7bba07549f91259fea7bbbec7b7d9024c03dc397dfa35aea",
+    "dao-soft.js": "975482372494b7013b1ffe342593ccd9a876e766db5ac9e549c0958ea51ddead",
+    "dao-under.js": "e9e96353561a7184d0daf5254e0fdc248f1baacbb86c53aecfcf3b014b19491b"
+  },
+  "baselineJsBytes": {
+    "dao-under.js": 1290036,
+    "dao-soft.js": 794221
+  },
+  "baselineUnderTrianglesByBand": [
+    [
+      29202,
+      900
+    ],
+    [
+      10118,
+      270
+    ],
+    [
+      2612,
+      0
+    ]
+  ],
+  "underBandsBefore": [
+    "0+",
+    "3+"
+  ],
+  "baselineSoft": {
+    "Armchair": {
+      "tris": 1702,
+      "primitiveSha256": "4ea7d38544682d841921246cbb15d03c71679cf78d962fab10f2398af7dfd289"
+    },
+    "Armchair_L1": {
+      "tris": 1042,
+      "primitiveSha256": "3d37c481088c029027a7d4d1ee0674bad638e8f4ff16d3adc719a4e7cd958687"
+    },
+    "Armchair_L2": {
+      "tris": 518,
+      "primitiveSha256": "a6009e1f3b9ec70d355c1d476f21196d43fccdb0f4146d9fc79aca7b9aaadc03"
+    },
+    "Blanket": {
+      "tris": 960,
+      "primitiveSha256": "76b2af2e967e15978ad049aeb6d4f0bc00f8dc7206a93b2cad3fd6e1b685109e"
+    },
+    "Blanket_L1": {
+      "tris": 380,
+      "primitiveSha256": "05cc28ea9a842a5f3efa7a1bc966aa97016113daf01275d4982172e770e4bec2"
+    },
+    "Blanket_L2": {
+      "tris": 150,
+      "primitiveSha256": "4de0c1190761355f0e56300868f626e1f6889f2d44ff337062b8a6ad78b1062f"
+    },
+    "CatCushion": {
+      "tris": 960,
+      "primitiveSha256": "fdadd2de0738cde2c08dcc4c94d7f583f7e81d669ba4d1aa1ccbc25d37073278"
+    },
+    "CatCushion_L1": {
+      "tris": 380,
+      "primitiveSha256": "22a93e377776d9762124394219e90425773a4f5741056f0eea323941332f8d9e"
+    },
+    "CatCushion_L2": {
+      "tris": 150,
+      "primitiveSha256": "743abf70bdf10f2cc89761553e5bba6a07b2d8fe4853b58f56206674fffcf8bd"
+    },
+    "ChairCushion": {
+      "tris": 960,
+      "primitiveSha256": "a0b2e7085deba2b12335fe74148a2003e4598d9b2d74c820225433c41e5b0cf6"
+    },
+    "ChairCushion_L1": {
+      "tris": 380,
+      "primitiveSha256": "4c632d439cce671076fdf0cffe85a224c6f908be734c18f633b8126332c3ae79"
+    },
+    "ChairCushion_L2": {
+      "tris": 150,
+      "primitiveSha256": "5688e2415810c3eb721920d1768188ec2b21a27e99990727f4d45cefae29d476"
+    },
+    "Curtains": {
+      "tris": 3584,
+      "primitiveSha256": "19d5ab931f687502a3bdafe4fb62495f0bf16c158dbec43ce6c5f5e82ae8e346"
+    },
+    "Curtains_L1": {
+      "tris": 896,
+      "primitiveSha256": "fc6500956be59ed9ae11806f7b35c5826abe3ab1f09ffff6212437f27c48169c"
+    },
+    "Curtains_L2": {
+      "tris": 448,
+      "primitiveSha256": "c867e4c62cb377bddb9d2c47aca25d7a07397ac75199ecd3991696ba7ddcc845"
+    },
+    "Pillow1": {
+      "tris": 1400,
+      "primitiveSha256": "e5c0cdb15796da9e0b4fea527b8781cd630b9d929a056875231c56cd1538e22e"
+    },
+    "Pillow1_L1": {
+      "tris": 560,
+      "primitiveSha256": "1ab7ea132cb5aac473078f1c4fcb79ede0dc9dbe425b3015dedfbc8e4dfdb8b6"
+    },
+    "Pillow1_L2": {
+      "tris": 208,
+      "primitiveSha256": "31c771abe20b2cec855978fd7ff46c9ac8660a8f3729fda3944f20aebe0b11dc"
+    },
+    "Pillow2": {
+      "tris": 1400,
+      "primitiveSha256": "f9ade6f86510ecb16f5d952a67e0b5a131bdf92aae917c28f044fe14a6f920de"
+    },
+    "Pillow2_L1": {
+      "tris": 560,
+      "primitiveSha256": "2ec1e616ecd57b043584ccf0ff4272ab26a3afc8d1d7a9563ae7d434d129dfa5"
+    },
+    "Pillow2_L2": {
+      "tris": 208,
+      "primitiveSha256": "c2f517ffee43799780479425e8173be04ce9c39d7c3c69c03e85ad97667f3f67"
+    },
+    "Quilt": {
+      "tris": 1796,
+      "primitiveSha256": "eead2b839bcca9ab9239ac776737d6605bc5c3e155eb867a739ac4bab5e64bb1"
+    },
+    "Quilt_L1": {
+      "tris": 360,
+      "primitiveSha256": "f14617323b44a667879de099952b1c599d0baae78fe12a875fb2dd59cfc6d232"
+    },
+    "Quilt_L2": {
+      "tris": 108,
+      "primitiveSha256": "033e8a8b141ba2893b9a714eccc0fc18ed6989b42bf3cc2a2515fd079442e6fa"
+    },
+    "QuiltSleep": {
+      "tris": 2972,
+      "primitiveSha256": "e19f689a5eed2eb738eb8bdecc3be5e3a03f5c6d22149b6ea934c01a5aa9cc33"
+    },
+    "QuiltSleep_L1": {
+      "tris": 900,
+      "primitiveSha256": "d7c7b3ef332f2d5dd8500452a06edaea574547418d6d9f4a974bfeedaf24c22f"
+    },
+    "QuiltSleep_L2": {
+      "tris": 340,
+      "primitiveSha256": "52143cafd5353a60341ed6931402c42a704128b18282c5aafc5531c252727e97"
+    },
+    "Runner": {
+      "tris": 920,
+      "primitiveSha256": "6cd590332efa67525276984c0134a06d7b1e208729d49c4d867c9bd5ab57229f"
+    },
+    "Runner_L1": {
+      "tris": 180,
+      "primitiveSha256": "baab2c12fc6ad591c234a8fcebccd04852bfc1988330f65aa746b0f771a12b92"
+    },
+    "Runner_L2": {
+      "tris": 72,
+      "primitiveSha256": "fcd7c4ce2cbd75081ca4bbf049f5d804b000291ab87c8bbacc5eeea261903b30"
+    }
+  },
+  "viewOptions": {
+    "bed": {
+      "pos": [
+        -0.65,
+        1.78,
+        0.25
+      ],
+      "target": [
+        -1.88,
+        0.65,
+        1
+      ],
+      "clip": 0.95
+    },
+    "curtains": {
+      "clip": 0.18
+    },
+    "room": {
+      "pos": [
+        -1.15,
+        8.2,
+        -0.72
+      ],
+      "target": [
+        -1.5,
+        0.83,
+        1.0
+      ],
+      "clip": 0.05
+    },
+    "under": {}
+  },
+  "beforeFrames": [
+    {
+      "quality": "low",
+      "hour": 12,
+      "tier": 3,
+      "asset": "bed",
+      "near": true,
+      "underLod": 1,
+      "pos": [
+        0.0462912828169213,
+        3.2925873945972577,
+        -3.098429297464219
+      ],
+      "target": [
+        -1.3013948561588695,
+        1.8235873945972572,
+        -1.7979801170605685
+      ],
+      "calls": 137,
+      "tris": 649630,
+      "underDrawTris": 10388,
+      "inner": true,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          true
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          true
+        ],
+        [
+          "QuiltSleep",
+          1,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "bed-low-12h-near-t3",
+      "nearClip": 0.95
+    },
+    {
+      "quality": "low",
+      "hour": 12,
+      "tier": 3,
+      "asset": "curtains",
+      "near": true,
+      "underLod": 1,
+      "pos": [
+        -0.7854518220283372,
+        2.9699129777710747,
+        -4.018084345589531
+      ],
+      "target": [
+        -0.6784719231923463,
+        2.8659129777710746,
+        -0.9781606127888147
+      ],
+      "calls": 141,
+      "tris": 661514,
+      "underDrawTris": 10388,
+      "inner": true,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          true
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          true
+        ],
+        [
+          "QuiltSleep",
+          1,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "curtains-low-12h-near-t3",
+      "nearClip": 0.18
+    },
+    {
+      "quality": "low",
+      "hour": 12,
+      "tier": 3,
+      "asset": "room",
+      "near": false,
+      "underLod": 1,
+      "pos": [
+        -0.8632296139529488,
+        11.643401352064162,
+        -4.1871867260675435
+      ],
+      "target": [
+        -0.8193015161895507,
+        2.0624013520641626,
+        -1.9057855508625179
+      ],
+      "calls": 170,
+      "tris": 638069,
+      "underDrawTris": 10388,
+      "inner": true,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          2,
+          true
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          2,
+          true
+        ],
+        [
+          "Pillow2",
+          2,
+          true
+        ],
+        [
+          "Quilt",
+          2,
+          true
+        ],
+        [
+          "QuiltSleep",
+          2,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "room-low-12h-far-t3",
+      "nearClip": 0.05,
+      "diagnosticRoofHidden": true
+    },
+    {
+      "quality": "low",
+      "hour": 12,
+      "tier": 0,
+      "asset": "under",
+      "near": true,
+      "underLod": 1,
+      "pos": [
+        -14.599999999999998,
+        -6.784625139587306,
+        19.8
+      ],
+      "target": [
+        -4.999999999999999,
+        -4.8646251395873055,
+        7
+      ],
+      "calls": 118,
+      "tris": 423155,
+      "underDrawTris": 10118,
+      "inner": false,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          true
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          true
+        ],
+        [
+          "QuiltSleep",
+          1,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "under-low-12h-near-t0",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "low",
+      "hour": 12,
+      "tier": 1,
+      "asset": "under",
+      "near": true,
+      "underLod": 1,
+      "pos": [
+        -14.600000000000003,
+        -6.782497729968712,
+        19.8
+      ],
+      "target": [
+        -5.000000000000002,
+        -4.8624977299687115,
+        7.000000000000001
+      ],
+      "calls": 118,
+      "tris": 421587,
+      "underDrawTris": 10118,
+      "inner": false,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          true
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          true
+        ],
+        [
+          "QuiltSleep",
+          1,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "under-low-12h-near-t1",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "low",
+      "hour": 12,
+      "tier": 2,
+      "asset": "under",
+      "near": true,
+      "underLod": 1,
+      "pos": [
+        -14.6,
+        -6.780445039824466,
+        19.8
+      ],
+      "target": [
+        -5,
+        -4.860445039824465,
+        7
+      ],
+      "calls": 118,
+      "tris": 422307,
+      "underDrawTris": 10118,
+      "inner": false,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          true
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          true
+        ],
+        [
+          "QuiltSleep",
+          1,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "under-low-12h-near-t2",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "low",
+      "hour": 12,
+      "tier": 3,
+      "asset": "under",
+      "near": true,
+      "underLod": 1,
+      "pos": [
+        -14.600000000000001,
+        -6.778471158931756,
+        19.8
+      ],
+      "target": [
+        -5,
+        -4.8584711589317555,
+        7.000000000000001
+      ],
+      "calls": 119,
+      "tris": 424149,
+      "underDrawTris": 10388,
+      "inner": false,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          true
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          true
+        ],
+        [
+          "QuiltSleep",
+          1,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "under-low-12h-near-t3",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "low",
+      "hour": 12,
+      "tier": 0,
+      "asset": "under",
+      "near": false,
+      "underLod": 1,
+      "pos": [
+        -34.400000000000006,
+        -10.736580020048326,
+        46.20000000000002
+      ],
+      "target": [
+        -5,
+        -4.856580020048322,
+        7
+      ],
+      "calls": 129,
+      "tris": 384755,
+      "underDrawTris": 10118,
+      "inner": false,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          true
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          true
+        ],
+        [
+          "QuiltSleep",
+          1,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "under-low-12h-far-t0",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "low",
+      "hour": 12,
+      "tier": 1,
+      "asset": "under",
+      "near": false,
+      "underLod": 1,
+      "pos": [
+        -34.400000000000006,
+        -10.734775391076838,
+        46.20000000000002
+      ],
+      "target": [
+        -5,
+        -4.854775391076833,
+        7
+      ],
+      "calls": 125,
+      "tris": 384757,
+      "underDrawTris": 10118,
+      "inner": false,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          true
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          true
+        ],
+        [
+          "QuiltSleep",
+          1,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "under-low-12h-far-t1",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "low",
+      "hour": 12,
+      "tier": 2,
+      "asset": "under",
+      "near": false,
+      "underLod": 1,
+      "pos": [
+        -34.4,
+        -10.733060867557722,
+        46.20000000000001
+      ],
+      "target": [
+        -4.999999999999999,
+        -4.85306086755772,
+        7
+      ],
+      "calls": 125,
+      "tris": 387045,
+      "underDrawTris": 10118,
+      "inner": false,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          true
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          true
+        ],
+        [
+          "QuiltSleep",
+          1,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "under-low-12h-far-t2",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "low",
+      "hour": 12,
+      "tier": 3,
+      "asset": "under",
+      "near": false,
+      "underLod": 1,
+      "pos": [
+        -34.4,
+        -10.731439865505429,
+        46.20000000000001
+      ],
+      "target": [
+        -4.999999999999999,
+        -4.851439865505426,
+        7
+      ],
+      "calls": 125,
+      "tris": 385751,
+      "underDrawTris": 10388,
+      "inner": false,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          true
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          true
+        ],
+        [
+          "QuiltSleep",
+          1,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "under-low-12h-far-t3",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "low",
+      "hour": 22,
+      "tier": 3,
+      "asset": "bed",
+      "near": true,
+      "underLod": 1,
+      "pos": [
+        0.0462912828169213,
+        3.3140843853976563,
+        -3.098429297464219
+      ],
+      "target": [
+        -1.3013948561588695,
+        1.8450843853976557,
+        -1.7979801170605683
+      ],
+      "calls": 133,
+      "tris": 638572,
+      "underDrawTris": 10388,
+      "inner": true,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          false
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          false
+        ],
+        [
+          "QuiltSleep",
+          1,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "bed-low-22h-near-t3",
+      "nearClip": 0.95
+    },
+    {
+      "quality": "low",
+      "hour": 22,
+      "tier": 3,
+      "asset": "curtains",
+      "near": true,
+      "underLod": 1,
+      "pos": [
+        -0.7854518220283373,
+        2.990508848235995,
+        -4.018084345589531
+      ],
+      "target": [
+        -0.6784719231923464,
+        2.886508848235995,
+        -0.9781606127888147
+      ],
+      "calls": 139,
+      "tris": 656946,
+      "underDrawTris": 10388,
+      "inner": true,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          false
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          false
+        ],
+        [
+          "QuiltSleep",
+          1,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "curtains-low-22h-near-t3",
+      "nearClip": 0.18
+    },
+    {
+      "quality": "low",
+      "hour": 22,
+      "tier": 3,
+      "asset": "room",
+      "near": false,
+      "underLod": 1,
+      "pos": [
+        -0.8632296139529488,
+        11.645592341490111,
+        -4.1871867260675435
+      ],
+      "target": [
+        -0.8193015161895507,
+        2.0645923414901115,
+        -1.9057855508625179
+      ],
+      "calls": 166,
+      "tris": 635327,
+      "underDrawTris": 10388,
+      "inner": true,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          2,
+          false
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          2,
+          true
+        ],
+        [
+          "Pillow2",
+          2,
+          true
+        ],
+        [
+          "Quilt",
+          2,
+          false
+        ],
+        [
+          "QuiltSleep",
+          2,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "room-low-22h-far-t3",
+      "nearClip": 0.05,
+      "diagnosticRoofHidden": true
+    },
+    {
+      "quality": "low",
+      "hour": 22,
+      "tier": 0,
+      "asset": "under",
+      "near": true,
+      "underLod": 1,
+      "pos": [
+        -14.6,
+        -6.765952738200997,
+        19.8
+      ],
+      "target": [
+        -5,
+        -4.845952738200996,
+        7
+      ],
+      "calls": 109,
+      "tris": 413771,
+      "underDrawTris": 10118,
+      "inner": false,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          false
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          false
+        ],
+        [
+          "QuiltSleep",
+          1,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "under-low-22h-near-t0",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "low",
+      "hour": 22,
+      "tier": 1,
+      "asset": "under",
+      "near": true,
+      "underLod": 1,
+      "pos": [
+        -14.6,
+        -6.764843845008228,
+        19.8
+      ],
+      "target": [
+        -5,
+        -4.844843845008227,
+        6.999999999999999
+      ],
+      "calls": 110,
+      "tris": 415659,
+      "underDrawTris": 10118,
+      "inner": false,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          false
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          false
+        ],
+        [
+          "QuiltSleep",
+          1,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "under-low-22h-near-t1",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "low",
+      "hour": 22,
+      "tier": 2,
+      "asset": "under",
+      "near": true,
+      "underLod": 1,
+      "pos": [
+        -14.6,
+        -6.763844844867387,
+        19.8
+      ],
+      "target": [
+        -5,
+        -4.8438448448673865,
+        7
+      ],
+      "calls": 109,
+      "tris": 414491,
+      "underDrawTris": 10118,
+      "inner": false,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          false
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          false
+        ],
+        [
+          "QuiltSleep",
+          1,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "under-low-22h-near-t2",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "low",
+      "hour": 22,
+      "tier": 3,
+      "asset": "under",
+      "near": true,
+      "underLod": 1,
+      "pos": [
+        -14.600000000000003,
+        -6.762957728185063,
+        19.799999999999994
+      ],
+      "target": [
+        -5.000000000000002,
+        -4.842957728185063,
+        7
+      ],
+      "calls": 110,
+      "tris": 414765,
+      "underDrawTris": 10388,
+      "inner": false,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          false
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          false
+        ],
+        [
+          "QuiltSleep",
+          1,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "under-low-22h-near-t3",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "low",
+      "hour": 22,
+      "tier": 0,
+      "asset": "under",
+      "near": false,
+      "underLod": 1,
+      "pos": [
+        -34.400000000000006,
+        -10.722184262451393,
+        46.20000000000002
+      ],
+      "target": [
+        -5,
+        -4.842184262451387,
+        6.999999999999999
+      ],
+      "calls": 120,
+      "tris": 378383,
+      "underDrawTris": 10118,
+      "inner": false,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          false
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          false
+        ],
+        [
+          "QuiltSleep",
+          1,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "under-low-22h-far-t0",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "low",
+      "hour": 22,
+      "tier": 1,
+      "asset": "under",
+      "near": false,
+      "underLod": 1,
+      "pos": [
+        -34.400000000000006,
+        -10.721525988718493,
+        46.20000000000002
+      ],
+      "target": [
+        -5,
+        -4.84152598871849,
+        7
+      ],
+      "calls": 120,
+      "tris": 376497,
+      "underDrawTris": 10118,
+      "inner": false,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          false
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          false
+        ],
+        [
+          "QuiltSleep",
+          1,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "under-low-22h-far-t1",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "low",
+      "hour": 22,
+      "tier": 2,
+      "asset": "under",
+      "near": false,
+      "underLod": 1,
+      "pos": [
+        -34.400000000000006,
+        -10.720984218530107,
+        46.20000000000002
+      ],
+      "target": [
+        -5,
+        -4.840984218530103,
+        6.999999999999999
+      ],
+      "calls": 120,
+      "tris": 377217,
+      "underDrawTris": 10118,
+      "inner": false,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          false
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          false
+        ],
+        [
+          "QuiltSleep",
+          1,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "under-low-22h-far-t2",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "low",
+      "hour": 22,
+      "tier": 3,
+      "asset": "under",
+      "near": false,
+      "underLod": 1,
+      "pos": [
+        -34.400000000000006,
+        -10.720560031308459,
+        46.20000000000002
+      ],
+      "target": [
+        -5,
+        -4.840560031308454,
+        6.999999999999998
+      ],
+      "calls": 122,
+      "tris": 379379,
+      "underDrawTris": 10388,
+      "inner": false,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          false
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          false
+        ],
+        [
+          "QuiltSleep",
+          1,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "under-low-22h-far-t3",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "high",
+      "hour": 12,
+      "tier": 3,
+      "asset": "bed",
+      "near": true,
+      "underLod": 0,
+      "pos": [
+        0.046291282816921075,
+        3.323745727796391,
+        -3.098429297464219
+      ],
+      "target": [
+        -1.3013948561588697,
+        1.8547457277963906,
+        -1.7979801170605683
+      ],
+      "calls": 206,
+      "tris": 1161096,
+      "underDrawTris": 30102,
+      "inner": true,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          0,
+          true
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          0,
+          true
+        ],
+        [
+          "Pillow2",
+          0,
+          true
+        ],
+        [
+          "Quilt",
+          0,
+          true
+        ],
+        [
+          "QuiltSleep",
+          0,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "bed-high-12h-near-t3",
+      "nearClip": 0.95
+    },
+    {
+      "quality": "high",
+      "hour": 12,
+      "tier": 3,
+      "asset": "curtains",
+      "near": true,
+      "underLod": 0,
+      "pos": [
+        -0.7854518220283373,
+        2.9989324495903817,
+        -4.018084345589531
+      ],
+      "target": [
+        -0.6784719231923464,
+        2.8949324495903817,
+        -0.9781606127888147
+      ],
+      "calls": 219,
+      "tris": 1305254,
+      "underDrawTris": 30102,
+      "inner": true,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          0,
+          true
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          0,
+          true
+        ],
+        [
+          "Pillow2",
+          0,
+          true
+        ],
+        [
+          "Quilt",
+          0,
+          true
+        ],
+        [
+          "QuiltSleep",
+          0,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "curtains-high-12h-near-t3",
+      "nearClip": 0.18
+    },
+    {
+      "quality": "high",
+      "hour": 12,
+      "tier": 3,
+      "asset": "room",
+      "near": false,
+      "underLod": 0,
+      "pos": [
+        -0.8632296139529488,
+        11.647712416780871,
+        -4.1871867260675435
+      ],
+      "target": [
+        -0.8193015161895507,
+        2.0667124167808715,
+        -1.9057855508625174
+      ],
+      "calls": 242,
+      "tris": 1216152,
+      "underDrawTris": 30102,
+      "inner": true,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          true
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          true
+        ],
+        [
+          "QuiltSleep",
+          1,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "room-high-12h-far-t3",
+      "nearClip": 0.05,
+      "diagnosticRoofHidden": true
+    },
+    {
+      "quality": "high",
+      "hour": 12,
+      "tier": 0,
+      "asset": "under",
+      "near": true,
+      "underLod": 0,
+      "pos": [
+        -14.599999999999998,
+        -6.760052468940235,
+        19.8
+      ],
+      "target": [
+        -4.999999999999999,
+        -4.840052468940234,
+        7.000000000000001
+      ],
+      "calls": 167,
+      "tris": 1078265,
+      "underDrawTris": 29202,
+      "inner": false,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          0,
+          true
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          0,
+          true
+        ],
+        [
+          "Pillow2",
+          0,
+          true
+        ],
+        [
+          "Quilt",
+          0,
+          true
+        ],
+        [
+          "QuiltSleep",
+          0,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "under-high-12h-near-t0",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "high",
+      "hour": 12,
+      "tier": 1,
+      "asset": "under",
+      "near": true,
+      "underLod": 0,
+      "pos": [
+        -14.599999999999996,
+        -6.760224139313141,
+        19.800000000000004
+      ],
+      "target": [
+        -5,
+        -4.84022413931314,
+        7.000000000000002
+      ],
+      "calls": 167,
+      "tris": 1094053,
+      "underDrawTris": 29202,
+      "inner": false,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          0,
+          true
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          0,
+          true
+        ],
+        [
+          "Pillow2",
+          0,
+          true
+        ],
+        [
+          "Quilt",
+          0,
+          true
+        ],
+        [
+          "QuiltSleep",
+          0,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "under-high-12h-near-t1",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "high",
+      "hour": 12,
+      "tier": 2,
+      "asset": "under",
+      "near": true,
+      "underLod": 0,
+      "pos": [
+        -14.6,
+        -6.760514907033632,
+        19.8
+      ],
+      "target": [
+        -5,
+        -4.840514907033631,
+        7
+      ],
+      "calls": 168,
+      "tris": 1096373,
+      "underDrawTris": 29202,
+      "inner": false,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          0,
+          true
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          0,
+          true
+        ],
+        [
+          "Pillow2",
+          0,
+          true
+        ],
+        [
+          "Quilt",
+          0,
+          true
+        ],
+        [
+          "QuiltSleep",
+          0,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "under-high-12h-near-t2",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "high",
+      "hour": 12,
+      "tier": 3,
+      "asset": "under",
+      "near": true,
+      "underLod": 0,
+      "pos": [
+        -14.6,
+        -6.760924192776477,
+        19.799999999999997
+      ],
+      "target": [
+        -5,
+        -4.840924192776476,
+        6.999999999999998
+      ],
+      "calls": 168,
+      "tris": 1095677,
+      "underDrawTris": 30102,
+      "inner": false,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          0,
+          true
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          0,
+          true
+        ],
+        [
+          "Pillow2",
+          0,
+          true
+        ],
+        [
+          "Quilt",
+          0,
+          true
+        ],
+        [
+          "QuiltSleep",
+          0,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "under-high-12h-near-t3",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "high",
+      "hour": 12,
+      "tier": 0,
+      "asset": "under",
+      "near": false,
+      "underLod": 0,
+      "pos": [
+        -34.400000000000006,
+        -10.721451181081294,
+        46.20000000000002
+      ],
+      "target": [
+        -5,
+        -4.84145118108129,
+        6.999999999999999
+      ],
+      "calls": 194,
+      "tris": 888450,
+      "underDrawTris": 29202,
+      "inner": false,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          0,
+          true
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          0,
+          true
+        ],
+        [
+          "Pillow2",
+          0,
+          true
+        ],
+        [
+          "Quilt",
+          0,
+          true
+        ],
+        [
+          "QuiltSleep",
+          0,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "under-high-12h-far-t0",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "high",
+      "hour": 12,
+      "tier": 1,
+      "asset": "under",
+      "near": false,
+      "underLod": 0,
+      "pos": [
+        -34.4,
+        -10.722094821977258,
+        46.20000000000001
+      ],
+      "target": [
+        -4.999999999999999,
+        -4.8420948219772555,
+        7.000000000000001
+      ],
+      "calls": 195,
+      "tris": 890036,
+      "underDrawTris": 29202,
+      "inner": false,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          0,
+          true
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          0,
+          true
+        ],
+        [
+          "Pillow2",
+          0,
+          true
+        ],
+        [
+          "Quilt",
+          0,
+          true
+        ],
+        [
+          "QuiltSleep",
+          0,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "under-high-12h-far-t1",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "high",
+      "hour": 12,
+      "tier": 2,
+      "asset": "under",
+      "near": false,
+      "underLod": 0,
+      "pos": [
+        -34.400000000000006,
+        -10.722853833075089,
+        46.20000000000002
+      ],
+      "target": [
+        -5,
+        -4.842853833075084,
+        6.999999999999999
+      ],
+      "calls": 178,
+      "tris": 844684,
+      "underDrawTris": 29202,
+      "inner": false,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          0,
+          true
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          0,
+          true
+        ],
+        [
+          "Pillow2",
+          0,
+          true
+        ],
+        [
+          "Quilt",
+          0,
+          true
+        ],
+        [
+          "QuiltSleep",
+          0,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "under-high-12h-far-t2",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "high",
+      "hour": 12,
+      "tier": 3,
+      "asset": "under",
+      "near": false,
+      "underLod": 0,
+      "pos": [
+        -34.400000000000006,
+        -10.723726702122047,
+        46.20000000000002
+      ],
+      "target": [
+        -5,
+        -4.8437267021220425,
+        7
+      ],
+      "calls": 179,
+      "tris": 845588,
+      "underDrawTris": 30102,
+      "inner": false,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          0,
+          true
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          0,
+          true
+        ],
+        [
+          "Pillow2",
+          0,
+          true
+        ],
+        [
+          "Quilt",
+          0,
+          true
+        ],
+        [
+          "QuiltSleep",
+          0,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "under-high-12h-far-t3",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "high",
+      "hour": 22,
+      "tier": 3,
+      "asset": "bed",
+      "near": true,
+      "underLod": 0,
+      "pos": [
+        0.046291282816921075,
+        3.319288309985028,
+        -3.098429297464218
+      ],
+      "target": [
+        -1.3013948561588695,
+        1.850288309985028,
+        -1.7979801170605678
+      ],
+      "calls": 200,
+      "tris": 1200559,
+      "underDrawTris": 30102,
+      "inner": true,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          0,
+          false
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          0,
+          true
+        ],
+        [
+          "Pillow2",
+          0,
+          true
+        ],
+        [
+          "Quilt",
+          0,
+          false
+        ],
+        [
+          "QuiltSleep",
+          0,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "bed-high-22h-near-t3",
+      "nearClip": 0.95
+    },
+    {
+      "quality": "high",
+      "hour": 22,
+      "tier": 3,
+      "asset": "curtains",
+      "near": true,
+      "underLod": 0,
+      "pos": [
+        -0.7854518220283373,
+        2.993193165734733,
+        -4.018084345589531
+      ],
+      "target": [
+        -0.6784719231923464,
+        2.8891931657347327,
+        -0.9781606127888147
+      ],
+      "calls": 212,
+      "tris": 1320574,
+      "underDrawTris": 30102,
+      "inner": true,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          0,
+          false
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          0,
+          true
+        ],
+        [
+          "Pillow2",
+          0,
+          true
+        ],
+        [
+          "Quilt",
+          0,
+          false
+        ],
+        [
+          "QuiltSleep",
+          0,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "curtains-high-22h-near-t3",
+      "nearClip": 0.18
+    },
+    {
+      "quality": "high",
+      "hour": 22,
+      "tier": 3,
+      "asset": "room",
+      "near": false,
+      "underLod": 0,
+      "pos": [
+        -0.8632296139529487,
+        11.649757353901173,
+        -4.1871867260675435
+      ],
+      "target": [
+        -0.8193015161895506,
+        2.0687573539011725,
+        -1.9057855508625174
+      ],
+      "calls": 231,
+      "tris": 1206388,
+      "underDrawTris": 30102,
+      "inner": true,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          false
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          false
+        ],
+        [
+          "QuiltSleep",
+          1,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "room-high-22h-far-t3",
+      "nearClip": 0.05,
+      "diagnosticRoofHidden": true
+    },
+    {
+      "quality": "high",
+      "hour": 22,
+      "tier": 0,
+      "asset": "under",
+      "near": true,
+      "underLod": 0,
+      "pos": [
+        -14.6,
+        -6.768318648853958,
+        19.799999999999997
+      ],
+      "target": [
+        -5,
+        -4.848318648853957,
+        6.999999999999998
+      ],
+      "calls": 159,
+      "tris": 1076804,
+      "underDrawTris": 29202,
+      "inner": false,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          0,
+          false
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          0,
+          true
+        ],
+        [
+          "Pillow2",
+          0,
+          true
+        ],
+        [
+          "Quilt",
+          0,
+          false
+        ],
+        [
+          "QuiltSleep",
+          0,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "under-high-22h-near-t0",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "high",
+      "hour": 22,
+      "tier": 1,
+      "asset": "under",
+      "near": true,
+      "underLod": 0,
+      "pos": [
+        -14.599999999999996,
+        -6.769730314656211,
+        19.8
+      ],
+      "target": [
+        -4.999999999999998,
+        -4.8497303146562105,
+        7.000000000000001
+      ],
+      "calls": 158,
+      "tris": 1089080,
+      "underDrawTris": 29202,
+      "inner": false,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          0,
+          false
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          0,
+          true
+        ],
+        [
+          "Pillow2",
+          0,
+          true
+        ],
+        [
+          "Quilt",
+          0,
+          false
+        ],
+        [
+          "QuiltSleep",
+          0,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "under-high-22h-near-t1",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "high",
+      "hour": 22,
+      "tier": 2,
+      "asset": "under",
+      "near": true,
+      "underLod": 0,
+      "pos": [
+        -14.6,
+        -6.77124213771458,
+        19.8
+      ],
+      "target": [
+        -5,
+        -4.851242137714579,
+        6.999999999999999
+      ],
+      "calls": 158,
+      "tris": 1089800,
+      "underDrawTris": 29202,
+      "inner": false,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          0,
+          false
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          0,
+          true
+        ],
+        [
+          "Pillow2",
+          0,
+          true
+        ],
+        [
+          "Quilt",
+          0,
+          false
+        ],
+        [
+          "QuiltSleep",
+          0,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "under-high-22h-near-t2",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "high",
+      "hour": 22,
+      "tier": 3,
+      "asset": "under",
+      "near": true,
+      "underLod": 0,
+      "pos": [
+        -14.600000000000003,
+        -6.772851105874757,
+        19.799999999999994
+      ],
+      "target": [
+        -5.000000000000002,
+        -4.852851105874757,
+        6.999999999999999
+      ],
+      "calls": 160,
+      "tris": 1092624,
+      "underDrawTris": 30102,
+      "inner": false,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          0,
+          false
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          0,
+          true
+        ],
+        [
+          "Pillow2",
+          0,
+          true
+        ],
+        [
+          "Quilt",
+          0,
+          false
+        ],
+        [
+          "QuiltSleep",
+          0,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "under-high-22h-near-t3",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "high",
+      "hour": 22,
+      "tier": 0,
+      "asset": "under",
+      "near": false,
+      "underLod": 0,
+      "pos": [
+        -34.400000000000006,
+        -10.734554013430664,
+        46.20000000000002
+      ],
+      "target": [
+        -5.000000000000001,
+        -4.8545540134306595,
+        7.000000000000001
+      ],
+      "calls": 185,
+      "tris": 883477,
+      "underDrawTris": 29202,
+      "inner": false,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          0,
+          false
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          0,
+          true
+        ],
+        [
+          "Pillow2",
+          0,
+          true
+        ],
+        [
+          "Quilt",
+          0,
+          false
+        ],
+        [
+          "QuiltSleep",
+          0,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "under-high-22h-far-t0",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "high",
+      "hour": 22,
+      "tier": 1,
+      "asset": "under",
+      "near": false,
+      "underLod": 0,
+      "pos": [
+        -34.400000000000006,
+        -10.736347467511479,
+        46.20000000000002
+      ],
+      "target": [
+        -5,
+        -4.8563474675114735,
+        7
+      ],
+      "calls": 186,
+      "tris": 883479,
+      "underDrawTris": 29202,
+      "inner": false,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          0,
+          false
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          0,
+          true
+        ],
+        [
+          "Pillow2",
+          0,
+          true
+        ],
+        [
+          "Quilt",
+          0,
+          false
+        ],
+        [
+          "QuiltSleep",
+          0,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "under-high-22h-far-t1",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "high",
+      "hour": 22,
+      "tier": 2,
+      "asset": "under",
+      "near": false,
+      "underLod": 0,
+      "pos": [
+        -34.4,
+        -10.738227894841607,
+        46.20000000000001
+      ],
+      "target": [
+        -4.999999999999999,
+        -4.8582278948416056,
+        7
+      ],
+      "calls": 171,
+      "tris": 841647,
+      "underDrawTris": 29202,
+      "inner": false,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          0,
+          false
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          0,
+          true
+        ],
+        [
+          "Pillow2",
+          0,
+          true
+        ],
+        [
+          "Quilt",
+          0,
+          false
+        ],
+        [
+          "QuiltSleep",
+          0,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "under-high-22h-far-t2",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "high",
+      "hour": 22,
+      "tier": 3,
+      "asset": "under",
+      "near": false,
+      "underLod": 0,
+      "pos": [
+        -34.400000000000006,
+        -10.740191548860079,
+        46.20000000000002
+      ],
+      "target": [
+        -5,
+        -4.860191548860073,
+        6.999999999999999
+      ],
+      "calls": 171,
+      "tris": 840631,
+      "underDrawTris": 30102,
+      "inner": false,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          0,
+          false
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          0,
+          true
+        ],
+        [
+          "Pillow2",
+          0,
+          true
+        ],
+        [
+          "Quilt",
+          0,
+          false
+        ],
+        [
+          "QuiltSleep",
+          0,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."
+      ],
+      "key": "under-high-22h-far-t3",
+      "nearClip": 0.05
+    }
+  ],
+  "sourceOnlyPredictionsBeforeNativeBake": {
+    "underMeshLayoutTrianglesByBandNoBake": [
+      {
+        "0+": 28979,
+        "1+": 44,
+        "2+": 44,
+        "3+": 944
+      },
+      {
+        "0+": 9984,
+        "1+": 36,
+        "2+": 36,
+        "3+": 306
+      },
+      {
+        "0+": 2548,
+        "1+": 20,
+        "2+": 20,
+        "3+": 20
+      }
+    ],
+    "curtainsGridTriangles": [
+      2304,
+      864,
+      432
+    ]
+  },
+  "nativeBake": {
+    "completionMarker": true,
+    "operatorReportedExit": 0,
+    "operatorReportedSeconds": 34,
+    "under": {
+      "base": {
+        "soil": [
+          0.0576,
+          0.026,
+          0.0132
+        ],
+        "slate": [
+          0.0461,
+          0.0482,
+          0.0651
+        ],
+        "warm": [
+          0.1762,
+          0.1505,
+          0.1259
+        ],
+        "facet": [
+          0.2934,
+          0.2934,
+          0.2934
+        ],
+        "bark": [
+          0.0758,
+          0.0352,
+          0.0201
+        ],
+        "leaf": [
+          0.111,
+          0.1448,
+          0.0334
+        ],
+        "glow": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "L0": {
+        "0+": 28979,
+        "1+": 44,
+        "2+": 44,
+        "3+": 944
+      },
+      "L1": {
+        "0+": 9984,
+        "1+": 36,
+        "2+": 36,
+        "3+": 306
+      },
+      "L2": {
+        "0+": 2548,
+        "1+": 20,
+        "2+": 20,
+        "3+": 20
+      },
+      "verts": 57950,
+      "clusters": 21,
+      "blocks": 233
+    },
+    "softLod": {
+      "Blanket": [
+        [
+          "source",
+          3888,
+          null,
+          null
+        ],
+        [
+          "L0",
+          960,
+          [
+            0.06,
+            0.38,
+            0.59
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "L1",
+          380,
+          [
+            0.24,
+            1.17,
+            2.04
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "L2",
+          150,
+          [
+            0.58,
+            2.98,
+            6.09
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "Curtains": [
+        [
+          "source",
+          13824,
+          null,
+          null
+        ],
+        [
+          "L0",
+          2304,
+          [
+            0.77,
+            4.25,
+            6.22
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "L1",
+          864,
+          [
+            2.46,
+            9.6,
+            13.51
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "L2",
+          432,
+          [
+            3.0,
+            12.97,
+            17.28
+          ],
+          [
+            0.004,
+            0.0043
+          ]
+        ]
+      ],
+      "Pillow1": [
+        [
+          "source",
+          5808,
+          null,
+          null
+        ],
+        [
+          "L0",
+          1400,
+          [
+            0.12,
+            0.42,
+            0.71
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "L1",
+          560,
+          [
+            0.29,
+            1.01,
+            1.41
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "L2",
+          208,
+          [
+            0.54,
+            2.07,
+            2.57
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "Pillow2": [
+        [
+          "source",
+          5808,
+          null,
+          null
+        ],
+        [
+          "L0",
+          1400,
+          [
+            0.12,
+            0.38,
+            0.53
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "L1",
+          560,
+          [
+            0.28,
+            0.97,
+            1.42
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "L2",
+          208,
+          [
+            0.55,
+            1.99,
+            2.84
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      ]
+    },
+    "softPatchGlbBytes": 232796
+  },
+  "packedAfter": {
+    "dao-under.js": {
+      "bytes": 1287245,
+      "sha256": "68eabf3094842c34dc32fe07fc42a67afb89f23406704460315a009f71fd25a6"
+    },
+    "dao-soft.js": {
+      "bytes": 751869,
+      "sha256": "8ed12816cf82dd8b98d11eb93fd975fda12dcacaba7815a967ba2a6cc7f562da"
+    }
+  },
+  "underAfter": {
+    "bands": [
+      "0+",
+      "1+",
+      "2+",
+      "3+"
+    ],
+    "ranges": [
+      [
+        [
+          0,
+          86937
+        ],
+        [
+          86937,
+          132
+        ],
+        [
+          87069,
+          132
+        ],
+        [
+          87201,
+          2832
+        ]
+      ],
+      [
+        [
+          90033,
+          29952
+        ],
+        [
+          119985,
+          108
+        ],
+        [
+          120093,
+          108
+        ],
+        [
+          120201,
+          918
+        ]
+      ],
+      [
+        [
+          121119,
+          7644
+        ],
+        [
+          128763,
+          60
+        ],
+        [
+          128823,
+          60
+        ],
+        [
+          128883,
+          60
+        ]
+      ]
+    ],
+    "cumulativeTrianglesByLodTier": [
+      [
+        28979,
+        29023,
+        29067,
+        30011
+      ],
+      [
+        9984,
+        10020,
+        10056,
+        10362
+      ],
+      [
+        2548,
+        2568,
+        2588,
+        2608
+      ]
+    ],
+    "verts": 57950,
+    "trisAllLods": 42981,
+    "i16": true,
+    "sameTexturePayloads": true,
+    "sameAnchors": true,
+    "clusters": 21
+  },
+  "softAfter": {
+    "Armchair": {
+      "tris": 1702,
+      "primitiveSha256": "4ea7d38544682d841921246cbb15d03c71679cf78d962fab10f2398af7dfd289",
+      "pivot": {},
+      "materials": [
+        "Upholstery",
+        "Wood"
+      ]
+    },
+    "Armchair_L1": {
+      "tris": 1042,
+      "primitiveSha256": "3d37c481088c029027a7d4d1ee0674bad638e8f4ff16d3adc719a4e7cd958687",
+      "pivot": {},
+      "materials": [
+        "Upholstery",
+        "Wood"
+      ]
+    },
+    "Armchair_L2": {
+      "tris": 518,
+      "primitiveSha256": "a6009e1f3b9ec70d355c1d476f21196d43fccdb0f4146d9fc79aca7b9aaadc03",
+      "pivot": {},
+      "materials": [
+        "Upholstery",
+        "Wood"
+      ]
+    },
+    "Blanket": {
+      "tris": 960,
+      "primitiveSha256": "0580d1e53cab1058533b14f872145458b130e99d45729cd10f402dcbd986c2d6",
+      "pivot": {
+        "translation": [
+          -1.5499999523162842,
+          0.6650000214576721,
+          1
+        ],
+        "rotation": [
+          0,
+          0.00999983586370945,
+          0,
+          0.9999499917030334
+        ]
+      },
+      "materials": [
+        "Blanket"
+      ]
+    },
+    "Blanket_L1": {
+      "tris": 380,
+      "primitiveSha256": "ae7729ad6d349a9c258810d37709f65a264d4db0547416ca419773a096583364",
+      "pivot": {
+        "translation": [
+          -1.5499999523162842,
+          0.6650000214576721,
+          1
+        ],
+        "rotation": [
+          0,
+          0.00999983586370945,
+          0,
+          0.9999499917030334
+        ]
+      },
+      "materials": [
+        "Blanket"
+      ]
+    },
+    "Blanket_L2": {
+      "tris": 150,
+      "primitiveSha256": "26387d1fe2b2682c8876399e408989def3107e2c8b3fc6814f3764c64465fb21",
+      "pivot": {
+        "translation": [
+          -1.5499999523162842,
+          0.6650000214576721,
+          1
+        ],
+        "rotation": [
+          0,
+          0.00999983586370945,
+          0,
+          0.9999499917030334
+        ]
+      },
+      "materials": [
+        "Blanket"
+      ]
+    },
+    "CatCushion": {
+      "tris": 960,
+      "primitiveSha256": "fdadd2de0738cde2c08dcc4c94d7f583f7e81d669ba4d1aa1ccbc25d37073278",
+      "pivot": {
+        "translation": [
+          -1.6799999475479126,
+          0.3700000047683716,
+          0
+        ],
+        "rotation": [
+          0,
+          0.19866932928562164,
+          0,
+          0.9800665974617004
+        ]
+      },
+      "materials": [
+        "Cushion"
+      ]
+    },
+    "CatCushion_L1": {
+      "tris": 380,
+      "primitiveSha256": "22a93e377776d9762124394219e90425773a4f5741056f0eea323941332f8d9e",
+      "pivot": {
+        "translation": [
+          -1.6799999475479126,
+          0.3700000047683716,
+          0
+        ],
+        "rotation": [
+          0,
+          0.19866932928562164,
+          0,
+          0.9800665974617004
+        ]
+      },
+      "materials": [
+        "Cushion"
+      ]
+    },
+    "CatCushion_L2": {
+      "tris": 150,
+      "primitiveSha256": "743abf70bdf10f2cc89761553e5bba6a07b2d8fe4853b58f56206674fffcf8bd",
+      "pivot": {
+        "translation": [
+          -1.6799999475479126,
+          0.3700000047683716,
+          0
+        ],
+        "rotation": [
+          0,
+          0.19866932928562164,
+          0,
+          0.9800665974617004
+        ]
+      },
+      "materials": [
+        "Cushion"
+      ]
+    },
+    "ChairCushion": {
+      "tris": 960,
+      "primitiveSha256": "a0b2e7085deba2b12335fe74148a2003e4598d9b2d74c820225433c41e5b0cf6",
+      "pivot": {
+        "translation": [
+          -0.550000011920929,
+          0.5899999737739563,
+          -0.23999999463558197
+        ],
+        "rotation": [
+          0,
+          0.04997917264699936,
+          0,
+          0.9987502694129944
+        ]
+      },
+      "materials": [
+        "Cushion"
+      ]
+    },
+    "ChairCushion_L1": {
+      "tris": 380,
+      "primitiveSha256": "4c632d439cce671076fdf0cffe85a224c6f908be734c18f633b8126332c3ae79",
+      "pivot": {
+        "translation": [
+          -0.550000011920929,
+          0.5899999737739563,
+          -0.23999999463558197
+        ],
+        "rotation": [
+          0,
+          0.04997917264699936,
+          0,
+          0.9987502694129944
+        ]
+      },
+      "materials": [
+        "Cushion"
+      ]
+    },
+    "ChairCushion_L2": {
+      "tris": 150,
+      "primitiveSha256": "5688e2415810c3eb721920d1768188ec2b21a27e99990727f4d45cefae29d476",
+      "pivot": {
+        "translation": [
+          -0.550000011920929,
+          0.5899999737739563,
+          -0.23999999463558197
+        ],
+        "rotation": [
+          0,
+          0.04997917264699936,
+          0,
+          0.9987502694129944
+        ]
+      },
+      "materials": [
+        "Cushion"
+      ]
+    },
+    "Curtains": {
+      "tris": 2304,
+      "primitiveSha256": "89ad559b4767474f98e5bafe7dbbcec3654ee0d63182228b101e562188aa80fb",
+      "pivot": {},
+      "materials": [
+        "Curtain"
+      ]
+    },
+    "Curtains_L1": {
+      "tris": 864,
+      "primitiveSha256": "c12088f0716e9707ecbd22d84f69ba18aa0bb4cc4c642d063cc9acb336e4ec91",
+      "pivot": {},
+      "materials": [
+        "Curtain"
+      ]
+    },
+    "Curtains_L2": {
+      "tris": 432,
+      "primitiveSha256": "373682afc16b80e0a2c2fe75118e3539f77be2fbfb42a1101b460199b8aca51f",
+      "pivot": {},
+      "materials": [
+        "Curtain"
+      ]
+    },
+    "Pillow1": {
+      "tris": 1400,
+      "primitiveSha256": "4aeb1f982883ec98a0536fa25a547c6a778585cdd94ff6a73510054dddef827c",
+      "pivot": {
+        "translation": [
+          -2.2200000286102295,
+          0.6700000166893005,
+          1
+        ],
+        "rotation": [
+          0.0002999687858391553,
+          0.01999642141163349,
+          0.014996436424553394,
+          0.9996875524520874
+        ]
+      },
+      "materials": [
+        "Pillow"
+      ]
+    },
+    "Pillow1_L1": {
+      "tris": 560,
+      "primitiveSha256": "4ae4e55e2d3e0fd7be3ec7496407290883b7c5d6074f39c64347f6df4e3a94a0",
+      "pivot": {
+        "translation": [
+          -2.2200000286102295,
+          0.6700000166893005,
+          1
+        ],
+        "rotation": [
+          0.0002999687858391553,
+          0.01999642141163349,
+          0.014996436424553394,
+          0.9996875524520874
+        ]
+      },
+      "materials": [
+        "Pillow"
+      ]
+    },
+    "Pillow1_L2": {
+      "tris": 208,
+      "primitiveSha256": "2c82369526a559453cba3b280ca5a4d3e3993aff6e854dbaaddedbcbb7daf356",
+      "pivot": {
+        "translation": [
+          -2.2200000286102295,
+          0.6700000166893005,
+          1
+        ],
+        "rotation": [
+          0.0002999687858391553,
+          0.01999642141163349,
+          0.014996436424553394,
+          0.9996875524520874
+        ]
+      },
+      "materials": [
+        "Pillow"
+      ]
+    },
+    "Pillow2": {
+      "tris": 1400,
+      "primitiveSha256": "18a910be90dfc66b615607e534579a1770aa66f6d9588698e3d4fc897a2445d6",
+      "pivot": {
+        "translation": [
+          -2.3499999046325684,
+          0.7200000286102295,
+          1
+        ],
+        "rotation": [
+          0.007647330407053232,
+          -0.012903545051813126,
+          -0.5097837448120117,
+          0.8601718544960022
+        ]
+      },
+      "materials": [
+        "Pillow"
+      ]
+    },
+    "Pillow2_L1": {
+      "tris": 560,
+      "primitiveSha256": "3dac4905707453aeb2fb76e4563d16a7e7f0e9d67bd5019981039099a1f8fa60",
+      "pivot": {
+        "translation": [
+          -2.3499999046325684,
+          0.7200000286102295,
+          1
+        ],
+        "rotation": [
+          0.007647330407053232,
+          -0.012903545051813126,
+          -0.5097837448120117,
+          0.8601718544960022
+        ]
+      },
+      "materials": [
+        "Pillow"
+      ]
+    },
+    "Pillow2_L2": {
+      "tris": 208,
+      "primitiveSha256": "4a62655acae8d419d7dc5da3569d373bf07b3a676bf193fdc4d829948cdcfd5a",
+      "pivot": {
+        "translation": [
+          -2.3499999046325684,
+          0.7200000286102295,
+          1
+        ],
+        "rotation": [
+          0.007647330407053232,
+          -0.012903545051813126,
+          -0.5097837448120117,
+          0.8601718544960022
+        ]
+      },
+      "materials": [
+        "Pillow"
+      ]
+    },
+    "Quilt": {
+      "tris": 1796,
+      "primitiveSha256": "eead2b839bcca9ab9239ac776737d6605bc5c3e155eb867a739ac4bab5e64bb1",
+      "pivot": {},
+      "materials": [
+        "Quilt"
+      ]
+    },
+    "Quilt_L1": {
+      "tris": 360,
+      "primitiveSha256": "f14617323b44a667879de099952b1c599d0baae78fe12a875fb2dd59cfc6d232",
+      "pivot": {},
+      "materials": [
+        "Quilt"
+      ]
+    },
+    "Quilt_L2": {
+      "tris": 108,
+      "primitiveSha256": "033e8a8b141ba2893b9a714eccc0fc18ed6989b42bf3cc2a2515fd079442e6fa",
+      "pivot": {},
+      "materials": [
+        "Quilt"
+      ]
+    },
+    "QuiltSleep": {
+      "tris": 2972,
+      "primitiveSha256": "e19f689a5eed2eb738eb8bdecc3be5e3a03f5c6d22149b6ea934c01a5aa9cc33",
+      "pivot": {},
+      "materials": [
+        "Quilt"
+      ]
+    },
+    "QuiltSleep_L1": {
+      "tris": 900,
+      "primitiveSha256": "d7c7b3ef332f2d5dd8500452a06edaea574547418d6d9f4a974bfeedaf24c22f",
+      "pivot": {},
+      "materials": [
+        "Quilt"
+      ]
+    },
+    "QuiltSleep_L2": {
+      "tris": 340,
+      "primitiveSha256": "52143cafd5353a60341ed6931402c42a704128b18282c5aafc5531c252727e97",
+      "pivot": {},
+      "materials": [
+        "Quilt"
+      ]
+    },
+    "Runner": {
+      "tris": 920,
+      "primitiveSha256": "6cd590332efa67525276984c0134a06d7b1e208729d49c4d867c9bd5ab57229f",
+      "pivot": {},
+      "materials": [
+        "Runner"
+      ]
+    },
+    "Runner_L1": {
+      "tris": 180,
+      "primitiveSha256": "baab2c12fc6ad591c234a8fcebccd04852bfc1988330f65aa746b0f771a12b92",
+      "pivot": {},
+      "materials": [
+        "Runner"
+      ]
+    },
+    "Runner_L2": {
+      "tris": 72,
+      "primitiveSha256": "fcd7c4ce2cbd75081ca4bbf049f5d804b000291ab87c8bbacc5eeea261903b30",
+      "pivot": {},
+      "materials": [
+        "Runner"
+      ]
+    }
+  },
+  "changedMeshNodes": [
+    "Blanket",
+    "Blanket_L1",
+    "Blanket_L2",
+    "Curtains",
+    "Curtains_L1",
+    "Curtains_L2",
+    "Pillow1",
+    "Pillow1_L1",
+    "Pillow1_L2",
+    "Pillow2",
+    "Pillow2_L1",
+    "Pillow2_L2"
+  ],
+  "afterFrames": [
+    {
+      "quality": "low",
+      "hour": 12,
+      "tier": 3,
+      "asset": "bed",
+      "near": true,
+      "underLod": 1,
+      "pos": [
+        0.046291282816921075,
+        3.299839986910786,
+        -3.098429297464218
+      ],
+      "target": [
+        -1.3013948561588695,
+        1.8308399869107856,
+        -1.7979801170605678
+      ],
+      "calls": 135,
+      "tris": 635995,
+      "underDrawTris": 10362,
+      "inner": true,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          true
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          true
+        ],
+        [
+          "QuiltSleep",
+          1,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "bed-low-12h-near-t3",
+      "nearClip": 0.95
+    },
+    {
+      "quality": "low",
+      "hour": 12,
+      "tier": 3,
+      "asset": "curtains",
+      "near": true,
+      "underLod": 1,
+      "pos": [
+        -0.7854518220283373,
+        2.9719767836664324,
+        -4.018084345589531
+      ],
+      "target": [
+        -0.6784719231923464,
+        2.8679767836664323,
+        -0.9781606127888148
+      ],
+      "calls": 143,
+      "tris": 647438,
+      "underDrawTris": 10362,
+      "inner": true,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          true
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          true
+        ],
+        [
+          "QuiltSleep",
+          1,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "curtains-low-12h-near-t3",
+      "nearClip": 0.18
+    },
+    {
+      "quality": "low",
+      "hour": 12,
+      "tier": 3,
+      "asset": "room",
+      "near": false,
+      "underLod": 1,
+      "pos": [
+        -0.8632296139529488,
+        11.645180776314207,
+        -4.1871867260675435
+      ],
+      "target": [
+        -0.8193015161895507,
+        2.064180776314208,
+        -1.9057855508625179
+      ],
+      "calls": 170,
+      "tris": 638047,
+      "underDrawTris": 10362,
+      "inner": true,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          2,
+          true
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          2,
+          true
+        ],
+        [
+          "Pillow2",
+          2,
+          true
+        ],
+        [
+          "Quilt",
+          2,
+          true
+        ],
+        [
+          "QuiltSleep",
+          2,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "room-low-12h-far-t3",
+      "nearClip": 0.05,
+      "diagnosticRoofHidden": true
+    },
+    {
+      "quality": "low",
+      "hour": 12,
+      "tier": 0,
+      "asset": "under",
+      "near": true,
+      "underLod": 1,
+      "pos": [
+        -14.6,
+        -6.782685325171283,
+        19.799999999999997
+      ],
+      "target": [
+        -5,
+        -4.862685325171282,
+        6.999999999999998
+      ],
+      "calls": 118,
+      "tris": 416820,
+      "underDrawTris": 9984,
+      "inner": false,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          2,
+          true
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          2,
+          true
+        ],
+        [
+          "Pillow2",
+          2,
+          true
+        ],
+        [
+          "Quilt",
+          2,
+          true
+        ],
+        [
+          "QuiltSleep",
+          2,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "under-low-12h-near-t0",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "low",
+      "hour": 12,
+      "tier": 1,
+      "asset": "under",
+      "near": true,
+      "underLod": 1,
+      "pos": [
+        -14.599999999999998,
+        -6.780625772366679,
+        19.8
+      ],
+      "target": [
+        -4.999999999999999,
+        -4.860625772366678,
+        7
+      ],
+      "calls": 118,
+      "tris": 416876,
+      "underDrawTris": 10020,
+      "inner": false,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          2,
+          true
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          2,
+          true
+        ],
+        [
+          "Pillow2",
+          2,
+          true
+        ],
+        [
+          "Quilt",
+          2,
+          true
+        ],
+        [
+          "QuiltSleep",
+          2,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "under-low-12h-near-t1",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "low",
+      "hour": 12,
+      "tier": 2,
+      "asset": "under",
+      "near": true,
+      "underLod": 1,
+      "pos": [
+        -14.600000000000001,
+        -6.778644668722328,
+        19.799999999999994
+      ],
+      "target": [
+        -5.000000000000001,
+        -4.858644668722328,
+        7
+      ],
+      "calls": 112,
+      "tris": 417620,
+      "underDrawTris": 10056,
+      "inner": false,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          2,
+          true
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          2,
+          true
+        ],
+        [
+          "Pillow2",
+          2,
+          true
+        ],
+        [
+          "Quilt",
+          2,
+          true
+        ],
+        [
+          "QuiltSleep",
+          2,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "under-low-12h-near-t2",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "low",
+      "hour": 12,
+      "tier": 3,
+      "asset": "under",
+      "near": true,
+      "underLod": 1,
+      "pos": [
+        -14.600000000000003,
+        -6.776745961386574,
+        19.8
+      ],
+      "target": [
+        -5.000000000000002,
+        -4.856745961386573,
+        7.000000000000001
+      ],
+      "calls": 113,
+      "tris": 417982,
+      "underDrawTris": 10362,
+      "inner": false,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          2,
+          true
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          2,
+          true
+        ],
+        [
+          "Pillow2",
+          2,
+          true
+        ],
+        [
+          "Quilt",
+          2,
+          true
+        ],
+        [
+          "QuiltSleep",
+          2,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "under-low-12h-near-t3",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "low",
+      "hour": 12,
+      "tier": 0,
+      "asset": "under",
+      "near": false,
+      "underLod": 1,
+      "pos": [
+        -34.400000000000006,
+        -10.734933433341459,
+        46.20000000000002
+      ],
+      "target": [
+        -5,
+        -4.854933433341454,
+        7.000000000000001
+      ],
+      "calls": 122,
+      "tris": 379529,
+      "underDrawTris": 9984,
+      "inner": false,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          2,
+          true
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          2,
+          true
+        ],
+        [
+          "Pillow2",
+          2,
+          true
+        ],
+        [
+          "Quilt",
+          2,
+          true
+        ],
+        [
+          "QuiltSleep",
+          2,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "under-low-12h-far-t0",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "low",
+      "hour": 12,
+      "tier": 1,
+      "asset": "under",
+      "near": false,
+      "underLod": 1,
+      "pos": [
+        -34.400000000000006,
+        -10.733210695865512,
+        46.20000000000002
+      ],
+      "target": [
+        -5,
+        -4.853210695865507,
+        7
+      ],
+      "calls": 123,
+      "tris": 379555,
+      "underDrawTris": 10020,
+      "inner": false,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          2,
+          true
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          2,
+          true
+        ],
+        [
+          "Pillow2",
+          2,
+          true
+        ],
+        [
+          "Quilt",
+          2,
+          true
+        ],
+        [
+          "QuiltSleep",
+          2,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "under-low-12h-far-t1",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "low",
+      "hour": 12,
+      "tier": 2,
+      "asset": "under",
+      "near": false,
+      "underLod": 1,
+      "pos": [
+        -34.4,
+        -10.731581181338655,
+        46.20000000000001
+      ],
+      "target": [
+        -4.999999999999999,
+        -4.851581181338652,
+        7
+      ],
+      "calls": 123,
+      "tris": 380363,
+      "underDrawTris": 10056,
+      "inner": false,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          2,
+          true
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          2,
+          true
+        ],
+        [
+          "Pillow2",
+          2,
+          true
+        ],
+        [
+          "Quilt",
+          2,
+          true
+        ],
+        [
+          "QuiltSleep",
+          2,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "under-low-12h-far-t2",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "low",
+      "hour": 12,
+      "tier": 3,
+      "asset": "under",
+      "near": false,
+      "underLod": 1,
+      "pos": [
+        -34.4,
+        -10.730048136403529,
+        46.20000000000001
+      ],
+      "target": [
+        -4.999999999999999,
+        -4.850048136403526,
+        7.000000000000001
+      ],
+      "calls": 124,
+      "tris": 380693,
+      "underDrawTris": 10362,
+      "inner": false,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          2,
+          true
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          2,
+          true
+        ],
+        [
+          "Pillow2",
+          2,
+          true
+        ],
+        [
+          "Quilt",
+          2,
+          true
+        ],
+        [
+          "QuiltSleep",
+          2,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "under-low-12h-far-t3",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "low",
+      "hour": 22,
+      "tier": 3,
+      "asset": "bed",
+      "near": true,
+      "underLod": 1,
+      "pos": [
+        0.0462912828169213,
+        3.3153853845031227,
+        -3.0984292974642185
+      ],
+      "target": [
+        -1.3013948561588693,
+        1.8463853845031224,
+        -1.797980117060568
+      ],
+      "calls": 133,
+      "tris": 638607,
+      "underDrawTris": 10362,
+      "inner": true,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          false
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          false
+        ],
+        [
+          "QuiltSleep",
+          1,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "bed-low-22h-near-t3",
+      "nearClip": 0.95
+    },
+    {
+      "quality": "low",
+      "hour": 22,
+      "tier": 3,
+      "asset": "curtains",
+      "near": true,
+      "underLod": 1,
+      "pos": [
+        -0.7854518220283373,
+        2.9917165252360927,
+        -4.018084345589531
+      ],
+      "target": [
+        -0.6784719231923464,
+        2.8877165252360926,
+        -0.9781606127888147
+      ],
+      "calls": 138,
+      "tris": 655031,
+      "underDrawTris": 10362,
+      "inner": true,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          false
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          false
+        ],
+        [
+          "QuiltSleep",
+          1,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "curtains-low-22h-near-t3",
+      "nearClip": 0.18
+    },
+    {
+      "quality": "low",
+      "hour": 22,
+      "tier": 3,
+      "asset": "room",
+      "near": false,
+      "underLod": 1,
+      "pos": [
+        -0.8632296139529488,
+        11.663942633632306,
+        -4.1871867260675435
+      ],
+      "target": [
+        -0.8193015161895507,
+        2.082942633632306,
+        -1.9057855508625177
+      ],
+      "calls": 162,
+      "tris": 639908,
+      "underDrawTris": 10362,
+      "inner": true,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          2,
+          false
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          2,
+          true
+        ],
+        [
+          "Pillow2",
+          2,
+          true
+        ],
+        [
+          "Quilt",
+          2,
+          false
+        ],
+        [
+          "QuiltSleep",
+          2,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "room-low-22h-far-t3",
+      "nearClip": 0.05,
+      "diagnosticRoofHidden": true
+    },
+    {
+      "quality": "low",
+      "hour": 22,
+      "tier": 0,
+      "asset": "under",
+      "near": true,
+      "underLod": 1,
+      "pos": [
+        -14.6,
+        -6.764938733205021,
+        19.8
+      ],
+      "target": [
+        -5,
+        -4.84493873320502,
+        7
+      ],
+      "calls": 109,
+      "tris": 413640,
+      "underDrawTris": 9984,
+      "inner": false,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          2,
+          false
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          2,
+          true
+        ],
+        [
+          "Pillow2",
+          2,
+          true
+        ],
+        [
+          "Quilt",
+          2,
+          false
+        ],
+        [
+          "QuiltSleep",
+          2,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "under-low-22h-near-t0",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "low",
+      "hour": 22,
+      "tier": 1,
+      "asset": "under",
+      "near": true,
+      "underLod": 1,
+      "pos": [
+        -14.6,
+        -6.763929804039154,
+        19.8
+      ],
+      "target": [
+        -5,
+        -4.843929804039153,
+        7
+      ],
+      "calls": 109,
+      "tris": 413728,
+      "underDrawTris": 10020,
+      "inner": false,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          2,
+          false
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          2,
+          true
+        ],
+        [
+          "Pillow2",
+          2,
+          true
+        ],
+        [
+          "Quilt",
+          2,
+          false
+        ],
+        [
+          "QuiltSleep",
+          2,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "under-low-22h-near-t1",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "low",
+      "hour": 22,
+      "tier": 2,
+      "asset": "under",
+      "near": true,
+      "underLod": 1,
+      "pos": [
+        -14.600000000000001,
+        -6.763032589059258,
+        19.799999999999994
+      ],
+      "target": [
+        -5.000000000000001,
+        -4.843032589059258,
+        6.999999999999999
+      ],
+      "calls": 109,
+      "tris": 414504,
+      "underDrawTris": 10056,
+      "inner": false,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          2,
+          false
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          2,
+          true
+        ],
+        [
+          "Pillow2",
+          2,
+          true
+        ],
+        [
+          "Quilt",
+          2,
+          false
+        ],
+        [
+          "QuiltSleep",
+          2,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "under-low-22h-near-t2",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "low",
+      "hour": 22,
+      "tier": 3,
+      "asset": "under",
+      "near": true,
+      "underLod": 1,
+      "pos": [
+        -14.6,
+        -6.762248875875305,
+        19.8
+      ],
+      "target": [
+        -5,
+        -4.842248875875304,
+        6.999999999999999
+      ],
+      "calls": 110,
+      "tris": 414802,
+      "underDrawTris": 10362,
+      "inner": false,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          2,
+          false
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          2,
+          true
+        ],
+        [
+          "Pillow2",
+          2,
+          true
+        ],
+        [
+          "Quilt",
+          2,
+          false
+        ],
+        [
+          "QuiltSleep",
+          2,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "under-low-22h-near-t3",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "low",
+      "hour": 22,
+      "tier": 0,
+      "asset": "under",
+      "near": false,
+      "underLod": 1,
+      "pos": [
+        -34.400000000000006,
+        -10.72158022595643,
+        46.20000000000002
+      ],
+      "target": [
+        -5,
+        -4.841580225956425,
+        7
+      ],
+      "calls": 119,
+      "tris": 376381,
+      "underDrawTris": 9984,
+      "inner": false,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          2,
+          false
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          2,
+          true
+        ],
+        [
+          "Pillow2",
+          2,
+          true
+        ],
+        [
+          "Quilt",
+          2,
+          false
+        ],
+        [
+          "QuiltSleep",
+          2,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "under-low-22h-far-t0",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "low",
+      "hour": 22,
+      "tier": 1,
+      "asset": "under",
+      "near": false,
+      "underLod": 1,
+      "pos": [
+        -34.400000000000006,
+        -10.721027971519858,
+        46.20000000000002
+      ],
+      "target": [
+        -5,
+        -4.841027971519853,
+        7
+      ],
+      "calls": 120,
+      "tris": 376439,
+      "underDrawTris": 10020,
+      "inner": false,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          2,
+          false
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          2,
+          true
+        ],
+        [
+          "Pillow2",
+          2,
+          true
+        ],
+        [
+          "Quilt",
+          2,
+          false
+        ],
+        [
+          "QuiltSleep",
+          2,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "under-low-22h-far-t1",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "low",
+      "hour": 22,
+      "tier": 2,
+      "asset": "under",
+      "near": false,
+      "underLod": 1,
+      "pos": [
+        -34.400000000000006,
+        -10.720593212876622,
+        46.20000000000002
+      ],
+      "target": [
+        -5,
+        -4.840593212876618,
+        7
+      ],
+      "calls": 120,
+      "tris": 377183,
+      "underDrawTris": 10056,
+      "inner": false,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          2,
+          false
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          2,
+          true
+        ],
+        [
+          "Pillow2",
+          2,
+          true
+        ],
+        [
+          "Quilt",
+          2,
+          false
+        ],
+        [
+          "QuiltSleep",
+          2,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "under-low-22h-far-t2",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "low",
+      "hour": 22,
+      "tier": 3,
+      "asset": "under",
+      "near": false,
+      "underLod": 1,
+      "pos": [
+        -34.400000000000006,
+        -10.72027681623928,
+        46.20000000000002
+      ],
+      "target": [
+        -5.000000000000002,
+        -4.8402768162392755,
+        7
+      ],
+      "calls": 121,
+      "tris": 377545,
+      "underDrawTris": 10362,
+      "inner": false,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          2,
+          false
+        ],
+        [
+          "Curtains",
+          1,
+          true
+        ],
+        [
+          "Pillow1",
+          2,
+          true
+        ],
+        [
+          "Pillow2",
+          2,
+          true
+        ],
+        [
+          "Quilt",
+          2,
+          false
+        ],
+        [
+          "QuiltSleep",
+          2,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "under-low-22h-far-t3",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "high",
+      "hour": 12,
+      "tier": 3,
+      "asset": "bed",
+      "near": true,
+      "underLod": 0,
+      "pos": [
+        0.04629128281692063,
+        3.3239205880039213,
+        -3.098429297464218
+      ],
+      "target": [
+        -1.3013948561588695,
+        1.8549205880039208,
+        -1.7979801170605678
+      ],
+      "calls": 207,
+      "tris": 1163750,
+      "underDrawTris": 30011,
+      "inner": true,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          0,
+          true
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          0,
+          true
+        ],
+        [
+          "Pillow2",
+          0,
+          true
+        ],
+        [
+          "Quilt",
+          0,
+          true
+        ],
+        [
+          "QuiltSleep",
+          0,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "bed-high-12h-near-t3",
+      "nearClip": 0.95
+    },
+    {
+      "quality": "high",
+      "hour": 12,
+      "tier": 3,
+      "asset": "curtains",
+      "near": true,
+      "underLod": 0,
+      "pos": [
+        -0.7854518220283373,
+        2.998998606545014,
+        -4.018084345589531
+      ],
+      "target": [
+        -0.6784719231923464,
+        2.894998606545014,
+        -0.9781606127888147
+      ],
+      "calls": 220,
+      "tris": 1307813,
+      "underDrawTris": 30011,
+      "inner": true,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          0,
+          true
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          0,
+          true
+        ],
+        [
+          "Pillow2",
+          0,
+          true
+        ],
+        [
+          "Quilt",
+          0,
+          true
+        ],
+        [
+          "QuiltSleep",
+          0,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "curtains-high-12h-near-t3",
+      "nearClip": 0.18
+    },
+    {
+      "quality": "high",
+      "hour": 12,
+      "tier": 3,
+      "asset": "room",
+      "near": false,
+      "underLod": 0,
+      "pos": [
+        -0.8632296139529488,
+        11.669957083939963,
+        -4.1871867260675435
+      ],
+      "target": [
+        -0.8193015161895507,
+        2.0889570839399623,
+        -1.9057855508625179
+      ],
+      "calls": 231,
+      "tris": 1237079,
+      "underDrawTris": 30011,
+      "inner": true,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          true
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          true
+        ],
+        [
+          "QuiltSleep",
+          1,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "room-high-12h-far-t3",
+      "nearClip": 0.05,
+      "diagnosticRoofHidden": true
+    },
+    {
+      "quality": "high",
+      "hour": 12,
+      "tier": 0,
+      "asset": "under",
+      "near": true,
+      "underLod": 0,
+      "pos": [
+        -14.599999999999998,
+        -6.7602038970816505,
+        19.8
+      ],
+      "target": [
+        -4.999999999999999,
+        -4.84020389708165,
+        7
+      ],
+      "calls": 168,
+      "tris": 1086960,
+      "underDrawTris": 28979,
+      "inner": false,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          true
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          true
+        ],
+        [
+          "QuiltSleep",
+          1,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "under-high-12h-near-t0",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "high",
+      "hour": 12,
+      "tier": 1,
+      "asset": "under",
+      "near": true,
+      "underLod": 0,
+      "pos": [
+        -14.6,
+        -6.760484015781443,
+        19.8
+      ],
+      "target": [
+        -5,
+        -4.840484015781442,
+        7
+      ],
+      "calls": 168,
+      "tris": 1101218,
+      "underDrawTris": 29023,
+      "inner": false,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          true
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          true
+        ],
+        [
+          "QuiltSleep",
+          1,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "under-high-12h-near-t1",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "high",
+      "hour": 12,
+      "tier": 2,
+      "asset": "under",
+      "near": true,
+      "underLod": 0,
+      "pos": [
+        -14.6,
+        -6.76088271405128,
+        19.8
+      ],
+      "target": [
+        -5,
+        -4.840882714051279,
+        7
+      ],
+      "calls": 168,
+      "tris": 1102002,
+      "underDrawTris": 29067,
+      "inner": false,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          true
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          true
+        ],
+        [
+          "QuiltSleep",
+          1,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "under-high-12h-near-t2",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "high",
+      "hour": 12,
+      "tier": 3,
+      "asset": "under",
+      "near": true,
+      "underLod": 0,
+      "pos": [
+        -14.6,
+        -6.761399197525245,
+        19.8
+      ],
+      "target": [
+        -5,
+        -4.841399197525244,
+        7.000000000000001
+      ],
+      "calls": 169,
+      "tris": 1102970,
+      "underDrawTris": 30011,
+      "inner": false,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          true
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          true
+        ],
+        [
+          "QuiltSleep",
+          1,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "under-high-12h-near-t3",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "high",
+      "hour": 12,
+      "tier": 0,
+      "asset": "under",
+      "near": false,
+      "underLod": 0,
+      "pos": [
+        -34.400000000000006,
+        -10.722032437162333,
+        46.20000000000002
+      ],
+      "target": [
+        -5,
+        -4.84203243716233,
+        7
+      ],
+      "calls": 195,
+      "tris": 893374,
+      "underDrawTris": 28979,
+      "inner": false,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          true
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          true
+        ],
+        [
+          "QuiltSleep",
+          1,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "under-high-12h-far-t0",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "high",
+      "hour": 12,
+      "tier": 1,
+      "asset": "under",
+      "near": false,
+      "underLod": 0,
+      "pos": [
+        -34.4,
+        -10.722781171296706,
+        46.20000000000001
+      ],
+      "target": [
+        -4.999999999999997,
+        -4.842781171296703,
+        7
+      ],
+      "calls": 195,
+      "tris": 893424,
+      "underDrawTris": 29023,
+      "inner": false,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          true
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          true
+        ],
+        [
+          "QuiltSleep",
+          1,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "under-high-12h-far-t1",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "high",
+      "hour": 12,
+      "tier": 2,
+      "asset": "under",
+      "near": false,
+      "underLod": 0,
+      "pos": [
+        -34.400000000000006,
+        -10.723643908151445,
+        46.20000000000002
+      ],
+      "target": [
+        -5,
+        -4.843643908151441,
+        7
+      ],
+      "calls": 179,
+      "tris": 849736,
+      "underDrawTris": 29067,
+      "inner": false,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          true
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          true
+        ],
+        [
+          "QuiltSleep",
+          1,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "under-high-12h-far-t2",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "high",
+      "hour": 12,
+      "tier": 3,
+      "asset": "under",
+      "near": false,
+      "underLod": 0,
+      "pos": [
+        -34.400000000000006,
+        -10.724618928810754,
+        46.20000000000002
+      ],
+      "target": [
+        -5.000000000000001,
+        -4.84461892881075,
+        7
+      ],
+      "calls": 180,
+      "tris": 850704,
+      "underDrawTris": 30011,
+      "inner": false,
+      "tucked": false,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          true
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          true
+        ],
+        [
+          "QuiltSleep",
+          1,
+          false
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "under-high-12h-far-t3",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "high",
+      "hour": 22,
+      "tier": 3,
+      "asset": "bed",
+      "near": true,
+      "underLod": 0,
+      "pos": [
+        0.0462912828169213,
+        3.3182957093552736,
+        -3.098429297464219
+      ],
+      "target": [
+        -1.3013948561588695,
+        1.849295709355273,
+        -1.7979801170605685
+      ],
+      "calls": 199,
+      "tris": 1196181,
+      "underDrawTris": 30011,
+      "inner": true,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          0,
+          false
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          0,
+          true
+        ],
+        [
+          "Pillow2",
+          0,
+          true
+        ],
+        [
+          "Quilt",
+          0,
+          false
+        ],
+        [
+          "QuiltSleep",
+          0,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "bed-high-22h-near-t3",
+      "nearClip": 0.95
+    },
+    {
+      "quality": "high",
+      "hour": 22,
+      "tier": 3,
+      "asset": "curtains",
+      "near": true,
+      "underLod": 0,
+      "pos": [
+        -0.7854518220283372,
+        2.9921021688201423,
+        -4.018084345589531
+      ],
+      "target": [
+        -0.6784719231923463,
+        2.8881021688201423,
+        -0.9781606127888146
+      ],
+      "calls": 212,
+      "tris": 1318021,
+      "underDrawTris": 30011,
+      "inner": true,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          0,
+          false
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          0,
+          true
+        ],
+        [
+          "Pillow2",
+          0,
+          true
+        ],
+        [
+          "Quilt",
+          0,
+          false
+        ],
+        [
+          "QuiltSleep",
+          0,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "curtains-high-22h-near-t3",
+      "nearClip": 0.18
+    },
+    {
+      "quality": "high",
+      "hour": 22,
+      "tier": 3,
+      "asset": "room",
+      "near": false,
+      "underLod": 0,
+      "pos": [
+        -0.8632296139529487,
+        11.661802827592476,
+        -4.1871867260675435
+      ],
+      "target": [
+        -0.8193015161895506,
+        2.080802827592477,
+        -1.9057855508625177
+      ],
+      "calls": 220,
+      "tris": 1227315,
+      "underDrawTris": 30011,
+      "inner": true,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          false
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          false
+        ],
+        [
+          "QuiltSleep",
+          1,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "room-high-22h-far-t3",
+      "nearClip": 0.05,
+      "diagnosticRoofHidden": true
+    },
+    {
+      "quality": "high",
+      "hour": 22,
+      "tier": 0,
+      "asset": "under",
+      "near": true,
+      "underLod": 0,
+      "pos": [
+        -14.6,
+        -6.76959972552194,
+        19.8
+      ],
+      "target": [
+        -5,
+        -4.849599725521939,
+        7
+      ],
+      "calls": 158,
+      "tris": 1076875,
+      "underDrawTris": 28979,
+      "inner": false,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          false
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          false
+        ],
+        [
+          "QuiltSleep",
+          1,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "under-high-22h-near-t0",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "high",
+      "hour": 22,
+      "tier": 1,
+      "asset": "under",
+      "near": true,
+      "underLod": 0,
+      "pos": [
+        -14.6,
+        -6.771102696078094,
+        19.8
+      ],
+      "target": [
+        -5,
+        -4.851102696078093,
+        7
+      ],
+      "calls": 158,
+      "tris": 1091133,
+      "underDrawTris": 29023,
+      "inner": false,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          false
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          false
+        ],
+        [
+          "QuiltSleep",
+          1,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "under-high-22h-near-t1",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "high",
+      "hour": 22,
+      "tier": 2,
+      "asset": "under",
+      "near": true,
+      "underLod": 0,
+      "pos": [
+        -14.6,
+        -6.772703089559392,
+        19.8
+      ],
+      "target": [
+        -5,
+        -4.852703089559391,
+        7
+      ],
+      "calls": 158,
+      "tris": 1091917,
+      "underDrawTris": 29067,
+      "inner": false,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          false
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          false
+        ],
+        [
+          "QuiltSleep",
+          1,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "under-high-22h-near-t2",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "high",
+      "hour": 22,
+      "tier": 3,
+      "asset": "under",
+      "near": true,
+      "underLod": 0,
+      "pos": [
+        -14.6,
+        -6.7743977173439305,
+        19.8
+      ],
+      "target": [
+        -5,
+        -4.85439771734393,
+        7.000000000000001
+      ],
+      "calls": 159,
+      "tris": 1092885,
+      "underDrawTris": 30011,
+      "inner": false,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          false
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          false
+        ],
+        [
+          "QuiltSleep",
+          1,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "under-high-22h-near-t3",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "high",
+      "hour": 22,
+      "tier": 0,
+      "asset": "under",
+      "near": false,
+      "underLod": 0,
+      "pos": [
+        -34.4,
+        -10.736183203057504,
+        46.20000000000001
+      ],
+      "target": [
+        -4.999999999999999,
+        -4.856183203057501,
+        7
+      ],
+      "calls": 185,
+      "tris": 883289,
+      "underDrawTris": 28979,
+      "inner": false,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          false
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          false
+        ],
+        [
+          "QuiltSleep",
+          1,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "under-high-22h-far-t0",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "high",
+      "hour": 22,
+      "tier": 1,
+      "asset": "under",
+      "near": false,
+      "underLod": 0,
+      "pos": [
+        -34.400000000000006,
+        -10.73805598930068,
+        46.20000000000002
+      ],
+      "target": [
+        -5,
+        -4.858055989300676,
+        7
+      ],
+      "calls": 186,
+      "tris": 883355,
+      "underDrawTris": 29023,
+      "inner": false,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          false
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          false
+        ],
+        [
+          "QuiltSleep",
+          1,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "under-high-22h-far-t1",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "high",
+      "hour": 22,
+      "tier": 2,
+      "asset": "under",
+      "near": false,
+      "underLod": 0,
+      "pos": [
+        -34.400000000000006,
+        -10.74001234473657,
+        46.20000000000002
+      ],
+      "target": [
+        -5,
+        -4.860012344736566,
+        7
+      ],
+      "calls": 170,
+      "tris": 839667,
+      "underDrawTris": 29067,
+      "inner": false,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          false
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          false
+        ],
+        [
+          "QuiltSleep",
+          1,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "under-high-22h-far-t2",
+      "nearClip": 0.05
+    },
+    {
+      "quality": "high",
+      "hour": 22,
+      "tier": 3,
+      "asset": "under",
+      "near": false,
+      "underLod": 0,
+      "pos": [
+        -34.400000000000006,
+        -10.74204837152513,
+        46.20000000000002
+      ],
+      "target": [
+        -5,
+        -4.862048371525126,
+        7
+      ],
+      "calls": 171,
+      "tris": 840635,
+      "underDrawTris": 30011,
+      "inner": false,
+      "tucked": true,
+      "soft": [
+        [
+          "Blanket",
+          1,
+          false
+        ],
+        [
+          "Curtains",
+          0,
+          true
+        ],
+        [
+          "Pillow1",
+          1,
+          true
+        ],
+        [
+          "Pillow2",
+          1,
+          true
+        ],
+        [
+          "Quilt",
+          1,
+          false
+        ],
+        [
+          "QuiltSleep",
+          1,
+          true
+        ]
+      ],
+      "size": [
+        1264,
+        705
+      ],
+      "log": [
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+        "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+      ],
+      "key": "under-high-22h-far-t3",
+      "nearClip": 0.05
+    }
+  ],
+  "pairs": {
+    "matched": 44,
+    "mismatched": 0,
+    "retaken": [
+      "bed-low-12h-near-t3"
+    ],
+    "sheets": [
+      "compare-low-12h.jpg",
+      "compare-low-22h.jpg",
+      "compare-high-12h.jpg",
+      "compare-high-22h.jpg"
+    ],
+    "sampleKeys": [
+      "under-high-12h-near-t3",
+      "curtains-low-12h-near-t3",
+      "bed-low-12h-near-t3"
+    ]
+  },
+  "frozenComparison": {
+    "method": "Same scene / camera / visibility / instance counts and LOD. Swap only 4 cloth geometries and under geometry+draw ranges. Render scene and refresh shadows, no simulation or postprocessing. Repeated B/A/B/A.",
+    "samples": [
+      {
+        "quality": "low",
+        "asset": "under",
+        "near": false,
+        "hour": 12,
+        "tier": 3,
+        "repeats": [
+          {
+            "asset": "before",
+            "calls": 128,
+            "tris": 380706
+          },
+          {
+            "asset": "after",
+            "calls": 128,
+            "tris": 380676
+          },
+          {
+            "asset": "before",
+            "calls": 128,
+            "tris": 380706
+          },
+          {
+            "asset": "after",
+            "calls": 128,
+            "tris": 380676
+          }
+        ]
+      },
+      {
+        "quality": "low",
+        "asset": "under",
+        "near": false,
+        "hour": 22,
+        "tier": 3,
+        "repeats": [
+          {
+            "asset": "before",
+            "calls": 123,
+            "tris": 377574
+          },
+          {
+            "asset": "after",
+            "calls": 123,
+            "tris": 377544
+          },
+          {
+            "asset": "before",
+            "calls": 123,
+            "tris": 377574
+          },
+          {
+            "asset": "after",
+            "calls": 123,
+            "tris": 377544
+          }
+        ]
+      },
+      {
+        "quality": "low",
+        "asset": "bed",
+        "near": true,
+        "hour": 12,
+        "tier": 3,
+        "repeats": [
+          {
+            "asset": "before",
+            "calls": 133,
+            "tris": 611952
+          },
+          {
+            "asset": "after",
+            "calls": 133,
+            "tris": 611888
+          },
+          {
+            "asset": "before",
+            "calls": 133,
+            "tris": 611952
+          },
+          {
+            "asset": "after",
+            "calls": 133,
+            "tris": 611888
+          }
+        ]
+      },
+      {
+        "quality": "low",
+        "asset": "room",
+        "near": false,
+        "hour": 22,
+        "tier": 3,
+        "repeats": [
+          {
+            "asset": "before",
+            "calls": 160,
+            "tris": 615865
+          },
+          {
+            "asset": "after",
+            "calls": 160,
+            "tris": 615801
+          },
+          {
+            "asset": "before",
+            "calls": 160,
+            "tris": 615865
+          },
+          {
+            "asset": "after",
+            "calls": 160,
+            "tris": 615801
+          }
+        ]
+      },
+      {
+        "quality": "high",
+        "asset": "under",
+        "near": false,
+        "hour": 12,
+        "tier": 3,
+        "repeats": [
+          {
+            "asset": "before",
+            "calls": 165,
+            "tris": 835569
+          },
+          {
+            "asset": "after",
+            "calls": 165,
+            "tris": 835474
+          },
+          {
+            "asset": "before",
+            "calls": 165,
+            "tris": 835569
+          },
+          {
+            "asset": "after",
+            "calls": 165,
+            "tris": 835474
+          }
+        ]
+      },
+      {
+        "quality": "high",
+        "asset": "under",
+        "near": false,
+        "hour": 22,
+        "tier": 3,
+        "repeats": [
+          {
+            "asset": "before",
+            "calls": 157,
+            "tris": 830597
+          },
+          {
+            "asset": "after",
+            "calls": 157,
+            "tris": 830502
+          },
+          {
+            "asset": "before",
+            "calls": 157,
+            "tris": 830597
+          },
+          {
+            "asset": "after",
+            "calls": 157,
+            "tris": 830502
+          }
+        ]
+      },
+      {
+        "quality": "high",
+        "asset": "bed",
+        "near": true,
+        "hour": 12,
+        "tier": 3,
+        "repeats": [
+          {
+            "asset": "before",
+            "calls": 180,
+            "tris": 1166900
+          },
+          {
+            "asset": "after",
+            "calls": 180,
+            "tris": 1164340
+          },
+          {
+            "asset": "before",
+            "calls": 180,
+            "tris": 1166900
+          },
+          {
+            "asset": "after",
+            "calls": 180,
+            "tris": 1164340
+          }
+        ]
+      },
+      {
+        "quality": "high",
+        "asset": "room",
+        "near": false,
+        "hour": 22,
+        "tier": 3,
+        "repeats": [
+          {
+            "asset": "before",
+            "calls": 200,
+            "tris": 1192502
+          },
+          {
+            "asset": "after",
+            "calls": 200,
+            "tris": 1189942
+          },
+          {
+            "asset": "before",
+            "calls": 200,
+            "tris": 1192502
+          },
+          {
+            "asset": "after",
+            "calls": 200,
+            "tris": 1189942
+          }
+        ]
+      }
+    ]
+  },
+  "afterConsole": [
+    "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+    "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+    "warn: THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
+    "warn: THREE.WebGLProgram: Program Info Log: (67,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value"
+  ]
+}

@@ -31,7 +31,11 @@ import sys
 
 import bmesh
 import bpy
-from mathutils import Vector
+from mathutils import Vector, Matrix
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from soft_shapes import panel, bed_point
+
 from mathutils.bvhtree import BVHTree
 
 ARGS = sys.argv[sys.argv.index("--") + 1:]
@@ -59,7 +63,7 @@ SHELLS = {
     "Runner": (0.004, 70, 16, ((0.0004, 560, 200), (0.0012, 200, 90), (0.004, 70, 36))),
 }
 # Curtains: columns per pleat and rows, per level
-CURTAIN_GRID = ((8, 8), (4, 4), (4, 2))
+CURTAIN_GRID = ((8, 8), (4, 6), (4, 3))  # three pleats; all levels sample both hem and waist
 
 
 def B(x, y, z):
@@ -329,16 +333,15 @@ def thicken(obj, thickness):
 
 def curtain_panel(name, u0, u1, ytop, ybot, plane, axis, pleats, flare, per_pleat, rows, material):
     """One pleated panel, the formula of soft_furnishings.py on a grid of our choosing."""
-    columns = pleats * per_pleat
+    columns = 3 * per_pleat
     vertices, uvs, faces = [], [], []
     for row in range(rows + 1):
         for column in range(columns + 1):
-            u, t = column / columns, row / rows
-            across = u0 + (u1 - u0) * u + flare * t * (u - 0.5)
-            y = ytop + (ybot - ytop) * t
-            depth = 0.022 * math.sin(u * pleats * math.tau) * (1 + 0.5 * t) + 0.006 * math.sin(t * 9 + u * 4)
-            x3, z3 = (across, plane + depth) if axis == "x" else (plane + depth, across)
-            vertices.append(B(x3, y, z3))
+            t = row / rows
+            if rows == 3:
+                t = (0., .31, .61, 1.)[row]
+            u = column / columns
+            vertices.append(B(*panel(u, t, 1 if flare > 0 else -1, u0, u1, ytop, ybot, plane, axis)))
             uvs.append((u, 1.0 - t))
     for row in range(rows):
         for column in range(columns):
@@ -349,21 +352,50 @@ def curtain_panel(name, u0, u1, ytop, ybot, plane, axis, pleats, flare, per_plea
     layer = mesh.uv_layers.new(name="UVMap")
     for loop in mesh.loops:
         layer.data[loop.index].uv = uvs[loop.vertex_index]
+    for face in mesh.polygons:
+        face.use_smooth = True
     mesh.materials.append(material)
     obj = bpy.data.objects.new(name, mesh)
     bpy.context.scene.collection.objects.link(obj)
     return obj
 
 
-def curtains(level, material):
-    per_pleat, rows = CURTAIN_GRID[level]
-    panels = []
+def curtain_pattern():
     for cx in (-1.55, 1.55):
-        panels.append(curtain_panel("c1", cx - 0.52, cx - 0.26, 1.87, 1.02, 1.72, "x", 5, 0.05, per_pleat, rows, material))
-        panels.append(curtain_panel("c2", cx + 0.26, cx + 0.52, 1.87, 1.02, 1.72, "x", 5, -0.05, per_pleat, rows, material))
-    panels.append(curtain_panel("c3", 0.58, 0.84, 1.84, 1.07, -2.43, "z", 4, 0.04, per_pleat, rows, material))
-    panels.append(curtain_panel("c4", 1.36, 1.62, 1.84, 1.07, -2.43, "z", 4, -0.04, per_pleat, rows, material))
-    return join(panels, "Curtains.new")
+        yield cx - .52, cx - .26, 1.87, 1.02, 1.72, 'x', 1
+        yield cx + .26, cx + .52, 1.87, 1.02, 1.72, 'x', -1
+    yield .58, .84, 1.84, 1.07, -2.43, 'z', 1
+    yield 1.36, 1.62, 1.84, 1.07, -2.43, 'z', -1
+
+
+def curtains(level, material):
+    samples, rows = CURTAIN_GRID[level]
+    panels = [curtain_panel('panel', left, right, top, bottom, plane, axis, 3, side,
+                           samples, rows, material)
+              for left, right, top, bottom, plane, axis, side in curtain_pattern()]
+    return join(panels, 'Curtains.new')
+
+
+def finish_bed(obj, name):
+    # Bend the imported normals with the same surface Jacobian as the geometry.
+    # This also preserves the smooth shading across glTF UV splits.
+    mesh = obj.data
+    normals = [n.vector.copy() for n in mesh.corner_normals]
+    transforms = []
+    delta = .00004
+    for v in mesh.vertices:
+        p = v.co.copy()
+        columns = []
+        for axis in range(3):
+            minus, plus = p.copy(), p.copy()
+            minus[axis] -= delta
+            plus[axis] += delta
+            columns.append((Vector(bed_point(name, *plus)) - Vector(bed_point(name, *minus))) / (2 * delta))
+        transforms.append(Matrix(columns).transposed().inverted_safe().transposed())
+        v.co = bed_point(name, *p)
+    mesh.update()
+    mesh.normals_split_custom_set([(transforms[l.vertex_index] @ normals[l.index]).normalized()
+                                  for l in mesh.loops])
 
 
 def facing_fix(obj, source):
@@ -392,7 +424,21 @@ export = []
 suffix = ("", "_L1", "_L2")
 
 for name, dense in sorted(originals.items()):
+    if 'a1d' in ARGS[2:] and name not in ('Curtains', 'Blanket', 'Pillow1', 'Pillow2'):
+        continue  # pack_soft keeps every unselected primitive directly from the baseline
+
     # `dense` stays as the file has it (the levels take their normals and UVs from it); `source` is its welded copy that gets reduced
+    if name == 'Curtains':
+        mat = dense.data.materials[0]
+        old_world = dense.matrix_world.copy()
+        bpy.data.objects.remove(dense, do_unlink=True)
+        panels = []
+        for left, right, top, bottom, plane, axis, side in curtain_pattern():
+            panels.append(curtain_panel('reference', left, right, top, bottom, plane, axis, 3, side, 16, 24, mat))
+        dense = join(panels, 'Curtains.reference')
+        dense.matrix_world = old_world
+    if name in ('Blanket', 'Pillow1', 'Pillow2'):
+        finish_bed(dense, name)
     source = duplicate(dense, name + ".welded")
     print(name, "vertices welded:", weld(source))
     table = [("source", triangles(dense), None, None)]
@@ -402,10 +448,8 @@ for name, dense in sorted(originals.items()):
         material = dense.data.materials[0]
         for level in range(3):
             lod = curtains(level, material)
-            flipped = facing_fix(lod, dense)
-            lay_over(lod, dense, uvs=False)  # its UVs come from the same formula
             levels.append(lod)
-            print("curtains level", level, "faces turned to match the source:", flipped)
+            print("curtains level", level, "triangles", triangles(lod))
     elif name in SHELLS:
         thickness, columns, lines, plans = SHELLS[name]
         grid, uvs, front_normals = sheet_grid(dense, thickness, columns, lines)

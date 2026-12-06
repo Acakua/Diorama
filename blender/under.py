@@ -15,7 +15,7 @@ pieces, and the lowest ones close like a claw around the heart stone. Roots grip
 with folded leaves hang from the rim and lie over whatever stands out below it.
 
 One mesh holds three levels of detail (the last one also casts the shadow). Vertex colour is a tint times the baked
-occlusion. Bands: "0+" everything, "3+" the blossoms on the vines (the last tier of the zone "deep").
+occlusion. Bands: the four tiers frame four separate rock pockets; "3+" also includes the vine blossoms.
 The page puts its own crystals at the anchors written to under.json (clusters in the fissures, the heart stone).
 """
 import json
@@ -30,7 +30,7 @@ from mathutils.bvhtree import BVHTree
 
 R = 13.0
 TILE = 10.24  # world units per U tile of the sheet (100 px per unit)
-BANDS = ["0+", "3+"]
+BANDS = ["0+", "1+", "2+", "3+"]
 TINT_MAX = 1.5
 TAU = 2 * math.pi
 
@@ -148,6 +148,59 @@ class Shape:
 
     def out(self, theta):
         return np.array([math.cos(theta), 0.0, math.sin(theta)])
+
+
+
+# (minimum tier, azimuth from +x toward +z, bed, target span in world units).
+# All four are on the side visible below the house, not the waterfall side.
+POCKETS = ((0, 113, 4, 3.15), (1, 141, 5, 3.85),
+           (2, 99, 6, 4.15), (3, 166, 6, 3.55))
+
+
+def set_pockets(plan):
+    """Cut four shallow bed joints; spend existing buttress stones on tilted brows and sills.
+
+    A cumulative drawRange can reveal a ledge but cannot remove a plug. Start with a
+    continuous, recessed wall; the two forward planes make it read as a mouth on unlock.
+    Keep the closed core, the roots, the trim-sheet UV scale and the crystal counts.
+    """
+    shape = plan['shape']
+    for tier, deg, k, width in POCKETS:
+        az = math.radians(deg)
+        mid = (DEPTHS[k] + DEPTHS[k + 1]) * 0.5
+        radius = shape.base(mid)
+        bed = plan['beds'][k - 2]
+        blocks = bed['blocks']
+        first = min(range(len(blocks)), key=lambda i: abs((blocks[i]['a'] + blocks[i]['b']) * .5 - az))
+        left = blocks[first]
+        right = blocks[(first + 1) % len(blocks)]
+        selected = [left]
+        if (left['b'] - left['a']) * radius < width * .82 and abs(left['b'] - right['a']) < .025:
+            selected.append(right)
+        a, z = left['a'], selected[-1]['b']
+        for block in selected:
+            block.update(kind='slate', off=-.52, lean=.03, tone=.78, rise=0., drop=0., parts=None)
+        for key in ('cheek_a', 'cheek_b'):
+            blocks[(first - 1) % len(blocks)][key] = True
+            blocks[(first + len(selected)) % len(blocks)][key] = True
+        # Retreat any overlay hiding the new wall. The two shelf stones are recycled
+        # from this bed or its neighbour, not two new decorative rows around the island.
+        donors = [(owner, q) for owner in plan['beds'] for q in owner['over']
+                  if 'min_tier' not in q]
+        donors.sort(key=lambda pair: abs((pair[1]['a'] + pair[1]['b'] - a - z) * .5) * radius
+                    + abs(pair[0]['k'] - k) * 1.8)
+        for slab, (owner, q) in enumerate(donors[:2]):
+            owner['over'].remove(q)
+            q.update(bed=k, min_tier=tier, parts=None, proud=True, rise=0., drop=0.,
+                     cheek_a=True, cheek_b=True, pocket=True, open_a=False, open_b=False,
+                     kind='warm' if slab == 0 else 'slate',
+                     tone=.86 if slab == 0 else 1.04, off=.55 if slab == 0 else .76,
+                     lean=.08, a=a - .26/radius, b=z + (.35 if slab == 0 else .05)/radius,
+                     # asymmetric, tapered lip and shelf in the host bed's local height
+                     face_span=((-0.07, .04, .19, .34) if slab == 0 else (.76, .87, 1.02, 1.16)))
+            bed['over'].append(q)
+        # Other overlay blocks in front of the recess would fill it again.
+        bed['over'][:] = [q for q in bed['over'] if q.get('pocket') or q['b'] < a or q['a'] > z]
 
 
 def design(seed=41):
@@ -335,6 +388,7 @@ def design(seed=41):
     # ---- a few crystal clusters under ledges, away from the fissures (they wake at the second tier)
     for _ in range(5):
         plan["crystals"].append({"theta": rng.uniform(0, TAU), "bed": rng.randint(3, 8), "inset": rng.uniform(0.2, 0.45), "size": rng.uniform(0.6, 0.95), "count": rng.randint(3, 5), "seed": rng.randrange(1 << 30), "kind": 1, "where": "ledge"})
+    set_pockets(plan)
     return plan
 
 
@@ -545,6 +599,8 @@ def surface_radius(plan, theta, depth):
             continue
         d_mid = (DEPTHS[k] + DEPTHS[k + 1]) / 2
         for block in bed["over"] + bed["blocks"]:
+            if block.get('pocket'):
+                continue  # roots, vines and anchors must touch the permanent wall even before unlock
             if (theta - block["a"]) % TAU > block["b"] - block["a"]:
                 continue
             top, foot = S.boundary(k, theta) - block["rise"] - 0.05, S.boundary(k + 1, theta) + block["drop"] + 0.05
@@ -643,7 +699,9 @@ def build(plan, lod, layout):
         k = bed["k"]
         d_mid = (DEPTHS[k] + DEPTHS[k + 1]) / 2
         for block in bed["blocks"] + bed["over"]:
+            b.band = BANDS[block.get('min_tier', 0)]
             emit_block(b, S, block, k, d_mid, tints, facet, lod)
+    b.band = '0+' 
 
     # ---- the seam of crystal at the back of each open fissure
     for seam in plan["seams"]:
@@ -669,7 +727,15 @@ def build(plan, lod, layout):
 
     # ---- shards
     b.ao = 1.0
+    # Spend the distant budget on the pockets' silhouettes, not the shortest free pendants.
+    far_trim = set()
+    if lod == 2:
+        eligible = [(shard['length'], i) for i, shard in enumerate(plan['shards'])
+                    if not shard['big'] and not shard['mass'] and shard['rank'] == 0 and shard['length'] >= 1.]
+        far_trim.update(i for _, i in sorted(eligible)[:3])
     for index, shard in enumerate(plan["shards"]):
+        if index in far_trim:
+            continue
         # the middle level drops every other small piece of a cluster; the far one keeps the claw, the masses and the long pieces
         if lod == 1 and not shard["big"] and (shard["rank"] % 2 == 0 and shard["rank"] > 0 or shard["length"] < 0.4):
             continue
@@ -876,6 +942,10 @@ def emit_block(b, S, block, k, d_mid, tints, facet, lod):
     def corner(side, bottom, inward=0.0):
         theta = angle(side, bottom)
         depth = S.boundary(k + (1 if bottom else 0), theta) + jit[(2 if bottom else 0) + side] + (block["drop"] if bottom else -block["rise"])
+        if 'face_span' in block:
+            t = block['face_span'][(2 if bottom else 0) + side]
+            top = S.boundary(k, theta)
+            depth = top + t * (S.boundary(k + 1, theta) - top) + jit[(2 if bottom else 0) + side]
         radius = (S.body(theta, d_mid) + block["off"]) * S.body(theta, depth) / S.body(theta, d_mid) - inward
         if inward < 0.2:  # the face leans: its foot stands out or in from its head
             radius += -block["lean"] if bottom else block["lean"]
@@ -883,6 +953,9 @@ def emit_block(b, S, block, k, d_mid, tints, facet, lod):
 
     arc = (c - a) * S.base(d_mid)
     full_height = DEPTHS[k + 1] - DEPTHS[k] + block["drop"] + block["rise"]
+    if 'face_span' in block:
+        lo0, lo1, hi0, hi1 = block['face_span']
+        full_height *= ((hi0 - lo0) + (hi1 - lo1)) * .5
     v_span = min(0.96, full_height / STRIP_HEIGHT[kind])
     v0 = block["v"] * (1.0 - v_span)
     u0 = a / TAU * 8 + block["u"] * 0.2
@@ -911,10 +984,14 @@ def emit_block(b, S, block, k, d_mid, tints, facet, lod):
             b.quad([corner(0, bottom, reach_in), corner(1, bottom, reach_in), corner(1, bottom), corner(0, bottom)], "facet",
                    ledge_tint, (0.0, -1.0, 0.0) if bottom else (0.0, 1.0, 0.0), u0=fu, v0=0.05, v1=min(0.95, 0.05 + reach_in / STRIP_HEIGHT["facet"]))
         for side, is_open, sign in ((0, block["open_a"], -1), (1, block["open_b"], 1)):
-            if not is_open:
+            if not is_open and not block.get('pocket'):
                 continue
             theta = c if side else a
             tangent = np.array([-math.sin(theta), 0.0, math.cos(theta)]) * sign
+            if block.get('pocket'):
+                b.quad([corner(side, True), corner(side, False), corner(side, False, reach_in), corner(side, True, reach_in)],
+                       'facet', side_tint * .84, tangent, u0=fu)
+                continue
             b.ao = 0.7
             outer, inner = b.vmap("glow", 0.02), b.vmap("glow", 0.4)
             deep_in, mouth = np.array([0.6, 0.6, 0.6]), np.array([0.07, 0.07, 0.07])
@@ -1099,8 +1176,6 @@ def finish(b, occlusion=True):
         store["N"] = store["N"] / np.maximum(lengths, 1e-9)[:, None]
     if not occlusion:
         return
-    base_store = stores["0+"]
-    bvh = BVHTree.FromPolygons([Vector(p) for p in base_store["P"]], [tuple(int(i) for i in t) for t in base_store["T"]])
     rng = np.random.default_rng(5)
     rays = []
     while len(rays) < 18:
@@ -1111,7 +1186,14 @@ def finish(b, occlusion=True):
     rays = np.array(rays)
     weight_total = rays[:, 2].sum()
     reach = 1.7
-    for store in stores.values():
+    # Bake a band against what exists at its own unlock, never against later ledges.
+    points, faces = [], []
+    for band in BANDS:
+        store = stores[band]
+        base = len(points)
+        points.extend(Vector(p) for p in store['P'])
+        faces.extend(tuple(int(i) + base for i in tri) for tri in store['T'])
+        bvh = BVHTree.FromPolygons(points, faces, all_triangles=True)
         P, N, C = store["P"], store["N"], store["C"]
         for i in range(len(P)):
             if store["ao"][i] <= 0:
@@ -1317,3 +1399,10 @@ def main(out_dir, occlusion=True):
     report["clusters"] = len(header["anchors"]["clusters"])
     report["blocks"] = sum(len(bed["blocks"]) for bed in plan["beds"])
     return report
+
+
+if __name__ == '__main__':
+    from pathlib import Path
+    import sys
+    folder = sys.argv[sys.argv.index('--') + 1] if '--' in sys.argv else Path(__file__).resolve().parent / 'out' / 'under'
+    print(json.dumps(main(str(folder)), indent=2))
