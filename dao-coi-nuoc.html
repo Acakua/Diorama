@@ -62,7 +62,7 @@ body[data-time="night"]{
 
 /* ---------- base ---------- */
 *{box-sizing:border-box}
-html,body{height:100%;margin:0;background:#1a2a2c;color:var(--ink);overflow:hidden;font:400 var(--fs-label)/1.5 var(--ui)}
+html,body{height:100%;margin:0;background:#1a2a2c;color:var(--ink);overflow:hidden;overscroll-behavior:none;font:400 var(--fs-label)/1.5 var(--ui)}
 button{font:500 var(--fs-label)/1.2 var(--ui);color:inherit;background:none;border:1px solid transparent;border-radius:var(--r);padding:8px 12px;cursor:pointer;
   transition:background-color .15s var(--ease),border-color .15s var(--ease),transform .09s var(--ease)}
 button:active{transform:translateY(1px)}
@@ -738,7 +738,7 @@ body.revealing #ledger{transform:translateX(calc(100% + 24px));opacity:0;pointer
     <li>Kéo chỗ trống để xoay</li>
     <li>Cuộn hoặc chụm tay để zoom</li>
     <li>Nhấp đúp để đến gần một chỗ</li>
-    <li>Tắt «Về toàn đảo» để xoay tự do</li>
+    <li>«Về toàn đảo» đưa góc nhìn về cả hòn đảo</li>
     <li>Phím H ẩn chữ</li>
   </ul>
   <button id="bHelpGuide">Xem lại cách chơi</button>
@@ -3560,7 +3560,10 @@ const skyMat=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,dept
       float md=max(dot(d,moonD),0.);c+=vec3(.75,.82,1.)*night*(smoothstep(.9994,.9997,md)*2.4+pow(md,300.)*.1);
       if(night>.01&&y>-.1){vec3 q=floor(d*190.);float s=h3(q);float tw=smoothstep(.992,1.,s);c+=vec3(.9,.95,1.)*tw*night*1.6*smoothstep(-.05,.25,y);}
       gl_FragColor=vec4(c,1.);}`});
-const skyGeo=new THREE.SphereGeometry(300,48,32),sky=new THREE.Mesh(skyGeo,skyMat);sky.frustumCulled=false;sky.renderOrder=-10;scene.add(sky);
+// M1: in the scene the sky is drawn last of the opaque things, at the far plane, so only the pixels nothing stands in front of pay for it (it used to be drawn first over the whole
+// picture and painted over). Same shader, same uniforms, same colours; the environment (skyScene) keeps skyMat as it is.
+const skyLate=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,depthTest:true,depthFunc:THREE.LessEqualDepth,uniforms:skyMat.uniforms,vertexShader:skyMat.vertexShader.replace('vec4(position,1.);}','vec4(position,1.);gl_Position.z=gl_Position.w;}'),fragmentShader:skyMat.fragmentShader});
+const skyGeo=new THREE.SphereGeometry(300,48,32),sky=new THREE.Mesh(skyGeo,skyLate);sky.frustumCulled=false;sky.renderOrder=1e3;scene.add(sky);
 const skyScene=new THREE.Scene();skyScene.add(new THREE.Mesh(skyGeo,skyMat));
 const pmrem=new THREE.PMREMGenerator(renderer);let envRT=null,lastEnvT=-99;
 // the sky as the environment last saw it. It is rebuilt when a sky colour has moved by about an eighth, or the sun by some 9 degrees; a still sky (noon, night) costs next to nothing.
@@ -4331,6 +4334,7 @@ async function loadVRM(buf,remember,bundled){
   {P_.root.updateMatrixWorld(true);const nw=P_.root.worldToLocal(V.raw.neck.getWorldPosition(new V3())),uaB=vrm.humanoid.getRawBoneNode('rightUpperArm'),ua=uaB?P_.root.worldToLocal(uaB.getWorldPosition(new V3())):null;const neckU=nw.y,sc=ua?clamp(Math.abs(ua.x)/.122,.7,1.4):1;P_.robeG.scale.set(sc*1.04,Math.max(.7,(neckU-.53)/.33)*.93,sc*1.04);P_.robeG.visible=V.robe;const ap=P_.robeG.userData.apG;ap.position.z=.024;ap.scale.set(1.12,1,1.18)}P_.root.traverse(o=>{if(o.isMesh&&P_.skirts.some(q=>q.g===o.geometry))o.visible=V.robe});
   $('bModelT').textContent=bundled?'Nạp mô hình VRoid khác':'Về mô hình Tomori';modelMsg(bundled?'':'Đã nạp mô hình'+(vrm.meta?.name||vrm.meta?.title?': '+(vrm.meta.name||vrm.meta.title):'')+'.');
   if(remember)idbPut(buf);
+  Cam.greet();   // M1: the first picture of a visit is her
 }
 function unloadVRM(forget){if(!V.vrm){if(forget)idbDel();return}V.outline=null;V.fit=null;
   V.group.remove(V.vrm.scene);P_.root.remove(V.group);V.VRMUtils?.deepDispose?.(V.vrm.scene);
@@ -6594,11 +6598,119 @@ function stepCat(dt,t){const K=Life.cat;K.tt+=dt;const asleep=AG.cur=='sleep'&&!
   K.body.rotation.x=-.5*K.sit*(asleep?0:1);K.body.position.y=lerp(.17,asleep?.09:.14,K.sit);K.head.rotation.x=.5*K.sit*(asleep?0:1)+(asleep?.5:0);K.head.rotation.y=moving?0:.45*Math.sin(t*.37);K.tail.forEach((q,i)=>{q.rotation.x=i==0?(moving?-1.0:-.3):-.22;q.rotation.z=Math.sin(t*(moving?4:1.6)+i*.7)*.24});stepShadowCat(K,dt,moving)}
 
 /* ---------- film camera ---------- */
-const Cine={on:false,t:0,pause:0,shot:null,lastA:null};
-function pickShot(air){const inside=AG.inside;const L=air?[{d:4.2,h:.8,a:2.5,ty:.8},{d:7,h:1.1,a:1.3,ty:.8},{d:38,h:9,a:.8,ty:.2,cen:1}]:inside?[{d:3.6,h:6.2,a:.35,ty:.7},{d:5,h:7.4,a:-.6,ty:.6}]:[{d:3.8,h:1.25,a:.5,ty:.9},{d:2.2,h:1.42,a:-.3,ty:1.3},{d:6.2,h:2.3,a:1.25,ty:.8},{d:5,h:.62,a:-1,ty:1.05},{d:16,h:5.6,a:.75,ty:.9}];let q;do{q=pick(L)}while(q===Cine.shot&&L.length>1);Cine.shot=q;Cine.t=rand(8,15)}
-function stepCine(dt){if(!Cine.on)return;if(Cine.pause>0){Cine.pause-=dt;return}const air=AG.y-groundAt(AG.x,AG.z)>.22,sig=(AG.inside?1:0)+(air?2:0);if(Cine.lastA!==sig){Cine.lastA=sig;Cine.t=0}Cine.t-=dt;if(Cine.t<=0)pickShot(air);const S=Cine.shot,an=AG.heading+S.a;
-  let x=AG.x+Math.sin(an)*S.d,z=AG.z+Math.cos(an)*S.d,y=AG.y+S.h;if(!air&&!S.cen){const g=hAt(x,z);y=Math.max(y,g+.5);const r=Math.hypot(x,z);if(r>R-.4){x*=(R-.4)/r;z*=(R-.4)/r}if(!AG.inside&&isBlocked(x,z,.4))y=Math.max(y,5.2)}
-  const k=1-Math.exp(-dt*1.1);camera.position.lerp(tmpV.set(x,y,z),k);controls.target.lerp(tmpV.set(S.cen?0:AG.x,S.cen?.5:AG.y+S.ty,S.cen?0:AG.z),1-Math.exp(-dt*2.4))}
+/* ---------- cameras (M1): three views - the island, the film, the follow ----------
+   The island view turns freely all the way round (it used to be held to half a radian either side of the opening composition). The other two are about Tomori:
+   «Góc phim» cuts between composed shots of her and lets each one drift a little, «Đi theo Tomori» glides to a three-quarter view of her and stays with her. A shot is
+   only taken if she can be seen from it: Cam keeps a coarse map of what stands on the island (the lowest and highest point of every solid thing over each 0.2 m cell),
+   and a camera place is good when the straight ways from it to her head and chest are clear of that map and of the ground, and nothing stands close in front of the lens. */
+const Cine={on:false,t:0,pause:0,shot:null,mode:'',c:new V3(),az:0,d:0,h:0,dr:0,hd:0,lost:0,seeT:0,last:''};
+const Cam={occ:null,sig:'',sa:new THREE.Spherical(),sb:new THREE.Spherical(),a:new V3(),b:new V3(),p:new V3(),q:new V3(),hd:new V3(),greetT:0,back:0,az0:0,hold:0,lostT:0,seeT:0,went:false,own:false,phase:0,done:false,touched:false,down:false,
+  // [name, angle round her from her own front, distance, camera height, height looked at, how far ahead of her the view is aimed, rides with her]. The two heights are written for her
+  // standing (feet 0, head 1.42) and are taken from where her head really is, so a shot of her sitting on the dock or lying on the picnic cloth is framed on her and not over her.
+  SHOTS:{stand:[['medium',.55,4.6,1.35,1.05,0],['medium',-.55,4.6,1.35,1.05,0],['close',.35,2.6,1.45,1.3,0],['close',-.35,2.6,1.45,1.3,0],['low',.9,3.9,.85,1.2,0],['low',-.9,3.9,.85,1.2,0],['profile',1.25,4.3,1.3,1,.5],['profile',-1.25,4.3,1.3,1,.5],
+      ['shoulder',Math.PI-.5,2.9,1.8,1,1.6],['shoulder',Math.PI+.5,2.9,1.8,1,1.6],['wide',1.2,9.5,3.2,.9,0],['wide',-1.2,9.5,3.2,.9,0],['high',.3,7.5,6,.8,0]],
+    walk:[['lead',.35,5.4,1.5,1,0,1],['lead',-.35,5.4,1.5,1,0,1],['side',1.45,5.2,1.3,1,.6,1],['side',-1.45,5.2,1.3,1,.6,1],['behind',Math.PI+.3,4.8,2.1,1,1.2,1],['behind',Math.PI-.3,4.8,2.1,1,1.2,1],['wide',1.1,10,3.6,.9,0]],
+    air:[['air',2.5,4.6,.8,.8,0,1],['air',1.3,7.5,1.1,.8,0,1],['air',-1.6,6,1.6,.8,0,1],['far',.8,38,9,.2,0,1]],
+    inside:[['room',.35,3.6,6.2,.7,0,1],['room',-.6,5,7.4,.6,0,1],['room',1.4,4.4,6.8,.65,0,1]]},
+  /** The map of what stands on the island, made again when something has been built or the season has turned (about 20 ms; only while a view of Tomori is wanted). */
+  map(){const sig=JSON.stringify(W.grow.t)+'|'+Sea.cur+'|'+(houseOn?1:0)+'|'+renderer.info.memory.geometries;if(this.occ&&this.sig===sig)return this.occ;this.sig=sig;   // the count of geometries moves when a file of models comes in or something is built
+    const N=128,S=(R+1.5)*2,lo=new Float32Array(N*N).fill(1e9),hi=new Float32Array(N*N).fill(-1e9),cell=S/N,a=new V3(),b=new V3(),c=new V3(),p=new V3(),e1=new V3(),e2=new V3(),m=new THREE.Matrix4();
+    const skip=/^(buildTerrain|buildGrass|buildBowl|buildWater|buildAtmos|setup|loadFar|loadVRM|buildPerson|loadCritters|buildCreatures2?|buildHens|buildLife2?|buildMagic|buildDefence|Seas\.build|loadUnder|buildDepths|Job\.build|buildWeather|loadPaths|Dawn\.build|Guest\.build|Orders\.build)$/;
+    const mark=v=>{const i=Math.floor((v.x/S+.5)*N),j=Math.floor((v.z/S+.5)*N);if(i<0||j<0||i>=N||j>=N||v.y<hAt(v.x,v.z)+.4)return;const k=j*N+i;if(v.y<lo[k])lo[k]=v.y;if(v.y>hi[k])hi[k]=v.y};
+    scene.traverseVisible(o=>{if(!o.isMesh||!o.geometry||o.isSkinnedMesh||!o.layers.test(camera.layers))return;const mat=Array.isArray(o.material)?o.material[0]:o.material;if(!mat||mat.transparent||mat.visible===false)return;
+      let ow='';for(let q=o;q&&!ow;q=q.parent)ow=q.userData.owner||'';if(skip.test(ow))return;const g=o.geometry,P=g.attributes.position,I=g.index,inst=o.isInstancedMesh?o.count:1;if(!P||inst>400)return;
+      const cnt=I?I.count:P.count,s0=Math.max(0,g.drawRange.start),s1=Math.min(cnt,g.drawRange.start+g.drawRange.count);
+      for(let q=0;q<inst;q++){if(o.isInstancedMesh){o.getMatrixAt(q,m);m.premultiply(o.matrixWorld)}else m.copy(o.matrixWorld);
+        for(let t=s0;t+2<s1;t+=3){a.fromBufferAttribute(P,I?I.getX(t):t).applyMatrix4(m);b.fromBufferAttribute(P,I?I.getX(t+1):t+1).applyMatrix4(m);c.fromBufferAttribute(P,I?I.getX(t+2):t+2).applyMatrix4(m);mark(a);mark(b);mark(c);
+          const e=Math.max(a.distanceTo(b),b.distanceTo(c),c.distanceTo(a));if(e>cell*1.2){const k=Math.min(12,Math.ceil(e/cell));e1.copy(b).sub(a);e2.copy(c).sub(a);   // a large face (a wall) is marked all over, not only at its corners
+            for(let u=0;u<=k;u++)for(let w=0;w<=k-u;w++)mark(p.copy(a).addScaledVector(e1,u/k).addScaledVector(e2,w/k))}}}});
+    // the grass and the reeds are not solid, but a lens among their blades sees nothing else: the top of the tallest tuft over each cell (every tuft there is, whatever share the level draws)
+    const gr=new Float32Array(N*N).fill(-1e9);scene.traverse(o=>{if(!o.isInstancedMesh||!o.geometry)return;let ow='';for(let q=o;q&&!ow;q=q.parent)ow=q.userData.owner||'';if(ow!=='buildGrass')return;if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();
+      const top=o.geometry.boundingBox.max.y,E=o.instanceMatrix.array,n=o.instanceMatrix.count;for(let q=0;q<n;q++){const k0=q*16,x=E[k0+12],z=E[k0+14],sy=Math.hypot(E[k0+4],E[k0+5],E[k0+6]),i=Math.floor((x/S+.5)*N),j=Math.floor((z/S+.5)*N);if(i<0||j<0||i>=N||j>=N)continue;const y=E[k0+13]+top*sy,k=j*N+i;if(y>gr[k])gr[k]=y}});
+    return this.occ={N,S,lo,hi,gr}},
+  /** Is (x, y, z) down among the grass? */
+  grassy(x,y,z){const O=this.occ,i=Math.floor((x/O.S+.5)*O.N),j=Math.floor((z/O.S+.5)*O.N);if(i<1||j<1||i>=O.N-1||j>=O.N-1)return false;for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++)if(y<O.gr[(j+b)*O.N+i+a]+.12)return true;return false},
+  /** Do grass or reeds stand in the straight way from p to q (the last `end` metres are hers)? */
+  veil(p,q,end){const d=p.distanceTo(q);for(let t=0;t<d-end;t+=.25)if(this.grassy(p.x+(q.x-p.x)*t/d,p.y+(q.y-p.y)*t/d,p.z+(q.z-p.z)*t/d))return true;return false},
+  /** Is (x, y, z) inside something that stands on the island, or under its ground? */
+  solid(x,y,z){return(Math.hypot(x,z)<R-.3&&y<hAt(x,z)+.12)||this.thing(x,y,z)},
+  /** Is (x, y, z) inside something that stands on the island (the ground itself is not asked)? */
+  thing(x,y,z){const O=this.occ,i=Math.floor((x/O.S+.5)*O.N),j=Math.floor((z/O.S+.5)*O.N);if(i<0||j<0||i>=O.N||j>=O.N)return false;const k=j*O.N+i;return y>O.lo[k]-.06&&y<O.hi[k]+.06},
+  /** Is the view open behind her head as seen from pos (sky, sea or ground, and no tree's crown or wall within nine metres behind her)? Her hat's brim reads against the first and is lost in the second. */
+  open(pos){const h=this.head(),dx=h.x-pos.x,dy=h.y+.12-pos.y,dz=h.z-pos.z,d=Math.hypot(dx,dy,dz)||1;for(let t=1.2;t<=9;t+=.3)if(this.thing(h.x+dx/d*t,h.y+.12+dy/d*t,h.z+dz/d*t))return false;return true},
+  /** Is the straight way from p to q clear? The last `end` metres before q are not looked at (what she sits on or works at stands there); `only` looks at the first metres alone. */
+  see(p,q,end=.6,only=1e9){const d=p.distanceTo(q),n=Math.floor(Math.min(d-end,only)/.11);for(let i=0;i<=n;i++){const t=i*.11/d;if(this.solid(p.x+(q.x-p.x)*t,p.y+(q.y-p.y)*t,p.z+(q.z-p.z)*t))return false}return true},
+  /** How good a camera place is for looking at Tomori: -1 = no good; 4 and more = her head and chest are in plain view; more for her feet and for a clear foreground. */
+  rate(pos){if(this.solid(pos.x,pos.y-.25,pos.z)||this.solid(pos.x,pos.y,pos.z))return-1;const a=this.a,h=this.head(),d=pos.distanceTo(a.set(h.x,h.y-.42,h.z));let v=0;
+    if(this.veil(pos,h,.5)||this.veil(pos,a,.7))return-1;   // no blade of grass or reed stands in the ways from the lens to her head and to her chest
+    if(this.see(pos,h,.45))v+=2;if(this.see(pos,a.set(h.x,h.y-.42,h.z),1))v+=2;if(v<4)return-1;if(this.see(pos,a.set(AG.x,AG.y+.2,AG.z),1))v+=1;   // the last metre before her chest and feet is hers: the seat, the dock's planks, what she works at
+    const rx=h.z-pos.z,rz=pos.x-h.x,rl=Math.hypot(rx,rz)||1,w=d*Math.tan(camera.fov*Math.PI/360)*Math.min(1.6,camera.aspect)*.55;   // nothing close in front of the lens on either side of her
+    for(const s of[-1,1])if(this.see(pos,a.set(h.x+rx/rl*w*s,h.y-.42,h.z+rz/rl*w*s),0,Math.min(2.6,d*.55)))v+=.75;if(this.open(pos))v+=1.5;return v},
+  /** Where her head is now (her model's own head bone; the built-in figure: 1.42 over her feet). */
+  head(){const o=this.hd;if(V.vrm&&V.raw.head){V.raw.head.getWorldPosition(o);if(Math.hypot(o.x-AG.x,o.z-AG.z)<1.5&&Math.abs(o.y-AG.y-.9)<1.6)return o}return o.set(AG.x,AG.y+1.42,AG.z)},
+  /** The camera place of shot S for her heading hd, kept over the ground (o: V3 out). */
+  place(S,hd,o){const an=hd+S[1],h=this.head(),D=S[2]*(S[7]||(S[2]<7?this.far():1));let x=h.x+Math.sin(an)*D,z=h.z+Math.cos(an)*D,y=h.y+S[3]-1.42;if(S[0]!=='far'&&S[0]!=='air'){const r=Math.hypot(x,z);if(r>R-.4&&y<hAt(x,z)+2&&S[2]<8){x*=(R-.4)/r;z*=(R-.4)/r}if(Math.hypot(x,z)<R)y=Math.max(y,hAt(x,z)+.45)}return o.set(x,y,z)},
+  /** On an upright screen the view is narrow: every near shot stands further back, so that her hat's brim and her hands stay in the picture (S[7], when set, is the shot's own factor). */
+  far(){return camera.aspect<1?Math.min(1.7,Math.pow(camera.aspect,-.7)):1},
+  /** What the shot looks at: her, at height S[4] of her standing self, or a point ahead of her. */
+  aim(S,o){const h=this.head();return o.set(h.x+Math.sin(AG.heading)*S[5],h.y+S[4]-1.42,h.z+Math.cos(AG.heading)*S[5])},
+  /** Shot S as it is or, when it does not see her from her front or her side, the same shot lifted until it does (over the corn and the fences, looking a little down at her): [the shot, its rating].
+   *  Leaves the camera place of the shot it returns in this.p. */
+  fit(S){let v=this.rate(this.place(S,AG.heading,this.p));if(v>=0||Math.abs(Math.atan2(Math.sin(S[1]),Math.cos(S[1])))>1.7||S[2]>8)return[S,v];
+    for(const up of[.6,1.2,1.8]){const T=S.slice();T[3]+=up;T[2]+=up*1.1;v=this.rate(this.place(T,AG.heading,this.p));if(v>=0)return[T,v-up*.4]}   // drawn back as it rises, so that the view stays under her hat's brim
+    if(this.far()>1){const T=S.slice();T[7]=1;v=this.rate(this.place(T,AG.heading,this.p));if(v>=0)return[T,v-.3]}return[S,-1]},   // an upright screen, and no room to stand back: the shot at its own distance
+  /** The best of the shots for what she is doing; not the kind just shown when another is as good. Indoors (the roof lifts) and in the air the list is taken as it is. */
+  choose(mode){const L=this.SHOTS[mode],free=mode==='inside'||mode==='air';let best=null,bs=-1;if(!free)this.map();
+    for(const S0 of L){if(S0[5]>1&&camera.aspect<1&&!S0[6])continue;let[S,v]=free?[S0,4]:this.fit(S0);if(v<0)continue;   // an upright screen is too narrow for a view past her shoulder: she would stand outside it
+     v+=rand(0,1.2)-(S[0]===Cine.last?2.5:0)-(S[0]==='wide'||S[0]==='high'?.8:0)-(S[0]==='shoulder'?1.6:0);if(v>bs){bs=v;best=S}}   // the shots that show her large come first; the wide ones are for when no near one sees her, and for a change
+    return best||(mode==='stand'||mode==='walk'?this.around(9.5,3.6)||this.around(14,6):L[0])},
+  /** When no composed shot sees her: a plain view from whichever side does, the nearest to her own front first. */
+  around(d,h){for(const a of[0,.7,-.7,1.4,-1.4,2.2,-2.2,3.14]){const S=['wide',a,d,h,.9,0];if(this.rate(this.place(S,AG.heading,this.p))>=4)return S}return null},
+  /** «Góc phim»: a cut to a new shot. */
+  cut(mode){const S=this.choose(mode)||this.SHOTS.stand[10];Cine.shot=S;Cine.mode=mode;Cine.last=S[0];Cine.t=S[6]?rand(5,8):rand(7,11);Cine.lost=0;Cine.hd=AG.heading;Cine.az=AG.heading+S[1];Cine.d=S[2]*(S[7]||(S[2]<7?this.far():1));Cine.h=S[3];Cine.dr=(Math.random()<.5?-1:1)*rand(.02,.045);Cine.c.copy(this.head());
+    this.place(S,AG.heading,camera.position);this.aim(S,controls.target)},
+  /** Every frame of «Góc phim». A shot that rides with her keeps its place beside her; any other stands where it was cut to, circles her very slowly and closes in a little.
+   *  When she has been out of its sight for a second and a half, or starts or stops walking, the next cut comes early. */
+  film(dt){if(!Cine.on)return;if(Cine.pause>0){Cine.pause-=dt;if(Cine.pause<=0)Cine.t=0;return}
+    const air=AG.y-groundAt(AG.x,AG.z)>.22,mode=AG.inside?'inside':air?'air':AG.walking?'walk':'stand';
+    if(Cine.shot&&mode!==Cine.mode){const soft=(mode==='walk'||mode==='stand')&&(Cine.mode==='walk'||Cine.mode==='stand');if(!soft)Cine.t=0;else if(Cine.shot[0]!=='wide'&&Cine.shot[0]!=='high')Cine.t=Math.min(Cine.t,.7);Cine.mode=mode}
+    if(Cine.shot&&mode!=='inside'&&mode!=='air'&&(Cine.seeT-=dt)<=0){Cine.seeT=.5;this.map();Cine.lost=this.see(camera.position,this.head(),.45)&&!this.veil(camera.position,this.head(),.5)?0:Cine.lost+.5;if(Cine.lost>=(Cine.shot[6]?1:1.5)||this.thing(camera.position.x,camera.position.y,camera.position.z))Cine.t=0}   // out of sight for a second, or the lens has come into a crown or a wall as it went with her: the next cut now
+    if((Cine.t-=dt)<=0||!Cine.shot){this.cut(mode);return}
+    const S=Cine.shot,p=this.p;
+    if(S[6]){let dh=AG.heading-Cine.hd;dh=Math.atan2(Math.sin(dh),Math.cos(dh));Cine.hd+=dh*(1-Math.exp(-dt*1.6));this.place(S,Cine.hd,p);camera.position.lerp(p,1-Math.exp(-dt*3))}
+    else{Cine.az+=Cine.dr*dt;Cine.d*=1-.012*dt;Cine.c.lerp(this.head(),1-Math.exp(-dt*.8));p.set(Cine.c.x+Math.sin(Cine.az)*Cine.d,Cine.c.y+Cine.h-1.42,Cine.c.z+Math.cos(Cine.az)*Cine.d);if(Math.hypot(p.x,p.z)<R)p.y=Math.max(p.y,hAt(p.x,p.z)+.45);camera.position.lerp(p,1-Math.exp(-dt*6))}
+    controls.target.lerp(this.aim(S,this.q),1-Math.exp(-dt*4))},
+  /** «Đi theo Tomori»: where the camera should stand relative to her as the view is taken up - a three-quarter view from a little above her eyes, from the side that sees her. */
+  beside(){if(AG.inside)return null;this.map();let best=null,bs=3.9;for(const d of[6,4.4,3.2])for(const a of[.6,-.6,1.2,-1.2,0,2.2,-2.2,3.14]){const v=this.fit(['follow',a,d,1.5+d*.1,1,0])[1]-Math.abs(a)*.6-(6-d)*.2;if(v>bs){bs=v;best=this.p.clone()}}   // nearer when no place six metres off sees her face (the reeds round the pond)
+    return best&&best.sub(this.mid(this.a))},
+  /** «Đi theo Tomori», every frame. The view keeps the side it took; when something has stood between it and her for a second (a roof, a crown, the reeds), or she has come
+   *  to a stop somewhere new, another side that sees her is taken. A viewer who turned the view keeps it: for eight seconds whatever happens, and for good unless she is hidden. */
+  keep(dt){this.hold=Math.max(0,this.hold-dt);if(AG.inside||camGoal||this.down||(this.seeT-=dt)>0)return;this.seeT=.4;this.map();
+    const h=this.head(),c=camera.position,ok=!this.thing(c.x,c.y,c.z)&&this.see(c,h,.45)&&!this.veil(c,h,.5);this.lostT=ok?0:this.lostT+.4;const stopped=!AG.walking&&this.went;this.went=!!AG.walking;
+    if(this.hold<=0&&(this.lostT>=.8||(stopped&&!this.own))){const d=this.beside();if(d){camGoal={offset:d,t:1.1};this.lostT=0;this.hold=2.5}}},
+  /** What «Đi theo Tomori» looks at: her chest, wherever she stands, sits or lies (under her head; indoors a little lower, for the room). */
+  mid(o){return o.set(AG.x,AG.inside?AG.y+.75:this.head().y-.3,AG.z)},
+  home(){return{pos:HERO_DIR.clone().multiplyScalar(startDist).add(HOME_T),target:HOME_T.clone(),t:1.6}},
+  /** Leaving the film or the follow: back to the whole island from the side the view is on now. The direction stays the viewer's; only the distance and the height are set. */
+  out(){const d=camera.position.clone().sub(controls.target),s=new THREE.Spherical().setFromVector3(HERO_DIR);s.radius=startDist;s.theta=Math.atan2(d.x,d.z);return{pos:new V3().setFromSpherical(s).add(HOME_T),target:HOME_T.clone(),t:1.6}},
+  /** For the tools: where the view is and which of the three is on. */
+  view(){return{pos:camera.position.toArray(),target:controls.target.toArray(),follow,cine:Cine.on,glide:!!camGoal,greet:this.phase,shot:Cine.on&&Cine.shot?Cine.shot[0]:''}},
+  /** One of the three views is on: the toolbar's three buttons and the three of «Thêm» show which. */
+  sync(){setPressed($('bAnchor'),!follow&&!Cine.on);setPressed($('bCine'),Cine.on);setPressed($('bFollow'),follow);Status.views()},
+  /** A visit begins with Tomori: when her model has come in (some seconds after the island shows) and nothing has been touched yet, the view glides in to her, holds for a
+   *  moment while it closes in very slowly, then draws back to the whole island. Any touch ends it at once. Not when she is indoors, not while another view or a glide is on,
+   *  and not for a viewer who asked for less motion. */
+  greet(){if(this.done)return;this.done=true;if(follow||Cine.on||camGoal||AG.inside||this.touched||roofManual||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    this.map();let S=null,bs=3.9;for(const c of[['greet',.5,7,2.1,1,0],['greet',-.5,7,2.1,1,0],['greet',1.1,7.5,2.4,1,0],['greet',-1.1,7.5,2.4,1,0],['greet',0,8,2.6,1,0]]){const[T,v]=this.fit(c);if(v>bs){bs=v;S=T}}
+    if(!S)return;camGoal={pos:this.place(S,AG.heading,new V3()),target:this.aim(S,new V3()),t:.75};this.phase=1},
+  /** Every frame, before the controls: the greeting's way in (1), its hold (2), then the way back to the island. */
+  step(dt){if(this.back>0){if((this.back-=dt)<=0&&!this.down&&!follow&&!Cine.on&&!camGoal){const d=this.a.copy(camera.position).sub(controls.target);camGoal=Object.assign(Math.abs(Math.atan2(d.x,d.z)-this.az0)>.05?this.out():this.home(),{t:.9})}return}   // a press that was not the start of a long drag: back to the island, from the side a quick turn has left the view on
+    if(!this.phase)return;if(follow||Cine.on){this.phase=0;return}if(this.touched){this.phase=0;camGoal=null;this.back=.25;const d=this.a.copy(camera.position).sub(controls.target);this.az0=Math.atan2(d.x,d.z);return}
+    if(this.phase===1){if(!camGoal){this.phase=2;this.greetT=1.6}return}
+    this.greetT-=dt;camera.position.lerp(controls.target,dt*.035);if(this.greetT<=0){this.phase=0;camGoal=Object.assign(this.home(),{t:1.3})}}};
+addEventListener('pointerdown',()=>{Cam.touched=true;Cam.down=true},{passive:true});for(const ev of['pointerup','pointercancel'])addEventListener(ev,()=>{Cam.down=false},{passive:true});
+addEventListener('keydown',()=>{Cam.touched=true},{passive:true});addEventListener('wheel',()=>{Cam.touched=true;Cam.down=true;clearTimeout(Cam.wt);Cam.wt=setTimeout(()=>{Cam.down=false},400)},{passive:true});
+function stepCine(dt){Cam.film(dt)}
 
 /* chickens */
 const hens=[];
@@ -7026,13 +7138,13 @@ addEventListener('resize',()=>applyQ({}));
 /* ---------- interaction ---------- */
 const DAY_S=960;let hour=8.0,speed=1,simT=0,follow=false,roofManual=false,raining=false,lastAct='';
 const HOME_T=new V3(0,1,0);let camGoal=null;
-controls.addEventListener('start',()=>{camGoal=null;Cine.pause=6});
+controls.addEventListener('start',()=>{camGoal=null;Cine.pause=6;if(follow){Cam.hold=8;Cam.own=true}});
 const setPressed=(b,v)=>b.setAttribute('aria-pressed',v?'true':'false');
 document.querySelectorAll('.speed button').forEach(b=>b.onclick=()=>{speed=+b.dataset.s;document.querySelectorAll('.speed button').forEach(x=>setPressed(x,x==b))});
 let scrubbing=false;const scrub=$('scrub');
 scrub.addEventListener('input',()=>{hour=+scrub.value;scrubbing=true;plan(schedule(hour,rainy()),true);applyTime(hour,-1)});
 scrub.addEventListener('change',()=>{scrubbing=false});
-$('bCine').onclick=()=>{Cine.on=!Cine.on;setPressed($('bCine'),Cine.on);Cine.t=0;Cine.pause=0;camGoal=null;if(Cine.on){follow=false;setPressed($('bFollow'),false)}else camGoal={pos:camera.position.clone().sub(controls.target).setLength(startDist).add(HOME_T),target:HOME_T.clone(),t:1.6}};
+$('bCine').onclick=()=>{Cine.on=!Cine.on;Cine.t=0;Cine.pause=0;Cine.shot=null;camGoal=null;if(Cine.on)follow=false;else camGoal=Cam.out();Cam.sync()};
 $('bJournal').onclick=()=>{const j=$('journal');j.hidden=!j.hidden;setPressed($('bJournal'),!j.hidden);renderJ();UI.sheet();if(!j.hidden)placePanel(j);if(!j.hidden){$('perf').hidden=true;PerfUI.open=false;setPressed($('bPerf'),false);$('wxp').hidden=true;setPressed($('bWx'),false);shutLedger()}};
 // Nao's ledger opens like the journal and closes the other panels
 function shutLedger(){$('ledger').hidden=true;setPressed($('bLedger'),false);UI.sheet()}
@@ -7358,15 +7470,15 @@ canvas.addEventListener('click',e=>{if(!downAt||Math.hypot(e.clientX-downAt[0],e
 canvas.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')return;const tom=Job.overTom(e.clientX,e.clientY,10),s=tom?null:spotAt(e.clientX,e.clientY,false,10),c=tom?'grab':s||Job.inBed(e.clientX,e.clientY)||Pet.at(e.clientX,e.clientY,10)?'pointer':'';Job.hov=s?s.k:'';if(c!==Job.cur_){Job.cur_=c;canvas.style.cursor=c}},{passive:true});
 canvas.addEventListener('pointerleave',()=>{Job.hov='';if(Job.cur_){Job.cur_='';canvas.style.cursor=''}});
 addEventListener('keydown',e=>{if(e.key=='Escape'){Job.trayHide();Touch.end(null,false)}});
-$('bFollow').onclick=()=>{follow=!follow;setPressed($('bFollow'),follow);camGoal=null;if(follow){Cine.on=false;setPressed($('bCine'),false)}
-  if(follow){const d=camera.position.clone().sub(controls.target);d.setLength(Math.min(d.length(),6.2));camGoal={offset:d,t:1.4}}
-  else camGoal={pos:camera.position.clone().sub(controls.target).setLength(startDist).add(HOME_T),target:HOME_T.clone(),t:1.6}};
+$('bFollow').onclick=()=>{follow=!follow;camGoal=null;Cam.hold=0;Cam.lostT=0;Cam.own=false;Cam.went=!!AG.walking;if(follow)Cine.on=false;
+  if(follow){let d=Cam.beside();if(!d){d=camera.position.clone().sub(controls.target);d.setLength(Math.min(d.length(),6.2))}camGoal={offset:d,t:1.4}}   // M1: a three-quarter view of her from the side that sees her (indoors, or with no clear side: the view it had, drawn in)
+  else camGoal=Cam.out();Cam.sync()};
 $('bRoof').onclick=()=>{roofManual=!roofManual;setPressed($('bRoof'),roofManual);if(roofManual&&!follow){const t=new V3(H.x,1.6,H.z);camGoal={pos:t.clone().add(new V3(2.2,11.5,9.5)),target:t,t:1.8}}};
 
-// the anchored view keeps the hero composition: a gentle orbit around it, low enough to see under the island; off means free rotation
-let anchor=true;const AZ0=Math.atan2(HERO_DIR.x,HERO_DIR.z);
-function applyAnchor(){const lim=anchor&&!follow&&!Cine.on&&!camGoal&&!roofManual;controls.minAzimuthAngle=lim?AZ0-.5:-Infinity;controls.maxAzimuthAngle=lim?AZ0+.5:Infinity;controls.minPolarAngle=lim?.55:0;controls.maxPolarAngle=lim?1.85:Math.PI}
-$('bAnchor').onclick=()=>{anchor=true;setPressed($('bAnchor'),true);camGoal={pos:HERO_DIR.clone().multiplyScalar(startDist).add(HOME_T),target:HOME_T.clone(),t:1.6}};
+// M1: the island view is no longer anchored (it could only turn half a radian either side of the opening composition): every view turns freely. «Về toàn đảo» brings the opening
+// composition back and ends the film and the follow. `anchor` is kept as a name only, for the tools that still set it.
+let anchor=false;
+$('bAnchor').onclick=()=>{follow=false;Cine.on=false;camGoal=Cam.home();Cam.sync()};
 $('bSound').onclick=()=>{Sound.on=!Sound.on;setPressed($('bSound'),Sound.on);Sound.on?Sound.start():Sound.stop()};
 $('bModel').onclick=()=>{if(V.custom){V.custom=false;idbDel();loadBundled()}else $('fVrm').click()};
 $('fVrm').addEventListener('change',e=>{takeFile(e.target.files[0]);e.target.value=''});
@@ -7404,7 +7516,7 @@ function simStart(visits=10){
   }finally{Math.random=rand;Grow.onBuild=ob;for(const k in W)delete W[k];Object.assign(W,keep);Grow.cache=null;Grow.dirty=true;Box.step();saveW()}
   return rows
 }
-window.__dao={get ev(){return Ev},get crit2(){return Crit2},get place(){return Place},set anchor(v){anchor=v},get deep(){return Deep},get crit(){return Crit},get V(){return V},get P(){return P_},get anim(){return anim},get life(){return Life},get orders(){return Orders},get upg(){return Upg},get grow(){return Grow},craneTest:()=>{const r=Orders.launchCrane();return r?{flying:true,t:Orders.crane?Orders.crane.t:0,duration:5}:(Orders.crane||{flying:false})},ledgerAside:()=>document.body.classList.contains('revealing'),admireTest:z=>{W.visit={z,t:Grow.tier(z),d:W.day};return schedule(hour,false)},revealTest:z=>{Grow.finishReveal(true);const t=Grow.tier(z);GrowArt.apply(z,Math.max(0,t-1));if(!Grow.reveal(z))GrowArt.apply(z)},viewTest:z=>{Grow.view(z);if(!camGoal)return null;return{pos:[camGoal.pos.x,camGoal.pos.y,camGoal.pos.z],target:[camGoal.target.x,camGoal.target.y,camGoal.target.z],inside:!!(Grow.lastView&&Grow.lastView.inside)}},get growArt(){return GrowArt},get market(){return Market},get goals(){return Goals},get away(){return Away},get def(){return Def},get kitchen(){return Kitchen},get hens(){return hens},get world(){return{STREAM,N,TREES,PINES,HOUSE,H,HS,FLOOR,GARDEN,COOP,HENS,RING,CIRCLE,DECK,R,hAt,groundAt,hl,hinv,samp,GW}},setHour:h=>{hour=h;plan(schedule(hour,rainy()),true);applyTime(hour,-1)},get agent(){return AG},setView:(p,t)=>{camera.position.set(...p);controls.target.set(...t);controls.update()},toggleRoof:v=>{roofManual=v},unload:()=>unloadVRM(false),reload:()=>loadBundled(),W,Cine,newDay,simStart,goto:id=>plan(id,false),loadUrl:async u=>{const r=await fetch(u);await loadVRM(await r.arrayBuffer(),false);return{v0:V.v0,s:V.s,name:V.vrm.meta?.name}},settle:(n=60)=>{for(let i=0;i<n;i++){simT+=.05;stepAgent(.05,simT);stepHens(.05,simT,hour);Magic.tick(.05)}focus=camera.position.distanceTo(controls.target);roofLift=roofManual?1:0;anim.roof.position.set(0,roofLift*4.2,-roofLift*1.7);anim.roof.rotation.x=-roofLift*.3;},
+window.__dao={get ev(){return Ev},get crit2(){return Crit2},get place(){return Place},set anchor(v){anchor=v},get deep(){return Deep},get crit(){return Crit},get V(){return V},get P(){return P_},get anim(){return anim},get life(){return Life},get orders(){return Orders},get upg(){return Upg},get grow(){return Grow},craneTest:()=>{const r=Orders.launchCrane();return r?{flying:true,t:Orders.crane?Orders.crane.t:0,duration:5}:(Orders.crane||{flying:false})},ledgerAside:()=>document.body.classList.contains('revealing'),admireTest:z=>{W.visit={z,t:Grow.tier(z),d:W.day};return schedule(hour,false)},revealTest:z=>{Grow.finishReveal(true);const t=Grow.tier(z);GrowArt.apply(z,Math.max(0,t-1));if(!Grow.reveal(z))GrowArt.apply(z)},viewTest:z=>{Grow.view(z);if(!camGoal)return null;return{pos:[camGoal.pos.x,camGoal.pos.y,camGoal.pos.z],target:[camGoal.target.x,camGoal.target.y,camGoal.target.z],inside:!!(Grow.lastView&&Grow.lastView.inside)}},get growArt(){return GrowArt},get market(){return Market},get goals(){return Goals},get away(){return Away},get def(){return Def},get kitchen(){return Kitchen},get hens(){return hens},get world(){return{STREAM,N,TREES,PINES,HOUSE,H,HS,FLOOR,GARDEN,COOP,HENS,RING,CIRCLE,DECK,R,hAt,groundAt,hl,hinv,samp,GW}},setHour:h=>{hour=h;plan(schedule(hour,rainy()),true);applyTime(hour,-1)},get agent(){return AG},setView:(p,t)=>{Cam.phase=0;Cam.back=0;Cam.done=true;camGoal=null;camera.position.set(...p);controls.target.set(...t);controls.update()},get cam(){return Cam},toggleRoof:v=>{roofManual=v},unload:()=>unloadVRM(false),reload:()=>loadBundled(),W,Cine,newDay,simStart,goto:id=>plan(id,false),loadUrl:async u=>{const r=await fetch(u);await loadVRM(await r.arrayBuffer(),false);return{v0:V.v0,s:V.s,name:V.vrm.meta?.name}},settle:(n=60)=>{for(let i=0;i<n;i++){simT+=.05;stepAgent(.05,simT);stepHens(.05,simT,hour);Magic.tick(.05)}focus=camera.position.distanceTo(controls.target);roofLift=roofManual?1:0;anim.roof.position.set(0,roofLift*4.2,-roofLift*1.7);anim.roof.rotation.x=-roofLift*.3;},
   layoutCheck:(spd=1.2)=>{const out={far:[],nodesWater:[],edgeWater:[],edgeHouse:[],edgeGarden:[],edgeTrees:[],unreach:[],timing:null};
     const okWater=new Set(['bE|bW','dbank|dockEnd']);const gateOK=new Set(['gate|gIn','gIn|g1','g1|g2','g2|g3']);
     for(const k in N){const[x,z]=N[k];if(Math.hypot(x,z)>R-.9)out.far.push(k);if(k!=='dockEnd'&&samp(GW,x,z)<.06&&!insideHouse(x,z))out.nodesWater.push(k)}
@@ -7488,7 +7600,8 @@ function applyQ(o){Object.assign(Q,o);const b=Math.min(devicePixelRatio||1,1.5),
   useAO=!!Q.ao;prepQ.material.uniforms.useAO.value=useAO?1:0;useDof=!!Q.dof;useBloom=!!Q.bloom;finalQ.material.uniforms.shN.value=Q.shafts;
   if(sun.shadow.mapSize.x!==Q.shadow){sun.shadow.mapSize.set(Q.shadow,Q.shadow);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}
   // the shadow filter is compiled into every lit material, so a change of kind drops the map and marks all materials for a rebuild; skipped while the kind stays the same
-  {const ty=Q.soft?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;if(renderer.shadowMap.type!==ty){renderer.shadowMap.type=ty;if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}scene.traverse(o=>{const ms=Array.isArray(o.material)?o.material:[o.material];for(const m of ms)if(m)m.needsUpdate=true})}}
+  {const ty=Q.soft?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;if(renderer.shadowMap.type!==ty){renderer.shadowMap.type=ty;Lean.again();   // M1: both sets of programs (with and without the point lights) are wanted for the new filter
+if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}scene.traverse(o=>{const ms=Array.isArray(o.material)?o.material:[o.material];for(const m of ms)if(m)m.needsUpdate=true})}}
   if(anim.leafShell)anim.leafShell.visible=!!Q.cards;casterSweep();if(anim.grass)anim.grass.geometry.setDrawRange(Q.lite?9:0,Q.blades*3);if(anim.grass)anim.grass.count=Math.floor(anim.grassMax*Q.grass);if(anim.flowers){const si=Sea.cur>=0?Sea.cur:seasonNow();anim.flowers.count=Math.round(anim.flowersMax*SEAP.flowers[si]*Q.leaf)};shadowN=99;resize()}
 function setLevel(l){qLevel=l;applyQ(QUAL[l]);PerfUI.mark()}
 // "auto" starts high; it steps down only when the GPU is clearly the slower side and needs more than ~60% of each frame, and back up when it idles
@@ -7498,6 +7611,30 @@ const Auto={t:0,hi:0,lo:0,
   // the budget is the frame time of the active rate (about 60 a second, or the rate the viewer picked), so dropping to 30 while idle does not flip the level back and forth
   step(raw){if(qWant!=='auto'||!Perf.ext||Bench.on||window.__daoNoAdapt)return;this.t+=raw;if(this.t<1)return;this.t=0;const g=Perf.gpuFrame(),bud=1000/(Pace.want=='auto'?Pace.hz()/Pace.divFor(60):Pace.fps());
     this.hi=g>bud*.55&&!Perf.cpuBound()?this.hi+1:0;this.lo=g<bud*.25?this.lo+1:0;if(this.hi>=3){this.hi=this.lo=0;this.down()}else if(this.lo>=10){this.lo=0;this.up()}}};
+/* ---------- M1: work the renderer did for nothing ----------
+   (1) A material drawn both for an InstancedMesh and for a plain mesh (or for flocks with and without their own colours) needs a different program for each, and three.js
+       looked that program up again at every switch between the two, every frame (16 look-ups a frame on the grown island). Such users now draw with an alias of the
+       material: another identity for the renderer, the same material for everyone else (every read and write goes to the one material).
+   (2) The five point lights (house, porch, hearth, cauldron, wisp) are dark for most of the day, but a dark light is still computed for every lit pixel and its numbers are
+       sent to every program. While all five are dark they are taken out of the lighting altogether; the picture is the same. The programs without them are compiled one at a
+       time over the first seconds after loading, and the lights only go out once those are ready, so nothing stalls when the first lamp is lit again at dusk. */
+const Lean={pl:null,views:new WeakMap(),seen:new WeakSet(),q:[],t:4,n:0,chk:0,wait:true,ready:false,
+  alias(m,kind){let v=this.views.get(m);if(!v)this.views.set(m,v={});if(!v[kind]){const id=new THREE.Material().id,uuid=THREE.MathUtils.generateUUID();
+      v[kind]=new Proxy({},{get:(t,k)=>k==='id'?id:k==='uuid'?uuid:k==='__base'?m:m[k],set:(t,k,x)=>{m[k]=x;return true},has:(t,k)=>k in m,getPrototypeOf:()=>Object.getPrototypeOf(m)})}return v[kind]},
+  /** Every few seconds: who draws with what. New materials wait in the queue for their other set of programs. */
+  scan(){const use=new Map();
+    scene.traverse(o=>{if(!o.isMesh||!o.material||Array.isArray(o.material))return;const b=o.material.__base||o.material,k=o.isInstancedMesh?(o.instanceColor?'Ic':'I'):o.isSkinnedMesh?'S':'P';let u=use.get(b);if(!u)use.set(b,u={});(u[k]||(u[k]=[])).push(o)});
+    for(const[b,u]of use){const ks=Object.keys(u),base=u.P?'P':ks[0];for(const k of ks){const want=k===base?b:this.alias(b,k);for(const o of u[k])if(o.material!==want)o.material=want}}
+    scene.traverse(o=>{if(!(o.isMesh||o.isPoints||o.isLine||o.isSprite)||!o.material)return;for(const m of Array.isArray(o.material)?o.material:[o.material])if(m&&(m.isMeshStandardMaterial||m.isMeshLambertMaterial||m.isMeshPhongMaterial||m.isMeshToonMaterial||m.isShadowMaterial||m.lights===true)&&!this.seen.has(m)){this.seen.add(m);this.q.push(o);break}})},   // the materials whose programs depend on the lights
+  /** Before each frame is drawn. */
+  step(raw){const P=this.pl||(this.pl=[inLight,porch,anim.hearthL,anim.brewL,Magic.wispL].filter(Boolean));if((this.t-=raw)<=0){this.t=3;this.scan()}
+    let lit=false;for(const l of P)if(l.intensity>.004){lit=true;break}
+    if(this.q.length){if(++this.n%4===0){const now=P[0].visible,was=renderer.getRenderTarget(),o=this.q.pop();for(const l of P)l.visible=!now;renderer.setRenderTarget(rtScene);   // the program that is not in use now, for one material every fourth frame: a compile takes the GPU's process several ms, so the whole round is spread over about ten seconds
+        if(o.parent)renderer.compile(o,camera,scene);renderer.setRenderTarget(was);for(const l of P)l.visible=now}this.wait=true;this.chk=.4}
+    else if(this.wait&&(this.chk-=raw)<=0){this.chk=.4;if(renderer.info.programs.every(p=>!p.isReady||p.isReady())){this.wait=false;this.ready=true}}   // ready: the first round is through and linked; things that come later are made ready behind the picture, in the mode it is in
+    const want=lit||!this.ready;if(P[0].visible!==want)for(const l of P)l.visible=want},
+  /** The programs are all to be made again (a new shadow filter): the lights stay in until both sets exist. */
+  again(){this.seen=new WeakSet();this.q.length=0;this.ready=false;this.wait=true;this.t=0}};
 // the furniture inside the walls cannot be seen while the roof is down (the windows are opaque), so it is drawn only when the roof lifts, when the door stands open near the camera, or when the camera is inside
 const Inner={g:null,scan(){const hg=anim.houseG;if(!hg)return;if(!this.g){this.g=new THREE.Group();this.g.name='inner';hg.add(this.g)}hg.updateMatrixWorld(true);const inv=hg.matrixWorld.clone().invert(),bx=new THREE.Box3(),b=new THREE.Box3();
     for(const c of[...hg.children]){if(c===anim.roof||c===this.g)continue;let light=false,n=0;b.makeEmpty();
@@ -7935,11 +8072,12 @@ function frame(now,manual){if(!manual){requestAnimationFrame(frame);if(Bench.on|
   // clouds, smoke, mist, leaves, sparks, fireflies, rain and snow: one draw
   airStep(dt);
   // camera
-  if(follow){const tg=tmpV.set(AG.x,AG.y+(AG.inside?.75:.95),AG.z);const before=controls.target.clone();controls.target.lerp(tg,1-Math.exp(-3.5*dt));camera.position.add(controls.target.clone().sub(before));
+  if(follow){const tg=Cam.mid(tmpV);const before=controls.target.clone();controls.target.lerp(tg,1-Math.exp(-3.5*dt));camera.position.add(controls.target.clone().sub(before));Cam.keep(dt);
     if(AG.inside&&roofLift>.3){const off=camera.position.clone().sub(controls.target),sp=new THREE.Spherical().setFromVector3(off);const lim=.55;if(sp.phi>lim){sp.phi=damp(sp.phi,lim,2.2,dt);off.setFromSpherical(sp);camera.position.copy(controls.target).add(off)}}}
   stepCine(dt);
-  if(camGoal){const k=1-Math.exp(-dt*3/camGoal.t);if(camGoal.offset){const off=camera.position.clone().sub(controls.target);off.lerp(camGoal.offset,k);camera.position.copy(controls.target).add(off)}else{camera.position.lerp(camGoal.pos,k);controls.target.lerp(camGoal.target,k)}camGoal.t-=dt*.25;if(camGoal.t<=.4)camGoal=null}
-  applyAnchor();controls.update();
+  if(camGoal){const k=1-Math.exp(-dt*3/camGoal.t);if(camGoal.offset){const off=camera.position.clone().sub(controls.target),a=Cam.sa.setFromVector3(off),b=Cam.sb.setFromVector3(camGoal.offset),dth=b.theta-a.theta;   // round her, not through her
+      a.radius+=(b.radius-a.radius)*k;a.phi+=(b.phi-a.phi)*k;a.theta+=Math.atan2(Math.sin(dth),Math.cos(dth))*k;camera.position.copy(controls.target).add(off.setFromSpherical(a))}else{camera.position.lerp(camGoal.pos,k);controls.target.lerp(camGoal.target,k)}camGoal.t-=dt*.25;if(camGoal.t<=.4)camGoal=null}
+  Cam.step(dt);controls.update();
   Marks.frame(dt);   // I2, I3: the shards, the chipped place and the guest, then their marks (after the camera and the workplace marks)
   controls.target.x=clamp(controls.target.x,-R,R);controls.target.z=clamp(controls.target.z,-R,R);controls.target.y=clamp(controls.target.y,-8,8);
   sky.position.copy(camera.position);
@@ -7961,7 +8099,7 @@ function frame(now,manual){if(!manual){requestAnimationFrame(frame);if(Bench.on|
     const e=camera.matrixWorld.elements,tf=Math.tan(camera.fov*Math.PI/360),ta=tf*camera.aspect;su.zK.value.set(camera.near*camera.far,camera.far,camera.far-camera.near);
     su.camR.value.set(e[0]*ta,e[1]*ta,e[2]*ta);su.camU.value.set(e[4]*tf,e[5]*tf,e[6]*tf);su.camF.value.set(-e[8],-e[9],-e[10]);su.camC.value.set(e[12],e[13]+4-island.position.y,e[14])}else su.flareC.value.set(0,0,0)}
   focus=damp(focus,camera.position.distanceTo(controls.target),4,dt);prepQ.material.uniforms.focus.value=focus;prepQ.material.uniforms.soft.value=lerp(.4,1,sstep(6,24,focus)); // a miniature's blur from afar; up close most of it goes, so what she is doing stays readable and only the distance softens
-  Inner.step();Perf.logic=Perf.ema(Perf.logic,performance.now()-tF);
+  Inner.step();Lean.step(raw);Perf.logic=Perf.ema(Perf.logic,performance.now()-tF);
   // the shadow map is redrawn only every few frames on the lighter levels; a frame that draws a part of the sky for the lighting (EnvJob) leaves it to the next one
   Q.shadowEvery=Q.shadowHz>0?Math.max(1,Math.round(Pace.fps()/Q.shadowHz)):1e9;
   const envDraws=EnvJob.step()&&Q.shadowEvery>1,shd=(++shadowN>=Q.shadowEvery||(manual&&!Bench.on))&&!envDraws;if(shd){shadowN=0;renderer.shadowMap.needsUpdate=true;if(Q.lite&&++casterT>=24){casterT=0;casterSweep()}}
@@ -8027,7 +8165,7 @@ const own=(name,fn)=>{const r=fn?fn():undefined;scene.traverse(o=>{if(o!==scene&
 own('buildTerrain',()=>buildTerrain(TX));own('buildBowl',buildBowl);own('buildDepths',buildDepths);own('buildWater',buildWater);own('buildTrees',buildTrees);own('buildGrass',buildGrass);own('buildHouse',buildHouse);own('buildCamp',buildCamp);own('buildYard',buildYard);own('buildZones',buildZones);own('buildAtmos',buildAtmos);own('buildPerson',buildPerson);own('buildMagic',buildMagic);own('loadW',loadW);own('Box.init',()=>Box.init());own('Away.init',()=>Away.init());own('makePlan',makePlan);own('buildLife',buildLife);own('buildHens',buildHens);own('buildCreatures',buildCreatures);own('buildPlaces',buildPlaces);own('buildDefence',buildDefence);own('buildCreatures2',buildCreatures2);own('buildLife2',buildLife2);own('buildSpots',buildSpots);own('Pins.build',()=>Pins.build());own('Job.build',()=>Job.build());own('Mun.build',()=>Mun.build());own('Orders.build',()=>Orders.build());own('Upg.build',()=>Upg.build());own('Def.build',()=>Def.build());own('Kitchen.build',()=>Kitchen.build());own('Market.build',()=>Market.build());own('Goals.build',()=>Goals.build());own('LedgerUI.build',()=>LedgerUI.build());own('Away.show',()=>Away.show());
 own('Dawn.build',()=>Dawn.build());own('Guest.build',()=>Guest.build());Object.assign(window.__dao,{dawn:Dawn,marks:Marks,guest:Guest,CURIO});   // I2, I3
 Cloud.boot();
-Object.assign(window.__dao,{slip:Slip,status:Status,ui:UI,signs:Signs,toast:Toast,ledgerUI:LedgerUI,farmIcon,FARM_ICON,mun:Mun,job:Job,pet:Pet,touch:Touch,spots:SPOTS,spotAt,SLOTS,cloud:{init:(db,u)=>Cloud.init(db,u),flush:(force)=>Cloud.flush(force),status:()=>Cloud.status(),reset:()=>resetGame()}});
+Object.assign(window.__dao,{slip:Slip,status:Status,ui:UI,lean:Lean,signs:Signs,toast:Toast,ledgerUI:LedgerUI,farmIcon,FARM_ICON,mun:Mun,job:Job,pet:Pet,touch:Touch,spots:SPOTS,spotAt,SLOTS,cloud:{init:(db,u)=>Cloud.init(db,u),flush:(force)=>Cloud.flush(force),status:()=>Cloud.status(),reset:()=>resetGame()}});
 for(const u of[aoQ,prepQ]){u.material.uniforms.near.value=camera.near;u.material.uniforms.far.value=camera.far}
 own('Seas.build',()=>Seas.build());perfInit();Inner.scan();trimCasters();window.__dao.perf.fold=foldRigid();window.__dao.perf.frozen=freezeStatic(window.__dao.perf.fold.held);own('boot');own('buildWeather',buildWeather);WxUI.build();Sea.step(0);plan(schedule(hour,false),true);AG.y=groundAt(AG.x,AG.z);
 applyTime(hour,-1);refreshEnv(true);

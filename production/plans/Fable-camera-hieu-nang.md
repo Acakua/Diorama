@@ -1,0 +1,13 @@
+# Gửi Fable — hoàn thiện phần nhìn của Đảo Cối Nước
+
+Tiếp tục trên bản hiện tại. Ưu tiên Tomori và camera, sau đó tối ưu bản vừa chốt. Chưa đổi ánh sáng, sương hay màu toàn cảnh trong đợt này; Astra sẽ chỉ đạo phần đó ở đợt kế tiếp.
+
+**1. Cho người chơi thấy Tomori đang làm gì.** Làm lại góc mở đầu, góc theo Tomori và góc phim. Giữ toàn cảnh để người chơi định hướng, nhưng khi cô gieo hạt, tưới cây hay làm phép, dùng góc trung thấy được cả mặt nghiêng, tay và vật cô đang tác động. Chọn nền để vành mũ không chìm vào tán cây; không dùng hào quang hoặc tăng sáng cả đảo để làm nhân vật nổi. Kiểm bằng một đoạn chuyển động ở vườn và một đoạn ở bến, trên màn rộng và màn hẹp, với HUD đang bật.
+
+**2. Bỏ khóa góc nhìn đảo, không bỏ toàn cảnh.** Trong `dao-coi-nuoc.html`, bắt đầu từ `applyAnchor()` và các nút `bAnchor`/`mAnchor`: “Toàn đảo” chỉ đưa camera về một bố cục dễ đọc **một lần**, không giới hạn góc xoay sau đó. Người chơi phải kéo chuột hoặc vuốt được một vòng 360° từ lúc mở game, ngắm từ trên và từ dưới đảo. Thoát “Theo Tomori”, ngắt “Góc phim”, đóng thẻ công trình hoặc quay về toàn cảnh đều không được tự khóa lại hay giật camera về hướng cũ. Kiểm mái nhà, tán thông và hiệu ứng phép không che cô suốt một hành động.
+
+**3. Mục tiêu hiệu năng: nhanh thêm 10 lần, không hạ chất lượng hình ảnh.** Lưu mốc đo bản hiện tại trước khi sửa. Khi camera mới được duyệt, giữ thêm một bản đối chứng có đúng camera đó nhưng chưa tối ưu: tránh lấy việc nhìn ít vật hơn làm thành tích. Đo trên Dell Precision 3560 / Iris Xe, 1080p, giữ nguyên preset, độ phân giải nội bộ, góc máy, giờ, thời tiết và trạng thái đảo. Chạy lại ít nhất ba lần sau khi làm nóng: toàn đảo ban ngày, theo Tomori ở vườn, và đảo đã xây lúc 22h. Nếu chỉ có máy bàn, ghi rõ kết quả thay thế; không suy ra kết quả Iris Xe.
+
+Dùng `__dao.perfReport()` và phép đo khung hình thực tế; báo chi phí CPU/GPU mỗi khung (ms), trung vị và p95 của thời gian khung, cùng số lượt vẽ/tam giác để giải thích nút thắt. Tách thời gian chờ VSync khỏi chi phí dựng hình. Chỉ nhận **10× cho toàn khung** khi số đo toàn khung tương đương chứng minh mức đó; tiết kiệm 10× ở một pass chỉ là kết quả của pass đó. Nếu chưa đạt, ghi hệ số thật, nút thắt còn lại và phương án tiếp theo. Không giảm độ phân giải, bỏ bóng/chi tiết thấy được, giảm mật độ cảnh hay hạ tần suất hoạt ảnh để đổi điểm. So ảnh cùng khung và clip chuyển động để phát hiện nhấp nháy, bóng trễ, mất chi tiết; chạy smoke để kiểm tra thao tác trên đảo.
+
+**Bàn giao Astra:** ảnh toàn cảnh và góc Tomori đã duyệt, đoạn đi từ vườn ra bến, kèm số đo trước/sau. Nêu riêng những chỗ Tomori chỉ còn chìm vì ánh sáng: đó là đầu vào cho Astra, không phải lý do để tự đổi ánh sáng ở đợt này.

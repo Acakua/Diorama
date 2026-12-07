@@ -1,0 +1,193 @@
+[
+ {
+  "name": "errand: the sign promises what fits (min of waiting and room)",
+  "ok": true,
+  "seen": {
+   "aria": "Thu 5 khúc củi ở đống củi, 13 đang chờ, kho còn 5 chỗ, Tomori ở lại đây",
+   "fit": 5,
+   "avail": 13,
+   "wood": "19/24"
+  }
+ },
+ {
+  "name": "errand: a press sends Tomori; nothing is in the store yet",
+  "ok": true,
+  "seen": {
+   "q": [
+    "wood"
+   ],
+   "sign": "13 Tomori đang tới"
+  }
+ },
+ {
+  "name": "errand: when she has been, the store got exactly that many",
+  "ok": true,
+  "seen": {
+   "delta": {
+    "wood": 5
+   },
+   "frames": 20
+  }
+ },
+ {
+  "name": "errand: the answer on the place says what went in and what stayed",
+  "ok": true,
+  "seen": "+5 củi · còn 8 ở đống củi"
+ },
+ {
+  "name": "HUD: wood shows the full store",
+  "ok": true,
+  "seen": "24/24 củi +5"
+ },
+ {
+  "name": "sign: what is left, «kho đầy», not inviting",
+  "ok": true,
+  "seen": {
+   "sign": "8 kho đầy",
+   "aria": "8 khúc củi còn ở đống củi, kho đầy, chưa cất được, Tomori ở lại đây"
+  }
+ },
+ {
+  "name": "held sign: a press moves nothing, starts no errand, and the place says why",
+  "ok": true,
+  "seen": [
+   "Kho củi đã đầy 24/24 8 khúc củi chưa cất được. Bán hoặc dùng bớt củi rồi gọi lại."
+  ]
+ },
+ {
+  "name": "errands (many): the three places that can give are listed in the order pressed; the full store is not",
+  "ok": true,
+  "seen": {
+   "q": [
+    "potions",
+    "eggs",
+    "fish"
+   ],
+   "fits": {
+    "potions": 2,
+    "eggs": 4,
+    "fish": 3
+   }
+  }
+ },
+ {
+  "name": "errands (many): each store got exactly what its place could give; wood got none",
+  "ok": true,
+  "seen": {
+   "got": {
+    "eggs": 4,
+    "fish": 3,
+    "potions": 2
+   },
+   "want": {
+    "potions": 2,
+    "eggs": 4,
+    "fish": 3
+   },
+   "frames": 180
+  }
+ },
+ {
+  "name": "errands (many): afterwards only the wood sign is left, «kho đầy»",
+  "ok": true,
+  "seen": [
+   "8 kho đầy"
+  ]
+ },
+ {
+  "name": "errands (many, part): wood got 5 of 13, the others all",
+  "ok": true,
+  "seen": {
+   "got": {
+    "wood": 5,
+    "eggs": 4,
+    "fish": 3
+   },
+   "want": {
+    "wood": 5,
+    "eggs": 4,
+    "fish": 3
+   },
+   "frames": 120
+  }
+ },
+ {
+  "name": "orders: full, every «Nhận đơn» is shut, one reason with a lock at the head",
+  "ok": true,
+  "seen": {
+   "count": "3/3",
+   "note": "Sổ đang nhận đủ 3 đơn. Gửi hoặc bỏ một đơn thì nhận thêm được.",
+   "disabled": [
+    true,
+    true
+   ]
+  }
+ },
+ {
+  "name": "orders: the game refuses on the same condition (press and direct call change nothing)",
+  "ok": true,
+  "seen": {
+   "orders": 3,
+   "offers": 2,
+   "refused": false
+  }
+ },
+ {
+  "name": "orders: drop one (asked «Bỏ thật?») → room for one, both buttons open, the note loses its lock",
+  "ok": true,
+  "seen": {
+   "count": "2/3",
+   "note": "Sổ còn chỗ cho 1 đơn nữa.",
+   "classes": [
+    "take ink",
+    "take ink"
+   ]
+  }
+ },
+ {
+  "name": "orders: 2/3 → take one → 3/3, the remaining «Nhận đơn» shuts",
+  "ok": true,
+  "seen": {
+   "count": "3/3",
+   "note": "Sổ đang nhận đủ 3 đơn. Gửi hoặc bỏ một đơn thì nhận thêm được.",
+   "disabled": [
+    true
+   ],
+   "offers": 1
+  }
+ },
+ {
+  "name": "orders: exactly one amber button in the tab, on an order that can be sent",
+  "ok": true,
+  "seen": {
+   "amber": 1
+  }
+ },
+ {
+  "name": "orders: send → coins rise by the order's pay, goods leave, receipt stands in its place, HUD shows +n",
+  "ok": true,
+  "seen": {
+   "delta": {
+    "eggs": -3,
+    "coins": 15
+   },
+   "pay": 15,
+   "receipt": "+15 xu đã gửi 3 quả trứng cho Bà Sáu đảo Mây Thấp",
+   "chip": "477 xu +15",
+   "count": "2/3"
+  }
+ },
+ {
+  "name": "market: «3 ấm trà sương 60 xu» pays what it says and takes that many",
+  "ok": true,
+  "seen": {
+   "label": "3 ấm trà sương 60 xu",
+   "aria": "Bán 3 ấm trà sương lấy 60 xu",
+   "delta": {
+    "coins": 60,
+    "tea": -3
+   },
+   "receipt": "+60 xu đã bán 3 ấm trà sương"
+  }
+ }
+]
