@@ -1,0 +1,861 @@
+{
+ "page_sha256": "dd23ee523677369bc0c0ae526bf3e636b622cb6a82548ecbf68f29e192df0747",
+ "base_m1_sha256": "32460ab1805e2d44ad6ebe05c4e191a68004a04de0135e8575ab0f9ec04c8902",
+ "levels": {
+  "before": [
+   0,
+   8,
+   22,
+   40,
+   62,
+   90,
+   122,
+   160,
+   205,
+   255
+  ],
+  "after": [
+   0,
+   14,
+   32,
+   58,
+   92,
+   137,
+   200,
+   285,
+   385,
+   500
+  ]
+ },
+ "cost_multiplier_by_level": {
+  "1": 2.0,
+  "2": 2.0,
+  "3": 2.2,
+  "4": 2.4,
+  "5": 2.6,
+  "6": 2.8,
+  "7": 3.0,
+  "8": 3.3,
+  "9": 3.6,
+  "10": 4.0
+ },
+ "wood_multiplier": 1.3,
+ "wood_caps": {
+  "levels_1_2": 16,
+  "others": 26
+ },
+ "overrides": {
+  "house tier 1": {
+   "coins": 120,
+   "wood": 16
+  }
+ },
+ "totals": {
+  "before": {
+   "coins": 3954,
+   "wood": 276,
+   "cry": 370
+  },
+  "after": {
+   "coins": 12415,
+   "wood": 341,
+   "cry": 370
+  }
+ },
+ "costs": {
+  "house": [
+   {
+    "name": "Dựng nhà gỗ",
+    "lv": 1,
+    "before": {
+     "coins": 40,
+     "wood": 12
+    },
+    "after": {
+     "coins": 120,
+     "wood": 16
+    }
+   },
+   {
+    "name": "Mái hiên",
+    "lv": 3,
+    "before": {
+     "coins": 45,
+     "wood": 12
+    },
+    "after": {
+     "coins": 100,
+     "wood": 16
+    }
+   },
+   {
+    "name": "Tháp tầng hai",
+    "lv": 5,
+    "before": {
+     "coins": 140,
+     "wood": 15
+    },
+    "after": {
+     "coins": 360,
+     "wood": 20
+    }
+   },
+   {
+    "name": "Chái thảo dược",
+    "lv": 7,
+    "before": {
+     "coins": 180,
+     "wood": 20
+    },
+    "after": {
+     "coins": 550,
+     "wood": 26
+    }
+   },
+   {
+    "name": "Nhà phù thủy",
+    "lv": 10,
+    "before": {
+     "coins": 260,
+     "wood": 25,
+     "cry": 30
+    },
+    "after": {
+     "coins": 1050,
+     "wood": 26,
+     "cry": 30
+    }
+   }
+  ],
+  "wheel": [
+   {
+    "name": "Dựng cối nước",
+    "lv": 2,
+    "before": {
+     "coins": 28,
+     "wood": 8
+    },
+    "after": {
+     "coins": 55,
+     "wood": 10
+    }
+   },
+   {
+    "name": "Máng dẫn nước",
+    "lv": 5,
+    "before": {
+     "coins": 70,
+     "wood": 12
+    },
+    "after": {
+     "coins": 180,
+     "wood": 16
+    }
+   },
+   {
+    "name": "Kè đá, đèn suối",
+    "lv": 8,
+    "before": {
+     "coins": 150,
+     "wood": 10
+    },
+    "after": {
+     "coins": 500,
+     "wood": 13
+    }
+   },
+   {
+    "name": "Guồng thứ hai",
+    "lv": 10,
+    "before": {
+     "coins": 220,
+     "wood": 25
+    },
+    "after": {
+     "coins": 875,
+     "wood": 26
+    }
+   }
+  ],
+  "garden": [
+   {
+    "name": "Dựng vườn",
+    "lv": 1,
+    "before": {
+     "coins": 22,
+     "wood": 6
+    },
+    "after": {
+     "coins": 45,
+     "wood": 8
+    }
+   },
+   {
+    "name": "Phân bón phép",
+    "lv": 3,
+    "before": {
+     "coins": 120
+    },
+    "after": {
+     "coins": 260
+    }
+   },
+   {
+    "name": "Vườn trăng",
+    "lv": 5,
+    "before": {
+     "coins": 90,
+     "wood": 6
+    },
+    "after": {
+     "coins": 230,
+     "wood": 8
+    }
+   },
+   {
+    "name": "Cổng vòm hoa",
+    "lv": 8,
+    "before": {
+     "coins": 160,
+     "wood": 10
+    },
+    "after": {
+     "coins": 525,
+     "wood": 13
+    }
+   }
+  ],
+  "wood": [
+   {
+    "name": "Dựng kho củi",
+    "lv": 1,
+    "before": {
+     "coins": 15
+    },
+    "after": {
+     "coins": 30
+    }
+   },
+   {
+    "name": "Giá củi thứ hai",
+    "lv": 3,
+    "before": {
+     "coins": 50
+    },
+    "after": {
+     "coins": 110
+    }
+   },
+   {
+    "name": "Xe cút kít, rìu phép",
+    "lv": 6,
+    "before": {
+     "coins": 110,
+     "cry": 10
+    },
+    "after": {
+     "coins": 310,
+     "cry": 10
+    }
+   }
+  ],
+  "coop": [
+   {
+    "name": "Dựng chuồng gà",
+    "lv": 2,
+    "before": {
+     "coins": 30,
+     "wood": 8
+    },
+    "after": {
+     "coins": 60,
+     "wood": 10
+    }
+   },
+   {
+    "name": "Ổ rơm êm",
+    "lv": 4,
+    "before": {
+     "coins": 80
+    },
+    "after": {
+     "coins": 190
+    }
+   },
+   {
+    "name": "Sân gà",
+    "lv": 7,
+    "before": {
+     "coins": 130,
+     "wood": 15
+    },
+    "after": {
+     "coins": 390,
+     "wood": 20
+    }
+   }
+  ],
+  "dock": [
+   {
+    "name": "Dựng cầu tàu",
+    "lv": 2,
+    "before": {
+     "coins": 32,
+     "wood": 10
+    },
+    "after": {
+     "coins": 65,
+     "wood": 13
+    }
+   },
+   {
+    "name": "Cần câu bạc",
+    "lv": 4,
+    "before": {
+     "coins": 100
+    },
+    "after": {
+     "coins": 240
+    }
+   },
+   {
+    "name": "Ghế câu, koi vàng",
+    "lv": 7,
+    "before": {
+     "coins": 120
+    },
+    "after": {
+     "coins": 360
+    }
+   },
+   {
+    "name": "Nhà thuyền",
+    "lv": 9,
+    "before": {
+     "coins": 200,
+     "wood": 25
+    },
+    "after": {
+     "coins": 725,
+     "wood": 26
+    }
+   }
+  ],
+  "bridge": [
+   {
+    "name": "Bắc cầu ván",
+    "lv": 3,
+    "before": {
+     "coins": 26,
+     "wood": 10
+    },
+    "after": {
+     "coins": 55,
+     "wood": 13
+    }
+   },
+   {
+    "name": "Tay vịn sơn đỏ",
+    "lv": 6,
+    "before": {
+     "coins": 60,
+     "wood": 8
+    },
+    "after": {
+     "coins": 170,
+     "wood": 10
+    }
+   },
+   {
+    "name": "Cầu có mái",
+    "lv": 9,
+    "before": {
+     "coins": 150,
+     "wood": 15
+    },
+    "after": {
+     "coins": 550,
+     "wood": 20
+    }
+   }
+  ],
+  "paths": [
+   {
+    "name": "Kê đá lối đi",
+    "lv": 3,
+    "before": {
+     "coins": 24
+    },
+    "after": {
+     "coins": 55
+    }
+   },
+   {
+    "name": "Đường đá cuội",
+    "lv": 5,
+    "before": {
+     "coins": 70,
+     "cry": 10
+    },
+    "after": {
+     "coins": 180,
+     "cry": 10
+    }
+   },
+   {
+    "name": "Lối khắp đảo",
+    "lv": 8,
+    "before": {
+     "coins": 140,
+     "cry": 20
+    },
+    "after": {
+     "coins": 450,
+     "cry": 20
+    }
+   },
+   {
+    "name": "Viền hoa, giỏ hoa",
+    "lv": 10,
+    "before": {
+     "coins": 180
+    },
+    "after": {
+     "coins": 725
+    }
+   }
+  ],
+  "mill": [
+   {
+    "name": "Dựng cối xay gió",
+    "lv": 4,
+    "before": {
+     "coins": 75,
+     "wood": 14
+    },
+    "after": {
+     "coins": 180,
+     "wood": 18
+    }
+   },
+   {
+    "name": "Xay bột",
+    "lv": 7,
+    "before": {
+     "coins": 110
+    },
+    "after": {
+     "coins": 330
+    }
+   },
+   {
+    "name": "Cờ và hoa",
+    "lv": 10,
+    "before": {
+     "coins": 170
+    },
+    "after": {
+     "coins": 675
+    }
+   }
+  ],
+  "meadow": [
+   {
+    "name": "Cắt cỏ, trồng cây non",
+    "lv": 2,
+    "before": {
+     "coins": 10
+    },
+    "after": {
+     "coins": 20
+    }
+   },
+   {
+    "name": "Xích đu",
+    "lv": 5,
+    "before": {
+     "coins": 45,
+     "wood": 4
+    },
+    "after": {
+     "coins": 120,
+     "wood": 5
+    }
+   },
+   {
+    "name": "Bàn trà",
+    "lv": 7,
+    "before": {
+     "coins": 70,
+     "wood": 6
+    },
+    "after": {
+     "coins": 210,
+     "wood": 8
+    }
+   },
+   {
+    "name": "Cây lớn, picnic",
+    "lv": 9,
+    "before": {
+     "coins": 100
+    },
+    "after": {
+     "coins": 360
+    }
+   }
+  ],
+  "stones": [
+   {
+    "name": "Dựng đá",
+    "lv": 4,
+    "before": {
+     "coins": 30,
+     "cry": 10
+    },
+    "after": {
+     "coins": 70,
+     "cry": 10
+    }
+   },
+   {
+    "name": "Đủ bảy đá, sàn đài",
+    "lv": 6,
+    "before": {
+     "coins": 80,
+     "cry": 20
+    },
+    "after": {
+     "coins": 220,
+     "cry": 20
+    }
+   },
+   {
+    "name": "Kính viễn vọng",
+    "lv": 9,
+    "before": {
+     "coins": 130
+    },
+    "after": {
+     "coins": 475
+    }
+   }
+  ],
+  "yard": [
+   {
+    "name": "Dây phơi, chậu thảo mộc",
+    "lv": 3,
+    "before": {
+     "coins": 32
+    },
+    "after": {
+     "coins": 70
+    }
+   },
+   {
+    "name": "Ấm trà, chuông gió",
+    "lv": 6,
+    "before": {
+     "coins": 60
+    },
+    "after": {
+     "coins": 170
+    }
+   }
+  ],
+  "deep": [
+   {
+    "name": "Đánh thức tinh thể",
+    "lv": 4,
+    "before": {
+     "cry": 40
+    },
+    "after": {
+     "cry": 40
+    }
+   },
+   {
+    "name": "Tim đá",
+    "lv": 6,
+    "before": {
+     "cry": 80
+    },
+    "after": {
+     "cry": 80
+    }
+   },
+   {
+    "name": "Gầm đảo nở",
+    "lv": 8,
+    "before": {
+     "cry": 150
+    },
+    "after": {
+     "cry": 150
+    }
+   }
+  ]
+ },
+ "pace_before": {
+  "visits": 120,
+  "total": 45,
+  "firstBuild": 2,
+  "house": [
+   3,
+   6,
+   12,
+   18,
+   29
+  ],
+  "allFirstTiers": 8,
+  "level": [
+   2,
+   2,
+   3,
+   4,
+   5,
+   7,
+   9,
+   12,
+   15
+  ],
+  "allProjects": 29,
+  "builtByVisit": {
+   "1": 0,
+   "2": 4,
+   "3": 6,
+   "4": 10,
+   "7": 17,
+   "14": 29,
+   "28": 44,
+   "56": 45,
+   "84": 45
+  },
+  "coinsAt": [
+   26,
+   37,
+   62,
+   85,
+   1619,
+   542,
+   3021
+  ],
+  "perVisit": "042432222221212111211212010010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+ },
+ "pace_after": {
+  "visits": 140,
+  "total": 45,
+  "firstBuild": 2,
+  "house": [
+   8,
+   10,
+   32,
+   55,
+   91
+  ],
+  "allFirstTiers": 17,
+  "level": [
+   2,
+   3,
+   4,
+   7,
+   10,
+   16,
+   24,
+   33,
+   45
+  ],
+  "allProjects": 91,
+  "builtByVisit": {
+   "1": 0,
+   "2": 2,
+   "3": 3,
+   "4": 6,
+   "7": 9,
+   "14": 17,
+   "28": 27,
+   "56": 36,
+   "84": 43
+  },
+  "coinsAt": [
+   26,
+   42,
+   62,
+   216,
+   155,
+   460,
+   166
+  ],
+  "perVisit": "02131111231001101010110211011001010100010001010010000010101010000000010000101001000001000010000000000000000000000000000000000000000000000000"
+ },
+ "first_session": {
+  "before": {
+   "at0": {
+    "coins": 10,
+    "wood": 6,
+    "potions": 0,
+    "orders": [
+     {
+      "need": {
+       "wood": 5
+      },
+      "pay": 12
+     }
+    ],
+    "offers": 0,
+    "level": 1
+   },
+   "log": [
+    "took 8 wood",
+    "took 2 potions",
+    "sent {\"wood\":5} for 12",
+    "goal first-order",
+    "sold 2 potions"
+   ],
+   "now": {
+    "coins": 54,
+    "wood": 9,
+    "cry": 0,
+    "level": 2,
+    "points": 10
+   },
+   "open": [
+    {
+     "z": "house",
+     "name": "Dựng nhà gỗ",
+     "cost": {
+      "coins": 40,
+      "wood": 12
+     },
+     "why": "Còn thiếu 3 củi."
+    },
+    {
+     "z": "wheel",
+     "name": "Dựng cối nước",
+     "cost": {
+      "coins": 28,
+      "wood": 8
+     },
+     "why": ""
+    },
+    {
+     "z": "garden",
+     "name": "Dựng vườn",
+     "cost": {
+      "coins": 22,
+      "wood": 6
+     },
+     "why": ""
+    },
+    {
+     "z": "wood",
+     "name": "Dựng kho củi",
+     "cost": {
+      "coins": 15
+     },
+     "why": ""
+    },
+    {
+     "z": "coop",
+     "name": "Dựng chuồng gà",
+     "cost": {
+      "coins": 30,
+      "wood": 8
+     },
+     "why": ""
+    },
+    {
+     "z": "dock",
+     "name": "Dựng cầu tàu",
+     "cost": {
+      "coins": 32,
+      "wood": 10
+     },
+     "why": "Còn thiếu 1 củi."
+    },
+    {
+     "z": "meadow",
+     "name": "Cắt cỏ, trồng cây non",
+     "cost": {
+      "coins": 10
+     },
+     "why": ""
+    }
+   ]
+  },
+  "after": {
+   "at0": {
+    "coins": 10,
+    "wood": 6,
+    "potions": 0,
+    "orders": [
+     {
+      "need": {
+       "wood": 5
+      },
+      "pay": 12
+     }
+    ],
+    "offers": 0,
+    "level": 1
+   },
+   "log": [
+    "took 8 wood",
+    "took 2 potions",
+    "sent {\"wood\":5} for 12",
+    "goal first-order",
+    "sold 2 potions"
+   ],
+   "now": {
+    "coins": 46,
+    "wood": 9,
+    "cry": 0,
+    "level": 1,
+    "points": 10
+   },
+   "open": [
+    {
+     "z": "house",
+     "name": "Dựng nhà gỗ",
+     "cost": {
+      "coins": 120,
+      "wood": 16
+     },
+     "why": "Còn thiếu 74 xu."
+    },
+    {
+     "z": "garden",
+     "name": "Dựng vườn",
+     "cost": {
+      "coins": 45,
+      "wood": 8
+     },
+     "why": ""
+    },
+    {
+     "z": "wood",
+     "name": "Dựng kho củi",
+     "cost": {
+      "coins": 30
+     },
+     "why": ""
+    }
+   ]
+  }
+ },
+ "regression": {
+  "check_page": "0 failed",
+  "smoke": {
+   "pass": true,
+   "errors": 0
+  },
+  "flow_test_r3": {
+   "1600": "18/18",
+   "412": "18/18"
+  },
+  "hands_test": {
+   "1600-mouse": "21/21",
+   "412-finger": "21/21"
+  }
+ }
+}

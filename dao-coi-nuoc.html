@@ -4362,7 +4362,10 @@ const W_FRESH=JSON.parse(JSON.stringify(W));
 function has(k){return k=='rack'?Grow.tier('wood')>=2:k=='coop'?Grow.tier('coop')>=2:k=='patch'?Grow.tier('garden')>=2:k=='rod'?Grow.tier('dock')>=2:k=='kettle'?Grow.tier('house')>=3:false}
 function woodMax(){return 18+Grow.fx('wood.cap')}
 const GROW={
-  levels:[0,8,22,40,62,90,122,160,205,255],
+  // G1: the points an island needs for each level. They and the prices below were set so that a visit brings one thing nearer, not a row of finished buildings:
+  // with three or four visits a day the house stands on the second or third day, every place has its first building within the first week, and the last
+  // project falls in the fourth week (production/qa/evidence/G1/notes.md has the run that says so, and tools/pace.js to try other numbers).
+  levels:[0,14,32,58,92,137,200,285,385,500],
   /** effect kinds, in the order the "Đảo đang giúp" summary lists them */
   kinds:{yield:'Sản lượng',room:'Kho và chỗ',trade:'Giá và khách',kitchen:'Bếp',guard:'Phòng thủ'},
   /** effect key -> kind and how the summary shows a total v */
@@ -4395,59 +4398,59 @@ const GROW={
   },
   zones:{
     house:{name:'Nhà',at:[.8,-3.6],today:3,tiers:[
-      {lv:1,act:1,name:'Dựng nhà gỗ',cost:{coins:40,wood:12},fx:{'order.slots':1},opens:'Mở ra: Tomori dọn vào nhà, có giường, bếp lò và tháp pha thuốc.'},
-      {lv:3,name:'Mái hiên',cost:{coins:45,wood:12},fx:{'order.pay':.1}},
-      {lv:5,name:'Tháp tầng hai',cost:{coins:140,wood:15},fx:{'potion.batch':1}},
-      {lv:7,name:'Chái thảo dược',cost:{coins:180,wood:20},fx:{'cook.slots':1}},
-      {lv:10,name:'Nhà phù thủy',cost:{coins:260,wood:25,cry:30},fx:{'ward.hp':.15}}]},
+      {lv:1,act:1,name:'Dựng nhà gỗ',cost:{coins:120,wood:16},fx:{'order.slots':1},opens:'Mở ra: Tomori dọn vào nhà, có giường, bếp lò và tháp pha thuốc.'},
+      {lv:3,name:'Mái hiên',cost:{coins:100,wood:16},fx:{'order.pay':.1}},
+      {lv:5,name:'Tháp tầng hai',cost:{coins:360,wood:20},fx:{'potion.batch':1}},
+      {lv:7,name:'Chái thảo dược',cost:{coins:550,wood:26},fx:{'cook.slots':1}},
+      {lv:10,name:'Nhà phù thủy',cost:{coins:1050,wood:26,cry:30},fx:{'ward.hp':.15}}]},
     wheel:{name:'Cối nước',at:[-3.1,-2.3],today:1,tiers:[
-      {lv:2,name:'Dựng cối nước',cost:{coins:28,wood:8},fx:{'cook.speed':.2},opens:'Mở ra: guồng nước quay — bếp nấu nhanh hơn.'},
-      {lv:5,name:'Máng dẫn nước',cost:{coins:70,wood:12},fx:{'stock.rate':.2}},
-      {lv:8,name:'Kè đá, đèn suối',cost:{coins:150,wood:10},fx:{'fish.rate':.15}},
-      {lv:10,name:'Guồng thứ hai',cost:{coins:220,wood:25},fx:{'night.cry':.1}}]},
+      {lv:2,name:'Dựng cối nước',cost:{coins:55,wood:10},fx:{'cook.speed':.2},opens:'Mở ra: guồng nước quay — bếp nấu nhanh hơn.'},
+      {lv:5,name:'Máng dẫn nước',cost:{coins:180,wood:16},fx:{'stock.rate':.2}},
+      {lv:8,name:'Kè đá, đèn suối',cost:{coins:500,wood:13},fx:{'fish.rate':.15}},
+      {lv:10,name:'Guồng thứ hai',cost:{coins:875,wood:26},fx:{'night.cry':.1}}]},
     garden:{name:'Vườn',at:[8.0,1.2],today:3,tiers:[
-      {lv:1,act:1,name:'Dựng vườn',cost:{coins:22,wood:6},fx:{'stock.rate':.2},opens:'Mở ra: luống bí để thu, đơn hàng bí và món Súp bí.'},
-      {lv:3,name:'Phân bón phép',cost:{coins:120},fx:{'stock.rate':.4}},
-      {lv:5,name:'Vườn trăng',cost:{coins:90,wood:6},fx:{'potion.batch':1}},
-      {lv:8,name:'Cổng vòm hoa',cost:{coins:160,wood:10},fx:{'price.stock':3}}]},
+      {lv:1,act:1,name:'Dựng vườn',cost:{coins:45,wood:8},fx:{'stock.rate':.2},opens:'Mở ra: luống bí để thu, đơn hàng bí và món Súp bí.'},
+      {lv:3,name:'Phân bón phép',cost:{coins:260},fx:{'stock.rate':.4}},
+      {lv:5,name:'Vườn trăng',cost:{coins:230,wood:8},fx:{'potion.batch':1}},
+      {lv:8,name:'Cổng vòm hoa',cost:{coins:525,wood:13},fx:{'price.stock':3}}]},
     wood:{name:'Kho củi',at:[7.2,-3.3],today:1,tiers:[
-      {lv:1,name:'Dựng kho củi',cost:{coins:15},fx:{'wood.cap':6},opens:'Mở ra: chỗ chất củi gọn gàng, kho chứa được nhiều củi hơn.'},
-      {lv:3,name:'Giá củi thứ hai',cost:{coins:50},fx:{'wood.cap':6}},
-      {lv:6,name:'Xe cút kít, rìu phép',cost:{coins:110,cry:10},fx:{'wood.rate':.3}}]},
+      {lv:1,name:'Dựng kho củi',cost:{coins:30},fx:{'wood.cap':6},opens:'Mở ra: chỗ chất củi gọn gàng, kho chứa được nhiều củi hơn.'},
+      {lv:3,name:'Giá củi thứ hai',cost:{coins:110},fx:{'wood.cap':6}},
+      {lv:6,name:'Xe cút kít, rìu phép',cost:{coins:310,cry:10},fx:{'wood.rate':.3}}]},
     coop:{name:'Chuồng gà',at:[5.8,3.6],today:1,tiers:[
-      {lv:2,act:1,name:'Dựng chuồng gà',cost:{coins:30,wood:8},fx:{'eggs.batch':1},opens:'Mở ra: đàn gà và ổ trứng để thu, đơn hàng trứng và món Trứng chiên.'},
-      {lv:4,name:'Ổ rơm êm',cost:{coins:80},fx:{'eggs.batch':1}},
-      {lv:7,name:'Sân gà',cost:{coins:130,wood:15},fx:{'eggs.batch':1}}]},
+      {lv:2,act:1,name:'Dựng chuồng gà',cost:{coins:60,wood:10},fx:{'eggs.batch':1},opens:'Mở ra: đàn gà và ổ trứng để thu, đơn hàng trứng và món Trứng chiên.'},
+      {lv:4,name:'Ổ rơm êm',cost:{coins:190},fx:{'eggs.batch':1}},
+      {lv:7,name:'Sân gà',cost:{coins:390,wood:20},fx:{'eggs.batch':1}}]},
     dock:{name:'Bến câu',at:[3.9,5.5],today:1,tiers:[
-      {lv:2,act:1,name:'Dựng cầu tàu',cost:{coins:32,wood:10},fx:{'fish.rate':.2},opens:'Mở ra: giỏ cá để thu, đơn hàng cá và món Bánh cá.'},
-      {lv:4,name:'Cần câu bạc',cost:{coins:100},fx:{'fish.rate':.35}},
-      {lv:7,name:'Ghế câu, koi vàng',cost:{coins:120},fx:{'price.fish':1}},
-      {lv:9,name:'Nhà thuyền',cost:{coins:200,wood:25},fx:{'order.slots':1}}]},
+      {lv:2,act:1,name:'Dựng cầu tàu',cost:{coins:65,wood:13},fx:{'fish.rate':.2},opens:'Mở ra: giỏ cá để thu, đơn hàng cá và món Bánh cá.'},
+      {lv:4,name:'Cần câu bạc',cost:{coins:240},fx:{'fish.rate':.35}},
+      {lv:7,name:'Ghế câu, koi vàng',cost:{coins:360},fx:{'price.fish':1}},
+      {lv:9,name:'Nhà thuyền',cost:{coins:725,wood:26},fx:{'order.slots':1}}]},
     bridge:{name:'Cầu',at:[-2.4,.55],today:2,tiers:[
-      {lv:3,act:1,name:'Bắc cầu ván',cost:{coins:26,wood:10},fx:{'order.kinds':1},opens:'Mở ra: cầu ván qua suối — thêm bạn hàng mới gửi đơn.'},
-      {lv:6,name:'Tay vịn sơn đỏ',cost:{coins:60,wood:8},fx:{'order.pay':.1}},
-      {lv:9,name:'Cầu có mái',cost:{coins:150,wood:15},fx:{'wraith.slow':.1}}]},
+      {lv:3,act:1,name:'Bắc cầu ván',cost:{coins:55,wood:13},fx:{'order.kinds':1},opens:'Mở ra: cầu ván qua suối — thêm bạn hàng mới gửi đơn.'},
+      {lv:6,name:'Tay vịn sơn đỏ',cost:{coins:170,wood:10},fx:{'order.pay':.1}},
+      {lv:9,name:'Cầu có mái',cost:{coins:550,wood:20},fx:{'wraith.slow':.1}}]},
     paths:{name:'Lối đi và đèn',at:[1.9,1.4],today:3,tiers:[
-      {lv:3,name:'Kê đá lối đi',cost:{coins:24},fx:{'tower.dmg':.1},opens:'Mở ra: lối đá lát quanh đảo; đèn lối giúp tháp canh đêm.'},
-      {lv:5,name:'Đường đá cuội',cost:{coins:70,cry:10},fx:{'ward.hp':.1}},
-      {lv:8,name:'Lối khắp đảo',cost:{coins:140,cry:20},fx:{'tower.dmg':.1}},
-      {lv:10,name:'Viền hoa, giỏ hoa',cost:{coins:180},fx:{'night.cry':.1}}]},
+      {lv:3,name:'Kê đá lối đi',cost:{coins:55},fx:{'tower.dmg':.1},opens:'Mở ra: lối đá lát quanh đảo; đèn lối giúp tháp canh đêm.'},
+      {lv:5,name:'Đường đá cuội',cost:{coins:180,cry:10},fx:{'ward.hp':.1}},
+      {lv:8,name:'Lối khắp đảo',cost:{coins:450,cry:20},fx:{'tower.dmg':.1}},
+      {lv:10,name:'Viền hoa, giỏ hoa',cost:{coins:725},fx:{'night.cry':.1}}]},
     mill:{name:'Cối xay gió',at:[7.1,7.6],today:1,tiers:[
-      {lv:4,name:'Dựng cối xay gió',cost:{coins:75,wood:14},fx:{'market.room':5},opens:'Mở ra: cối xay quay — thuyền chợ nhận thêm hàng.'},
-      {lv:7,name:'Xay bột',cost:{coins:110},fx:{'price.dish':2}},
-      {lv:10,name:'Cờ và hoa',cost:{coins:170},fx:{'market.room':5}}]},
+      {lv:4,name:'Dựng cối xay gió',cost:{coins:180,wood:18},fx:{'market.room':5},opens:'Mở ra: cối xay quay — thuyền chợ nhận thêm hàng.'},
+      {lv:7,name:'Xay bột',cost:{coins:330},fx:{'price.dish':2}},
+      {lv:10,name:'Cờ và hoa',cost:{coins:675},fx:{'market.room':5}}]},
     meadow:{name:'Đồng cỏ',at:[-2.5,6.75],today:4,tiers:[
-      {lv:2,name:'Cắt cỏ, trồng cây non',cost:{coins:10},fx:{'wood.batch':2}},
-      {lv:5,name:'Xích đu',cost:{coins:45,wood:4},fx:{'stock.rate':.1}},
-      {lv:7,name:'Bàn trà',cost:{coins:70,wood:6},fx:{'price.tea':5}},
-      {lv:9,name:'Cây lớn, picnic',cost:{coins:100},fx:{'wood.batch':3}}]},
+      {lv:2,name:'Cắt cỏ, trồng cây non',cost:{coins:20},fx:{'wood.batch':2}},
+      {lv:5,name:'Xích đu',cost:{coins:120,wood:5},fx:{'stock.rate':.1}},
+      {lv:7,name:'Bàn trà',cost:{coins:210,wood:8},fx:{'price.tea':5}},
+      {lv:9,name:'Cây lớn, picnic',cost:{coins:360},fx:{'wood.batch':3}}]},
     stones:{name:'Vòng đá',at:[-7.9,-.6],today:3,tiers:[
-      {lv:4,name:'Dựng đá',cost:{coins:30,cry:10},fx:{'charm.rate':.1}},
-      {lv:6,name:'Đủ bảy đá, sàn đài',cost:{coins:80,cry:20},fx:{'night.cry':.1}},
-      {lv:9,name:'Kính viễn vọng',cost:{coins:130},fx:{'tower.range':2}}]},
+      {lv:4,name:'Dựng đá',cost:{coins:70,cry:10},fx:{'charm.rate':.1}},
+      {lv:6,name:'Đủ bảy đá, sàn đài',cost:{coins:220,cry:20},fx:{'night.cry':.1}},
+      {lv:9,name:'Kính viễn vọng',cost:{coins:475},fx:{'tower.range':2}}]},
     yard:{name:'Sân trước cửa',at:[1.8,.9],today:2,tiers:[
-      {lv:3,name:'Dây phơi, chậu thảo mộc',cost:{coins:32},fx:{'potion.rate':.2},opens:'Mở ra: dây phơi và chậu thảo mộc trước sân — Tomori nấu thuốc khéo hơn.'},
-      {lv:6,name:'Ấm trà, chuông gió',cost:{coins:60},fx:{'order.daily':1}}]},
+      {lv:3,name:'Dây phơi, chậu thảo mộc',cost:{coins:70},fx:{'potion.rate':.2},opens:'Mở ra: dây phơi và chậu thảo mộc trước sân — Tomori nấu thuốc khéo hơn.'},
+      {lv:6,name:'Ấm trà, chuông gió',cost:{coins:170},fx:{'order.daily':1}}]},
     deep:{name:'Gầm đảo',at:[0,0],deep:true,today:3,tiers:[
       {lv:4,name:'Đánh thức tinh thể',cost:{cry:40},fx:{'ward.hp':.1}},
       {lv:6,name:'Tim đá',cost:{cry:80},fx:{'tower.dmg':.15}},
@@ -4485,8 +4488,9 @@ const Grow={
   /** Island points: bought projects, migrated free tiers, orders sent, nights held, dishes cooked, towers, goals and days lived. */
   points(){let dishes=0,towers=0;for(const k in W.dishEver)if(W.dishEver[k])dishes++;for(const t of W.def.tw)if(t>0)towers++;
     return 4*W.grow.bought+1*W.grow.legacy+2*(W.sent||0)+3*W.def.nights+4*Math.min(4,dishes)+5*towers+3*W.goals.length+(W.day-1)},
-  /** The highest island level whose point threshold has been reached. */
-  level(){const p=this.points();let lv=1;for(let i=1;i<GROW.levels.length;i++)if(p>=GROW.levels[i])lv=i+1;return lv},
+  /** The highest island level whose point threshold has been reached; never under the level the island has already been given (G1 raised the thresholds: an island
+   *  from before keeps its level and what that level opened). */
+  level(){const p=this.points();let lv=1;for(let i=1;i<GROW.levels.length;i++)if(p>=GROW.levels[i])lv=i+1;return Math.max(lv,Math.min(GROW.levels.length,W.grow.lv||1))},
   /** Zone z's next project, or null when that corner is finished. */
   next(z){const zz=GROW.zones[z];if(!zz)return null;const i=this.tier(z);return i<zz.tiers.length?zz.tiers[i]:null},
   /** Names of zones whose next project opens exactly at level n. */
@@ -7516,7 +7520,7 @@ function simStart(visits=10){
   }finally{Math.random=rand;Grow.onBuild=ob;for(const k in W)delete W[k];Object.assign(W,keep);Grow.cache=null;Grow.dirty=true;Box.step();saveW()}
   return rows
 }
-window.__dao={get ev(){return Ev},get crit2(){return Crit2},get place(){return Place},set anchor(v){anchor=v},get deep(){return Deep},get crit(){return Crit},get V(){return V},get P(){return P_},get anim(){return anim},get life(){return Life},get orders(){return Orders},get upg(){return Upg},get grow(){return Grow},craneTest:()=>{const r=Orders.launchCrane();return r?{flying:true,t:Orders.crane?Orders.crane.t:0,duration:5}:(Orders.crane||{flying:false})},ledgerAside:()=>document.body.classList.contains('revealing'),admireTest:z=>{W.visit={z,t:Grow.tier(z),d:W.day};return schedule(hour,false)},revealTest:z=>{Grow.finishReveal(true);const t=Grow.tier(z);GrowArt.apply(z,Math.max(0,t-1));if(!Grow.reveal(z))GrowArt.apply(z)},viewTest:z=>{Grow.view(z);if(!camGoal)return null;return{pos:[camGoal.pos.x,camGoal.pos.y,camGoal.pos.z],target:[camGoal.target.x,camGoal.target.y,camGoal.target.z],inside:!!(Grow.lastView&&Grow.lastView.inside)}},get growArt(){return GrowArt},get market(){return Market},get goals(){return Goals},get away(){return Away},get def(){return Def},get kitchen(){return Kitchen},get hens(){return hens},get world(){return{STREAM,N,TREES,PINES,HOUSE,H,HS,FLOOR,GARDEN,COOP,HENS,RING,CIRCLE,DECK,R,hAt,groundAt,hl,hinv,samp,GW}},setHour:h=>{hour=h;plan(schedule(hour,rainy()),true);applyTime(hour,-1)},get agent(){return AG},setView:(p,t)=>{Cam.phase=0;Cam.back=0;Cam.done=true;camGoal=null;camera.position.set(...p);controls.target.set(...t);controls.update()},get cam(){return Cam},toggleRoof:v=>{roofManual=v},unload:()=>unloadVRM(false),reload:()=>loadBundled(),W,Cine,newDay,simStart,goto:id=>plan(id,false),loadUrl:async u=>{const r=await fetch(u);await loadVRM(await r.arrayBuffer(),false);return{v0:V.v0,s:V.s,name:V.vrm.meta?.name}},settle:(n=60)=>{for(let i=0;i<n;i++){simT+=.05;stepAgent(.05,simT);stepHens(.05,simT,hour);Magic.tick(.05)}focus=camera.position.distanceTo(controls.target);roofLift=roofManual?1:0;anim.roof.position.set(0,roofLift*4.2,-roofLift*1.7);anim.roof.rotation.x=-roofLift*.3;},
+window.__dao={get ev(){return Ev},get crit2(){return Crit2},get place(){return Place},set anchor(v){anchor=v},get deep(){return Deep},get crit(){return Crit},get V(){return V},get P(){return P_},get anim(){return anim},get life(){return Life},get orders(){return Orders},get upg(){return Upg},get grow(){return Grow},craneTest:()=>{const r=Orders.launchCrane();return r?{flying:true,t:Orders.crane?Orders.crane.t:0,duration:5}:(Orders.crane||{flying:false})},ledgerAside:()=>document.body.classList.contains('revealing'),admireTest:z=>{W.visit={z,t:Grow.tier(z),d:W.day};return schedule(hour,false)},revealTest:z=>{Grow.finishReveal(true);const t=Grow.tier(z);GrowArt.apply(z,Math.max(0,t-1));if(!Grow.reveal(z))GrowArt.apply(z)},viewTest:z=>{Grow.view(z);if(!camGoal)return null;return{pos:[camGoal.pos.x,camGoal.pos.y,camGoal.pos.z],target:[camGoal.target.x,camGoal.target.y,camGoal.target.z],inside:!!(Grow.lastView&&Grow.lastView.inside)}},get growArt(){return GrowArt},get market(){return Market},get goals(){return Goals},get away(){return Away},get def(){return Def},get kitchen(){return Kitchen},get hens(){return hens},get world(){return{STREAM,N,TREES,PINES,HOUSE,H,HS,FLOOR,GARDEN,COOP,HENS,RING,CIRCLE,DECK,R,hAt,groundAt,hl,hinv,samp,GW}},setHour:h=>{hour=h;plan(schedule(hour,rainy()),true);applyTime(hour,-1)},get agent(){return AG},setView:(p,t)=>{Cam.phase=0;Cam.back=0;Cam.done=true;camGoal=null;camera.position.set(...p);controls.target.set(...t);controls.update()},get cam(){return Cam},get rules(){return GROW},toggleRoof:v=>{roofManual=v},unload:()=>unloadVRM(false),reload:()=>loadBundled(),W,Cine,newDay,simStart,goto:id=>plan(id,false),loadUrl:async u=>{const r=await fetch(u);await loadVRM(await r.arrayBuffer(),false);return{v0:V.v0,s:V.s,name:V.vrm.meta?.name}},settle:(n=60)=>{for(let i=0;i<n;i++){simT+=.05;stepAgent(.05,simT);stepHens(.05,simT,hour);Magic.tick(.05)}focus=camera.position.distanceTo(controls.target);roofLift=roofManual?1:0;anim.roof.position.set(0,roofLift*4.2,-roofLift*1.7);anim.roof.rotation.x=-roofLift*.3;},
   layoutCheck:(spd=1.2)=>{const out={far:[],nodesWater:[],edgeWater:[],edgeHouse:[],edgeGarden:[],edgeTrees:[],unreach:[],timing:null};
     const okWater=new Set(['bE|bW','dbank|dockEnd']);const gateOK=new Set(['gate|gIn','gIn|g1','g1|g2','g2|g3']);
     for(const k in N){const[x,z]=N[k];if(Math.hypot(x,z)>R-.9)out.far.push(k);if(k!=='dockEnd'&&samp(GW,x,z)<.06&&!insideHouse(x,z))out.nodesWater.push(k)}
