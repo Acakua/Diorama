@@ -170,6 +170,7 @@ ul{list-style:none}
    seed. The words «Bấm một hàng bên dưới» and the rows they speak of are the same element, placed inside the view together: neither is ever on
    screen without the other. When the bed has left the view there is no tray and the paper points the way to the bed instead. */
 .notice.at.seeds{display:block;width:272px;max-width:calc(100vw - 32px);padding:0;border:0;background:none;box-shadow:none;white-space:normal}
+@media (max-width:440px){.notice.at.seeds{width:264px}}   /* D1: on a phone it then fits beside a badge at the edge (412 - 8 - 264 - 4 - 122 - 12 = 2) */
 .seeds>.paper{display:flex;align-items:flex-start;gap:8px;padding:8px 12px 9px 10px;border-left:3px solid var(--amber-edge)}
 .seeds>.paper>span{display:block;min-width:0}
 .seeds>.paper b{display:block;font:500 var(--fs-num)/1.25 var(--display)}
@@ -1520,7 +1521,7 @@ function buildPlaces(){const std=(c,o={})=>new THREE.MeshStandardMaterial({color
 }
 function stepPlaces(dt,sdt,h){const t=U.time.value,night=clamp(1-sstep(5.2,6.6,h)+sstep(17.0,18.4,h)),wind=U.wind.value;
   // windmill turns with the wind (unless something has jammed it)
-  const ml=Place.mill;ml.hub.rotation.z-=sdt*(ml.stop>0?0:(.5+.35*wind)*ml.spin);ml.stop=Math.max(0,ml.stop-sdt);
+  const ml=Place.mill;ml.hub.rotation.z-=sdt*(ml.stop>0?0:(.5+.35*wind)*ml.spin+4.5*(ml.whirl||0));ml.whirl=Math.max(0,(ml.whirl||0)-sdt*.4);ml.stop=Math.max(0,ml.stop-sdt);   // whirl: touched, the sails spin up and run down again (D1, Pet.mill)
   // lamps: on from dusk while she is up, a soft pulse; a faint glow after she goes to bed
   const awake=!(AG.cur=='sleep'&&!AG.walking),lampK=night*(awake?1:.18)*(Place.mood?Place.mood.lamp:1);Place.lampOn=damp(Place.lampOn||0,lampK,1.5,dt);const pulse=.88+.12*Math.sin(t*1.7);
   Place.lampM.emissiveIntensity=Place.lampOn*3.2*pulse;for(const s of Place.lampGlow){s.material.opacity=Place.lampOn*.85*pulse;s.material.visible=s.material.opacity>.004}
@@ -3910,7 +3911,7 @@ function buildMagic(){
   // rain shield
   const sh=new THREE.Mesh(new THREE.SphereGeometry(1.05,32,20),new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,uniforms:{uT:U.time,uA:{value:0}},vertexShader:`varying vec3 vN,vV,vP;void main(){vN=normalize(normalMatrix*normal);vP=position;vec4 mv=modelViewMatrix*vec4(position,1.);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}`,fragmentShader:`varying vec3 vN,vV,vP;uniform float uT,uA;void main(){if(vP.y<0.)discard;float f=pow(clamp(1.-abs(dot(vN,vV)),0.,1.),2.6);float h=.5+.5*sin(vP.y*14.-uT*2.+sin(vP.x*9.)*1.5);gl_FragColor=vec4(vec3(.5,.42,1.4)*(f*.95+.008+.05*h*f)*uA,1.);}`}));sh.visible=false;scene.add(sh);Magic.shield=sh;
 }
-const REST={hip:.5,tilt:0,lean:0,side:0,hx:0,hy:0,lsx:0,lsz:.1,le:-.16,rsx:0,rsz:-.1,re:-.16,lh:0,lk:0,rh:0,rk:0};
+const REST={hip:.5,tilt:0,lean:0,side:0,hx:0,hy:0,lsx:0,lsz:.1,le:-.16,rsx:0,rsz:-.1,re:-.16,lh:0,lk:0,rh:0,rk:0,lf:0,rf:0};   // lf, rf: a foot turned out about its shin (D1)
 const J={...REST};
 const sit={hip:.31,lh:-1.5,lk:1.5,rh:-1.5,rk:1.5};
 function cast(t,a=1){return{rsx:-1.72+.26*Math.sin(t*2.2)*a,re:-.22,rsz:-.2+.12*Math.sin(t*1.3)*a,lsx:-.42-.18*Math.sin(t*1.7)*a,lsz:.34,le:-.75,hx:-.06,hy:.12*Math.sin(t*.7),lean:-.03,lh:-.05,rh:.08,side:.03*Math.sin(t*.9)}}
@@ -3983,9 +3984,11 @@ function kneadPose(t){const s=Math.sin(t*3.2);return{lean:.28,hx:.38,hy:.05*Math
 function picnicPose(t){return{hip:.14,lh:-1.5,lk:.25,rh:-1.4,rk:.35,lean:-.12,hx:.32,hy:.06*Math.sin(t*.5),lsx:-.55,le:-.9,lsz:-.08,rsx:-.75,re:-.9,rsz:.1}}
 // She fishes from N.dockEnd. On the first deck that is its end and her legs hang over it (the seat is FISH_SEAT further out, so that her knees clear the last plank).
 // From dock tier 2 the deck runs on 0.9 past her (the float lands just beyond its end): there she sits with her legs out along the planks, not through them (C1i).
+// D1: out there her legs are no longer a matched pair: the left one lies straight, the right knee is a little raised with its heel still on the planks (rk no more than .44,
+// or the heel sinks into them), and the feet fall outward by different amounts. The skirt lies over both (fitSit's lap).
 const FISH_SEAT=.15;
 function fishPose(t){const u=(t%20)/20,pull=sstep(.86,.9,u)*(1-sstep(.97,1,u)),out=Grow.tier('dock')>=2,sw=Math.sin(t*.8);
-  return{hip:out?.07:.1,lh:out?-1.6:-1.45,lk:out?.02+.015*sw:1.25+.1*sw,rh:out?-1.6:-1.45,rk:out?.02-.015*sw:1.25-.1*sw,rsx:-.9-.65*pull,re:-.5-.3*pull,rsz:-.08,lsx:-.7-.8*pull,le:-.7,lsz:-.08,lean:.03-.14*pull,hx:.12}}
+  return{hip:out?.07:.1,lh:out?-1.6:-1.45,lk:out?.03+.015*sw:1.25+.1*sw,rh:out?-1.84:-1.45,rk:out?.42-.02*sw:1.25-.1*sw,lf:out?.3:0,rf:out?-.12:0,rsx:-.9-.65*pull,re:-.5-.3*pull,rsz:-.08,lsx:-.7-.8*pull,le:-.7,lsz:-.08,lean:.03-.14*pull,hx:.12}}
 const DRY=['breakfast','lunch','cook','dinner','night','sleep','brew','knit','study','reply','sweep','tea','letter','bake'];
 /** Front point of a structure: its site moved toward the usual camera side by REVEAL_OFF. */
 function admireFront(z){const zz=GROW.zones[z],at=zz.at,off=zz.deep?0:(REVEAL_OFF[z]||0),hl=Math.hypot(HERO_DIR.x,HERO_DIR.z)||1,ux=HERO_DIR.x/hl,uz=HERO_DIR.z/hl;return{x:at[0]+ux*off,z:at[1]+uz*off}}
@@ -4220,8 +4223,8 @@ function applyVRM(dt){const m=V.vrm;
   setBone('neck',eul(J.hx*.5,J.hy*.5,0));setBone('head',eul(J.hx*.5,J.hy*.5,0));
   const arm=(u,l,sx,sz,e,rest)=>{setBone(u,vq.c.setFromEuler(vq.e.set(sx,0,sz)).multiply(rest));vq.b.copy(rest).invert().multiply(vq.a.setFromAxisAngle(vq.x,e)).multiply(rest);setBone(l,vq.b)};
   arm('leftUpperArm','leftLowerArm',J.lsx,J.lsz,J.le,REST_L);arm('rightUpperArm','rightLowerArm',J.rsx,J.rsz,J.re,REST_R);
-  setBone('leftUpperLeg',eul(J.lh,0,0));setBone('leftLowerLeg',eul(J.lk,0,0));setBone('leftFoot',eul(Math.min(.35,-(J.lh+J.lk)*.7),0,0));
-  setBone('rightUpperLeg',eul(J.rh,0,0));setBone('rightLowerLeg',eul(J.rk,0,0));setBone('rightFoot',eul(Math.min(.35,-(J.rh+J.rk)*.7),0,0));
+  setBone('leftUpperLeg',eul(J.lh,0,0));setBone('leftLowerLeg',eul(J.lk,0,0));setBone('leftFoot',eul(Math.min(.35,-(J.lh+J.lk)*.7),J.lf,0));
+  setBone('rightUpperLeg',eul(J.rh,0,0));setBone('rightLowerLeg',eul(J.rk,0,0));setBone('rightFoot',eul(Math.min(.35,-(J.rh+J.rk)*.7),J.rf,0));
   treadPlant();fitSit();
   if(Math.hypot(AG.x-V.lastX,AG.z-V.lastZ)>1.2){P_.root.updateMatrixWorld(true);m.update(0);m.springBoneManager?.reset()}V.lastX=AG.x;V.lastZ=AG.z;
   P_.root.updateMatrixWorld(true);m.update(Math.min(dt,1/20));
@@ -4262,14 +4265,26 @@ function fitShow(){const F=V.fit;if(!F)return;const far=!V.outOn,sea=seasonNow()
 // she is drawn at 0.74 of her modelled size, take their true size while she sits. And the seat is a body the cloth cannot enter: everything lower than the underside
 // of her thighs (never lower than a hem's thickness over her own floor: the deck, when she sits on it) and behind the hollow of her knees; in front of that edge the hem may hang. With
 // straight knees (legs out along the deck) there is no edge. Standing or walking, w is 0 and nothing here differs from the model as it was judged.
-const SEAT={front:[.085,.07],thigh:.069,sink:.045,floor:.02,knee:.06,ax:new V3(1,0,0),v:new V3()};
+// D1: with her legs out along the deck the front chains, which flare outward, slid off the outer side of her thighs before the knee: the knees came through the cloth and the hem
+// lay folded back on the planks around a dark hollow. A real skirt is one sheet across both legs. So while she sits like that (lap = w with straight knees) the two front chains
+// cannot go under the lap: the surface over both thighs taken together, hip to knee (leg: their radii), a cloth's thickness (pad) above them, falling away past their
+// outer sides and, gently, past the knees (past: how far beyond a knee it still holds; fall: its slope from there). The cloth then covers her knees, the hem comes down over
+// her shins and the sides slope to the planks. On a bench or with her legs over the dock's end lap is 0.
+const SEAT={front:[.085,.07],thigh:.069,sink:.045,floor:.02,knee:.06,leg:[.069,.06],pad:.008,past:.015,fall:.5,ax:new V3(1,0,0),v:new V3()};
 function fitSeat(vrm){const sm=vrm.springBoneManager,hip=vrm.humanoid.getRawBoneNode('hips'),up=vrm.humanoid.getNormalizedBoneNode('leftUpperLeg'),lo=vrm.humanoid.getNormalizedBoneNode('leftLowerLeg');
   if(!sm||!hip||!hip.parent||!up||!lo)return null;const skirt=[...sm.joints].filter(j=>/^C1_Skirt_/.test(j.bone.name));if(!skirt.length)return null;
   const S={w:0,top:-9,e:0,fx:0,fz:1,hang:[],legs:[],skirt,uy:up.position.y,uz:up.position.z,len:lo.position.length(),col:new THREE.Object3D()};
   S.col.name='C1_Seat';S.col.colliderMatrix=S.col.matrixWorld;hip.parent.add(S.col);
   S.col.shape={offset:new V3(),calculateCollision(m,p,r,out){const dy=p.y-S.top-r,ds=p.x*S.fx+p.z*S.fz-S.e-r;if(dy>=0||ds>=0)return Math.max(dy,ds);if(dy>ds){out.set(0,1,0);return dy}out.set(S.fx,0,S.fz);return ds}};
   const seat={name:'C1_Seat',colliders:[S.col]};S.only=[seat];
-  for(const j of skirt){j.c1Groups=j.colliderGroups.concat(seat);j.colliderGroups=j.c1Groups;
+  S.lap=0;S.lapL=[new Float32Array(6),new Float32Array(6)];S.bn=['left','right'].map(sd=>['UpperLeg','LowerLeg'].map(n=>vrm.humanoid.getNormalizedBoneNode(sd+n)));   // each leg: [along her heading, to her left, top] at hip and knee
+  const lapC=new THREE.Object3D(),lapY=(L,s)=>s<=L[3]?lerp(L[2],L[5],clamp((s-L[0])/Math.max(1e-4,L[3]-L[0]))):L[5]-Math.max(0,s-L[3]-SEAT.past)*SEAT.fall;   // past the knee the lap falls away: there the hem drops to the planks
+  lapC.name='C1_Lap';lapC.colliderMatrix=lapC.matrixWorld;hip.parent.add(lapC);
+  lapC.shape={offset:new V3(),calculateCollision(m,p,r,out){if(S.lap<.5)return 1;const dx=p.x-AG.x,dz=p.z-AG.z,s=dx*S.fx+dz*S.fz,v=dx*S.fz-dz*S.fx,A=S.lapL[0],B=S.lapL[1];
+    if(s<A[0]-.02||s>Math.max(A[3],B[3])+.2)return 1;const top=lerp(lapY(B,s),lapY(A,s),clamp((v-B[1])/Math.max(1e-4,A[1]-B[1])))-Math.max(0,v-A[1]-S.legR,B[1]-S.legR-v)*1.5,dy=p.y-top;
+    if(dy<0)out.set(0,1,0);return dy}};
+  const lap={name:'C1_Lap',colliders:[lapC]},both=[seat,lap];
+  for(const j of skirt){j.c1Groups=j.colliderGroups.concat(S.bn.every(q=>q.every(Boolean))&&/^C1_Skirt_[LR]_Front_/.test(j.bone.name)?both:seat);j.colliderGroups=j.c1Groups;
     const m=/^C1_Skirt_([LR])_(Front|Back)_1$/.exec(j.bone.name);if(!m)continue;const H=new THREE.Object3D();H.name='C1_Hang_'+m[1]+'_'+m[2];j.bone.parent.add(H);H.add(j.bone);
     S.hang.push({H,p:j.bone.position.clone(),left:m[1]==='L',front:m[2]==='Front',chain:skirt.filter(q=>q.bone.name.startsWith(j.bone.name.slice(0,-1)))})}
   const seen=new Set();for(const g of sm.colliderGroups)if(/^C1_Leg/.test(g.name||''))for(const c of g.colliders)if(c.shape&&c.shape.radius>0&&!seen.has(c)){seen.add(c);S.legs.push([c.shape,c.shape.radius])}
@@ -4281,7 +4296,9 @@ function fitSit(){const S=V.fit&&V.fit.seat;if(!S)return;const w=S.w=sstep(-1,-1
   const k=1-w*(1-sc);for(const l of S.legs)l[0].radius=l[1]*k;
   const a=(J.lh+J.rh)/2,bent=sstep(.5,1,(J.lk+J.rk)/2),axis=J.hip/V.s+S.uy;   // model metres from here on: the thighs' axis over her root
   S.top=P_.root.position.y+(Math.max(SEAT.floor,axis-SEAT.thigh-SEAT.sink)-(1-w)*2)*sc;S.fx=Math.sin(AG.heading);S.fz=Math.cos(AG.heading);
-  S.e=AG.x*S.fx+AG.z*S.fz+(S.uz-S.len*Math.sin(a)-SEAT.knee+(1-bent)*3)*sc}
+  S.e=AG.x*S.fx+AG.z*S.fz+(S.uz-S.len*Math.sin(a)-SEAT.knee+(1-bent)*3)*sc;
+  S.lap=w*(1-bent);S.legR=SEAT.leg[0]*sc;if(S.lap>.5)for(let i=0;i<2;i++){const L=S.lapL[i];for(let n=0;n<2;n++){const e=S.bn[i][n].matrixWorld.elements,dx=e[12]-AG.x,dz=e[14]-AG.z;   // the legs as they were drawn last frame
+    L[n*3]=dx*S.fx+dz*S.fz;L[n*3+1]=dx*S.fz-dz*S.fx;L[n*3+2]=e[13]+(SEAT.leg[n]+SEAT.pad)*sc}}}
 async function loadVRM(buf,remember,bundled){
   modelMsg('Đang nạp mô hình…');
   const[{GLTFLoader},{VRMLoaderPlugin,VRMUtils}]=await Promise.all([import('three/addons/loaders/GLTFLoader.js'),import('@pixiv/three-vrm')]);
@@ -5760,16 +5777,17 @@ const Signs={list:[],live:[],says:[],
     // 1. signs of workplaces outside the view: 12 px inside the nearest edge, level with the place. Badges that want the same stretch of an edge share it,
     //    each moved as little as can be (two on one spot stand half a step to either side of it). A badge that cannot stand within 44 px of its own
     //    point of the edge - a paper, the glass or a button has that stretch - is not shown.
+    {const B=Job.bedWin(W_,H_);if(B&&B.pool&&E.length&&!H){const r=B.x>W_-edge-102?1:B.x<edge+102?0:-1;if(r>=0){B.m.ax=r?W_:0;B.m.ay=B.y;E.push(B.m)}}}   // D1: the growing bed keeps 44 px of the edge its head lies at; it is pooled with the badges there
     if(E.length){const onPoint=o=>{for(const q of L)if(q.ax>o[0]-6&&q.ax<o[2]+6&&q.ay>o[1]-6&&q.ay<o[3]+6)return true;return false},St=this.st||(this.st=[]);
       for(const m of E){const w2=m.w/2,h2=m.h/2;m.tx=clamp(m.ax,edge+w2,W_-edge-w2);m.ty=clamp(m.ay,edge+h2,H_-edge-h2);m.rim=m.ax<edge+w2?0:m.ax>W_-edge-w2?1:m.ay<edge+h2?2:3;m.tall=m.rim<2;m.c0=m.tall?m.ty:m.tx}
       E.sort((a,b)=>a.rim-b.rim||a.c0-b.c0);
       for(let a=0;a<E.length;){let b=a;while(b<E.length&&E[b].rim===E[a].rim)b++;const tall=E[a].tall,len=tall?H_:W_;St.length=0;
         // least movement that leaves 6 px between neighbours: pool the ones that would overlap and centre the pool on the mean of their places
-        for(let i=a,o=0;i<b;i++){const m=E[i],s=tall?m.h:m.w;if(i>a)o+=((tall?E[i-1].h:E[i-1].w)+s)/2+6;m.o=o;St.push([m.c0-o,1]);
-          while(St.length>1&&St[St.length-2][0]/St[St.length-2][1]>St[St.length-1][0]/St[St.length-1][1]){const t=St.pop();St[St.length-1][0]+=t[0];St[St.length-1][1]+=t[1]}}
+        for(let i=a,o=0;i<b;i++){const m=E[i],s=tall?m.h:m.w;if(i>a)o+=((tall?E[i-1].h:E[i-1].w)+s)/2+6;m.o=o;const wt=m.fake?2:1;St.push([(m.c0-o)*wt,wt,1]);   // [weighted sum of places, weight, members]: the bed's window counts double, so the badges give way more than it does
+          while(St.length>1&&St[St.length-2][0]/St[St.length-2][1]>St[St.length-1][0]/St[St.length-1][1]){const t=St.pop(),u=St[St.length-1];u[0]+=t[0];u[1]+=t[1];u[2]+=t[2]}}
         const s0=tall?E[a].h:E[a].w,s1=tall?E[b-1].h:E[b-1].w,lo=edge+s0/2,hi=Math.max(lo,len-edge-s1/2-E[b-1].o);
-        for(let i=a,k=0,n=0;i<b;i++){if(n>=St[k][1]){k++;n=0}n++;E[i].c1=clamp(St[k][0]/St[k][1],lo,hi)+E[i].o}
-        for(let i=a;i<b;i++){const m=E[i],w=m.w,h=m.h,was=m.shown&&m.side=='edge',lim=was?44:38;let cx=0,cy=0,done=false;   // once hidden it comes back only with 6 px to spare
+        for(let i=a,k=0,n=0;i<b;i++){if(n>=St[k][2]){k++;n=0}n++;E[i].c1=clamp(St[k][0]/St[k][1],lo,hi)+E[i].o}
+        for(let i=a;i<b;i++){const m=E[i];if(m.fake)continue;const w=m.w,h=m.h,was=m.shown&&m.side=='edge',lim=was?44:38;let cx=0,cy=0,done=false;   // once hidden it comes back only with 6 px to spare
           if(H&&was){cx=m.rim==0?edge+w/2:m.rim==1?W_-edge-w/2:clamp(m.ex,edge+w/2,W_-edge-w/2);cy=m.rim==2?edge+h/2:m.rim==3?H_-edge-h/2:clamp(m.ey,edge+h/2,H_-edge-h/2);done=true}   // held: where it stood, its margin and its arrow kept if its words have changed
           for(let pass=0;pass<2&&!done;pass++)for(let n=0;n<19;n++){const c=m.c1+(n>>1)*(n&1?1:-1)*10;if(Math.abs(c-m.c0)>lim)continue;const qx=tall?m.tx:c,qy=tall?c:m.ty;bx[0]=qx-w/2;bx[1]=qy-h/2;bx[2]=qx+w/2;bx[3]=qy+h/2;
             if(!inside(bx)||kept(bx)||(pass==0&&onPoint(bx)))continue;let free=true;for(const q of F)if(cut(bx,q,4)){free=false;break}if(free){cx=qx;cy=qy;done=true;break}}
@@ -5813,7 +5831,7 @@ const Signs={list:[],live:[],says:[],
       const still=ease(m,tx-m.ax,ty-m.ay);m.x=m.ax+m.gx;m.y=m.ay+m.gy;m.show=still?side:'far';
       if(m.show=='far'){const q=m.seg;q[0]=m.ax;q[1]=m.ay;q[2]=clamp(m.ax,m.x-m.w/2,m.x+m.w/2);q[3]=clamp(m.ay,m.y-m.h/2,m.y+m.h/2);this.lead(m,true)}else if(m.stem)this.lead(m,false);
       if(m.b.style.visibility)m.b.style.visibility='';if(!m.shown){m.shown=true;T.shown++}this.move(m)}
-    this.placeSays(W_,H_)},
+    Job.bedFit(this.list,keep);this.placeSays(W_,H_)},
   rect(m){const o=m.bb;o[0]=m.x-m.w/2;o[1]=m.y-m.h/2;o[2]=m.x+m.w/2;o[3]=m.y+m.h/2},
   /** While the signs are held (đợt 4, P2 of review 3): would plank m, grown to width w where it stands, still be clear - inside the margin, under no
    *  paper or glass, 4 px from every other plank? A badge at the edge grows away from its edge, a plank beside its place away from the place. */
@@ -5847,6 +5865,10 @@ const Signs={list:[],live:[],says:[],
         x0=clamp(m?m.x:ax,12+q.w/2,Math.max(12+q.w/2,W_-12-q.w/2)),y0=clamp(m?m.bb[1]-8:ay-14,q.h+12,H_-40);let x=x0,y=y0,ok=false;
       if(q.o&&free(x0+q.o[0],y0+q.o[1],q)){x=x0+q.o[0];y=y0+q.o[1];ok=true;
         if((q.o[0]||q.o[1])&&free(x0,y0,q)){if(!q.hf)q.hf=now;else if(now-q.hf>600){x=x0;y=y0;q.o[0]=q.o[1]=0;q.hf=0}}else q.hf=0}   // đợt 4: moved aside, it goes back over its sign once that spot has stayed free for 0.6 s
+      if(!ok&&Job.bedW.on&&q.el.classList.contains('seeds')&&!free(x0,y0,q)){const B=Job.bedW,hx=B.x,hy=(B.box[1]+B.box[3])/2,lo=8+q.w/2,hi=W_-8-q.w/2;   // D1: no room over the bed: the garden's answer first tries to stand beside it, level with it (the bed stays within its height)
+        side:for(const sd of[-1,1])for(let n=0;n<7;n++){const c=hx+sd*(48+q.w/2+n*28),cx=clamp(c,lo,Math.max(lo,hi));if(sd*(hx-cx)>-48-q.w/2+.5)break;   // against the view's edge it would lie on the bed
+          for(let k=0;k*14<=q.h/2-22;k++)for(const sg of k?[1,-1]:[1]){const yb=hy+q.h/2+sg*k*14;if(free(cx,yb,q)){x=cx;y=yb;q.o=[cx-x0,yb-y0];ok=true;break side}}
+          if(cx!==c)break}}
       if(!ok)find:for(let r=0;r<16;r++)for(const sx of[0,1,-1])for(const up of[1,0]){   // rings of 14 px: straight up first, then to the sides, then under the place
         const dx=sx*(r?Math.min(r*28,q.w*.6+r*10):0),dy=up?-r*14:(m?m.bb[3]-m.bb[1]:0)+q.h+26+r*14;if(!r&&(sx||!up))continue;
         if(free(x0+dx,y0+dy,q)){x=x0+dx;y=y0+dy;q.o=[dx,dy];ok=true;break find}}
@@ -6739,8 +6761,9 @@ function stepHens(dt,t,h){const feeding=AG.cur=='feed'&&!AG.walking,asleep=h<6||
       if(asleep){const s=HEN_ROOST[i%6];e.tx=COOP[0]-.25+s[0];e.tz=COOP[1]-.74+s[1]} // each hen has her own place to sleep
       else if(feeding){const f=[Math.sin(AG.heading),Math.cos(AG.heading)];henSpot(e,.5,()=>{const a=rand(6.28),r=rand(.45,1.1);return[AG.x+f[0]*.9+Math.cos(a)*r*.7,AG.z+f[1]*.9+Math.sin(a)*r*.7]});e.wait=rand(.6,2)}
       else henSpot(e,.6,()=>{const a=rand(6.28),r=rand(.2,1.3);return[HENS[0]+Math.cos(a)*r,HENS[1]+Math.sin(a)*r*.8]})}
-    const dx=e.tx-e.x,dz=e.tz-e.z,d=Math.hypot(dx,dz);if(d>.04){const s=Math.min(d,(feeding?.9:.42)*dt);e.x+=dx/d*s;e.z+=dz/d*s;e.h=angleTo(e.h,Math.atan2(dx,dz),8,dt);e.g.position.y=hAt(e.x,e.z)+Math.abs(Math.sin(t*12+e.h))*.012;e.nk.rotation.x=damp(e.nk.rotation.x,.1*Math.sin(t*12),10,dt)}else{e.g.position.y=hAt(e.x,e.z)-(asleep?.08:0);if(asleep)e.h=angleTo(e.h,Math.PI+Math.sin(i*2.4)*.3,3,dt);const pk=!asleep&&Math.sin(t*2.3+e.h*7)>.45;e.nk.rotation.x=damp(e.nk.rotation.x,pk?1.45:0,14,dt)}
+    const dx=e.tx-e.x,dz=e.tz-e.z,d=Math.hypot(dx,dz);if(d>.04){const s=Math.min(d,(feeding?.9:.42)*(e.hop>-.5?2.6:1)*dt);e.x+=dx/d*s;e.z+=dz/d*s;e.h=angleTo(e.h,Math.atan2(dx,dz),8,dt);e.g.position.y=hAt(e.x,e.z)+Math.abs(Math.sin(t*12+e.h))*.012;e.nk.rotation.x=damp(e.nk.rotation.x,.1*Math.sin(t*12),10,dt)}else{e.g.position.y=hAt(e.x,e.z)-(asleep?.08:0);if(asleep)e.h=angleTo(e.h,Math.PI+Math.sin(i*2.4)*.3,3,dt);const pk=!asleep&&Math.sin(t*2.3+e.h*7)>.45;e.nk.rotation.x=damp(e.nk.rotation.x,pk?1.45:0,14,dt)}
     e.g.position.x=e.x;e.g.position.z=e.z;e.g.rotation.y=e.h;
+    if(e.hop>-1){e.hop-=dt;if(e.hop>0){e.g.position.y+=Math.sin(clamp(1-e.hop/.45)*Math.PI)*.2;e.nk.rotation.x=-.4}}   // D1: touched, she starts and hops (Pet.hen), then runs for half a second
     for(let k=0;k<e.tail.length;k++)e.tail[k].scale.y=(k<5?1:.7)*(.85+.22*Math.sin(tt*9+k*1.7+e.h*3));for(let k=0;k<3;k++)e.comb[k].scale.y=.6+.12*Math.sin(tt*11+k*2+e.h);
     e.spark-=dt;if(e.spark<0){e.spark=rand(1.2,3.5);Magic.emit(tmpV.set(e.x-Math.sin(e.h)*.12,e.g.position.y+.25,e.z-Math.cos(e.h)*.12),new V3(rand(-.04,.04),rand(.22,.4),rand(-.04,.04)),Magic.C.ember,rand(.8,1.4),.022,-.06,.98)}}
   // hens keep a body's length apart (a body's width on the roost, where they all face the same way): two that crowd each other step aside, and so do the spots they were heading for
@@ -7050,7 +7073,7 @@ const Pins={els:{},
 // and the goods go to the stores; every answer stands on the place. A drag that starts on a place with goods waiting sweeps every waiting thing it
 // crosses into the list. A drag that starts on Tomori and ends on a place asks her to keep to that place (the flag stands there). When she cannot
 // come - asleep, the island under attack, the clock stopped - Nao carries the goods in herself, at once. Nothing here opens a paper.
-const Job={q:[],ACT:{wood:'chop',fish:'fish',eggs:'eggs',stock:'harvest',potions:'brew'},WORK:1.3,ring:{},hov:'',drop:'',drag:null,tp:new V3(),to:[0,0,0],seedQ:null,seedWay:null,seedT:0,flag:null,flagK:'',pulse:0,cur_:'',tok:null,rope:null,hint:{st:-1,k:'',from:'',q:null,t:0},
+const Job={q:[],ACT:{wood:'chop',fish:'fish',eggs:'eggs',stock:'harvest',potions:'brew'},WORK:1.3,ring:{},hov:'',drop:'',drag:null,tp:new V3(),to:[0,0,0],seedQ:null,seedWay:null,seedT:0,bedW:{on:false,pool:false,x:0,y:0,box:[0,0,0,0],m:{fake:true,ax:0,ay:0,w:44,h:44}},tipL:null,tipD:null,flag:null,flagK:'',pulse:0,cur_:'',tok:null,rope:null,hint:{st:-1,k:'',from:'',q:null,t:0},
   spot(k){return SPOTS.find(s=>s.k===k)},
   /** True while place k is on the list of errands. */
   has(k){return this.q.some(j=>j.k===k&&!j.sow)},
@@ -7106,6 +7129,35 @@ const Job={q:[],ACT:{wood:'chop',fish:'fish',eggs:'eggs',stock:'harvest',potions
         h+='<button data-c="'+c+'" aria-pressed="'+on+'" aria-label="Gieo '+q.name.toLowerCase()+': chín sau '+t+', mỗi lứa khoảng '+Math.round(q.base*f)+' quả'+(on?', đang trồng':'')+'">'+farmIcon('seed','s22')+'<b>'+q.name+'</b><span class="tm">'+t+'</span>'+(on?'<span class="full">đang trồng</span>':'')+'</button>'}
       h+='</div>'}
     this.seedQ=Signs.say(s.pin,h,3600,'bare seeds');this.seedQ.own='seeds'},
+  /** D1 (P2 of review 4). While the bed grows it has no sign of its own, and in a narrow window its head can lie under the badges of the places past the edge:
+   *  what was left of it to touch was about 50 x 25 px. The bed now keeps a window of its own on its head, 44 px square: the badges at that edge share the
+   *  edge with it (Signs.place pools it with them: it counts double, so they give way more than it does, and it never leaves the bed: 30 px at most from
+   *  the bed's axis), and a tap in the window is a tap on the bed. Called by Signs.place every frame; null while the bed shows a sign of its own, or no
+   *  part of it is in view. */
+  bedWin(W_,H_){const B=this.bedW,s=this.spot('stock'),m=Pins.els.stock;B.on=false;if(!s||!Box.has('stock')||(m&&!m.b.hidden))return null;let best=-1;
+    for(let i=0;i<3;i++){pickA.lerpVectors(s.p0,s.p1,i/2);pickA.y+=island.position.y;pickA.project(camera);if(pickA.z>1)continue;
+      const x=(pickA.x*.5+.5)*W_,y=(-pickA.y*.5+.5)*H_,d=Math.min(x,W_-x,y,H_-y);if(d>best){best=d;B.x=x;B.y=y}}
+    if(best<4)return null;B.x=clamp(B.x,30,Math.max(30,W_-30));B.y=clamp(B.y,30,Math.max(30,H_-30));if(!Signs.hold)B.m.c1=B.y;B.on=true;B.pool=true;
+    for(const q of Signs.list){if(q.b.hidden||!q.shown||q.side==='edge'||q.b.style.visibility==='hidden')continue;const b=q.bb;if(B.x-22<b[2]&&B.x+22>b[0]&&B.y-22<b[3]&&B.y+22>b[1]){B.pool=false;break}}   // a sign of a place in view stands on the bed's head: moving the badges would win nothing
+    return B},
+  /** The window as it ends up once the signs stand: moved up or down (up first, 44 px at most) off whatever sign, paper or glass still lies on it. */
+  bedFit(list,keep){const B=this.bedW,o=B.box;if(!B.on)return;const yc=clamp(B.m.c1,B.y-30,B.y+30);   // where the pool along the edge left it
+    for(let n=0;n<23;n++){const d=n<12?-n*4:(n-11)*4,y0=yc-22+d,y1=y0+44;let free=y0>=8&&y1<=innerHeight-8;
+      if(free)for(const k of keep)if(B.x-22<k[2]&&B.x+22>k[0]&&y0<k[3]&&y1>k[1]){free=false;break}
+      if(free)for(const m of list){if(m.b.hidden||!m.shown||m.b.style.visibility==='hidden')continue;const b=m.bb;if(B.x-22<b[2]&&B.x+22>b[0]&&y0<b[3]&&y1>b[1]){free=false;break}}
+      if(free||n===22){const e=free?d:0;o[0]=B.x-22;o[1]=yc-22+e;o[2]=B.x+22;o[3]=yc+22+e;return}}},
+  inBed(x,y){const B=this.bedW,o=B.box;return B.on&&x>=o[0]&&x<=o[2]&&y>=o[1]&&y<=o[3]},
+  /** D1: where the view is full of signs the garden's answer can stand a good way from the bed (about 100 px in a 412 px window). Then a short wooden pointer on
+   *  the edge of the answer, aimed at the bed, and a nail on the bed's head say whose answer it is - only while the way between the two is clear of signs,
+   *  papers and glass. No line is drawn across the view. */
+  seedTip(){const q=this.seedQ,B=this.bedW;let on=this.seedT>0&&!!q&&q.own==='seeds'&&!q.el.hidden&&!!q.at&&B.on&&!this.seedWay,hx=0,hy=0,nx=0,ny=0,d=0;
+    if(!this.tipL){if(!on)return;this.tipL=document.createElement('i');this.tipL.className='signLead';this.tipD=document.createElement('i');this.tipD.className='signDot';$('pins').append(this.tipL,this.tipD)}
+    if(on){hx=B.x;hy=(B.box[1]+B.box[3])/2;nx=clamp(hx,q.at[0]-q.w/2,q.at[0]+q.w/2);ny=clamp(hy,q.at[1]-q.h,q.at[1]);d=Math.hypot(hx-nx,hy-ny);on=d>=30}
+    if(on)way:for(let t=4;t<d;t+=6){const x=nx+(hx-nx)*t/d,y=ny+(hy-ny)*t/d;for(const k of Signs.keep||[])if(x>k[0]&&x<k[2]&&y>k[1]&&y<k[3]){on=false;break way}
+      for(const m of Signs.list){if(m.b.hidden||!m.shown||m.b.style.visibility==='hidden')continue;const b=m.bb;if(x>b[0]-3&&x<b[2]+3&&y>b[1]-3&&y<b[3]+3){on=false;break way}}}
+    this.tipL.hidden=this.tipD.hidden=!on;if(!on)return;
+    this.tipL.style.translate=nx.toFixed(1)+'px '+ny.toFixed(1)+'px';this.tipL.style.rotate=Math.atan2(hy-ny,hx-nx).toFixed(4)+'rad';this.tipL.style.scale=(Math.min(26,d-9)/100).toFixed(4)+' 1';
+    this.tipD.style.translate=hx.toFixed(1)+'px '+hy.toFixed(1)+'px'},
   /** Puts the garden's answer away (a press elsewhere, Esc, a paper opening, Tomori picked up, or its 8 s are over). */
   trayHide(){if(!this.seedT)return;this.seedT=0;const q=this.seedQ;if(q&&q.own==='seeds'){q.el.hidden=true;q.at=null;q.own=''}},
   /** First visit (đợt 4, P2 of review 3). One sentence stands on the first basket that can really be collected - on its sign, or on its badge when the
@@ -7157,6 +7209,7 @@ const Job={q:[],ACT:{wood:'chop',fish:'fish',eggs:'eggs',stock:'harvest',potions
       const w=(s.r+.45)*(ask?1+.05*Math.sin(this.pulse*5):1);r.position.set(s.pin.x,k==='fish'?furn.dockY+.05:k==='potions'&&Grow.has('house')?s.pin.y-.9:hAt(s.pin.x,s.pin.z)+.1,s.pin.z);r.scale.set(w,1,w);r.updateMatrix()}   // đợt 4: the rings are among the objects whose matrices are frozen at load; without this the first ring of a visit was drawn at the middle of the island for up to half a second
     if(this.flag){if(this.flagK!==W.focus+'|'+(Grow.has('house')?1:0))this.flagSync();if(this.flag.visible){this.flag.rotation.y=.5+.2*Math.sin(this.pulse*1.7);this.flag.updateMatrix()}}
     if(this.seedT>0){const q=this.seedQ;if(!q||q.own!=='seeds'||q.el.hidden)this.seedT=0;else if((this.seedT-=dt)<=0)this.trayHide();else this.seedDraw()}   // another answer on the bed, or its time is over; else it follows the bed in and out of view
+    if(this.seedT>0||this.tipL)this.seedTip();
     this.teach(dt);
     if(drag)this.leash()},
   /** Where Tomori stands on screen: [x, y of her middle, half her height in px]; null when she is under the roof or behind the camera. */
@@ -7176,6 +7229,39 @@ const Job={q:[],ACT:{wood:'chop',fish:'fish',eggs:'eggs',stock:'harvest',potions
     if(b){const m=Signs.list.find(q=>q.b===b);if(m&&m.sweep&&!g.done.has(m)){g.done.add(m);m.sweep()}k=b.dataset.k||''}
     else if(el===canvas){const s=spotAt(x,y,true,g.pad);if(s)k=s.k}
     if(k&&!g.done.has(k)){g.done.add(k);if(Box.fit(k)>0)this.ask(k)}}
+};
+/* ---------- D1: small things that answer a touch (design/ux/farm-ui.md 0.8): the hens, Nimbus the cloud sheep, the windmill, the hearth ----------
+   None of them is a workplace: a tap on one gives no goods and calls no one, and opens no paper. Each answers at once on itself - a startled hop, a shiver of
+   drizzle, a whirl of the sails, a flare of the fire - and with one small paper that says something true of this save, in the words the ledger uses.
+   Tomori and the workplaces come first: a tap that is theirs never reaches these. The hearth answers only while the roof is lifted and it can be seen. */
+const Pet={pt:[new V3(),new V3(),new V3(),new V3()],k:'',e:null,
+  /** The small thing under screen point (x, y), the nearest to the camera when several are: 'hen' (this.e is the hen), 'sheep', 'mill' or 'hearth'; '' when none.
+   *  Each is as large on screen as it is drawn, and never a smaller target than `pad` px. */
+  at(x,y,pad){const W_=innerWidth,H_=innerHeight,f=H_/(2*Math.tan(camera.fov*Math.PI/360));let best='',bd=1e9,be=null;
+    const see=(k,e,px,py,pz,r)=>{pickA.set(px,py,pz);const d=pickA.distanceTo(camera.position);pickA.project(camera);if(pickA.z>1||d>=bd)return;
+      if(Math.hypot((pickA.x*.5+.5)*W_-x,(-pickA.y*.5+.5)*H_-y)<Math.max(pad,r*f/d)){best=k;bd=d;be=e}};
+    for(const e of hens)if(e.g.visible)see('hen',e,e.x,e.g.position.y+.1,e.z,.17);
+    if(Crit2.sheepOn&&Crit2.sheep){const S=Crit2.sheep;see('sheep',S,S.x,S.y+island.position.y,S.z,.42)}
+    if(Grow.has('mill')&&Place.mill){const v=Place.mill.hub.getWorldPosition(pickB),vx=v.x,vy=v.y,vz=v.z;see('mill',null,vx,vy,vz,1.1);see('mill',null,vx,vy-1.3,vz,.7)}
+    if(Grow.has('house')&&roofLift>.5&&anim.hearthL){const v=anim.hearthL.position;see('hearth',null,v.x,v.y,v.z,.5)}
+    this.k=best;this.e=be;return best},
+  /** A tap at (x, y): the thing there answers. False when nothing is there. */
+  touch(x,y,pad){const k=this.at(x,y,pad);if(!k)return false;Job.trayHide();this[k](this.e);return true},
+  /** The answer: sparks on the thing at once, and a paper on it with its name and one line. (x, y, z) is where the thing is drawn. */
+  say(i,x,y,z,icon,name,line,c,n=8){mv.b.set(x,y,z);burst(mv.b,c,n,.45);return Signs.say(this.pt[i].set(x,y-island.position.y+.35,z),farmIcon(icon,'s22')+'<span><b>'+name+'</b><small>'+line+'</small></span>',4,'lines')},
+  /** A hen starts, hops and runs a few steps from the viewer, and the hens beside her start too (asleep on the roost she only ruffles). The paper says how the eggs stand. */
+  hen(e){const h=hour%24,asleep=h<6||h>19.3,n=Box.has('eggs')?Box.avail('eggs'):0;e.hop=asleep?.3:.45;
+    if(!asleep){const dx=e.x-camera.position.x,dz=e.z-camera.position.z,d=Math.hypot(dx,dz)||1;e.tx=e.x+dx/d*.55;e.tz=e.z+dz/d*.55;e.wait=1.6;for(const o of hens)if(o!==e&&o.g.visible&&Math.hypot(o.x-e.x,o.z-e.z)<.7)o.hop=.3}
+    Sound.chime(1.7);this.say(0,e.x,e.g.position.y+.2,e.z,'hen','Đàn gà',(asleep?'Đang ngủ. ':'')+(!Box.has('eggs')?'':n>0&&Box.fit('eggs')>0?n+' '+Orders.UNIT.eggs+' đang chờ. Chạm chuồng gà để '+(Job.away()?'thu.':'gọi Tomori.'):Box.line('eggs')),Magic.C.ember)},
+  /** Nimbus bobs up and lets a few drops go (asleep on the roof it only stirs). The paper says what it is doing and what it does for the garden. */
+  sheep(S){const sleep=S.state==='sleep',p=GROW.pals.find(q=>q.id==='nimbus'),k=p?Object.keys(p.fx)[0]:'';S.y+=sleep?.08:.22;if(!sleep)S.rain=Math.max(S.rain,1.3);
+    Sound.chime(1.4);this.say(1,S.x,S.y+island.position.y,S.z,'cloud','Nimbus',(sleep?'Đang ngủ trên '+(Grow.has('house')?'mái nhà':'mái lều')+'.':S.state==='graze'?'Đang gặm cỏ.':'Đang lơ lửng trên đồng cỏ.')+(k?' '+GROW.keys[k].t(p.fx[k])+'.':''),Magic.C.aqua,6)},
+  /** The sails whirl for a few seconds (not while the sparrows nest in them). The paper says what the mill, as built, does for the market. */
+  mill(){const ml=Place.mill,jam=ml.stop>0,sum={},v=ml.hub.getWorldPosition(pickB);if(!jam)ml.whirl=1;for(const t of GROW.zones.mill.tiers.slice(0,Grow.tier('mill')))for(const k in t.fx)sum[k]=(sum[k]||0)+t.fx[k];
+    Sound.chime(.75);this.say(2,v.x,v.y,v.z,'boat',GROW.zones.mill.name,jam?'Sẻ gió đang làm tổ giữa cánh quạt, hôm nay cối đứng im.':Object.keys(sum).map(k=>GROW.keys[k].t(sum[k])+'.').join(' '),Magic.C.gold,10)},
+  /** The fire flares. The paper says what is cooking, in the kitchen's own words. */
+  hearth(){const v=anim.hearthL.position,q=W.cookQ,sp=1+Grow.fx('cook.speed');anim.hearthL.intensity+=3.5;if(anim.ember)anim.ember.material.emissiveIntensity+=2;Kitchen.step();
+    Sound.chime(.9);this.say(3,v.x,v.y,v.z,'fire','Bếp lò',q.length?'Đang nấu '+RECIPE[q[0].k].name+', còn '+Math.max(1,Math.ceil(q[0].left/sp))+' phút.'+(q.length>1?' '+(q.length-1)+' món chờ sau.':''):'Bếp đang rảnh. Dặn món ở mục Bếp trong Sổ của Nao.',Magic.C.ember,12)}
 };
 /* One pointer at a time takes hold of something on the island. A press that lands on Tomori, or on a place with goods waiting, belongs to the island
    (the view does not turn while it lasts); any other press turns the view as before. */
@@ -7202,8 +7288,9 @@ addEventListener('pointermove',e=>Touch.move(e),{passive:true});
 addEventListener('pointerup',e=>Touch.end(e,true));addEventListener('pointercancel',e=>Touch.end(e,false));
 for(const ev of['pointerdown','wheel','touchstart'])canvas.addEventListener(ev,()=>{Grow.lastInput=performance.now()},{passive:true});
 canvas.addEventListener('click',e=>{if(!downAt||Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])>6)return;if(e.detail>1||performance.now()-Touch.tom<450||document.body.classList.contains('viewMode'))return;
-  const s=spotAt(e.clientX,e.clientY,true,e.pointerType==='touch'?24:10);if(s)Job.ask(s.k);else Job.trayHide()});
-canvas.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')return;const tom=Job.overTom(e.clientX,e.clientY,10),s=tom?null:spotAt(e.clientX,e.clientY,false,10),c=tom?'grab':s?'pointer':'';Job.hov=s?s.k:'';if(c!==Job.cur_){Job.cur_=c;canvas.style.cursor=c}},{passive:true});
+  const x=e.clientX,y=e.clientY,pad=e.pointerType==='touch'?24:10,s=spotAt(x,y,true,pad),bed=!s&&Job.inBed(x,y);   // D1: a place with goods waiting always takes the tap; on a place with nothing to take, a small thing answers
+  if(s&&Box.fit(s.k)>0)Job.ask(s.k);else if((s||bed)&&Pet.touch(x,y,0)){}else if(s||bed)Job.ask(s?s.k:'stock');else if(!Pet.touch(x,y,pad))Job.trayHide()});   // only when the tap is on the thing as drawn; elsewhere the place, the growing bed's own window, then the small things at finger size
+canvas.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')return;const tom=Job.overTom(e.clientX,e.clientY,10),s=tom?null:spotAt(e.clientX,e.clientY,false,10),c=tom?'grab':s||Job.inBed(e.clientX,e.clientY)||Pet.at(e.clientX,e.clientY,10)?'pointer':'';Job.hov=s?s.k:'';if(c!==Job.cur_){Job.cur_=c;canvas.style.cursor=c}},{passive:true});
 canvas.addEventListener('pointerleave',()=>{Job.hov='';if(Job.cur_){Job.cur_='';canvas.style.cursor=''}});
 addEventListener('keydown',e=>{if(e.key=='Escape'){Job.trayHide();Touch.end(null,false)}});
 $('bFollow').onclick=()=>{follow=!follow;setPressed($('bFollow'),follow);camGoal=null;if(follow){Cine.on=false;setPressed($('bCine'),false)}
@@ -7874,7 +7961,7 @@ const own=(name,fn)=>{const r=fn?fn():undefined;scene.traverse(o=>{if(o!==scene&
 own('buildTerrain',()=>buildTerrain(TX));own('buildBowl',buildBowl);own('buildDepths',buildDepths);own('buildWater',buildWater);own('buildTrees',buildTrees);own('buildGrass',buildGrass);own('buildHouse',buildHouse);own('buildCamp',buildCamp);own('buildYard',buildYard);own('buildZones',buildZones);own('buildAtmos',buildAtmos);own('buildPerson',buildPerson);own('buildMagic',buildMagic);own('loadW',loadW);own('Box.init',()=>Box.init());own('Away.init',()=>Away.init());own('makePlan',makePlan);own('buildLife',buildLife);own('buildHens',buildHens);own('buildCreatures',buildCreatures);own('buildPlaces',buildPlaces);own('buildDefence',buildDefence);own('buildCreatures2',buildCreatures2);own('buildLife2',buildLife2);own('buildSpots',buildSpots);own('Pins.build',()=>Pins.build());own('Job.build',()=>Job.build());own('Mun.build',()=>Mun.build());own('Orders.build',()=>Orders.build());own('Upg.build',()=>Upg.build());own('Def.build',()=>Def.build());own('Kitchen.build',()=>Kitchen.build());own('Market.build',()=>Market.build());own('Goals.build',()=>Goals.build());own('LedgerUI.build',()=>LedgerUI.build());own('Away.show',()=>Away.show());
 own('Dawn.build',()=>Dawn.build());own('Guest.build',()=>Guest.build());Object.assign(window.__dao,{dawn:Dawn,marks:Marks,guest:Guest,CURIO});   // I2, I3
 Cloud.boot();
-Object.assign(window.__dao,{slip:Slip,status:Status,ui:UI,signs:Signs,toast:Toast,ledgerUI:LedgerUI,farmIcon,FARM_ICON,mun:Mun,job:Job,touch:Touch,spots:SPOTS,spotAt,SLOTS,cloud:{init:(db,u)=>Cloud.init(db,u),flush:(force)=>Cloud.flush(force),status:()=>Cloud.status(),reset:()=>resetGame()}});
+Object.assign(window.__dao,{slip:Slip,status:Status,ui:UI,signs:Signs,toast:Toast,ledgerUI:LedgerUI,farmIcon,FARM_ICON,mun:Mun,job:Job,pet:Pet,touch:Touch,spots:SPOTS,spotAt,SLOTS,cloud:{init:(db,u)=>Cloud.init(db,u),flush:(force)=>Cloud.flush(force),status:()=>Cloud.status(),reset:()=>resetGame()}});
 for(const u of[aoQ,prepQ]){u.material.uniforms.near.value=camera.near;u.material.uniforms.far.value=camera.far}
 own('Seas.build',()=>Seas.build());perfInit();Inner.scan();trimCasters();window.__dao.perf.fold=foldRigid();window.__dao.perf.frozen=freezeStatic(window.__dao.perf.fold.held);own('boot');own('buildWeather',buildWeather);WxUI.build();Sea.step(0);plan(schedule(hour,false),true);AG.y=groundAt(AG.x,AG.z);
 applyTime(hour,-1);refreshEnv(true);

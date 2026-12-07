@@ -1,0 +1,2399 @@
+{
+ "page": {
+  "sha256": "19ec668c95d9cffa786ab55fc19c622c6c94df034f79525878b743deec62ca28",
+  "base": "4d1d3c8",
+  "baseSha256": "54c95310bfaf00601efadd81ea441f1ac6d7e148cdf9119e3a7350932714e7b4",
+  "diffLines": "+105 / -18",
+  "replacements": 23
+ },
+ "checks": {
+  "checkPage": "0 failed",
+  "smoke": {
+   "pass": true,
+   "fail": [],
+   "errors": 0
+  },
+  "flow": {
+   "1600": [
+    18,
+    18
+   ],
+   "412": [
+    18,
+    18
+   ]
+  },
+  "hands": {
+   "1600-mouse": [
+    21,
+    21
+   ],
+   "412-finger": [
+    21,
+    21
+   ]
+  }
+ },
+ "p2Sit": {
+  "note": "counts of drawn vertices against the drawn deck (C1i's page-cloth.js: top 0.68 over the island's origin); units are world units (1 = about 1 m of the island, she is drawn at 0.74 of model size)",
+  "oneFrame": {
+   "p2-fish-t4-before": {
+    "C1_Skirt": {
+     "vertices": 1485,
+     "underDeck": 0,
+     "inPlank": 0,
+     "deepest": 0
+    },
+    "C1_Base": {
+     "vertices": 2121,
+     "underDeck": 0,
+     "inPlank": 0,
+     "deepest": 0
+    }
+   },
+   "p2-fish-t4-after": {
+    "C1_Skirt": {
+     "vertices": 1485,
+     "underDeck": 0,
+     "inPlank": 0,
+     "deepest": 0
+    },
+    "C1_Base": {
+     "vertices": 2121,
+     "underDeck": 0,
+     "inPlank": 0,
+     "deepest": 0.001
+    }
+   },
+   "p2-fish-t2-before": {
+    "C1_Skirt": {
+     "vertices": 1485,
+     "underDeck": 0,
+     "inPlank": 0,
+     "deepest": 0
+    },
+    "C1_Base": {
+     "vertices": 2121,
+     "underDeck": 0,
+     "inPlank": 0,
+     "deepest": 0
+    }
+   },
+   "p2-fish-t2-after": {
+    "C1_Skirt": {
+     "vertices": 1485,
+     "underDeck": 0,
+     "inPlank": 0,
+     "deepest": 0
+    },
+    "C1_Base": {
+     "vertices": 2121,
+     "underDeck": 0,
+     "inPlank": 0,
+     "deepest": 0.001
+    }
+   }
+  },
+  "over24s": {
+   "after-t4": {
+    "tier": 4,
+    "samples": 60,
+    "seconds": 24.0,
+    "worst": {
+     "C1_Skirt": {
+      "inPlank": 0,
+      "under": 0,
+      "deepest": 0
+     },
+     "C1_Base": {
+      "inPlank": 0,
+      "under": 0,
+      "deepest": 0.0017
+     }
+    },
+    "chainEndsMaxMovePerSample": 0.0004,
+    "lap": [
+     1
+    ]
+   },
+   "before-t4": {
+    "tier": 4,
+    "samples": 60,
+    "seconds": 24.0,
+    "worst": {
+     "C1_Skirt": {
+      "inPlank": 0,
+      "under": 0,
+      "deepest": 0
+     },
+     "C1_Base": {
+      "inPlank": 0,
+      "under": 0,
+      "deepest": 0
+     }
+    },
+    "chainEndsMaxMovePerSample": 0,
+    "lap": []
+   },
+   "after-t2": {
+    "tier": 2,
+    "samples": 60,
+    "seconds": 24.0,
+    "worst": {
+     "C1_Skirt": {
+      "inPlank": 0,
+      "under": 0,
+      "deepest": 0
+     },
+     "C1_Base": {
+      "inPlank": 0,
+      "under": 0,
+      "deepest": 0.0017
+     }
+    },
+    "chainEndsMaxMovePerSample": 0.0004,
+    "lap": [
+     1
+    ]
+   },
+   "after-t1": {
+    "tier": 1,
+    "samples": 60,
+    "seconds": 24.0,
+    "worst": {
+     "C1_Skirt": {
+      "inPlank": 5,
+      "under": 0,
+      "deepest": 0.0208
+     },
+     "C1_Base": {
+      "inPlank": 0,
+      "under": 0,
+      "deepest": 0
+     }
+    },
+    "chainEndsMaxMovePerSample": 0.0001,
+    "lap": [
+     0
+    ]
+   },
+   "before-t1": {
+    "tier": 1,
+    "samples": 60,
+    "seconds": 24.0,
+    "worst": {
+     "C1_Skirt": {
+      "inPlank": 5,
+      "under": 0,
+      "deepest": 0.0208
+     },
+     "C1_Base": {
+      "inPlank": 0,
+      "under": 0,
+      "deepest": 0
+     }
+    },
+    "chainEndsMaxMovePerSample": 0.0001,
+    "lap": []
+   }
+  },
+  "chainsOverDeck_t4": {
+   "before": {
+    "L_Front": [
+     [
+      0.054,
+      0.073,
+      0.146
+     ],
+     [
+      0.129,
+      0.089,
+      0.157
+     ],
+     [
+      0.201,
+      0.101,
+      0.132
+     ],
+     [
+      0.243,
+      0.114,
+      0.071
+     ],
+     [
+      0.325,
+      0.131,
+      0.058
+     ]
+    ],
+    "R_Front": [
+     [
+      0.054,
+      -0.073,
+      0.146
+     ],
+     [
+      0.129,
+      -0.089,
+      0.157
+     ],
+     [
+      0.201,
+      -0.101,
+      0.132
+     ],
+     [
+      0.243,
+      -0.114,
+      0.071
+     ],
+     [
+      0.325,
+      -0.132,
+      0.058
+     ]
+    ],
+    "L_Side": [
+     [
+      0.033,
+      0.141,
+      0.099
+     ],
+     [
+      0.106,
+      0.17,
+      0.084
+     ],
+     [
+      0.175,
+      0.191,
+      0.056
+     ],
+     [
+      0.249,
+      0.206,
+      0.059
+     ],
+     [
+      0.334,
+      0.213,
+      0.059
+     ]
+    ],
+    "R_Side": [
+     [
+      0.033,
+      -0.141,
+      0.099
+     ],
+     [
+      0.106,
+      -0.17,
+      0.084
+     ],
+     [
+      0.175,
+      -0.191,
+      0.056
+     ],
+     [
+      0.249,
+      -0.206,
+      0.059
+     ],
+     [
+      0.334,
+      -0.213,
+      0.059
+     ]
+    ]
+   },
+   "after": {
+    "L_Front": [
+     [
+      0.054,
+      0.073,
+      0.146
+     ],
+     [
+      0.129,
+      0.089,
+      0.157
+     ],
+     [
+      0.203,
+      0.101,
+      0.138
+     ],
+     [
+      0.276,
+      0.109,
+      0.123
+     ],
+     [
+      0.349,
+      0.113,
+      0.08
+     ]
+    ],
+    "R_Front": [
+     [
+      0.054,
+      -0.073,
+      0.146
+     ],
+     [
+      0.124,
+      -0.09,
+      0.176
+     ],
+     [
+      0.199,
+      -0.105,
+      0.182
+     ],
+     [
+      0.272,
+      -0.115,
+      0.172
+     ],
+     [
+      0.345,
+      -0.12,
+      0.128
+     ]
+    ],
+    "L_Side": [
+     [
+      0.033,
+      0.141,
+      0.099
+     ],
+     [
+      0.106,
+      0.17,
+      0.084
+     ],
+     [
+      0.175,
+      0.191,
+      0.056
+     ],
+     [
+      0.249,
+      0.206,
+      0.059
+     ],
+     [
+      0.334,
+      0.213,
+      0.059
+     ]
+    ],
+    "R_Side": [
+     [
+      0.028,
+      -0.141,
+      0.107
+     ],
+     [
+      0.102,
+      -0.171,
+      0.109
+     ],
+     [
+      0.171,
+      -0.193,
+      0.081
+     ],
+     [
+      0.242,
+      -0.208,
+      0.058
+     ],
+     [
+      0.327,
+      -0.216,
+      0.059
+     ]
+    ]
+   },
+   "legend": "each joint of a chain, hip to hem: [forward along her heading, to her left, over the drawn deck]"
+  },
+  "bonesOverDeck_t4": {
+   "before": {
+    "hips": [
+     0.003,
+     0,
+     0.111
+    ],
+    "leftUpperLeg": [
+     0.001,
+     0.051,
+     0.085
+    ],
+    "leftLowerLeg": [
+     0.254,
+     0.051,
+     0.087
+    ],
+    "leftFoot": [
+     0.539,
+     0.051,
+     0.068
+    ],
+    "leftToes": [
+     0.608,
+     0.051,
+     0.126
+    ],
+    "rightUpperLeg": [
+     0.001,
+     -0.051,
+     0.085
+    ],
+    "rightLowerLeg": [
+     0.254,
+     -0.051,
+     0.087
+    ],
+    "rightFoot": [
+     0.54,
+     -0.051,
+     0.076
+    ],
+    "rightToes": [
+     0.607,
+     -0.051,
+     0.136
+    ]
+   },
+   "after": {
+    "hips": [
+     0.003,
+     0,
+     0.111
+    ],
+    "leftUpperLeg": [
+     0.001,
+     0.051,
+     0.085
+    ],
+    "leftLowerLeg": [
+     0.254,
+     0.051,
+     0.087
+    ],
+    "leftFoot": [
+     0.539,
+     0.051,
+     0.066
+    ],
+    "leftToes": [
+     0.607,
+     0.074,
+     0.12
+    ],
+    "rightUpperLeg": [
+     0.001,
+     -0.051,
+     0.085
+    ],
+    "rightLowerLeg": [
+     0.247,
+     -0.051,
+     0.147
+    ],
+    "rightFoot": [
+     0.527,
+     -0.051,
+     0.092
+    ],
+    "rightToes": [
+     0.602,
+     -0.06,
+     0.14
+    ]
+   }
+  },
+  "benchUnchanged": {
+   "before": [
+    [
+     0.054,
+     0.073,
+     0.594
+    ],
+    [
+     0.13,
+     0.089,
+     0.596
+    ],
+    [
+     0.199,
+     0.1,
+     0.565
+    ],
+    [
+     0.238,
+     0.115,
+     0.503
+    ],
+    [
+     0.256,
+     0.12,
+     0.419
+    ]
+   ],
+   "after": [
+    [
+     0.054,
+     0.073,
+     0.594
+    ],
+    [
+     0.13,
+     0.089,
+     0.596
+    ],
+    [
+     0.199,
+     0.1,
+     0.565
+    ],
+    [
+     0.238,
+     0.115,
+     0.503
+    ],
+    [
+     0.256,
+     0.12,
+     0.419
+    ]
+   ]
+  }
+ },
+ "bed412": {
+  "openingView": {
+   "window": [
+    360,
+    325.7,
+    404,
+    369.7
+   ],
+   "windowWhenTapped": [
+    360,
+    325.7,
+    404,
+    369.7
+   ],
+   "taps": [
+    {
+     "at": [
+      363,
+      329
+     ],
+     "garden": true,
+     "rows": 3
+    },
+    {
+     "at": [
+      382,
+      329
+     ],
+     "garden": true,
+     "rows": 3
+    },
+    {
+     "at": [
+      401,
+      329
+     ],
+     "garden": true,
+     "rows": 3
+    },
+    {
+     "at": [
+      363,
+      348
+     ],
+     "garden": true,
+     "rows": 3
+    },
+    {
+     "at": [
+      382,
+      348
+     ],
+     "garden": true,
+     "rows": 3
+    },
+    {
+     "at": [
+      401,
+      348
+     ],
+     "garden": true,
+     "rows": 3
+    },
+    {
+     "at": [
+      363,
+      367
+     ],
+     "garden": true,
+     "rows": 3
+    },
+    {
+     "at": [
+      382,
+      367
+     ],
+     "garden": true,
+     "rows": 3
+    },
+    {
+     "at": [
+      401,
+      367
+     ],
+     "garden": true,
+     "rows": 3
+    }
+   ],
+   "all": true,
+   "eggsPress": {
+    "says": [],
+    "rows": 0,
+    "q": [
+     "eggs"
+    ]
+   },
+   "tip": {
+    "hidden": false,
+    "lead": "272px 350px / 0rad / 0.26 1",
+    "dot": "382px 350px"
+   },
+   "block": [
+    [
+     "Vườn bí | Luống đang lớn. Bí vườn chín sau 1 giờ 48 phút. Bấm một hàng bên dưới để đổi giống. | Bí non | 1 giờ | Bí vườn | 3 giờ | đang trồng | Bí khổng lồ | 8 giờ",
+     [
+      8,
+      283,
+      264,
+      246
+     ]
+    ]
+   ],
+   "bedRegionBySpotOnly": {
+    "px": 2680,
+    "box": [
+     344,
+     320,
+     68,
+     82
+    ]
+   }
+  },
+  "signsBefore": [
+   [
+    "wood:19 đầy",
+    [
+     267,
+     230,
+     109,
+     44
+    ],
+    ""
+   ],
+   [
+    "potions:2",
+    [
+     125,
+     192,
+     57,
+     44
+    ],
+    ""
+   ],
+   [
+    "eggs:4 đầy [arrow]",
+    [
+     278,
+     350,
+     122,
+     44
+    ],
+    "edge"
+   ],
+   [
+    "fish:3 [arrow]",
+    [
+     319,
+     400,
+     81,
+     44
+    ],
+    "edge"
+   ]
+  ],
+  "signsAfter": [
+   [
+    "wood:19 đầy",
+    [
+     267,
+     230,
+     109,
+     44
+    ],
+    ""
+   ],
+   [
+    "potions:2",
+    [
+     125,
+     192,
+     57,
+     44
+    ],
+    ""
+   ],
+   [
+    "eggs:4 đầy [arrow]",
+    [
+     278,
+     376,
+     122,
+     44
+    ],
+    "edge"
+   ],
+   [
+    "fish:3 [arrow]",
+    [
+     319,
+     426,
+     81,
+     44
+    ],
+    "edge"
+   ]
+  ],
+  "blockBefore": [
+   [
+    "Vườn bí | Luống đang lớn. Bí vườn chín sau 1 giờ 48 phút. Bấm một hàng bên dưới để đổi giống. | Bí non | 1 giờ | Bí vườn | 3 giờ | đang trồng | Bí khổng lồ | 8 giờ",
+    [
+     16,
+     401,
+     272,
+     246
+    ]
+   ]
+  ],
+  "touchableByYaw": {
+   "legend": "412 x 860, finger: area in px2 where a tap is a tap on the growing bed, and the side of the largest square inside it",
+   "before": {
+    "0": {
+     "area": 1220,
+     "square": 18,
+     "squareAt": [
+      394,
+      326
+     ],
+     "win": null
+    },
+    "15": {
+     "area": 924,
+     "square": 14,
+     "squareAt": [
+      398,
+      360
+     ],
+     "win": null
+    },
+    "30": {
+     "area": 784,
+     "square": 16,
+     "squareAt": [
+      394,
+      396
+     ],
+     "win": null
+    },
+    "45": {
+     "area": 852,
+     "square": 18,
+     "squareAt": [
+      394,
+      424
+     ],
+     "win": null
+    },
+    "60": {
+     "area": 1660,
+     "square": 24,
+     "squareAt": [
+      388,
+      488
+     ],
+     "win": null
+    },
+    "75": {
+     "area": 4972,
+     "square": 42,
+     "squareAt": [
+      366,
+      516
+     ],
+     "win": null
+    },
+    "90": {
+     "area": 6992,
+     "square": 48,
+     "squareAt": [
+      362,
+      560
+     ],
+     "win": null
+    },
+    "105": {
+     "area": 12120,
+     "square": 72,
+     "squareAt": [
+      290,
+      564
+     ],
+     "win": null
+    },
+    "120": {
+     "area": 11420,
+     "square": 78,
+     "squareAt": [
+      190,
+      558
+     ],
+     "win": null
+    },
+    "135": {
+     "area": 11784,
+     "square": 86,
+     "squareAt": [
+      104,
+      538
+     ],
+     "win": null
+    },
+    "150": {
+     "area": 10156,
+     "square": 72,
+     "squareAt": [
+      22,
+      552
+     ],
+     "win": null
+    },
+    "165": {
+     "area": 6924,
+     "square": 62,
+     "squareAt": [
+      10,
+      494
+     ],
+     "win": null
+    },
+    "180": {
+     "area": 3860,
+     "square": 48,
+     "squareAt": [
+      0,
+      464
+     ],
+     "win": null
+    },
+    "195": {
+     "area": 2020,
+     "square": 34,
+     "squareAt": [
+      0,
+      446
+     ],
+     "win": null
+    },
+    "210": {
+     "area": 1504,
+     "square": 30,
+     "squareAt": [
+      0,
+      418
+     ],
+     "win": null
+    },
+    "225": {
+     "area": 1552,
+     "square": 28,
+     "squareAt": [
+      0,
+      390
+     ],
+     "win": null
+    },
+    "240": {
+     "area": 224,
+     "square": 8,
+     "squareAt": [
+      0,
+      366
+     ],
+     "win": null
+    },
+    "255": {
+     "area": 928,
+     "square": 14,
+     "squareAt": [
+      38,
+      318
+     ],
+     "win": null
+    },
+    "270": {
+     "area": 2228,
+     "square": 26,
+     "squareAt": [
+      32,
+      278
+     ],
+     "win": null
+    },
+    "285": {
+     "area": 3540,
+     "square": 34,
+     "squareAt": [
+      132,
+      336
+     ],
+     "win": null
+    },
+    "300": {
+     "area": 7692,
+     "square": 58,
+     "squareAt": [
+      158,
+      272
+     ],
+     "win": null
+    },
+    "315": {
+     "area": 6604,
+     "square": 54,
+     "squareAt": [
+      218,
+      290
+     ],
+     "win": null
+    },
+    "330": {
+     "area": 3552,
+     "square": 42,
+     "squareAt": [
+      272,
+      326
+     ],
+     "win": null
+    },
+    "345": {
+     "area": 1904,
+     "square": 12,
+     "squareAt": [
+      378,
+      284
+     ],
+     "win": null
+    }
+   },
+   "after": {
+    "0": {
+     "area": 2916,
+     "square": 44,
+     "squareAt": [
+      360,
+      328
+     ],
+     "win": [
+      360,
+      326,
+      404,
+      370
+     ]
+    },
+    "15": {
+     "area": 924,
+     "square": 14,
+     "squareAt": [
+      398,
+      360
+     ],
+     "win": null
+    },
+    "30": {
+     "area": 784,
+     "square": 16,
+     "squareAt": [
+      394,
+      396
+     ],
+     "win": null
+    },
+    "45": {
+     "area": 852,
+     "square": 18,
+     "squareAt": [
+      394,
+      424
+     ],
+     "win": null
+    },
+    "60": {
+     "area": 1708,
+     "square": 24,
+     "squareAt": [
+      388,
+      488
+     ],
+     "win": [
+      360,
+      480,
+      404,
+      524
+     ]
+    },
+    "75": {
+     "area": 4972,
+     "square": 42,
+     "squareAt": [
+      366,
+      516
+     ],
+     "win": [
+      354,
+      507,
+      398,
+      551
+     ]
+    },
+    "90": {
+     "area": 7280,
+     "square": 48,
+     "squareAt": [
+      362,
+      560
+     ],
+     "win": [
+      308,
+      548,
+      352,
+      592
+     ]
+    },
+    "105": {
+     "area": 12120,
+     "square": 72,
+     "squareAt": [
+      290,
+      564
+     ],
+     "win": [
+      252,
+      526,
+      296,
+      570
+     ]
+    },
+    "120": {
+     "area": 11420,
+     "square": 78,
+     "squareAt": [
+      190,
+      558
+     ],
+     "win": [
+      190,
+      543,
+      234,
+      587
+     ]
+    },
+    "135": {
+     "area": 11784,
+     "square": 86,
+     "squareAt": [
+      104,
+      538
+     ],
+     "win": [
+      127,
+      527,
+      171,
+      571
+     ]
+    },
+    "150": {
+     "area": 10156,
+     "square": 72,
+     "squareAt": [
+      22,
+      552
+     ],
+     "win": [
+      70,
+      533,
+      114,
+      577
+     ]
+    },
+    "165": {
+     "area": 6924,
+     "square": 62,
+     "squareAt": [
+      10,
+      494
+     ],
+     "win": [
+      22,
+      493,
+      66,
+      537
+     ]
+    },
+    "180": {
+     "area": 3884,
+     "square": 48,
+     "squareAt": [
+      0,
+      464
+     ],
+     "win": [
+      8,
+      467,
+      52,
+      511
+     ]
+    },
+    "195": {
+     "area": 2020,
+     "square": 34,
+     "squareAt": [
+      0,
+      446
+     ],
+     "win": null
+    },
+    "210": {
+     "area": 1504,
+     "square": 30,
+     "squareAt": [
+      0,
+      418
+     ],
+     "win": null
+    },
+    "225": {
+     "area": 1552,
+     "square": 28,
+     "squareAt": [
+      0,
+      390
+     ],
+     "win": null
+    },
+    "240": {
+     "area": 224,
+     "square": 8,
+     "squareAt": [
+      0,
+      366
+     ],
+     "win": [
+      8,
+      326,
+      52,
+      370
+     ]
+    },
+    "255": {
+     "area": 3184,
+     "square": 40,
+     "squareAt": [
+      42,
+      316
+     ],
+     "win": [
+      36,
+      312,
+      80,
+      356
+     ]
+    },
+    "270": {
+     "area": 2556,
+     "square": 26,
+     "squareAt": [
+      32,
+      278
+     ],
+     "win": [
+      79,
+      327,
+      123,
+      371
+     ]
+    },
+    "285": {
+     "area": 3552,
+     "square": 34,
+     "squareAt": [
+      128,
+      336
+     ],
+     "win": [
+      128,
+      325,
+      172,
+      369
+     ]
+    },
+    "300": {
+     "area": 7692,
+     "square": 58,
+     "squareAt": [
+      158,
+      272
+     ],
+     "win": [
+      179,
+      310,
+      223,
+      354
+     ]
+    },
+    "315": {
+     "area": 6604,
+     "square": 54,
+     "squareAt": [
+      218,
+      290
+     ],
+     "win": [
+      230,
+      312,
+      274,
+      356
+     ]
+    },
+    "330": {
+     "area": 4140,
+     "square": 42,
+     "squareAt": [
+      272,
+      326
+     ],
+     "win": [
+      280,
+      315,
+      324,
+      359
+     ]
+    },
+    "345": {
+     "area": 1904,
+     "square": 12,
+     "squareAt": [
+      378,
+      284
+     ],
+     "win": [
+      324,
+      334,
+      368,
+      378
+     ]
+    }
+   }
+  },
+  "signsByYaw": {
+   "after": {
+    "0": {
+     "signs": [
+      "eggs*",
+      "fish*",
+      "potions",
+      "wood"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "15": {
+     "signs": [
+      "eggs*",
+      "fish*",
+      "potions",
+      "wood"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "30": {
+     "signs": [
+      "eggs*",
+      "fish",
+      "potions",
+      "wood*"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "45": {
+     "signs": [
+      "eggs*",
+      "fish",
+      "potions",
+      "wood*"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "60": {
+     "signs": [
+      "eggs",
+      "fish",
+      "potions",
+      "wood*"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "75": {
+     "signs": [
+      "eggs",
+      "fish",
+      "potions",
+      "wood*"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "90": {
+     "signs": [
+      "eggs",
+      "fish",
+      "potions*",
+      "wood*"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "105": {
+     "signs": [
+      "eggs",
+      "fish",
+      "potions*",
+      "wood*"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "120": {
+     "signs": [
+      "eggs",
+      "fish",
+      "potions*",
+      "wood"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "135": {
+     "signs": [
+      "eggs",
+      "fish",
+      "potions*",
+      "wood"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "150": {
+     "signs": [
+      "eggs",
+      "fish*",
+      "potions",
+      "wood"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "165": {
+     "signs": [
+      "eggs*",
+      "fish*",
+      "potions",
+      "wood"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "180": {
+     "signs": [
+      "eggs*",
+      "fish*",
+      "potions",
+      "wood"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "195": {
+     "signs": [
+      "eggs*",
+      "fish*",
+      "potions",
+      "wood*"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "210": {
+     "signs": [
+      "eggs*",
+      "fish",
+      "potions",
+      "wood*"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "225": {
+     "signs": [
+      "eggs",
+      "fish",
+      "potions",
+      "wood*"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "240": {
+     "signs": [
+      "eggs",
+      "fish",
+      "potions",
+      "wood*"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "255": {
+     "signs": [
+      "eggs",
+      "fish",
+      "potions*",
+      "wood*"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "270": {
+     "signs": [
+      "eggs",
+      "fish",
+      "potions*",
+      "wood*"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "285": {
+     "signs": [
+      "eggs",
+      "fish",
+      "potions*",
+      "wood*"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "300": {
+     "signs": [
+      "eggs",
+      "fish",
+      "potions*",
+      "wood"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "315": {
+     "signs": [
+      "eggs",
+      "fish",
+      "potions",
+      "wood"
+     ],
+     "overlaps": 0,
+     "leastMargin": 34.4
+    },
+    "330": {
+     "signs": [
+      "eggs",
+      "fish*",
+      "potions",
+      "wood"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "345": {
+     "signs": [
+      "eggs",
+      "fish*",
+      "potions",
+      "wood"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    }
+   },
+   "before": {
+    "0": {
+     "signs": [
+      "eggs*",
+      "fish*",
+      "potions",
+      "wood"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "15": {
+     "signs": [
+      "eggs*",
+      "fish*",
+      "potions",
+      "wood"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "30": {
+     "signs": [
+      "eggs*",
+      "fish",
+      "potions",
+      "wood*"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "45": {
+     "signs": [
+      "eggs*",
+      "fish",
+      "potions",
+      "wood*"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "60": {
+     "signs": [
+      "eggs",
+      "fish",
+      "potions",
+      "wood*"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "75": {
+     "signs": [
+      "eggs",
+      "fish",
+      "potions",
+      "wood*"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "90": {
+     "signs": [
+      "eggs",
+      "fish",
+      "potions*",
+      "wood*"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "105": {
+     "signs": [
+      "eggs",
+      "fish",
+      "potions*",
+      "wood*"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "120": {
+     "signs": [
+      "eggs",
+      "fish",
+      "potions*",
+      "wood"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "135": {
+     "signs": [
+      "eggs",
+      "fish",
+      "potions*",
+      "wood"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "150": {
+     "signs": [
+      "eggs",
+      "fish*",
+      "potions",
+      "wood"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "165": {
+     "signs": [
+      "eggs*",
+      "fish*",
+      "potions",
+      "wood"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "180": {
+     "signs": [
+      "eggs*",
+      "fish*",
+      "potions",
+      "wood"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "195": {
+     "signs": [
+      "eggs*",
+      "fish*",
+      "potions",
+      "wood*"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "210": {
+     "signs": [
+      "eggs*",
+      "fish",
+      "potions",
+      "wood*"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "225": {
+     "signs": [
+      "eggs",
+      "fish",
+      "potions",
+      "wood*"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "240": {
+     "signs": [
+      "eggs",
+      "fish",
+      "potions",
+      "wood*"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "255": {
+     "signs": [
+      "eggs",
+      "fish",
+      "potions*",
+      "wood*"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "270": {
+     "signs": [
+      "eggs",
+      "fish",
+      "potions*",
+      "wood*"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "285": {
+     "signs": [
+      "eggs",
+      "fish",
+      "potions*",
+      "wood*"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "300": {
+     "signs": [
+      "eggs",
+      "fish",
+      "potions*",
+      "wood"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "315": {
+     "signs": [
+      "eggs",
+      "fish",
+      "potions",
+      "wood"
+     ],
+     "overlaps": 0,
+     "leastMargin": 34.4
+    },
+    "330": {
+     "signs": [
+      "eggs",
+      "fish*",
+      "potions",
+      "wood"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    },
+    "345": {
+     "signs": [
+      "eggs",
+      "fish*",
+      "potions",
+      "wood"
+     ],
+     "overlaps": 0,
+     "leastMargin": 12
+    }
+   },
+   "note": "taken two edits before the final page (before the window stopped pooling under an in-view sign, and before a wording change)"
+  }
+ },
+ "bed1600": {
+  "window": [
+   962.9,
+   389.3,
+   1006.9,
+   433.3
+  ],
+  "taps": [
+   {
+    "at": [
+     966,
+     392
+    ],
+    "garden": true,
+    "rows": 3
+   },
+   {
+    "at": [
+     985,
+     392
+    ],
+    "garden": false,
+    "rows": 0
+   },
+   {
+    "at": [
+     1004,
+     392
+    ],
+    "garden": false,
+    "rows": 0
+   },
+   {
+    "at": [
+     966,
+     411
+    ],
+    "garden": true,
+    "rows": 3
+   },
+   {
+    "at": [
+     985,
+     411
+    ],
+    "garden": true,
+    "rows": 3
+   },
+   {
+    "at": [
+     1004,
+     411
+    ],
+    "garden": true,
+    "rows": 3
+   },
+   {
+    "at": [
+     966,
+     430
+    ],
+    "garden": false,
+    "rows": 0
+   },
+   {
+    "at": [
+     985,
+     430
+    ],
+    "garden": true,
+    "rows": 3
+   },
+   {
+    "at": [
+     1004,
+     430
+    ],
+    "garden": false,
+    "rows": 0
+   }
+  ],
+  "tip": {
+   "hidden": false,
+   "lead": "936.7px 413.6px / 0rad / 0.26 1",
+   "dot": "984.7px 413.6px"
+  },
+  "block": [
+   [
+    "Vườn bí | Luống đang lớn. Bí vườn chín sau 1 giờ 48 phút. Bấm một hàng bên dưới để đổi giống. | Bí non | 1 giờ | Bí vườn | 3 giờ | đang trồng | Bí khổng lồ | 8 giờ",
+    [
+     665,
+     303,
+     272,
+     222
+    ]
+   ]
+  ]
+ },
+ "smallThings": {
+  "sheep-1600-mouse": {
+   "at": [
+    816,
+    515,
+    true
+   ],
+   "says0": [],
+   "saysA": [
+    "Nimbus | Đang gặm cỏ. Vườn cho nhiều bí hơn 10%."
+   ],
+   "qA": [],
+   "papersA": [],
+   "hop": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "hearth": [
+    0,
+    0,
+    0
+   ],
+   "storeSame": true,
+   "problems": []
+  },
+  "mill-1600-mouse": {
+   "at": [
+    1170,
+    409,
+    true
+   ],
+   "says0": [],
+   "saysA": [
+    "Cối xay gió | Thuyền chợ nhận thêm 5 món mỗi ngày."
+   ],
+   "qA": [],
+   "papersA": [],
+   "hop": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "hearth": [
+    0,
+    0,
+    0
+   ],
+   "storeSame": true,
+   "problems": []
+  },
+  "hen-1600-mouse": {
+   "at": [
+    813,
+    600,
+    true
+   ],
+   "says0": [],
+   "saysA": [
+    "Đàn gà | 4 quả trứng đang chờ. Chạm chuồng gà để gọi Tomori."
+   ],
+   "qA": [],
+   "papersA": [],
+   "hop": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0.17,
+     0.32,
+     0,
+     0
+    ]
+   ],
+   "hearth": [
+    0,
+    0,
+    0
+   ],
+   "storeSame": true,
+   "problems": []
+  },
+  "hen-at-coop-with-eggs-1600-mouse": {
+   "at": [
+    1314,
+    731,
+    true
+   ],
+   "says0": [],
+   "saysA": [],
+   "qA": [
+    "eggs"
+   ],
+   "papersA": [],
+   "hop": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "hearth": [
+    0,
+    0,
+    0
+   ],
+   "storeSame": true,
+   "problems": []
+  },
+  "hearth-1600-mouse": {
+   "at": [
+    723,
+    355,
+    true
+   ],
+   "says0": [],
+   "saysA": [
+    "Bếp lò | Bếp đang rảnh. Dặn món ở mục Bếp trong Sổ của Nao."
+   ],
+   "qA": [],
+   "papersA": [],
+   "hop": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "hearth": [
+    0,
+    2.23,
+    0.1
+   ],
+   "storeSame": true,
+   "problems": []
+  },
+  "hen-night-1600-mouse": {
+   "at": [
+    878,
+    627,
+    true
+   ],
+   "says0": [],
+   "saysA": [
+    "Đàn gà | Đang ngủ. 4 quả trứng đang chờ. Chạm chuồng gà để thu."
+   ],
+   "qA": [],
+   "papersA": [],
+   "hop": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0.15,
+     0,
+     0
+    ]
+   ],
+   "hearth": [
+    0,
+    0,
+    0
+   ],
+   "storeSame": true,
+   "problems": []
+  },
+  "sheep-412-finger": {
+   "at": [
+    217,
+    485,
+    true
+   ],
+   "says0": [],
+   "saysA": [
+    "Nimbus | Đang lơ lửng trên đồng cỏ. Vườn cho nhiều bí hơn 10%."
+   ],
+   "qA": [],
+   "papersA": [],
+   "hop": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "hearth": [
+    0,
+    0,
+    0
+   ],
+   "storeSame": true,
+   "problems": []
+  },
+  "mill-412-finger": {
+   "at": [
+    257,
+    222,
+    true
+   ],
+   "says0": [],
+   "saysA": [
+    "Cối xay gió | Thuyền chợ nhận thêm 5 món mỗi ngày."
+   ],
+   "qA": [],
+   "papersA": [],
+   "hop": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "hearth": [
+    0,
+    0,
+    0
+   ],
+   "storeSame": true,
+   "problems": []
+  }
+ },
+ "henRisk": {
+  "note": "page 64acc8f6 (rule then: within 6 px of a hen; final rule: on the hen as drawn). The point U1i's hands test presses on the bed, against the hens over 200 s of their wandering",
+  "1600": {
+   "point": [
+    994,
+    397
+   ],
+   "nearestHenPx": 8.5,
+   "henRadiusPx": 5.7,
+   "samples": 2000
+  },
+  "412@-30": {
+   "point": [
+    322,
+    301
+   ],
+   "nearestHenPx": 49.9,
+   "henRadiusPx": 5.2,
+   "samples": 2000
+  }
+ },
+ "perfLow_GTX1660": {
+  "before": [
+   {
+    "report": {
+     "benchMs": 4.01,
+     "calls": 120,
+     "tris": 335820,
+     "gpuFrame": 0.54,
+     "cpuFrame": 1.356,
+     "canvas": {
+      "w": 1600,
+      "h": 900,
+      "dpr": 1,
+      "pr": 0.75
+     }
+    },
+    "rafClosed": {
+     "frames": 240,
+     "mean": 16.68,
+     "p50": 16.7,
+     "p95": 16.8
+    },
+    "rafLedgerOpen": {
+     "frames": 240,
+     "mean": 16.68,
+     "p50": 16.7,
+     "p95": 16.8
+    },
+    "drawsLive": 96,
+    "dom": 2718
+   },
+   {
+    "report": {
+     "benchMs": 4.17,
+     "calls": 121,
+     "tris": 340588,
+     "gpuFrame": 0.541,
+     "cpuFrame": 1.367,
+     "canvas": {
+      "w": 1600,
+      "h": 900,
+      "dpr": 1,
+      "pr": 0.75
+     }
+    },
+    "rafClosed": {
+     "frames": 240,
+     "mean": 16.68,
+     "p50": 16.7,
+     "p95": 16.8
+    },
+    "rafLedgerOpen": {
+     "frames": 240,
+     "mean": 16.68,
+     "p50": 16.7,
+     "p95": 16.8
+    },
+    "drawsLive": 97,
+    "dom": 2696
+   }
+  ],
+  "after": [
+   {
+    "report": {
+     "benchMs": 4.23,
+     "calls": 121,
+     "tris": 340588,
+     "gpuFrame": 0.524,
+     "cpuFrame": 1.33,
+     "canvas": {
+      "w": 1600,
+      "h": 900,
+      "dpr": 1,
+      "pr": 0.75
+     }
+    },
+    "rafClosed": {
+     "frames": 240,
+     "mean": 16.68,
+     "p50": 16.7,
+     "p95": 16.8
+    },
+    "rafLedgerOpen": {
+     "frames": 240,
+     "mean": 16.68,
+     "p50": 16.7,
+     "p95": 16.8
+    },
+    "drawsLive": 120,
+    "dom": 2696
+   },
+   {
+    "report": {
+     "benchMs": 4.54,
+     "calls": 121,
+     "tris": 340588,
+     "gpuFrame": 0.531,
+     "cpuFrame": 1.563,
+     "canvas": {
+      "w": 1600,
+      "h": 900,
+      "dpr": 1,
+      "pr": 0.75
+     }
+    },
+    "rafClosed": {
+     "frames": 240,
+     "mean": 16.68,
+     "p50": 16.7,
+     "p95": 16.8
+    },
+    "rafLedgerOpen": {
+     "frames": 240,
+     "mean": 16.68,
+     "p50": 16.7,
+     "p95": 16.8
+    },
+    "drawsLive": 96,
+    "dom": 2696
+   }
+  ]
+ },
+ "hover1600": {
+  "sheep": {
+   "at": [
+    820,
+    556
+   ],
+   "cursor": "pointer",
+   "top": "w",
+   "pet": "sheep",
+   "spot": ""
+  },
+  "mill": {
+   "at": [
+    1170,
+    409
+   ],
+   "cursor": "pointer",
+   "top": "w",
+   "pet": "mill",
+   "spot": ""
+  },
+  "wood": {
+   "at": [
+    907,
+    341
+   ],
+   "cursor": "grab",
+   "top": "w",
+   "pet": "",
+   "spot": "wood"
+  },
+  "sky": {
+   "at": [
+    1500,
+    860
+   ],
+   "cursor": "",
+   "top": "w",
+   "pet": "",
+   "spot": ""
+  }
+ }
+}

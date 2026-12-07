@@ -1,0 +1,122 @@
+{
+ "before": [
+  {
+   "report": {
+    "benchMs": 4.01,
+    "calls": 120,
+    "tris": 335820,
+    "gpuFrame": 0.54,
+    "cpuFrame": 1.356,
+    "canvas": {
+     "w": 1600,
+     "h": 900,
+     "dpr": 1,
+     "pr": 0.75
+    }
+   },
+   "rafClosed": {
+    "frames": 240,
+    "mean": 16.68,
+    "p50": 16.7,
+    "p95": 16.8
+   },
+   "rafLedgerOpen": {
+    "frames": 240,
+    "mean": 16.68,
+    "p50": 16.7,
+    "p95": 16.8
+   },
+   "drawsLive": 96,
+   "dom": 2718
+  },
+  {
+   "report": {
+    "benchMs": 4.17,
+    "calls": 121,
+    "tris": 340588,
+    "gpuFrame": 0.541,
+    "cpuFrame": 1.367,
+    "canvas": {
+     "w": 1600,
+     "h": 900,
+     "dpr": 1,
+     "pr": 0.75
+    }
+   },
+   "rafClosed": {
+    "frames": 240,
+    "mean": 16.68,
+    "p50": 16.7,
+    "p95": 16.8
+   },
+   "rafLedgerOpen": {
+    "frames": 240,
+    "mean": 16.68,
+    "p50": 16.7,
+    "p95": 16.8
+   },
+   "drawsLive": 97,
+   "dom": 2696
+  }
+ ],
+ "after": [
+  {
+   "report": {
+    "benchMs": 4.23,
+    "calls": 121,
+    "tris": 340588,
+    "gpuFrame": 0.524,
+    "cpuFrame": 1.33,
+    "canvas": {
+     "w": 1600,
+     "h": 900,
+     "dpr": 1,
+     "pr": 0.75
+    }
+   },
+   "rafClosed": {
+    "frames": 240,
+    "mean": 16.68,
+    "p50": 16.7,
+    "p95": 16.8
+   },
+   "rafLedgerOpen": {
+    "frames": 240,
+    "mean": 16.68,
+    "p50": 16.7,
+    "p95": 16.8
+   },
+   "drawsLive": 120,
+   "dom": 2696
+  },
+  {
+   "report": {
+    "benchMs": 4.54,
+    "calls": 121,
+    "tris": 340588,
+    "gpuFrame": 0.531,
+    "cpuFrame": 1.563,
+    "canvas": {
+     "w": 1600,
+     "h": 900,
+     "dpr": 1,
+     "pr": 0.75
+    }
+   },
+   "rafClosed": {
+    "frames": 240,
+    "mean": 16.68,
+    "p50": 16.7,
+    "p95": 16.8
+   },
+   "rafLedgerOpen": {
+    "frames": 240,
+    "mean": 16.68,
+    "p50": 16.7,
+    "p95": 16.8
+   },
+   "drawsLive": 96,
+   "dom": 2696
+  }
+ ]
+}

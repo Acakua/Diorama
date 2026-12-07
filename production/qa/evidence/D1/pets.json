@@ -1,0 +1,1008 @@
+{
+ "page": "19ec668c95d9cffa786ab55fc19c622c6c94df034f79525878b743deec62ca28",
+ "tests": {
+  "sheep-1600-mouse": {
+   "at": [
+    816,
+    515,
+    true
+   ],
+   "says0": [],
+   "saysA": [
+    "Nimbus | Đang gặm cỏ. Vườn cho nhiều bí hơn 10%."
+   ],
+   "qA": [],
+   "papersA": [],
+   "hop": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "hearth": [
+    0,
+    0,
+    0
+   ],
+   "storeSame": true,
+   "problems": []
+  },
+  "mill-1600-mouse": {
+   "at": [
+    1170,
+    409,
+    true
+   ],
+   "says0": [],
+   "saysA": [
+    "Cối xay gió | Thuyền chợ nhận thêm 5 món mỗi ngày."
+   ],
+   "qA": [],
+   "papersA": [],
+   "hop": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "hearth": [
+    0,
+    0,
+    0
+   ],
+   "storeSame": true,
+   "problems": []
+  },
+  "hen-1600-mouse": {
+   "at": [
+    813,
+    600,
+    true
+   ],
+   "says0": [],
+   "saysA": [
+    "Đàn gà | 4 quả trứng đang chờ. Chạm chuồng gà để gọi Tomori."
+   ],
+   "qA": [],
+   "papersA": [],
+   "hop": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0.17,
+     0.32,
+     0,
+     0
+    ]
+   ],
+   "hearth": [
+    0,
+    0,
+    0
+   ],
+   "storeSame": true,
+   "problems": []
+  },
+  "hen-at-coop-with-eggs-1600-mouse": {
+   "at": [
+    1314,
+    731,
+    true
+   ],
+   "says0": [],
+   "saysA": [],
+   "qA": [
+    "eggs"
+   ],
+   "papersA": [],
+   "hop": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "hearth": [
+    0,
+    0,
+    0
+   ],
+   "storeSame": true,
+   "problems": []
+  },
+  "hearth-1600-mouse": {
+   "at": [
+    723,
+    355,
+    true
+   ],
+   "says0": [],
+   "saysA": [
+    "Bếp lò | Bếp đang rảnh. Dặn món ở mục Bếp trong Sổ của Nao."
+   ],
+   "qA": [],
+   "papersA": [],
+   "hop": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "hearth": [
+    0,
+    2.23,
+    0.1
+   ],
+   "storeSame": true,
+   "problems": []
+  },
+  "hen-night-1600-mouse": {
+   "at": [
+    878,
+    627,
+    true
+   ],
+   "says0": [],
+   "saysA": [
+    "Đàn gà | Đang ngủ. 4 quả trứng đang chờ. Chạm chuồng gà để thu."
+   ],
+   "qA": [],
+   "papersA": [],
+   "hop": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0.15,
+     0,
+     0
+    ]
+   ],
+   "hearth": [
+    0,
+    0,
+    0
+   ],
+   "storeSame": true,
+   "problems": []
+  },
+  "sheep-412-finger": {
+   "at": [
+    217,
+    485,
+    true
+   ],
+   "says0": [],
+   "saysA": [
+    "Nimbus | Đang lơ lửng trên đồng cỏ. Vườn cho nhiều bí hơn 10%."
+   ],
+   "qA": [],
+   "papersA": [],
+   "hop": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "hearth": [
+    0,
+    0,
+    0
+   ],
+   "storeSame": true,
+   "problems": []
+  },
+  "mill-412-finger": {
+   "at": [
+    257,
+    222,
+    true
+   ],
+   "says0": [],
+   "saysA": [
+    "Cối xay gió | Thuyền chợ nhận thêm 5 món mỗi ngày."
+   ],
+   "qA": [],
+   "papersA": [],
+   "hop": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "hearth": [
+    0,
+    0,
+    0
+   ],
+   "storeSame": true,
+   "problems": []
+  }
+ },
+ "full": {
+  "sheep-1600-mouse": {
+   "0": {
+    "says": [],
+    "q": [],
+    "papers": [],
+    "whirl": 0,
+    "rain": 0,
+    "sheepY": 1.564,
+    "hop": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hearth": 0,
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9,
+     "coins": 462
+    }
+   },
+   "a": {
+    "says": [
+     "Nimbus | Đang gặm cỏ. Vườn cho nhiều bí hơn 10%."
+    ],
+    "q": [],
+    "papers": [],
+    "whirl": 0,
+    "rain": 1.15,
+    "sheepY": 1.625,
+    "hop": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hearth": 0,
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9,
+     "coins": 462
+    }
+   },
+   "b": {
+    "says": [
+     "Nimbus | Đang gặm cỏ. Vườn cho nhiều bí hơn 10%."
+    ],
+    "q": [],
+    "papers": [],
+    "whirl": 0,
+    "rain": 0.12,
+    "sheepY": 1.38,
+    "hop": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hearth": 0,
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9,
+     "coins": 462
+    }
+   },
+   "at": [
+    816,
+    515,
+    true
+   ],
+   "problems": []
+  },
+  "mill-1600-mouse": {
+   "0": {
+    "says": [],
+    "q": [],
+    "papers": [],
+    "whirl": 0,
+    "rain": 0,
+    "sheepY": 1.139,
+    "hop": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hearth": 0,
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9,
+     "coins": 462
+    }
+   },
+   "a": {
+    "says": [
+     "Cối xay gió | Thuyền chợ nhận thêm 5 món mỗi ngày."
+    ],
+    "q": [],
+    "papers": [],
+    "whirl": 0.95,
+    "rain": 0,
+    "sheepY": 1.225,
+    "hop": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hearth": 0,
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9,
+     "coins": 462
+    }
+   },
+   "b": {
+    "says": [
+     "Cối xay gió | Thuyền chợ nhận thêm 5 món mỗi ngày."
+    ],
+    "q": [],
+    "papers": [],
+    "whirl": 0.53,
+    "rain": 0,
+    "sheepY": 1.346,
+    "hop": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hearth": 0,
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9,
+     "coins": 462
+    }
+   },
+   "at": [
+    1170,
+    409,
+    true
+   ],
+   "problems": []
+  },
+  "hen-1600-mouse": {
+   "0": {
+    "says": [],
+    "q": [],
+    "papers": [],
+    "whirl": 0,
+    "rain": 0,
+    "sheepY": 1.366,
+    "hop": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hearth": 0,
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9,
+     "coins": 462
+    }
+   },
+   "a": {
+    "says": [
+     "Đàn gà | 4 quả trứng đang chờ. Chạm chuồng gà để gọi Tomori."
+    ],
+    "q": [],
+    "papers": [],
+    "whirl": 0,
+    "rain": 0,
+    "sheepY": 1.383,
+    "hop": [
+     0,
+     0,
+     0.17,
+     0.32,
+     0,
+     0
+    ],
+    "hearth": 0,
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9,
+     "coins": 462
+    }
+   },
+   "b": {
+    "says": [
+     "Đàn gà | 4 quả trứng đang chờ. Chạm chuồng gà để gọi Tomori."
+    ],
+    "q": [],
+    "papers": [],
+    "whirl": 0,
+    "rain": 0,
+    "sheepY": 1.381,
+    "hop": [
+     0,
+     0,
+     -0.87,
+     -0.72,
+     0,
+     0
+    ],
+    "hearth": 0,
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9,
+     "coins": 462
+    }
+   },
+   "at": [
+    813,
+    600,
+    true
+   ],
+   "problems": []
+  },
+  "hen-at-coop-with-eggs-1600-mouse": {
+   "0": {
+    "says": [],
+    "q": [],
+    "papers": [],
+    "whirl": 0,
+    "rain": 0,
+    "sheepY": 1.4,
+    "hop": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hearth": 0,
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9,
+     "coins": 462
+    }
+   },
+   "a": {
+    "says": [],
+    "q": [
+     "eggs"
+    ],
+    "papers": [],
+    "whirl": 0,
+    "rain": 0,
+    "sheepY": 1.396,
+    "hop": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hearth": 0,
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9,
+     "coins": 462
+    }
+   },
+   "b": {
+    "says": [],
+    "q": [
+     "eggs"
+    ],
+    "papers": [],
+    "whirl": 0,
+    "rain": 0,
+    "sheepY": 1.359,
+    "hop": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hearth": 0,
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9,
+     "coins": 462
+    }
+   },
+   "at": [
+    1314,
+    731,
+    true
+   ],
+   "problems": [],
+   "note": "one hen was put beside the coop by the test (injected position)"
+  },
+  "hearth-1600-mouse": {
+   "0": {
+    "says": [],
+    "q": [],
+    "papers": [],
+    "whirl": 0,
+    "rain": 0,
+    "sheepY": 1.441,
+    "hop": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hearth": 0,
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9,
+     "coins": 462
+    }
+   },
+   "a": {
+    "says": [
+     "Bếp lò | Bếp đang rảnh. Dặn món ở mục Bếp trong Sổ của Nao."
+    ],
+    "q": [],
+    "papers": [],
+    "whirl": 0,
+    "rain": 0,
+    "sheepY": 1.435,
+    "hop": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hearth": 2.23,
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9,
+     "coins": 462
+    }
+   },
+   "b": {
+    "says": [
+     "Bếp lò | Bếp đang rảnh. Dặn món ở mục Bếp trong Sổ của Nao."
+    ],
+    "q": [],
+    "papers": [],
+    "whirl": 0,
+    "rain": 0,
+    "sheepY": 1.395,
+    "hop": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hearth": 0.1,
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9,
+     "coins": 462
+    }
+   },
+   "at": [
+    723,
+    355,
+    true
+   ],
+   "problems": []
+  },
+  "hen-night-1600-mouse": {
+   "0": {
+    "says": [],
+    "q": [],
+    "papers": [],
+    "whirl": 0,
+    "rain": 0,
+    "sheepY": 4.192,
+    "hop": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hearth": 0,
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9,
+     "coins": 462
+    }
+   },
+   "a": {
+    "says": [
+     "Đàn gà | Đang ngủ. 4 quả trứng đang chờ. Chạm chuồng gà để thu."
+    ],
+    "q": [],
+    "papers": [],
+    "whirl": 0,
+    "rain": 0,
+    "sheepY": 4.854,
+    "hop": [
+     0,
+     0,
+     0,
+     0.15,
+     0,
+     0
+    ],
+    "hearth": 0,
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9,
+     "coins": 462
+    }
+   },
+   "b": {
+    "says": [
+     "Đàn gà | Đang ngủ. 4 quả trứng đang chờ. Chạm chuồng gà để thu."
+    ],
+    "q": [],
+    "papers": [],
+    "whirl": 0,
+    "rain": 0,
+    "sheepY": 5.576,
+    "hop": [
+     0,
+     0,
+     0,
+     -0.88,
+     0,
+     0
+    ],
+    "hearth": 0,
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9,
+     "coins": 462
+    }
+   },
+   "at": [
+    878,
+    627,
+    true
+   ],
+   "problems": []
+  },
+  "sheep-412-finger": {
+   "0": {
+    "says": [],
+    "q": [],
+    "papers": [],
+    "whirl": 0,
+    "rain": 0,
+    "sheepY": 1.493,
+    "hop": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hearth": 0,
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9,
+     "coins": 462
+    }
+   },
+   "a": {
+    "says": [
+     "Nimbus | Đang lơ lửng trên đồng cỏ. Vườn cho nhiều bí hơn 10%."
+    ],
+    "q": [],
+    "papers": [],
+    "whirl": 0,
+    "rain": 1.17,
+    "sheepY": 1.608,
+    "hop": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hearth": 0,
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9,
+     "coins": 462
+    }
+   },
+   "b": {
+    "says": [
+     "Nimbus | Đang lơ lửng trên đồng cỏ. Vườn cho nhiều bí hơn 10%."
+    ],
+    "q": [],
+    "papers": [],
+    "whirl": 0,
+    "rain": 0.17,
+    "sheepY": 1.418,
+    "hop": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hearth": 0,
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9,
+     "coins": 462
+    }
+   },
+   "at": [
+    217,
+    485,
+    true
+   ],
+   "problems": []
+  },
+  "mill-412-finger": {
+   "0": {
+    "says": [],
+    "q": [],
+    "papers": [],
+    "whirl": 0,
+    "rain": 0,
+    "sheepY": 1.145,
+    "hop": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hearth": 0,
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9,
+     "coins": 462
+    }
+   },
+   "a": {
+    "says": [
+     "Cối xay gió | Thuyền chợ nhận thêm 5 món mỗi ngày."
+    ],
+    "q": [],
+    "papers": [],
+    "whirl": 0.95,
+    "rain": 0,
+    "sheepY": 1.248,
+    "hop": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hearth": 0,
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9,
+     "coins": 462
+    }
+   },
+   "b": {
+    "says": [
+     "Cối xay gió | Thuyền chợ nhận thêm 5 món mỗi ngày."
+    ],
+    "q": [],
+    "papers": [],
+    "whirl": 0.55,
+    "rain": 0,
+    "sheepY": 1.386,
+    "hop": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hearth": 0,
+    "store": {
+     "wood": 5,
+     "fish": 4,
+     "eggs": 7,
+     "potions": 3,
+     "stock": 9,
+     "coins": 462
+    }
+   },
+   "at": [
+    257,
+    222,
+    true
+   ],
+   "problems": []
+  }
+ }
+}
