@@ -1,0 +1,547 @@
+{
+ "wheel-1600-mouse": {
+  "0": {
+   "says": [],
+   "sayBox": [],
+   "q": [],
+   "papers": [],
+   "whirl": 0,
+   "angle": -3.225,
+   "speed": 0.55,
+   "t": 14662,
+   "tier": 2,
+   "cursor": "",
+   "store": {
+    "wood": 5,
+    "fish": 4,
+    "eggs": 7,
+    "potions": 3,
+    "stock": 9,
+    "coins": 462
+   }
+  },
+  "a": {
+   "says": [
+    "Cối nước | Nấu nhanh hơn 20%. Vườn cho nhiều bí hơn 20%."
+   ],
+   "sayBox": [
+    [
+     528,
+     301,
+     800,
+     380
+    ]
+   ],
+   "q": [],
+   "papers": [],
+   "whirl": 0.944,
+   "angle": -3.739,
+   "speed": 0.55,
+   "t": 14969,
+   "tier": 2,
+   "cursor": "pointer",
+   "store": {
+    "wood": 5,
+    "fish": 4,
+    "eggs": 7,
+    "potions": 3,
+    "stock": 9,
+    "coins": 462
+   }
+  },
+  "b": {
+   "says": [
+    "Cối nước | Nấu nhanh hơn 20%. Vườn cho nhiều bí hơn 20%."
+   ],
+   "sayBox": [
+    [
+     528,
+     301,
+     800,
+     380
+    ]
+   ],
+   "q": [],
+   "papers": [],
+   "whirl": 0.531,
+   "angle": -5.803,
+   "speed": 0.55,
+   "t": 15953,
+   "tier": 2,
+   "cursor": "pointer",
+   "store": {
+    "wood": 5,
+    "fish": 4,
+    "eggs": 7,
+    "potions": 3,
+    "stock": 9,
+    "coins": 462
+   }
+  },
+  "c": {
+   "says": [
+    "Cối nước | Nấu nhanh hơn 20%. Vườn cho nhiều bí hơn 20%."
+   ],
+   "sayBox": [
+    [
+     528,
+     303,
+     800,
+     381
+    ]
+   ],
+   "q": [],
+   "papers": [],
+   "whirl": 0,
+   "angle": -7.392,
+   "speed": 0.55,
+   "t": 18232,
+   "tier": 2,
+   "cursor": "pointer",
+   "store": {
+    "wood": 5,
+    "fish": 4,
+    "eggs": 7,
+    "potions": 3,
+    "stock": 9,
+    "coins": 462
+   }
+  },
+  "d": {
+   "says": [],
+   "sayBox": [],
+   "q": [],
+   "papers": [],
+   "whirl": 0,
+   "angle": -7.951,
+   "speed": 0.55,
+   "t": 19246,
+   "tier": 2,
+   "cursor": "pointer",
+   "store": {
+    "wood": 5,
+    "fish": 4,
+    "eggs": 7,
+    "potions": 3,
+    "stock": 9,
+    "coins": 462
+   }
+  },
+  "mark": {
+   "at": [
+    666,
+    432
+   ],
+   "onCanvas": true,
+   "pet": "wheel",
+   "place": "",
+   "tom": false
+  },
+  "problems": []
+ },
+ "wheel-412-finger": {
+  "0": {
+   "says": [],
+   "sayBox": [],
+   "q": [],
+   "papers": [],
+   "whirl": 0,
+   "angle": -3.216,
+   "speed": 0.55,
+   "t": 13322,
+   "tier": 2,
+   "cursor": "",
+   "store": {
+    "wood": 5,
+    "fish": 4,
+    "eggs": 7,
+    "potions": 3,
+    "stock": 9,
+    "coins": 462
+   }
+  },
+  "a": {
+   "says": [
+    "Cối nước | Nấu nhanh hơn 20%. Vườn cho nhiều bí hơn 20%."
+   ],
+   "sayBox": [
+    [
+     12,
+     284,
+     284,
+     362
+    ]
+   ],
+   "q": [],
+   "papers": [],
+   "whirl": 0.937,
+   "angle": -3.752,
+   "speed": 0.55,
+   "t": 13588,
+   "tier": 2,
+   "cursor": "",
+   "store": {
+    "wood": 5,
+    "fish": 4,
+    "eggs": 7,
+    "potions": 3,
+    "stock": 9,
+    "coins": 462
+   }
+  },
+  "b": {
+   "says": [
+    "Cối nước | Nấu nhanh hơn 20%. Vườn cho nhiều bí hơn 20%."
+   ],
+   "sayBox": [
+    [
+     12,
+     284,
+     284,
+     363
+    ]
+   ],
+   "q": [],
+   "papers": [],
+   "whirl": 0.538,
+   "angle": -5.744,
+   "speed": 0.55,
+   "t": 14538,
+   "tier": 2,
+   "cursor": "",
+   "store": {
+    "wood": 5,
+    "fish": 4,
+    "eggs": 7,
+    "potions": 3,
+    "stock": 9,
+    "coins": 462
+   }
+  },
+  "c": {
+   "says": [
+    "Cối nước | Nấu nhanh hơn 20%. Vườn cho nhiều bí hơn 20%."
+   ],
+   "sayBox": [
+    [
+     12,
+     285,
+     284,
+     364
+    ]
+   ],
+   "q": [],
+   "papers": [],
+   "whirl": 0,
+   "angle": -7.319,
+   "speed": 0.55,
+   "t": 16780,
+   "tier": 2,
+   "cursor": "",
+   "store": {
+    "wood": 5,
+    "fish": 4,
+    "eggs": 7,
+    "potions": 3,
+    "stock": 9,
+    "coins": 462
+   }
+  },
+  "d": {
+   "says": [],
+   "sayBox": [],
+   "q": [],
+   "papers": [],
+   "whirl": 0,
+   "angle": -7.878,
+   "speed": 0.55,
+   "t": 17791,
+   "tier": 2,
+   "cursor": "",
+   "store": {
+    "wood": 5,
+    "fish": 4,
+    "eggs": 7,
+    "potions": 3,
+    "stock": 9,
+    "coins": 462
+   }
+  },
+  "mark": {
+   "at": [
+    78,
+    412
+   ],
+   "onCanvas": true,
+   "pet": "wheel",
+   "place": "",
+   "tom": false
+  },
+  "problems": []
+ },
+ "second-wheel-tier4-1600-mouse": {
+  "0": {
+   "says": [],
+   "sayBox": [],
+   "q": [],
+   "papers": [],
+   "whirl": 0,
+   "angle": -3.686,
+   "speed": 0.55,
+   "t": 14218,
+   "tier": 4,
+   "cursor": "",
+   "store": {
+    "wood": 5,
+    "fish": 4,
+    "eggs": 7,
+    "potions": 3,
+    "stock": 9,
+    "coins": 462
+   }
+  },
+  "a": {
+   "says": [
+    "Cối nước | Nấu nhanh hơn 20%. Vườn cho nhiều bí hơn 20%. Câu được nhiều cá hơn 15%. +10% tinh thể mỗi đêm."
+   ],
+   "sayBox": [
+    [
+     1040,
+     524,
+     1312,
+     639
+    ]
+   ],
+   "q": [],
+   "papers": [],
+   "whirl": 0.937,
+   "angle": -4.241,
+   "speed": 0.55,
+   "t": 14516,
+   "tier": 4,
+   "cursor": "pointer",
+   "store": {
+    "wood": 5,
+    "fish": 4,
+    "eggs": 7,
+    "potions": 3,
+    "stock": 9,
+    "coins": 462
+   }
+  },
+  "b": {
+   "says": [
+    "Cối nước | Nấu nhanh hơn 20%. Vườn cho nhiều bí hơn 20%. Câu được nhiều cá hơn 15%. +10% tinh thể mỗi đêm."
+   ],
+   "sayBox": [
+    [
+     1039,
+     525,
+     1311,
+     640
+    ]
+   ],
+   "q": [],
+   "papers": [],
+   "whirl": 0.524,
+   "angle": -6.277,
+   "speed": 0.55,
+   "t": 15496,
+   "tier": 4,
+   "cursor": "pointer",
+   "store": {
+    "wood": 5,
+    "fish": 4,
+    "eggs": 7,
+    "potions": 3,
+    "stock": 9,
+    "coins": 462
+   }
+  },
+  "c": {
+   "says": [
+    "Cối nước | Nấu nhanh hơn 20%. Vườn cho nhiều bí hơn 20%. Câu được nhiều cá hơn 15%. +10% tinh thể mỗi đêm."
+   ],
+   "sayBox": [
+    [
+     1039,
+     526,
+     1311,
+     641
+    ]
+   ],
+   "q": [],
+   "papers": [],
+   "whirl": 0,
+   "angle": -7.844,
+   "speed": 0.55,
+   "t": 17771,
+   "tier": 4,
+   "cursor": "pointer",
+   "store": {
+    "wood": 5,
+    "fish": 4,
+    "eggs": 7,
+    "potions": 3,
+    "stock": 9,
+    "coins": 462
+   }
+  },
+  "d": {
+   "says": [],
+   "sayBox": [],
+   "q": [],
+   "papers": [],
+   "whirl": 0,
+   "angle": -8.403,
+   "speed": 0.55,
+   "t": 18784,
+   "tier": 4,
+   "cursor": "pointer",
+   "store": {
+    "wood": 5,
+    "fish": 4,
+    "eggs": 7,
+    "potions": 3,
+    "stock": 9,
+    "coins": 462
+   }
+  },
+  "mark": {
+   "at": [
+    1173,
+    516
+   ],
+   "onCanvas": true,
+   "pet": "wheel",
+   "place": "",
+   "tom": false
+  },
+  "problems": []
+ },
+ "fresh-save-1600": {
+  "scan": {
+   "day": 1,
+   "tiers": {},
+   "points": 3412,
+   "pets": {},
+   "places": {
+    "wood": 6,
+    "potions": 5
+   },
+   "wheelAt": [
+    666,
+    431
+   ],
+   "petAtWheel": "",
+   "bedWindow": false
+  },
+  "afterPressAtTheWheelsPlace": {
+   "says": [
+    "Chạm đống củi để gọi Tomori"
+   ],
+   "sayBox": [
+    [
+     819,
+     181,
+     1023,
+     243
+    ]
+   ],
+   "q": [],
+   "papers": [],
+   "whirl": 0,
+   "angle": 0,
+   "speed": 0,
+   "t": 11680,
+   "tier": 0,
+   "cursor": "",
+   "store": {
+    "wood": 6,
+    "fish": 0,
+    "eggs": 0,
+    "potions": 0,
+    "stock": 0,
+    "coins": 10
+   }
+  }
+ },
+ "hen-in-the-beds-window-412-finger": {
+  "before": {
+   "put": {
+    "world": [
+     8,
+     -0.2
+    ],
+    "offWindowMiddle": 3.3
+   },
+   "mark": {
+    "at": [
+     383,
+     351
+    ],
+    "inWindow": true,
+    "petThere": "hen",
+    "win": [
+     360,
+     326,
+     404,
+     370
+    ]
+   },
+   "before": {
+    "says": [],
+    "rows": 0,
+    "hop": -0.52,
+    "q": []
+   },
+   "after": {
+    "says": [
+     "Đàn gà | 4 quả trứng đang chờ. Chạm chuồng gà để g"
+    ],
+    "rows": 0,
+    "hop": 0.28,
+    "q": []
+   },
+   "problems": []
+  },
+  "after": {
+   "put": {
+    "world": [
+     8,
+     -0.2
+    ],
+    "offWindowMiddle": 1.9
+   },
+   "mark": {
+    "at": [
+     383,
+     351
+    ],
+    "inWindow": true,
+    "petThere": "hen",
+    "win": [
+     360,
+     327,
+     404,
+     371
+    ]
+   },
+   "before": {
+    "says": [],
+    "rows": 0,
+    "hop": -0.52,
+    "q": []
+   },
+   "after": {
+    "says": [
+     "Vườn bí | Luống đang lớn. Bí vườn chín sau 1 giờ 4"
+    ],
+    "rows": 3,
+    "hop": 0.28,
+    "q": []
+   },
+   "problems": []
+  }
+ }
+}

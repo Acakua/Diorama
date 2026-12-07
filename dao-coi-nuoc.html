@@ -5777,8 +5777,15 @@ const Signs={list:[],live:[],says:[],
     // 1. signs of workplaces outside the view: 12 px inside the nearest edge, level with the place. Badges that want the same stretch of an edge share it,
     //    each moved as little as can be (two on one spot stand half a step to either side of it). A badge that cannot stand within 44 px of its own
     //    point of the edge - a paper, the glass or a button has that stretch - is not shown.
-    {const B=Job.bedWin(W_,H_);if(B&&B.pool&&E.length&&!H){const r=B.x>W_-edge-102?1:B.x<edge+102?0:-1;if(r>=0){B.m.ax=r?W_:0;B.m.ay=B.y;E.push(B.m)}}}   // D1: the growing bed keeps 44 px of the edge its head lies at; it is pooled with the badges there
-    if(E.length){const onPoint=o=>{for(const q of L)if(q.ax>o[0]-6&&q.ax<o[2]+6&&q.ay>o[1]-6&&q.ay<o[3]+6)return true;return false},St=this.st||(this.st=[]);
+    const BW=Job.bedWin(W_,H_,dt);   // D1: the growing bed keeps 44 px of the edge its head lies at; it is pooled with the badges there. D2: «at» is measured with the badges' own widths (the wood badge with its flag is 155 px), not a fixed 80
+    if(BW&&BW.pool&&E.length&&!H){let wl=0,wr=0;for(const m of E){if(m.ax<edge+m.w/2)wl=Math.max(wl,m.w);else if(m.ax>W_-edge-m.w/2)wr=Math.max(wr,m.w)}
+      const r=wr&&BW.x+22>W_-edge-wr-6?1:wl&&BW.x-22<edge+wl+6?0:-1;if(r>=0){BW.m.ax=r?W_:0;BW.m.ay=BW.y;BW.pooled=true;E.push(BW.m)}}
+    if(E.length){const onPoint=o=>{for(const q of L)if(q.ax>o[0]-6&&q.ax<o[2]+6&&q.ay>o[1]-6&&q.ay<o[3]+6)return true;return false},St=this.st||(this.st=[]);let sx=0,sy=0;
+      // the free spot along its edge nearest the one the pool gave badge m, within `lim` px of its own point of the edge (D2: the spot at that limit itself is tried too, not only steps of 10 px from the pooled one)
+      const seat=(m,tall,lim)=>{const w=m.w,h=m.h;
+        for(let pass=0;pass<2;pass++)for(let n=0;n<19;n++){const c=clamp(m.c1+(n>>1)*(n&1?1:-1)*10,m.c0-lim,m.c0+lim),qx=tall?m.tx:c,qy=tall?c:m.ty;bx[0]=qx-w/2;bx[1]=qy-h/2;bx[2]=qx+w/2;bx[3]=qy+h/2;
+          if(!inside(bx)||kept(bx)||(pass==0&&onPoint(bx)))continue;let free=true;for(const q of F)if(cut(bx,q,4)){free=false;break}if(free){sx=qx;sy=qy;return true}}
+        return false};
       for(const m of E){const w2=m.w/2,h2=m.h/2;m.tx=clamp(m.ax,edge+w2,W_-edge-w2);m.ty=clamp(m.ay,edge+h2,H_-edge-h2);m.rim=m.ax<edge+w2?0:m.ax>W_-edge-w2?1:m.ay<edge+h2?2:3;m.tall=m.rim<2;m.c0=m.tall?m.ty:m.tx}
       E.sort((a,b)=>a.rim-b.rim||a.c0-b.c0);
       for(let a=0;a<E.length;){let b=a;while(b<E.length&&E[b].rim===E[a].rim)b++;const tall=E[a].tall,len=tall?H_:W_;St.length=0;
@@ -5787,22 +5794,28 @@ const Signs={list:[],live:[],says:[],
           while(St.length>1&&St[St.length-2][0]/St[St.length-2][1]>St[St.length-1][0]/St[St.length-1][1]){const t=St.pop(),u=St[St.length-1];u[0]+=t[0];u[1]+=t[1];u[2]+=t[2]}}
         const s0=tall?E[a].h:E[a].w,s1=tall?E[b-1].h:E[b-1].w,lo=edge+s0/2,hi=Math.max(lo,len-edge-s1/2-E[b-1].o);
         for(let i=a,k=0,n=0;i<b;i++){if(n>=St[k][2]){k++;n=0}n++;E[i].c1=clamp(St[k][0]/St[k][1],lo,hi)+E[i].o}
+        // D2: no badge is lost to the bed's window. The group is tried first: if, pooled with the window, a badge would find no spot within its 44 px, the window leaves the pool and the group is laid out again without it
+        if(BW&&BW.pooled&&BW.m.rim===E[a].rim){const f0=F.length,Tm=this.tmp||(this.tmp=[]);let lost=false;
+          for(let i=a,t=0;i<b;i++){const m=E[i];if(m.fake)continue;if(!seat(m,tall,m.shown&&m.side=='edge'?44:38)){lost=true;break}
+            const q=Tm[t]||(Tm[t]=[0,0,0,0]);t++;q[0]=sx-m.w/2;q[1]=sy-m.h/2;q[2]=sx+m.w/2;q[3]=sy+m.h/2;F.push(q)}
+          F.length=f0;if(lost){E.splice(E.indexOf(BW.m),1);BW.pooled=false;BW.m.c1=BW.y;continue}}
         for(let i=a;i<b;i++){const m=E[i];if(m.fake)continue;const w=m.w,h=m.h,was=m.shown&&m.side=='edge',lim=was?44:38;let cx=0,cy=0,done=false;   // once hidden it comes back only with 6 px to spare
           if(H&&was){cx=m.rim==0?edge+w/2:m.rim==1?W_-edge-w/2:clamp(m.ex,edge+w/2,W_-edge-w/2);cy=m.rim==2?edge+h/2:m.rim==3?H_-edge-h/2:clamp(m.ey,edge+h/2,H_-edge-h/2);done=true}   // held: where it stood, its margin and its arrow kept if its words have changed
-          for(let pass=0;pass<2&&!done;pass++)for(let n=0;n<19;n++){const c=m.c1+(n>>1)*(n&1?1:-1)*10;if(Math.abs(c-m.c0)>lim)continue;const qx=tall?m.tx:c,qy=tall?c:m.ty;bx[0]=qx-w/2;bx[1]=qy-h/2;bx[2]=qx+w/2;bx[3]=qy+h/2;
-            if(!inside(bx)||kept(bx)||(pass==0&&onPoint(bx)))continue;let free=true;for(const q of F)if(cut(bx,q,4)){free=false;break}if(free){cx=qx;cy=qy;done=true;break}}
+          if(!done&&seat(m,tall,lim)){cx=sx;cy=sy;done=true}
           if(!done){gone(m);continue}m.ex=cx;m.ey=cy;
-          if(!m.shown||!(m.gx===m.gx)){m.gx=cx;m.gy=cy}else if(m.side!='edge'){m.gx=m.x;m.gy=m.y}   // new: at once; from a plank on its place: it glides to the edge
-          if(m.side!='edge'){if(m.shown)T.rim++;m.side='edge'}else if(m.tall)m.gx=cx;else m.gy=cy;   // đợt 4: a badge already at its edge keeps its margin and its arrow when its words change - it glides along the edge only
-          ease(m,cx,cy);m.x=cx;m.y=cy;this.rect(m);F.push(m.bb);m.x=m.gx;m.y=m.gy;m.show='edge';if(m.stem)this.lead(m,false);
+          if(!m.shown||!(m.gx===m.gx)){m.gx=cx;m.gy=cy;m.sl=false}else if(m.side!='edge'){m.gx=m.x;m.gy=m.y;m.sl=true}   // new: at once; from a plank on its place: it glides to the edge
+          if(m.side!='edge'){if(m.shown)T.rim++;m.side='edge'}else if(m.sl){}else if(m.tall)m.gx=cx;else m.gy=cy;   // đợt 4: a badge already at its edge keeps its margin and its arrow when its words change - it glides along the edge only. D2: a plank still on its way in from its place (m.sl) glides all the way; it used to be put on the edge in its second frame (a 78 px step when it had stood off on a stem)
+          if(ease(m,cx,cy))m.sl=false;m.x=cx;m.y=cy;this.rect(m);F.push(m.bb);m.x=m.gx;m.y=m.gy;m.show='edge';if(m.stem)this.lead(m,false);
           const an=Math.round(Math.atan2(m.ay-m.y,m.ax-m.x)*57.29578),dir=Math.abs(an)>115?'left':'';if(m.da!==an){m.da=an;m.d.style.rotate=an+'deg'}
           if((m.b.dataset.dir||'')!==dir){if(dir)m.b.dataset.dir=dir;else delete m.b.dataset.dir}
           if(m.b.style.visibility)m.b.style.visibility='';if(!m.shown){m.shown=true;T.shown++}this.move(m)}
         a=b}}
     // 2. signs of what is in view, top to bottom: beside the place if a side is free, else further off on a stem that crosses nothing
     L.sort((a,b)=>a.ay-b.ay);
+    const bed=BW?Job.bedClaim(F):null;let avoid=bed;   // D2: the growing bed's window, placed clear of the badges; a plank keeps off it, by the margin in which it takes a press, while `avoid` is set
     const sq=this.sq||(this.sq=[0,0,0,0]),
       ok=(i,o,pad,s)=>{if(o[0]-pad<edge||o[2]+pad>W_-edge||o[1]-pad<edge||o[3]+pad>H_-edge)return false;
+        if(avoid&&o[0]-9-pad<avoid[2]&&o[2]+9+pad>avoid[0]&&o[1]-9-pad<avoid[3]&&o[3]+12+pad>avoid[1])return false;   // a plank takes a press 12 px under itself, and its tip stands 9 px out
         for(const k of keep){if(o[0]-pad<k[2]&&o[2]+pad>k[0]&&o[1]-pad<k[3]&&o[3]+pad>k[1])return false;
           if(s){sq[0]=k[0]+6;sq[1]=k[1]+6;sq[2]=k[2]-6;sq[3]=k[3]-6;if(cross(s,sq))return false}}   /* a stem never runs under a paper, the glass or a button: a place in the sliver beside a paper has no sign rather than one led out from under it */
         for(const q of F){if(cut(o,q,4+pad))return false;if(s&&cross(s,q))return false}
@@ -5810,6 +5823,7 @@ const Signs={list:[],live:[],says:[],
         for(let j=0;j<L.length;j++){const q=L[j];if(j!==i&&q.ax>o[0]-6&&q.ax<o[2]+6&&q.ay>o[1]-6&&q.ay<o[3]+6)return false}   // a plank never covers another place's point
         return true};
     for(let i=0;i<L.length;i++){const m=L[i],P=this.ORDER,prev=m.shown&&m.side!='edge'?m.side:null,pi=prev===null?-1:P.indexOf(prev);let side=null,why='';m.none=false;
+     for(avoid=bed;;avoid=null){side=null;why='';   // D2: off the growing bed's window first; a sign that then has no place at all is placed as if the window were not there
       // 1. the place it has, while that still works
       if(pi>=0){this.box(m,prev,bx);if(H||ok(i,bx,0,null))side=prev}else if(prev=='far'){this.farBox(m,m.ox,m.oy,bx,sg);if(H||ok(i,bx,0,sg))side='far'}
       if(side!==null&&H){}else if(side!==null){   // 2. a better side (over the place, then right, left, under it) is taken only after it has stayed free, 8 px to spare, for 0.6 s
@@ -5821,8 +5835,9 @@ const Signs={list:[],live:[],says:[],
         if(prev===null){for(let q=0;q<4;q++){this.box(m,P[q],bx);if(ok(i,bx,0,null)){side=P[q];break}}}
         else{let near=1e9;for(let q=0;q<4;q++){if(q===pi)continue;this.box(m,P[q],bx);if(!ok(i,bx,0,null))continue;const d=Math.hypot((bx[0]+bx[2])/2-m.x,(bx[1]+bx[3])/2-m.y);if(d<near){near=d;side=P[q]}}if(side!==null)this.box(m,side,bx)}   /* made to move: the free side nearest to where the plank is */
         if(side===null)find:for(const g of this.GAPS)for(const u of this.DIRS){const k=g+Math.min(u[0]?m.w/2/Math.abs(u[0]):1e9,u[1]?m.h/2/Math.abs(u[1]):1e9);this.farBox(m,u[0]*k,u[1]*k,bx,sg);
-          if(ok(i,bx,0,sg)){m.ox=u[0]*k;m.oy=u[1]*k;side='far';break find}}
-        if(side===null){m.none=true;m.bb[0]=m.bb[1]=m.bb[2]=m.bb[3]=-99;gone(m);continue}}   // no clean place in this view: no sign this frame rather than one across another (the place itself still answers a press)
+          if(ok(i,bx,0,sg)){m.ox=u[0]*k;m.oy=u[1]*k;side='far';break find}}}
+      if(side!==null||!avoid)break}
+      if(side===null){m.none=true;m.bb[0]=m.bb[1]=m.bb[2]=m.bb[3]=-99;gone(m);continue}   // no clean place in this view: no sign this frame rather than one across another (the place itself still answers a press)
       const tx=(bx[0]+bx[2])/2,ty=(bx[1]+bx[3])/2;
       if(why=='free')T.free++;else if(why=='forced')T.forced++;else if(m.shown&&m.side=='edge')T.rim++;
       // the plank glides in the frame of its own place: turning the island does not make it lag, changing sides does not make it jump
@@ -5863,15 +5878,17 @@ const Signs={list:[],live:[],says:[],
       pickA.copy(q.p);pickA.y+=island.position.y;pickA.project(camera);
       const m=this.list.find(s=>s.p===q.p&&!s.b.hidden&&s.b.style.visibility!=='hidden'),bh=pickA.z>1,ax=bh?W_*.5-pickA.x*4*W_:(pickA.x*.5+.5)*W_,ay=bh?H_*.5+pickA.y*4*H_:(-pickA.y*.5+.5)*H_,   // behind the camera the projection is mirrored
         x0=clamp(m?m.x:ax,12+q.w/2,Math.max(12+q.w/2,W_-12-q.w/2)),y0=clamp(m?m.bb[1]-8:ay-14,q.h+12,H_-40);let x=x0,y=y0,ok=false;
-      if(q.o&&free(x0+q.o[0],y0+q.o[1],q)){x=x0+q.o[0];y=y0+q.o[1];ok=true;
-        if((q.o[0]||q.o[1])&&free(x0,y0,q)){if(!q.hf)q.hf=now;else if(now-q.hf>600){x=x0;y=y0;q.o[0]=q.o[1]=0;q.hf=0}}else q.hf=0}   // đợt 4: moved aside, it goes back over its sign once that spot has stayed free for 0.6 s
-      if(!ok&&Job.bedW.on&&q.el.classList.contains('seeds')&&!free(x0,y0,q)){const B=Job.bedW,hx=B.x,hy=(B.box[1]+B.box[3])/2,lo=8+q.w/2,hi=W_-8-q.w/2;   // D1: no room over the bed: the garden's answer first tries to stand beside it, level with it (the bed stays within its height)
+      // D2: while the bed's head is in view, a place is good for the garden's answer only if the mark that ties it to the bed can show: it stands at the bed, or the straight way to the bed's nail is clear
+      const tie=Job.bedW.seen&&q.el.classList.contains('seeds'),to=Job.tipO,good=(gx,gy)=>{if(!free(gx,gy,q))return false;if(!tie)return true;Job.tipFrom(q,gx,gy,to);return to[4]<30||Job.tipClear(to[0],to[1],to[2],to[3])};
+      if(q.o&&good(x0+q.o[0],y0+q.o[1])){x=x0+q.o[0];y=y0+q.o[1];ok=true;
+        if((q.o[0]||q.o[1])&&good(x0,y0)){if(!q.hf)q.hf=now;else if(now-q.hf>600){x=x0;y=y0;q.o[0]=q.o[1]=0;q.hf=0}}else q.hf=0}   // đợt 4: moved aside, it goes back over its sign once that spot has stayed free for 0.6 s
+      if(!ok&&tie&&!good(x0,y0)){Job.tipFrom(q,x0,y0,to);const hx=to[2],hy=to[3],lo=8+q.w/2,hi=W_-8-q.w/2;   // D1: no room over the bed: the garden's answer first tries to stand beside it, level with it (the bed stays within its height). D2: or a little higher or lower than that, up to 40 px past the bed
         side:for(const sd of[-1,1])for(let n=0;n<7;n++){const c=hx+sd*(48+q.w/2+n*28),cx=clamp(c,lo,Math.max(lo,hi));if(sd*(hx-cx)>-48-q.w/2+.5)break;   // against the view's edge it would lie on the bed
-          for(let k=0;k*14<=q.h/2-22;k++)for(const sg of k?[1,-1]:[1]){const yb=hy+q.h/2+sg*k*14;if(free(cx,yb,q)){x=cx;y=yb;q.o=[cx-x0,yb-y0];ok=true;break side}}
+          for(let k=0;k*14<=q.h/2+40;k++)for(const sg of k?[1,-1]:[1]){const yb=hy+q.h/2+sg*k*14;if(good(cx,yb)){x=cx;y=yb;q.o=[cx-x0,yb-y0];ok=true;break side}}
           if(cx!==c)break}}
-      if(!ok)find:for(let r=0;r<16;r++)for(const sx of[0,1,-1])for(const up of[1,0]){   // rings of 14 px: straight up first, then to the sides, then under the place
+      for(let pass=tie?0:1;pass<2&&!ok;pass++)find:for(let r=0;r<16;r++)for(const sx of[0,1,-1])for(const up of[1,0]){   // rings of 14 px: straight up first, then to the sides, then under the place. D2: the garden's answer goes round once for a place with a clear way to the bed, then for any free place
         const dx=sx*(r?Math.min(r*28,q.w*.6+r*10):0),dy=up?-r*14:(m?m.bb[3]-m.bb[1]:0)+q.h+26+r*14;if(!r&&(sx||!up))continue;
-        if(free(x0+dx,y0+dy,q)){x=x0+dx;y=y0+dy;q.o=[dx,dy];ok=true;break find}}
+        if(pass?free(x0+dx,y0+dy,q):good(x0+dx,y0+dy)){x=x0+dx;y=y0+dy;q.o=[dx,dy];ok=true;break find}}
       if(!ok){q.o=null;   // no free spot at all: the nearest height, straight up or down from its place, that is in view and under no paper, glass or button,
         const clear=v=>{if(v-q.h<8||v>H_-8)return false;for(const k of keep)if(x-q.w/2<k[2]&&x+q.w/2>k[0]&&v-q.h<k[3]&&v>k[1])return false;return true};
         for(let r=0;r<70;r++){if(clear(y0-r*12)){y=y0-r*12;break}if(clear(y0+r*12)){y=y0+r*12;break}}
@@ -7073,7 +7090,7 @@ const Pins={els:{},
 // and the goods go to the stores; every answer stands on the place. A drag that starts on a place with goods waiting sweeps every waiting thing it
 // crosses into the list. A drag that starts on Tomori and ends on a place asks her to keep to that place (the flag stands there). When she cannot
 // come - asleep, the island under attack, the clock stopped - Nao carries the goods in herself, at once. Nothing here opens a paper.
-const Job={q:[],ACT:{wood:'chop',fish:'fish',eggs:'eggs',stock:'harvest',potions:'brew'},WORK:1.3,ring:{},hov:'',drop:'',drag:null,tp:new V3(),to:[0,0,0],seedQ:null,seedWay:null,seedT:0,bedW:{on:false,pool:false,x:0,y:0,box:[0,0,0,0],m:{fake:true,ax:0,ay:0,w:44,h:44}},tipL:null,tipD:null,flag:null,flagK:'',pulse:0,cur_:'',tok:null,rope:null,hint:{st:-1,k:'',from:'',q:null,t:0},
+const Job={q:[],ACT:{wood:'chop',fish:'fish',eggs:'eggs',stock:'harvest',potions:'brew'},WORK:1.3,ring:{},hov:'',drop:'',drag:null,tp:new V3(),to:[0,0,0],seedQ:null,seedWay:null,seedT:0,bedW:{on:false,seen:false,pool:false,x:0,y:0,i:-1,clock:0,cs:[{v:true,t:-1},{v:true,t:-1},{v:true,t:-1}],box:[0,0,0,0],claim:[0,0,0,0],bs:[],sc:{ox:0,oy:0,t:0,fail:-1},sf:{ox:0,oy:0,t:0,fail:-1},m:{fake:true,ax:0,ay:0,w:44,h:50},pooled:false},OFF:null,tipL:null,tipD:null,tipO:[0,0,0,0,0],flag:null,flagK:'',pulse:0,cur_:'',tok:null,rope:null,hint:{st:-1,k:'',from:'',q:null,t:0},
   spot(k){return SPOTS.find(s=>s.k===k)},
   /** True while place k is on the list of errands. */
   has(k){return this.q.some(j=>j.k===k&&!j.sow)},
@@ -7133,30 +7150,64 @@ const Job={q:[],ACT:{wood:'chop',fish:'fish',eggs:'eggs',stock:'harvest',potions
    *  what was left of it to touch was about 50 x 25 px. The bed now keeps a window of its own on its head, 44 px square: the badges at that edge share the
    *  edge with it (Signs.place pools it with them: it counts double, so they give way more than it does, and it never leaves the bed: 30 px at most from
    *  the bed's axis), and a tap in the window is a tap on the bed. Called by Signs.place every frame; null while the bed shows a sign of its own, or no
-   *  part of it is in view. */
-  bedWin(W_,H_){const B=this.bedW,s=this.spot('stock'),m=Pins.els.stock;B.on=false;if(!s||!Box.has('stock')||(m&&!m.b.hidden))return null;let best=-1;
+   *  part of it is in view. D2: the signs of places in view keep off the window too (bedClaim), and the window keeps off the other places as they are drawn. */
+  bedWin(W_,H_,dt){const B=this.bedW,s=this.spot('stock'),m=Pins.els.stock;B.on=B.seen=false;B.clock+=dt;if(!s||!Box.has('stock')||(m&&!m.b.hidden)){B.i=-1;return null}let best=-1e9,clear=false,bi=-1;
     for(let i=0;i<3;i++){pickA.lerpVectors(s.p0,s.p1,i/2);pickA.y+=island.position.y;pickA.project(camera);if(pickA.z>1)continue;
-      const x=(pickA.x*.5+.5)*W_,y=(-pickA.y*.5+.5)*H_,d=Math.min(x,W_-x,y,H_-y);if(d>best){best=d;B.x=x;B.y=y}}
-    if(best<4)return null;B.x=clamp(B.x,30,Math.max(30,W_-30));B.y=clamp(B.y,30,Math.max(30,H_-30));if(!Signs.hold)B.m.c1=B.y;B.on=true;B.pool=true;
-    for(const q of Signs.list){if(q.b.hidden||!q.shown||q.side==='edge'||q.b.style.visibility==='hidden')continue;const b=q.bb;if(B.x-22<b[2]&&B.x+22>b[0]&&B.y-22<b[3]&&B.y+22>b[1]){B.pool=false;break}}   // a sign of a place in view stands on the bed's head: moving the badges would win nothing
+      const x=(pickA.x*.5+.5)*W_,y=(-pickA.y*.5+.5)*H_,d=Math.min(x,W_-x,y,H_-y);if(d<4)continue;
+      const o=spotAt(clamp(x,30,Math.max(30,W_-30)),clamp(y,30,Math.max(30,H_-30)),false,0),c=!o||o.k==='stock',e=B.cs[i];   // D2: an end of the bed that lies behind another place as drawn (the tower, from the far side) is no place for the window
+      if(c===e.v)e.t=B.clock;else if(e.t<0||B.clock-e.t>.5){e.v=c;e.t=B.clock}   // ... once that has been so for half a second: the island bobs, and an end that lies on the tower's outline would be in and out
+      const dd=d+(i===B.i?16:0);   // the end the window has keeps 16 px of advantage, so two ends as far inside the view as each other do not take turns
+      if(e.v&&!clear||e.v===clear&&dd>best){best=dd;clear=e.v;bi=i;B.x=x;B.y=y}}
+    B.i=bi;if(bi<0)return null;B.seen=true;B.x=clamp(B.x,30,Math.max(30,W_-30));B.y=clamp(B.y,30,Math.max(30,H_-30));if(!clear)return null;   // seen: the bed's head is in view (its nail can stand there) though it has no window
+    if(!Signs.hold){B.m.c1=B.y;B.pooled=false}B.on=true;B.pool=true;   // while a finger is down the badges stand still and so does what the pool gave the window
+    for(const q of Signs.list){if(q.b.hidden||!q.shown||q.side==='edge'||q.b.style.visibility==='hidden')continue;const b=q.bb;if(B.x-22<b[2]&&B.x+22>b[0]&&B.y-22<b[3]&&B.y+22>b[1]){B.pool=false;break}}   // a sign of a place in view stands on the bed's head (it found no other place): moving the badges would win nothing
     return B},
-  /** The window as it ends up once the signs stand: moved up or down (up first, 44 px at most) off whatever sign, paper or glass still lies on it. */
-  bedFit(list,keep){const B=this.bedW,o=B.box;if(!B.on)return;const yc=clamp(B.m.c1,B.y-30,B.y+30);   // where the pool along the edge left it
-    for(let n=0;n<23;n++){const d=n<12?-n*4:(n-11)*4,y0=yc-22+d,y1=y0+44;let free=y0>=8&&y1<=innerHeight-8;
-      if(free)for(const k of keep)if(B.x-22<k[2]&&B.x+22>k[0]&&y0<k[3]&&y1>k[1]){free=false;break}
-      if(free)for(const m of list){if(m.b.hidden||!m.shown||m.b.style.visibility==='hidden')continue;const b=m.bb;if(B.x-22<b[2]&&B.x+22>b[0]&&y0<b[3]&&y1>b[1]){free=false;break}}
-      if(free||n===22){const e=free?d:0;o[0]=B.x-22;o[1]=yc-22+e;o[2]=B.x+22;o[3]=yc+22+e;return}}},
+  /** D2: can the window stand with its middle at (cx, cy)? Inside the view; under no paper or glass; on none of `boxes` (signs as they stand, with the margin in which they take a press); on no other place as it
+   *  is drawn (nine points of the window, pad 0) - and, for any spot but the one it asks for first, with its middle on the bed as drawn. */
+  bedOk(cx,cy,boxes,first){if(cx<30||cx>innerWidth-30||cy<30||cy>innerHeight-30)return false;
+    for(const k of Signs.keep||[])if(cx-22<k[2]&&cx+22>k[0]&&cy-22<k[3]&&cy+22>k[1])return false;
+    for(const b of boxes)if(cx-22<b[2]+4&&cx+22>b[0]-4&&cy-22<b[3]+12&&cy+22>b[1]-5)return false;   // a sign takes a press 4 px past its sides, 5 px over it and 12 px under it (.sign::before)
+    for(let i=0;i<9;i++){const o=spotAt(cx+(i%3-1)*19,cy+((i/3|0)-1)*19,false,0);if(o?o.k!=='stock':i===4&&!first)return false}return true},
+  /** D2: the window's box o, as near (px, py) as it can stand (bedOk): there, or up to 44 px to a side and 76 px up or down of it (about as far as D1 let it go, and only onto the bed as drawn). The spot it has (S.ox, S.oy) is kept
+   *  while it works and it goes back to (px, py) only after that has been free for 0.6 s, so it does not hop as the island bobs; while a finger is down it stays. Where
+   *  no spot works it stands at (px, py), and looks again 8 times a second. */
+  bedNear(px,py,boxes,S,o){const now=this.bedW.clock;let ox=S.ox,oy=S.oy;   // now: the bed's own clock, in seconds of frames drawn
+    if(Signs.hold){}
+    else if(this.bedOk(px+ox,py+oy,boxes,!ox&&!oy)){if(ox||oy){if(!this.bedOk(px,py,boxes,true))S.t=now;else if(now-S.t>.6)ox=oy=0}}
+    else{S.t=now;ox=oy=0;
+      if(S.fail<0||now-S.fail>.12){if(!this.OFF){this.OFF=[];for(let y=-76;y<=76;y+=4)for(let x=-44;x<=44;x+=4)this.OFF.push([x,y]);this.OFF.sort((a,b)=>Math.hypot(a[0],a[1])-Math.hypot(b[0],b[1]))}
+        S.fail=now;for(const q of this.OFF)if(this.bedOk(px+q[0],py+q[1],boxes,!q[0]&&!q[1])){ox=q[0];oy=q[1];S.fail=-1;break}}}
+    S.ox=ox;S.oy=oy;o[0]=px+ox-22;o[1]=py+oy-22;o[2]=px+ox+22;o[3]=py+oy+22;return o},
+  /** D2: the 44 px the window asks for, once the badges at its edge have been pooled with it and stand (`badges`: their boxes). The signs of places in view keep off
+   *  it (Signs.place) - a plank beside its place takes another side, or stands off on a stem - unless a sign would then have no place at all: no sign is lost to the window. */
+  bedClaim(badges){const B=this.bedW;return this.bedNear(B.x,clamp(B.m.c1+(B.pooled?3:0),B.y-30,B.y+30),badges,B.sc,B.claim)},   // pooled, it holds 50 px of the edge and stands at the foot of them: the badge over it takes a press 12 px under its plank, the badge under it 5 px over its own
+  /** The window as it ends up once the signs stand: what it asked for, or - where a sign that had no other place stands on that - the nearest spot clear of every sign. */
+  bedFit(list){const B=this.bedW,o=B.box,c=B.claim,bs=B.bs;if(!B.on)return;bs.length=0;let hit=false;
+    for(const m of list){if(m.b.hidden||!m.shown||m.b.style.visibility==='hidden')continue;const b=m.bb;bs.push(b);if(c[0]<b[2]+4&&c[2]>b[0]-4&&c[1]<b[3]+12&&c[3]>b[1]-5)hit=true}
+    if(!hit){B.sf.ox=B.sf.oy=0;o[0]=c[0];o[1]=c[1];o[2]=c[2];o[3]=c[3];return}
+    this.bedNear((c[0]+c[2])/2,(c[1]+c[3])/2,bs,B.sf,o)},
+  /** D2: whose tap is it at (x, y)? The place spotAt names - except inside the growing bed's window, where the finger's slack round another place gives way to the
+   *  bed: there another place takes the tap only where it is itself drawn (pad 0). So the coop beside the bed cannot take the window's taps with its 24 px of slack. */
+  tapAt(x,y,pad){const s=spotAt(x,y,true,pad);if(!this.inBed(x,y)||(s&&s.k==='stock'))return s;const o=s&&pad?spotAt(x,y,true,0):s;return o&&o.k!=='stock'?o:this.spot('stock')},
   inBed(x,y){const B=this.bedW,o=B.box;return B.on&&x>=o[0]&&x<=o[2]&&y>=o[1]&&y<=o[3]},
   /** D1: where the view is full of signs the garden's answer can stand a good way from the bed (about 100 px in a 412 px window). Then a short wooden pointer on
-   *  the edge of the answer, aimed at the bed, and a nail on the bed's head say whose answer it is - only while the way between the two is clear of signs,
-   *  papers and glass. No line is drawn across the view. */
-  seedTip(){const q=this.seedQ,B=this.bedW;let on=this.seedT>0&&!!q&&q.own==='seeds'&&!q.el.hidden&&!!q.at&&B.on&&!this.seedWay,hx=0,hy=0,nx=0,ny=0,d=0;
-    if(!this.tipL){if(!on)return;this.tipL=document.createElement('i');this.tipL.className='signLead';this.tipD=document.createElement('i');this.tipD.className='signDot';$('pins').append(this.tipL,this.tipD)}
-    if(on){hx=B.x;hy=(B.box[1]+B.box[3])/2;nx=clamp(hx,q.at[0]-q.w/2,q.at[0]+q.w/2);ny=clamp(hy,q.at[1]-q.h,q.at[1]);d=Math.hypot(hx-nx,hy-ny);on=d>=30}
-    if(on)way:for(let t=4;t<d;t+=6){const x=nx+(hx-nx)*t/d,y=ny+(hy-ny)*t/d;for(const k of Signs.keep||[])if(x>k[0]&&x<k[2]&&y>k[1]&&y<k[3]){on=false;break way}
-      for(const m of Signs.list){if(m.b.hidden||!m.shown||m.b.style.visibility==='hidden')continue;const b=m.bb;if(x>b[0]-3&&x<b[2]+3&&y>b[1]-3&&y<b[3]+3){on=false;break way}}}
+   *  the edge of the answer, aimed at the bed, and a nail on the bed's head say whose answer it is.
+   *  D2 (P2 of D1's review): that mark is never dropped. The answer first takes a place from which the way to the bed is clear (Signs.placeSays); where the view
+   *  has none, the nail still stands on the bed and the stem runs the whole way to it, under the planks it passes - as the stem of a sign that stands off does. */
+  tipFrom(q,x,y,o){const B=this.bedW,hx=B.x,hy=B.on?(B.box[1]+B.box[3])/2:B.y,x0=x-q.w/2,x1=x+q.w/2;let nx=clamp(hx,x0,x1),ny=clamp(hy,y-q.h,y);
+    if(nx===x0||nx===x1)ny=clamp(hy,y-q.h+8,y-8);else nx=clamp(hx,x0+8,x1-8);   // off the corners of the answer
+    o[0]=nx;o[1]=ny;o[2]=hx;o[3]=hy;o[4]=Math.hypot(hx-nx,hy-ny);return o},
+  /** Is the straight way from (nx, ny) to (hx, hy) clear of signs, papers and glass? */
+  tipClear(nx,ny,hx,hy){const d=Math.hypot(hx-nx,hy-ny);
+    for(let t=4;t<d;t+=6){const x=nx+(hx-nx)*t/d,y=ny+(hy-ny)*t/d;for(const k of Signs.keep||[])if(x>k[0]&&x<k[2]&&y>k[1]&&y<k[3])return false;
+      for(const m of Signs.list){if(m.b.hidden||!m.shown||m.b.style.visibility==='hidden')continue;const b=m.bb;if(x>b[0]-3&&x<b[2]+3&&y>b[1]-3&&y<b[3]+3)return false}}
+    return true},
+  seedTip(){const q=this.seedQ,B=this.bedW,o=this.tipO;let on=this.seedT>0&&!!q&&q.own==='seeds'&&!q.el.hidden&&!!q.at&&B.seen&&!this.seedWay;
+    if(!this.tipL){if(!on)return;this.tipL=document.createElement('i');this.tipL.className='signLead';this.tipD=document.createElement('i');this.tipD.className='signDot';$('pins').prepend(this.tipL,this.tipD)}   // first in #pins: under every plank and paper
+    if(on){this.tipFrom(q,q.at[0],q.at[1],o);on=o[4]>=30}   // nearer than that the answer itself stands at the bed
     this.tipL.hidden=this.tipD.hidden=!on;if(!on)return;
-    this.tipL.style.translate=nx.toFixed(1)+'px '+ny.toFixed(1)+'px';this.tipL.style.rotate=Math.atan2(hy-ny,hx-nx).toFixed(4)+'rad';this.tipL.style.scale=(Math.min(26,d-9)/100).toFixed(4)+' 1';
+    const nx=o[0],ny=o[1],hx=o[2],hy=o[3],d=o[4],len=this.tipClear(nx,ny,hx,hy)?Math.min(26,d-9):d-5;
+    this.tipL.style.translate=nx.toFixed(1)+'px '+ny.toFixed(1)+'px';this.tipL.style.rotate=Math.atan2(hy-ny,hx-nx).toFixed(4)+'rad';this.tipL.style.scale=(len/100).toFixed(4)+' 1';
     this.tipD.style.translate=hx.toFixed(1)+'px '+hy.toFixed(1)+'px'},
   /** Puts the garden's answer away (a press elsewhere, Esc, a paper opening, Tomori picked up, or its 8 s are over). */
   trayHide(){if(!this.seedT)return;this.seedT=0;const q=this.seedQ;if(q&&q.own==='seeds'){q.el.hidden=true;q.at=null;q.own=''}},
@@ -7230,12 +7281,12 @@ const Job={q:[],ACT:{wood:'chop',fish:'fish',eggs:'eggs',stock:'harvest',potions
     else if(el===canvas){const s=spotAt(x,y,true,g.pad);if(s)k=s.k}
     if(k&&!g.done.has(k)){g.done.add(k);if(Box.fit(k)>0)this.ask(k)}}
 };
-/* ---------- D1: small things that answer a touch (design/ux/farm-ui.md 0.8): the hens, Nimbus the cloud sheep, the windmill, the hearth ----------
+/* ---------- D1: small things that answer a touch (design/ux/farm-ui.md 0.8): the hens, Nimbus the cloud sheep, the windmill, the hearth; D2: the waterwheel ----------
    None of them is a workplace: a tap on one gives no goods and calls no one, and opens no paper. Each answers at once on itself - a startled hop, a shiver of
-   drizzle, a whirl of the sails, a flare of the fire - and with one small paper that says something true of this save, in the words the ledger uses.
+   drizzle, a whirl of the sails, a flare of the fire, a quick turn of the wheel and its spray - and with one small paper that says something true of this save, in the words the ledger uses.
    Tomori and the workplaces come first: a tap that is theirs never reaches these. The hearth answers only while the roof is lifted and it can be seen. */
-const Pet={pt:[new V3(),new V3(),new V3(),new V3()],k:'',e:null,
-  /** The small thing under screen point (x, y), the nearest to the camera when several are: 'hen' (this.e is the hen), 'sheep', 'mill' or 'hearth'; '' when none.
+const Pet={pt:[new V3(),new V3(),new V3(),new V3(),new V3()],k:'',e:null,
+  /** The small thing under screen point (x, y), the nearest to the camera when several are: 'hen' (this.e is the hen), 'sheep', 'mill', 'hearth' or 'wheel' (this.e is the wheel touched); '' when none.
    *  Each is as large on screen as it is drawn, and never a smaller target than `pad` px. */
   at(x,y,pad){const W_=innerWidth,H_=innerHeight,f=H_/(2*Math.tan(camera.fov*Math.PI/360));let best='',bd=1e9,be=null;
     const see=(k,e,px,py,pz,r)=>{pickA.set(px,py,pz);const d=pickA.distanceTo(camera.position);pickA.project(camera);if(pickA.z>1||d>=bd)return;
@@ -7244,14 +7295,18 @@ const Pet={pt:[new V3(),new V3(),new V3(),new V3()],k:'',e:null,
     if(Crit2.sheepOn&&Crit2.sheep){const S=Crit2.sheep;see('sheep',S,S.x,S.y+island.position.y,S.z,.42)}
     if(Grow.has('mill')&&Place.mill){const v=Place.mill.hub.getWorldPosition(pickB),vx=v.x,vy=v.y,vz=v.z;see('mill',null,vx,vy,vz,1.1);see('mill',null,vx,vy-1.3,vz,.7)}
     if(Grow.has('house')&&roofLift>.5&&anim.hearthL){const v=anim.hearthL.position;see('hearth',null,v.x,v.y,v.z,.5)}
+    if(Grow.has('wheel')&&houseOn&&anim.wheel){let v=anim.wheel.getWorldPosition(pickB);see('wheel',anim.wheel,v.x,v.y,v.z,.95*HS);   // D2: the waterwheel on the house's west wall, and the second one down the stream once it is built
+      if(Grow.tier('wheel')>=4&&anim.wheel2){v=anim.wheel2.getWorldPosition(pickB);see('wheel',anim.wheel2,v.x,v.y,v.z,.95*anim.wheel2.scale.x)}}
     this.k=best;this.e=be;return best},
   /** A tap at (x, y): the thing there answers. False when nothing is there. */
   touch(x,y,pad){const k=this.at(x,y,pad);if(!k)return false;Job.trayHide();this[k](this.e);return true},
   /** The answer: sparks on the thing at once, and a paper on it with its name and one line. (x, y, z) is where the thing is drawn. */
   say(i,x,y,z,icon,name,line,c,n=8){mv.b.set(x,y,z);burst(mv.b,c,n,.45);return Signs.say(this.pt[i].set(x,y-island.position.y+.35,z),farmIcon(icon,'s22')+'<span><b>'+name+'</b><small>'+line+'</small></span>',4,'lines')},
-  /** A hen starts, hops and runs a few steps from the viewer, and the hens beside her start too (asleep on the roost she only ruffles). The paper says how the eggs stand. */
-  hen(e){const h=hour%24,asleep=h<6||h>19.3,n=Box.has('eggs')?Box.avail('eggs'):0;e.hop=asleep?.3:.45;
+  /** A hen starts, hops and runs a few steps from the viewer, and the hens beside her start too (asleep on the roost she only ruffles). The paper says how the eggs stand
+   *  (not with `quiet`: then she only starts). */
+  hen(e,quiet){const h=hour%24,asleep=h<6||h>19.3,n=Box.has('eggs')?Box.avail('eggs'):0;e.hop=asleep?.3:.45;
     if(!asleep){const dx=e.x-camera.position.x,dz=e.z-camera.position.z,d=Math.hypot(dx,dz)||1;e.tx=e.x+dx/d*.55;e.tz=e.z+dz/d*.55;e.wait=1.6;for(const o of hens)if(o!==e&&o.g.visible&&Math.hypot(o.x-e.x,o.z-e.z)<.7)o.hop=.3}
+    if(quiet)return;   // D2: startled by a tap that was the bed's (she stood in its window): she hops, the garden answers
     Sound.chime(1.7);this.say(0,e.x,e.g.position.y+.2,e.z,'hen','Đàn gà',(asleep?'Đang ngủ. ':'')+(!Box.has('eggs')?'':n>0&&Box.fit('eggs')>0?n+' '+Orders.UNIT.eggs+' đang chờ. Chạm chuồng gà để '+(Job.away()?'thu.':'gọi Tomori.'):Box.line('eggs')),Magic.C.ember)},
   /** Nimbus bobs up and lets a few drops go (asleep on the roof it only stirs). The paper says what it is doing and what it does for the garden. */
   sheep(S){const sleep=S.state==='sleep',p=GROW.pals.find(q=>q.id==='nimbus'),k=p?Object.keys(p.fx)[0]:'';S.y+=sleep?.08:.22;if(!sleep)S.rain=Math.max(S.rain,1.3);
@@ -7261,7 +7316,15 @@ const Pet={pt:[new V3(),new V3(),new V3(),new V3()],k:'',e:null,
     Sound.chime(.75);this.say(2,v.x,v.y,v.z,'boat',GROW.zones.mill.name,jam?'Sẻ gió đang làm tổ giữa cánh quạt, hôm nay cối đứng im.':Object.keys(sum).map(k=>GROW.keys[k].t(sum[k])+'.').join(' '),Magic.C.gold,10)},
   /** The fire flares. The paper says what is cooking, in the kitchen's own words. */
   hearth(){const v=anim.hearthL.position,q=W.cookQ,sp=1+Grow.fx('cook.speed');anim.hearthL.intensity+=3.5;if(anim.ember)anim.ember.material.emissiveIntensity+=2;Kitchen.step();
-    Sound.chime(.9);this.say(3,v.x,v.y,v.z,'fire','Bếp lò',q.length?'Đang nấu '+RECIPE[q[0].k].name+', còn '+Math.max(1,Math.ceil(q[0].left/sp))+' phút.'+(q.length>1?' '+(q.length-1)+' món chờ sau.':''):'Bếp đang rảnh. Dặn món ở mục Bếp trong Sổ của Nao.',Magic.C.ember,12)}
+    Sound.chime(.9);this.say(3,v.x,v.y,v.z,'fire','Bếp lò',q.length?'Đang nấu '+RECIPE[q[0].k].name+', còn '+Math.max(1,Math.ceil(q[0].left/sp))+' phút.'+(q.length>1?' '+(q.length-1)+' món chờ sau.':''):'Bếp đang rảnh. Dặn món ở mục Bếp trong Sổ của Nao.',Magic.C.ember,12)},
+  /** D2. The waterwheel takes a quick turn and runs down again in about 2.4 s (anim.wheelWhirl, read where the wheel is turned), and throws a little water up from its foot. The paper
+   *  stands over the wheel's rim, clear of the paddles, and says what the wheel, as built, does - the sums of its tiers in the ledger's words. */
+  wheel(w){const sum={},v=w.getWorldPosition(pickB),r=w===anim.wheel?.95*HS:.95*w.scale.x,x=v.x,y=v.y,z=v.z;anim.wheelWhirl=1;
+    const ds=clamp(camera.position.distanceTo(v)*.012,.08,.7);   // drops that can still be seen from the whole-island view: a point about 7 px wide there, as from near (a spark's size is divided by its distance)
+    const ox=x-H.x,oz=z-H.z,ol=Math.hypot(ox,oz)||1;   // away from the house: the drops fly on the open side of the wheel, not behind it
+    for(let i=0;i<14;i++){const f=rand(.15,.45)*r/ol,s=rand(-.6,.6)*r/ol;mv.b.set(x+ox*f-oz*s,y-r*rand(.35,.85),z+oz*f+ox*s);Magic.emit(mv.b,pickA.set(ox/ol*rand(.1,.7)+rand(-.3,.3),rand(1.4,2.6),oz/ol*rand(.1,.7)+rand(-.3,.3)),Magic.C.white,rand(.55,.9),ds,3.4,1)}   // water thrown off the paddles, whatever the distance (the wheel's own spray is only drawn from near)
+    for(const t of GROW.zones.wheel.tiers.slice(0,Grow.tier('wheel')))for(const k in t.fx)sum[k]=(sum[k]||0)+t.fx[k];
+    Sound.chime(1.1);this.say(4,x,y+r-.35,z,'pot',GROW.zones.wheel.name,Object.keys(sum).map(k=>GROW.keys[k].t(sum[k])+'.').join(' '),Magic.C.aqua,8)}
 };
 /* One pointer at a time takes hold of something on the island. A press that lands on Tomori, or on a place with goods waiting, belongs to the island
    (the view does not turn while it lasts); any other press turns the view as before. */
@@ -7280,7 +7343,7 @@ const Touch={g:null,swallow:0,tom:0,
 canvas.addEventListener('pointerdown',e=>{downAt=[e.clientX,e.clientY];
   if(e.button||e.isPrimary===false){Touch.end(null,false);return}
   if(document.body.classList.contains('viewMode'))return;
-  const pad=Touch.pad(e),tom=Job.overTom(e.clientX,e.clientY,pad),s=tom?null:spotAt(e.clientX,e.clientY,true,pad);
+  const pad=Touch.pad(e),tom=Job.overTom(e.clientX,e.clientY,pad),s=tom?null:Job.tapAt(e.clientX,e.clientY,pad);
   if(tom)Touch.begin(e,'tom','');else if(s&&Box.fit(s.k)>0)Touch.begin(e,'sweep',s.k)},true);   // capture: before the orbit control sees the press
 $('pins').addEventListener('pointerdown',e=>{if(e.button||e.isPrimary===false)return;const b=e.target.closest('.sign');if(!b)return;const m=Signs.list.find(q=>q.b===b);if(m&&(b.dataset.k||m.sweep))Touch.begin(e,'sign',b.dataset.k||'',m)});
 $('pins').addEventListener('click',e=>{if(performance.now()<Touch.swallow){e.stopPropagation();e.preventDefault()}},true);   // the press that began a sweep is not a click on its sign as well
@@ -7288,8 +7351,10 @@ addEventListener('pointermove',e=>Touch.move(e),{passive:true});
 addEventListener('pointerup',e=>Touch.end(e,true));addEventListener('pointercancel',e=>Touch.end(e,false));
 for(const ev of['pointerdown','wheel','touchstart'])canvas.addEventListener(ev,()=>{Grow.lastInput=performance.now()},{passive:true});
 canvas.addEventListener('click',e=>{if(!downAt||Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])>6)return;if(e.detail>1||performance.now()-Touch.tom<450||document.body.classList.contains('viewMode'))return;
-  const x=e.clientX,y=e.clientY,pad=e.pointerType==='touch'?24:10,s=spotAt(x,y,true,pad),bed=!s&&Job.inBed(x,y);   // D1: a place with goods waiting always takes the tap; on a place with nothing to take, a small thing answers
-  if(s&&Box.fit(s.k)>0)Job.ask(s.k);else if((s||bed)&&Pet.touch(x,y,0)){}else if(s||bed)Job.ask(s?s.k:'stock');else if(!Pet.touch(x,y,pad))Job.trayHide()});   // only when the tap is on the thing as drawn; elsewhere the place, the growing bed's own window, then the small things at finger size
+  const x=e.clientX,y=e.clientY,pad=e.pointerType==='touch'?24:10,s=Job.tapAt(x,y,pad);   // D1: a place with goods waiting always takes the tap; on a place with nothing to take, a small thing answers. D2: inside the growing bed's window the bed is the place (Job.tapAt)
+  if(s&&Box.fit(s.k)>0)Job.ask(s.k);
+  else if(s&&s.k==='stock'&&Job.inBed(x,y)&&Pet.at(x,y,0)==='hen'){Pet.hen(Pet.e,true);Job.ask('stock')}   // D2: a hen that has walked into the bed's window does not take its taps: she starts and hops off, and the garden answers
+  else if(s&&Pet.touch(x,y,0)){}else if(s)Job.ask(s.k);else if(!Pet.touch(x,y,pad))Job.trayHide()});   // only when the tap is on the thing as drawn; elsewhere the place, the growing bed's own window, then the small things at finger size
 canvas.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')return;const tom=Job.overTom(e.clientX,e.clientY,10),s=tom?null:spotAt(e.clientX,e.clientY,false,10),c=tom?'grab':s||Job.inBed(e.clientX,e.clientY)||Pet.at(e.clientX,e.clientY,10)?'pointer':'';Job.hov=s?s.k:'';if(c!==Job.cur_){Job.cur_=c;canvas.style.cursor=c}},{passive:true});
 canvas.addEventListener('pointerleave',()=>{Job.hov='';if(Job.cur_){Job.cur_='';canvas.style.cursor=''}});
 addEventListener('keydown',e=>{if(e.key=='Escape'){Job.trayHide();Touch.end(null,false)}});
@@ -7825,7 +7890,8 @@ function frame(now,manual){if(!manual){requestAnimationFrame(frame);if(Bench.on|
   const dd=Math.hypot(AG.x-N.doorIn[0],AG.z-N.doorIn[1]);doorOpen=damp(doorOpen,(AG.walking&&dd<1.3)?1:0,6,dt);anim.door.rotation.y=-1.75*doorOpen;
   const wantRoof=roofManual||((follow||Cine.on)&&AG.inside);roofLift=damp(roofLift,wantRoof?1:0,3.2,dt);anim.roof.position.set(0,roofLift*4.2,-roofLift*1.7);anim.roof.rotation.x=-roofLift*.3;anim.roof.rotation.z=roofLift*.05;for(const m of anim.roofMeshes)m.castShadow=roofLift<.1;
   // wheel, floaters, island bob
-  anim.wheelSpeed=damp(anim.wheelSpeed||0,anim.wheelSpin?.55:0,1.7,dt);anim.wheel.rotation.x-=dt*anim.wheelSpeed;if(anim.wheel2)anim.wheel2.rotation.x-=dt*anim.wheelSpeed;if(anim.wheelSplash)anim.wheelSplash(dt);
+  anim.wheelSpeed=damp(anim.wheelSpeed||0,anim.wheelSpin?.55:0,1.7,dt);{const k=anim.wheelWhirl||0,v=anim.wheelSpeed*(1+5*k*k);anim.wheelWhirl=Math.max(0,k-dt*.42);   // whirl: touched, the wheel takes a quick turn and runs down again in about 2.4 s, with more spray (D2, Pet.wheel)
+    anim.wheel.rotation.x-=dt*v;if(anim.wheel2)anim.wheel2.rotation.x-=dt*v;if(anim.wheelSplash)anim.wheelSplash(dt*(1+3*k))}
   island.position.y=Math.sin(U.time.value*.31)*.06;
   const FC=anim.floatCull;FC.f.setFromProjectionMatrix(FC.m.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));for(const im of FC.all)im.visible=false;
   for(const f of anim.floaters){f.a+=dt*f.sp;f.rot+=dt*.04;FC.s.center.set(Math.cos(f.a)*f.r,f.y+Math.sin(U.time.value*.4+f.ph)*.25,Math.sin(f.a)*f.r);f.im.setMatrixAt(f.i,f.m.makeRotationY(f.rot).scale(f.sv).setPosition(FC.s.center));f.im.instanceMatrix.needsUpdate=true;if(FC.f.intersectsSphere(FC.s)&&underOpen(FC.s.center.x,FC.s.center.y,FC.s.center.z))f.im.visible=true}

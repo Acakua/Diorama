@@ -1,0 +1,123 @@
+{
+ "before": [
+  {
+   "report": {
+    "benchMs": 5.08,
+    "calls": 120,
+    "tris": 343188,
+    "gpuFrame": 0.661,
+    "cpuFrame": 1.594,
+    "canvas": {
+     "w": 1600,
+     "h": 900,
+     "dpr": 1,
+     "pr": 0.75
+    }
+   },
+   "rafClosed": {
+    "frames": 719,
+    "mean": 5.57,
+    "p50": 5.6,
+    "p95": 5.7
+   },
+   "rafLedgerOpen": {
+    "frames": 716,
+    "mean": 5.59,
+    "p50": 5.6,
+    "p95": 5.7
+   },
+   "drawsLive": 95,
+   "dom": 2696
+  },
+  {
+   "report": {
+    "benchMs": 6.27,
+    "calls": 120,
+    "tris": 343156,
+    "gpuFrame": 0.716,
+    "cpuFrame": 2.023,
+    "canvas": {
+     "w": 1600,
+     "h": 900,
+     "dpr": 1,
+     "pr": 0.75
+    }
+   },
+   "rafClosed": {
+    "frames": 715,
+    "mean": 5.59,
+    "p50": 5.6,
+    "p95": 5.7
+   },
+   "rafLedgerOpen": {
+    "frames": 710,
+    "mean": 5.63,
+    "p50": 5.6,
+    "p95": 5.7
+   },
+   "drawsLive": 96,
+   "dom": 2696
+  }
+ ],
+ "after": [
+  {
+   "report": {
+    "benchMs": 4.85,
+    "calls": 122,
+    "tris": 344820,
+    "gpuFrame": 0.776,
+    "cpuFrame": 1.587,
+    "canvas": {
+     "w": 1600,
+     "h": 900,
+     "dpr": 1,
+     "pr": 0.75
+    }
+   },
+   "rafClosed": {
+    "frames": 719,
+    "mean": 5.56,
+    "p50": 5.6,
+    "p95": 5.7
+   },
+   "rafLedgerOpen": {
+    "frames": 716,
+    "mean": 5.59,
+    "p50": 5.6,
+    "p95": 5.7
+   },
+   "drawsLive": 119,
+   "dom": 2700
+  },
+  {
+   "report": {
+    "benchMs": 5.78,
+    "calls": 120,
+    "tris": 343156,
+    "gpuFrame": 0.866,
+    "cpuFrame": 1.864,
+    "canvas": {
+     "w": 1600,
+     "h": 900,
+     "dpr": 1,
+     "pr": 0.75
+    }
+   },
+   "rafClosed": {
+    "frames": 718,
+    "mean": 5.57,
+    "p50": 5.6,
+    "p95": 5.7
+   },
+   "rafLedgerOpen": {
+    "frames": 718,
+    "mean": 5.57,
+    "p50": 5.6,
+    "p95": 5.7
+   },
+   "drawsLive": 96,
+   "dom": 2707
+  }
+ ],
+ "note": "GTX 1660 SUPER, headless Chrome, 1600 x 900, quality Low, U1i's perf.js; two runs each side. D2 adds no mesh, material or pass."
+}
