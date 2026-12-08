@@ -1,0 +1,2360 @@
+{
+ "page_sha256": "b604f9b8336cacca07b6af7e994ea104a73ecdf4c7434b90473b2fc80c51ed60",
+ "base": {
+  "commit": "79ad054",
+  "sha256": "dd23ee523677369bc0c0ae526bf3e636b622cb6a82548ecbf68f29e192df0747"
+ },
+ "look": {
+  "sky": 0.5,
+  "bounce": 0.9,
+  "indoors": 0.35,
+  "shade": 0.55,
+  "nightFill": 0.6,
+  "nightEnv": 0.25,
+  "moon": 0.3,
+  "porch": 6.4,
+  "window": 2.3,
+  "honey": "#ffa64e",
+  "overTop": 0.85,
+  "overSky": 1.0,
+  "overEnv": 0.4,
+  "overBounce": 1.9
+ },
+ "picture_metrics_linear_luminance": {
+  "before-high": {
+   "rain_porch_lum": 0.0139,
+   "rain_porch_red_over_blue": 2.44,
+   "rain_roof_lum": 0.0136,
+   "rain_roof_red_over_blue": 2.61,
+   "rain_island_lum": 0.0412,
+   "noon_island_lum": 0.1499,
+   "night_island_lum": 0.0312,
+   "dusk_island_lum": 0.0189,
+   "under_rock_lum": 0.0124,
+   "under_sky_lum": 0.0191,
+   "window_rgb": [
+    219,
+    172,
+    90
+   ],
+   "window_px": 5116,
+   "porch_floor_and_steps_lum": 0.0104
+  },
+  "after-high": {
+   "rain_porch_lum": 0.0125,
+   "rain_porch_red_over_blue": 2.28,
+   "rain_roof_lum": 0.0186,
+   "rain_roof_red_over_blue": 2.14,
+   "rain_island_lum": 0.0563,
+   "noon_island_lum": 0.1508,
+   "night_island_lum": 0.0306,
+   "dusk_island_lum": 0.0178,
+   "under_rock_lum": 0.0158,
+   "under_sky_lum": 0.018,
+   "window_rgb": [
+    218,
+    160,
+    72
+   ],
+   "window_px": 4080,
+   "porch_floor_and_steps_lum": 0.0135
+  },
+  "before-low": {
+   "rain_porch_lum": 0.0185,
+   "rain_porch_red_over_blue": 2.16,
+   "rain_roof_lum": 0.019,
+   "rain_roof_red_over_blue": 2.56,
+   "rain_island_lum": 0.0432,
+   "noon_island_lum": 0.1398,
+   "night_island_lum": 0.0308,
+   "dusk_island_lum": 0.0198,
+   "under_rock_lum": 0.0122,
+   "under_sky_lum": 0.0146,
+   "window_rgb": [
+    237,
+    203,
+    135
+   ],
+   "window_px": 4039,
+   "porch_floor_and_steps_lum": 0.0158
+  },
+  "after-low": {
+   "rain_porch_lum": 0.0176,
+   "rain_porch_red_over_blue": 2.19,
+   "rain_roof_lum": 0.0234,
+   "rain_roof_red_over_blue": 2.16,
+   "rain_island_lum": 0.0559,
+   "noon_island_lum": 0.1394,
+   "night_island_lum": 0.03,
+   "dusk_island_lum": 0.0186,
+   "under_rock_lum": 0.0154,
+   "under_sky_lum": 0.0149,
+   "window_rgb": [
+    238,
+    194,
+    114
+   ],
+   "window_px": 4101,
+   "porch_floor_and_steps_lum": 0.0199
+  }
+ },
+ "frame_cost_1080p": {
+  "high|day-island-12h|after": {
+   "gpu_med": 6.224,
+   "gpu_p95": 13.012,
+   "js_med": 4.8,
+   "js_p95": 6.2,
+   "calls": 133,
+   "tris": 688400,
+   "reps": 3,
+   "gpu_med_reps": [
+    6.157,
+    6.224,
+    6.24
+   ]
+  },
+  "high|day-island-12h|before": {
+   "gpu_med": 6.12,
+   "gpu_p95": 12.719,
+   "js_med": 4.7,
+   "js_p95": 6.6,
+   "calls": 133,
+   "tris": 688397,
+   "reps": 3,
+   "gpu_med_reps": [
+    6.105,
+    6.12,
+    6.16
+   ]
+  },
+  "high|garden-follow-0715|after": {
+   "gpu_med": 6.358,
+   "gpu_p95": 11.916,
+   "js_med": 4.5,
+   "js_p95": 6,
+   "calls": 168,
+   "tris": 1074236,
+   "reps": 3,
+   "gpu_med_reps": [
+    6.331,
+    6.358,
+    6.372
+   ]
+  },
+  "high|garden-follow-0715|before": {
+   "gpu_med": 6.356,
+   "gpu_p95": 13.36,
+   "js_med": 4.6,
+   "js_p95": 6.2,
+   "calls": 167,
+   "tris": 1074038,
+   "reps": 3,
+   "gpu_med_reps": [
+    6.328,
+    6.356,
+    6.395
+   ]
+  },
+  "high|night-22h|after": {
+   "gpu_med": 7.743,
+   "gpu_p95": 15.523,
+   "js_med": 5.1,
+   "js_p95": 6.9,
+   "calls": 133,
+   "tris": 692980,
+   "reps": 3,
+   "gpu_med_reps": [
+    7.546,
+    7.743,
+    7.757
+   ]
+  },
+  "high|night-22h|before": {
+   "gpu_med": 7.621,
+   "gpu_p95": 15.252,
+   "js_med": 5.1,
+   "js_p95": 7,
+   "calls": 133,
+   "tris": 692977,
+   "reps": 3,
+   "gpu_med_reps": [
+    7.583,
+    7.621,
+    7.652
+   ]
+  },
+  "high|rain-15h|after": {
+   "gpu_med": 7.566,
+   "gpu_p95": 14.907,
+   "js_med": 5.2,
+   "js_p95": 7.1,
+   "calls": 187,
+   "tris": 921209,
+   "reps": 3,
+   "gpu_med_reps": [
+    7.479,
+    7.566,
+    7.605
+   ]
+  },
+  "high|rain-15h|before": {
+   "gpu_med": 7.472,
+   "gpu_p95": 15.387,
+   "js_med": 4.8,
+   "js_p95": 6.7,
+   "calls": 131,
+   "tris": 692925,
+   "reps": 3,
+   "gpu_med_reps": [
+    7.417,
+    7.472,
+    7.583
+   ]
+  },
+  "low|day-island-12h|after": {
+   "gpu_med": 2.034,
+   "gpu_p95": 4.68,
+   "js_med": 4.2,
+   "js_p95": 5.7,
+   "calls": 114,
+   "tris": 298695,
+   "reps": 3,
+   "gpu_med_reps": [
+    2.029,
+    2.034,
+    2.179
+   ]
+  },
+  "low|day-island-12h|before": {
+   "gpu_med": 2.013,
+   "gpu_p95": 4.561,
+   "js_med": 4.1,
+   "js_p95": 5.1,
+   "calls": 114,
+   "tris": 298695,
+   "reps": 3,
+   "gpu_med_reps": [
+    1.931,
+    2.013,
+    2.026
+   ]
+  },
+  "low|garden-follow-0715|after": {
+   "gpu_med": 2.116,
+   "gpu_p95": 4.844,
+   "js_med": 4.4,
+   "js_p95": 5.5,
+   "calls": 93,
+   "tris": 359558,
+   "reps": 3,
+   "gpu_med_reps": [
+    2.033,
+    2.116,
+    2.24
+   ]
+  },
+  "low|garden-follow-0715|before": {
+   "gpu_med": 2.04,
+   "gpu_p95": 4.667,
+   "js_med": 4.2,
+   "js_p95": 5,
+   "calls": 93,
+   "tris": 359543,
+   "reps": 3,
+   "gpu_med_reps": [
+    2.034,
+    2.04,
+    2.079
+   ]
+  },
+  "low|night-22h|after": {
+   "gpu_med": 2.322,
+   "gpu_p95": 4.983,
+   "js_med": 4.6,
+   "js_p95": 5.5,
+   "calls": 114,
+   "tris": 302499,
+   "reps": 3,
+   "gpu_med_reps": [
+    2.314,
+    2.322,
+    2.335
+   ]
+  },
+  "low|night-22h|before": {
+   "gpu_med": 2.319,
+   "gpu_p95": 4.893,
+   "js_med": 4.6,
+   "js_p95": 5.7,
+   "calls": 114,
+   "tris": 302499,
+   "reps": 3,
+   "gpu_med_reps": [
+    2.29,
+    2.319,
+    2.348
+   ]
+  },
+  "low|rain-15h|after": {
+   "gpu_med": 2.365,
+   "gpu_p95": 4.821,
+   "js_med": 4.6,
+   "js_p95": 6.1,
+   "calls": 112,
+   "tris": 302447,
+   "reps": 3,
+   "gpu_med_reps": [
+    2.334,
+    2.365,
+    2.369
+   ]
+  },
+  "low|rain-15h|before": {
+   "gpu_med": 2.322,
+   "gpu_p95": 4.797,
+   "js_med": 4.5,
+   "js_p95": 5.7,
+   "calls": 112,
+   "tris": 302447,
+   "reps": 3,
+   "gpu_med_reps": [
+    2.167,
+    2.322,
+    2.409
+   ]
+  }
+ },
+ "frames": {
+  "K1-garden-0715-follow": {
+   "hour": 7.25,
+   "wx": "clear",
+   "act": "water",
+   "view": [
+    [
+     3.18,
+     3.002,
+     6.53
+    ],
+    [
+     6.942,
+     1.422,
+     1.059
+    ]
+   ]
+  },
+  "K1m-garden-0715-medium": {
+   "hour": 7.25,
+   "wx": "clear",
+   "act": "water",
+   "view": [
+    [
+     4.02,
+     2.225,
+     4.153
+    ],
+    [
+     6.924,
+     1.375,
+     1.336
+    ]
+   ]
+  },
+  "K1m-garden-0715-medium-b": {
+   "hour": 7.25,
+   "wx": "clear",
+   "act": "water",
+   "beat": 35,
+   "view": [
+    [
+     4.02,
+     2.225,
+     4.153
+    ],
+    [
+     6.924,
+     1.375,
+     1.336
+    ]
+   ]
+  },
+  "K1m-garden-0715-medium-c": {
+   "hour": 7.25,
+   "wx": "clear",
+   "act": "water",
+   "beat": 80,
+   "view": [
+    [
+     4.02,
+     2.225,
+     4.153
+    ],
+    [
+     6.924,
+     1.375,
+     1.336
+    ]
+   ]
+  },
+  "K2-dock-1730-follow": {
+   "hour": 17.5,
+   "wx": "clear",
+   "act": "fish",
+   "view": [
+    [
+     -3.884,
+     3.635,
+     3.56
+    ],
+    [
+     3.85,
+     0.855,
+     5.5
+    ]
+   ]
+  },
+  "K2m-dock-1730-medium": {
+   "hour": 17.5,
+   "wx": "clear",
+   "act": "fish",
+   "view": [
+    [
+     2.643,
+     1.603,
+     9.337
+    ],
+    [
+     3.53,
+     0.853,
+     5.618
+    ]
+   ]
+  },
+  "K6m-chop-1030-medium": {
+   "hour": 10.5,
+   "wx": "clear",
+   "view": {
+    "shot": [
+     "medium",
+     0.6,
+     3.6,
+     1.35,
+     1.1,
+     0.3
+    ]
+   }
+  },
+  "K0-home-1200": {
+   "hour": 12.0,
+   "wx": "clear",
+   "view": "home"
+  },
+  "K0-home-1930": {
+   "hour": 19.5,
+   "wx": "clear",
+   "view": "home"
+  },
+  "K7m-wards-2100-medium": {
+   "hour": 21.0,
+   "wx": "clear",
+   "view": {
+    "shot": [
+     "medium",
+     0.6,
+     3.6,
+     1.35,
+     1.1,
+     0.3
+    ]
+   }
+  },
+  "K3-porch-2200": {
+   "hour": 22.0,
+   "wx": "clear",
+   "view": [
+    [
+     4.422,
+     3.55,
+     10.305
+    ],
+    [
+     1.337,
+     3.15,
+     -1.199
+    ]
+   ]
+  },
+  "K5-under-2200": {
+   "hour": 22.0,
+   "wx": "clear",
+   "view": [
+    [
+     -20.0,
+     -19.0,
+     28.0
+    ],
+    [
+     0.0,
+     -3.0,
+     0.0
+    ]
+   ]
+  },
+  "K0-home-2200": {
+   "hour": 22.0,
+   "wx": "clear",
+   "view": "home"
+  },
+  "K4a-rain-yard-1500": {
+   "hour": 15.0,
+   "wx": "rain",
+   "ramp": 10,
+   "view": [
+    [
+     2.252,
+     3.15,
+     9.765
+    ],
+    [
+     1.337,
+     3.15,
+     -1.199
+    ]
+   ]
+  },
+  "K4b-rain-inside-1500": {
+   "hour": 15.0,
+   "wx": "rain",
+   "ramp": 10,
+   "roof": true,
+   "view": [
+    [
+     3.0,
+     12.45,
+     5.9
+    ],
+    [
+     0.8,
+     2.55,
+     -3.6
+    ]
+   ]
+  },
+  "K0-home-rain-1500": {
+   "hour": 15.0,
+   "wx": "rain",
+   "ramp": 10,
+   "view": "home"
+  }
+ },
+ "staged_before": {
+  "K1-garden-0715-follow:high": {
+   "level": "high",
+   "clock": "07:15",
+   "wx": "clear",
+   "season": 1,
+   "cur": "water",
+   "walking": false,
+   "inside": false,
+   "walked": 12.5,
+   "at": [
+    6.933,
+    0.7,
+    1.058
+   ],
+   "heading": 0,
+   "view": [
+    [
+     3.18,
+     3.002,
+     6.53
+    ],
+    [
+     6.942,
+     1.422,
+     1.059
+    ]
+   ]
+  },
+  "K1m-garden-0715-medium:high": {
+   "level": "high",
+   "clock": "07:15",
+   "wx": "clear",
+   "season": 1,
+   "cur": "water",
+   "walking": false,
+   "inside": false,
+   "walked": 12.5,
+   "at": [
+    6.926,
+    0.7,
+    1.057
+   ],
+   "heading": 0,
+   "view": [
+    [
+     4.02,
+     2.225,
+     4.153
+    ],
+    [
+     6.924,
+     1.375,
+     1.336
+    ]
+   ]
+  },
+  "K1m-garden-0715-medium-b:high": {
+   "level": "high",
+   "clock": "07:15",
+   "wx": "clear",
+   "season": 1,
+   "cur": "water",
+   "walking": false,
+   "inside": false,
+   "walked": 12.5,
+   "at": [
+    6.906,
+    0.7,
+    1.053
+   ],
+   "heading": 0,
+   "view": [
+    [
+     4.02,
+     2.225,
+     4.153
+    ],
+    [
+     6.924,
+     1.375,
+     1.336
+    ]
+   ]
+  },
+  "K1m-garden-0715-medium-c:high": {
+   "level": "high",
+   "clock": "07:15",
+   "wx": "clear",
+   "season": 1,
+   "cur": "water",
+   "walking": false,
+   "inside": false,
+   "walked": 12.5,
+   "at": [
+    6.906,
+    0.7,
+    1.053
+   ],
+   "heading": 0,
+   "view": [
+    [
+     4.02,
+     2.225,
+     4.153
+    ],
+    [
+     6.924,
+     1.375,
+     1.336
+    ]
+   ]
+  },
+  "K2-dock-1730-follow:high": {
+   "level": "high",
+   "clock": "17:30",
+   "wx": "clear",
+   "season": 1,
+   "cur": "fish",
+   "walking": false,
+   "inside": false,
+   "walked": 15,
+   "at": [
+    3.85,
+    0.7,
+    5.5
+   ],
+   "heading": -7.499,
+   "view": [
+    [
+     -3.884,
+     3.635,
+     3.56
+    ],
+    [
+     3.85,
+     0.855,
+     5.5
+    ]
+   ]
+  },
+  "K2m-dock-1730-medium:high": {
+   "level": "high",
+   "clock": "17:30",
+   "wx": "clear",
+   "season": 1,
+   "cur": "fish",
+   "walking": false,
+   "inside": false,
+   "walked": 15,
+   "at": [
+    3.85,
+    0.7,
+    5.5
+   ],
+   "heading": -7.499,
+   "view": [
+    [
+     2.643,
+     1.603,
+     9.337
+    ],
+    [
+     3.53,
+     0.853,
+     5.618
+    ]
+   ]
+  },
+  "K6m-chop-1030-medium:high": {
+   "level": "high",
+   "clock": "10:30",
+   "wx": "clear",
+   "season": 1,
+   "cur": "chop",
+   "walking": false,
+   "inside": false,
+   "walked": 0,
+   "at": [
+    6.9,
+    0.738,
+    -3.1
+   ],
+   "heading": 0,
+   "view": [
+    [
+     9.308,
+     2.256,
+     0.39
+    ],
+    [
+     6.903,
+     1.406,
+     -2.826
+    ]
+   ]
+  },
+  "K0-home-1200:high": {
+   "level": "high",
+   "clock": "12:00",
+   "wx": "clear",
+   "season": 1,
+   "cur": "lunch",
+   "walking": false,
+   "inside": true,
+   "walked": 0,
+   "at": [
+    0.04,
+    1.34,
+    -3.723
+   ],
+   "heading": 0.22,
+   "view": [
+    [
+     -27.639,
+     30.458,
+     40.216
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ]
+  },
+  "K0-home-1930:high": {
+   "level": "high",
+   "clock": "19:30",
+   "wx": "clear",
+   "season": 1,
+   "cur": "cook",
+   "walking": false,
+   "inside": true,
+   "walked": 0,
+   "at": [
+    -1.625,
+    1.34,
+    -3.724
+   ],
+   "heading": -1.351,
+   "view": [
+    [
+     -27.639,
+     30.458,
+     40.216
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ]
+  },
+  "K7m-wards-2100-medium:high": {
+   "level": "high",
+   "clock": "21:00",
+   "wx": "clear",
+   "season": 1,
+   "cur": "wards",
+   "walking": false,
+   "inside": false,
+   "walked": 0,
+   "at": [
+    -7.9,
+    1.089,
+    -0.6
+   ],
+   "heading": 0.6,
+   "view": [
+    [
+     -4.554,
+     2.008,
+     0.679
+    ],
+    [
+     -7.74,
+     1.758,
+     -0.378
+    ]
+   ]
+  },
+  "K3-porch-2200:high": {
+   "level": "high",
+   "clock": "22:00",
+   "wx": "clear",
+   "season": 1,
+   "cur": "sleep",
+   "walking": false,
+   "inside": true,
+   "walked": 0,
+   "at": [
+    -1.327,
+    1.34,
+    -1.792
+   ],
+   "heading": 1.791,
+   "view": [
+    [
+     4.422,
+     3.55,
+     10.305
+    ],
+    [
+     1.337,
+     3.15,
+     -1.199
+    ]
+   ]
+  },
+  "K5-under-2200:high": {
+   "level": "high",
+   "clock": "22:00",
+   "wx": "clear",
+   "season": 1,
+   "cur": "sleep",
+   "walking": false,
+   "inside": true,
+   "walked": 0,
+   "at": [
+    -1.327,
+    1.34,
+    -1.792
+   ],
+   "heading": 1.791,
+   "view": [
+    [
+     -20,
+     -19,
+     28
+    ],
+    [
+     0,
+     -3,
+     0
+    ]
+   ]
+  },
+  "K0-home-2200:high": {
+   "level": "high",
+   "clock": "22:00",
+   "wx": "clear",
+   "season": 1,
+   "cur": "sleep",
+   "walking": false,
+   "inside": true,
+   "walked": 0,
+   "at": [
+    -1.327,
+    1.34,
+    -1.792
+   ],
+   "heading": 1.791,
+   "view": [
+    [
+     -27.639,
+     30.458,
+     40.216
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ]
+  },
+  "K4a-rain-yard-1500:high": {
+   "level": "high",
+   "clock": "15:00",
+   "wx": "rain",
+   "season": 1,
+   "cur": "shelter",
+   "walking": false,
+   "inside": true,
+   "walked": 0,
+   "at": [
+    0.04,
+    1.34,
+    -3.723
+   ],
+   "heading": 0.22,
+   "view": [
+    [
+     2.252,
+     3.15,
+     9.765
+    ],
+    [
+     1.337,
+     3.15,
+     -1.199
+    ]
+   ]
+  },
+  "K4b-rain-inside-1500:high": {
+   "level": "high",
+   "clock": "15:00",
+   "wx": "rain",
+   "season": 1,
+   "cur": "shelter",
+   "walking": false,
+   "inside": true,
+   "walked": 0,
+   "at": [
+    0.04,
+    1.34,
+    -3.723
+   ],
+   "heading": 0.22,
+   "view": [
+    [
+     3,
+     12.45,
+     5.9
+    ],
+    [
+     0.8,
+     2.55,
+     -3.6
+    ]
+   ]
+  },
+  "K0-home-rain-1500:high": {
+   "level": "high",
+   "clock": "15:00",
+   "wx": "rain",
+   "season": 1,
+   "cur": "shelter",
+   "walking": false,
+   "inside": true,
+   "walked": 0,
+   "at": [
+    0.04,
+    1.34,
+    -3.723
+   ],
+   "heading": 0.22,
+   "view": [
+    [
+     -27.639,
+     30.458,
+     40.216
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ]
+  },
+  "K1-garden-0715-follow:low": {
+   "level": "low",
+   "clock": "07:15",
+   "wx": "clear",
+   "season": 1,
+   "cur": "water",
+   "walking": false,
+   "inside": false,
+   "walked": 12.5,
+   "at": [
+    6.926,
+    0.7,
+    1.056
+   ],
+   "heading": 0,
+   "view": [
+    [
+     3.18,
+     3.002,
+     6.53
+    ],
+    [
+     6.942,
+     1.422,
+     1.059
+    ]
+   ]
+  },
+  "K1m-garden-0715-medium:low": {
+   "level": "low",
+   "clock": "07:15",
+   "wx": "clear",
+   "season": 1,
+   "cur": "water",
+   "walking": false,
+   "inside": false,
+   "walked": 12.5,
+   "at": [
+    6.906,
+    0.7,
+    1.053
+   ],
+   "heading": 0,
+   "view": [
+    [
+     4.02,
+     2.225,
+     4.153
+    ],
+    [
+     6.924,
+     1.375,
+     1.336
+    ]
+   ]
+  },
+  "K1m-garden-0715-medium-b:low": {
+   "level": "low",
+   "clock": "07:15",
+   "wx": "clear",
+   "season": 1,
+   "cur": "water",
+   "walking": false,
+   "inside": false,
+   "walked": 12.5,
+   "at": [
+    6.919,
+    0.7,
+    1.055
+   ],
+   "heading": 0,
+   "view": [
+    [
+     4.02,
+     2.225,
+     4.153
+    ],
+    [
+     6.924,
+     1.375,
+     1.336
+    ]
+   ]
+  },
+  "K1m-garden-0715-medium-c:low": {
+   "level": "low",
+   "clock": "07:15",
+   "wx": "clear",
+   "season": 1,
+   "cur": "water",
+   "walking": false,
+   "inside": false,
+   "walked": 12.5,
+   "at": [
+    6.929,
+    0.7,
+    1.057
+   ],
+   "heading": 0,
+   "view": [
+    [
+     4.02,
+     2.225,
+     4.153
+    ],
+    [
+     6.924,
+     1.375,
+     1.336
+    ]
+   ]
+  },
+  "K2-dock-1730-follow:low": {
+   "level": "low",
+   "clock": "17:30",
+   "wx": "clear",
+   "season": 1,
+   "cur": "fish",
+   "walking": false,
+   "inside": false,
+   "walked": 15,
+   "at": [
+    3.85,
+    0.7,
+    5.5
+   ],
+   "heading": -7.499,
+   "view": [
+    [
+     -3.884,
+     3.635,
+     3.56
+    ],
+    [
+     3.85,
+     0.855,
+     5.5
+    ]
+   ]
+  },
+  "K2m-dock-1730-medium:low": {
+   "level": "low",
+   "clock": "17:30",
+   "wx": "clear",
+   "season": 1,
+   "cur": "fish",
+   "walking": false,
+   "inside": false,
+   "walked": 15,
+   "at": [
+    3.85,
+    0.7,
+    5.5
+   ],
+   "heading": -7.499,
+   "view": [
+    [
+     2.643,
+     1.603,
+     9.337
+    ],
+    [
+     3.53,
+     0.853,
+     5.618
+    ]
+   ]
+  },
+  "K6m-chop-1030-medium:low": {
+   "level": "low",
+   "clock": "10:30",
+   "wx": "clear",
+   "season": 1,
+   "cur": "chop",
+   "walking": false,
+   "inside": false,
+   "walked": 0,
+   "at": [
+    6.9,
+    0.738,
+    -3.1
+   ],
+   "heading": 0,
+   "view": [
+    [
+     9.298,
+     2.323,
+     0.389
+    ],
+    [
+     6.893,
+     1.473,
+     -2.827
+    ]
+   ]
+  },
+  "K0-home-1200:low": {
+   "level": "low",
+   "clock": "12:00",
+   "wx": "clear",
+   "season": 1,
+   "cur": "lunch",
+   "walking": false,
+   "inside": true,
+   "walked": 0,
+   "at": [
+    0.04,
+    1.34,
+    -3.723
+   ],
+   "heading": 0.22,
+   "view": [
+    [
+     -27.639,
+     30.458,
+     40.216
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ]
+  },
+  "K0-home-1930:low": {
+   "level": "low",
+   "clock": "19:30",
+   "wx": "clear",
+   "season": 1,
+   "cur": "cook",
+   "walking": false,
+   "inside": true,
+   "walked": 0,
+   "at": [
+    -1.625,
+    1.34,
+    -3.724
+   ],
+   "heading": -1.351,
+   "view": [
+    [
+     -27.639,
+     30.458,
+     40.216
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ]
+  },
+  "K7m-wards-2100-medium:low": {
+   "level": "low",
+   "clock": "21:00",
+   "wx": "clear",
+   "season": 1,
+   "cur": "wards",
+   "walking": false,
+   "inside": false,
+   "walked": 0,
+   "at": [
+    -7.9,
+    1.089,
+    -0.6
+   ],
+   "heading": 0.6,
+   "view": [
+    [
+     -4.562,
+     2.105,
+     0.687
+    ],
+    [
+     -7.748,
+     1.855,
+     -0.37
+    ]
+   ]
+  },
+  "K3-porch-2200:low": {
+   "level": "low",
+   "clock": "22:00",
+   "wx": "clear",
+   "season": 1,
+   "cur": "sleep",
+   "walking": false,
+   "inside": true,
+   "walked": 0,
+   "at": [
+    -1.327,
+    1.34,
+    -1.792
+   ],
+   "heading": 1.791,
+   "view": [
+    [
+     4.422,
+     3.55,
+     10.305
+    ],
+    [
+     1.337,
+     3.15,
+     -1.199
+    ]
+   ]
+  },
+  "K5-under-2200:low": {
+   "level": "low",
+   "clock": "22:00",
+   "wx": "clear",
+   "season": 1,
+   "cur": "sleep",
+   "walking": false,
+   "inside": true,
+   "walked": 0,
+   "at": [
+    -1.327,
+    1.34,
+    -1.792
+   ],
+   "heading": 1.791,
+   "view": [
+    [
+     -20,
+     -19,
+     28
+    ],
+    [
+     0,
+     -3,
+     0
+    ]
+   ]
+  },
+  "K0-home-2200:low": {
+   "level": "low",
+   "clock": "22:00",
+   "wx": "clear",
+   "season": 1,
+   "cur": "sleep",
+   "walking": false,
+   "inside": true,
+   "walked": 0,
+   "at": [
+    -1.327,
+    1.34,
+    -1.792
+   ],
+   "heading": 1.791,
+   "view": [
+    [
+     -27.639,
+     30.458,
+     40.216
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ]
+  },
+  "K4a-rain-yard-1500:low": {
+   "level": "low",
+   "clock": "15:00",
+   "wx": "rain",
+   "season": 1,
+   "cur": "shelter",
+   "walking": false,
+   "inside": true,
+   "walked": 0,
+   "at": [
+    0.04,
+    1.34,
+    -3.723
+   ],
+   "heading": 0.22,
+   "view": [
+    [
+     2.252,
+     3.15,
+     9.765
+    ],
+    [
+     1.337,
+     3.15,
+     -1.199
+    ]
+   ]
+  },
+  "K4b-rain-inside-1500:low": {
+   "level": "low",
+   "clock": "15:00",
+   "wx": "rain",
+   "season": 1,
+   "cur": "shelter",
+   "walking": false,
+   "inside": true,
+   "walked": 0,
+   "at": [
+    0.04,
+    1.34,
+    -3.723
+   ],
+   "heading": 0.22,
+   "view": [
+    [
+     3,
+     12.45,
+     5.9
+    ],
+    [
+     0.8,
+     2.55,
+     -3.6
+    ]
+   ]
+  },
+  "K0-home-rain-1500:low": {
+   "level": "low",
+   "clock": "15:00",
+   "wx": "rain",
+   "season": 1,
+   "cur": "shelter",
+   "walking": false,
+   "inside": true,
+   "walked": 0,
+   "at": [
+    0.04,
+    1.34,
+    -3.723
+   ],
+   "heading": 0.22,
+   "view": [
+    [
+     -27.639,
+     30.458,
+     40.216
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ]
+  }
+ },
+ "staged_after": {
+  "K1-garden-0715-follow:high": {
+   "level": "high",
+   "clock": "07:15",
+   "wx": "clear",
+   "season": 1,
+   "cur": "water",
+   "walking": false,
+   "inside": false,
+   "walked": 12.5,
+   "at": [
+    6.906,
+    0.7,
+    1.053
+   ],
+   "heading": 0,
+   "view": [
+    [
+     3.18,
+     3.002,
+     6.53
+    ],
+    [
+     6.942,
+     1.422,
+     1.059
+    ]
+   ]
+  },
+  "K1m-garden-0715-medium:high": {
+   "level": "high",
+   "clock": "07:15",
+   "wx": "clear",
+   "season": 1,
+   "cur": "water",
+   "walking": false,
+   "inside": false,
+   "walked": 12.5,
+   "at": [
+    6.906,
+    0.7,
+    1.053
+   ],
+   "heading": 0,
+   "view": [
+    [
+     4.02,
+     2.225,
+     4.153
+    ],
+    [
+     6.924,
+     1.375,
+     1.336
+    ]
+   ]
+  },
+  "K1m-garden-0715-medium-b:high": {
+   "level": "high",
+   "clock": "07:15",
+   "wx": "clear",
+   "season": 1,
+   "cur": "water",
+   "walking": false,
+   "inside": false,
+   "walked": 12.5,
+   "at": [
+    6.95,
+    0.7,
+    1.06
+   ],
+   "heading": 0,
+   "view": [
+    [
+     4.02,
+     2.225,
+     4.153
+    ],
+    [
+     6.924,
+     1.375,
+     1.336
+    ]
+   ]
+  },
+  "K1m-garden-0715-medium-c:high": {
+   "level": "high",
+   "clock": "07:15",
+   "wx": "clear",
+   "season": 1,
+   "cur": "water",
+   "walking": false,
+   "inside": false,
+   "walked": 12.5,
+   "at": [
+    6.906,
+    0.7,
+    1.053
+   ],
+   "heading": 0,
+   "view": [
+    [
+     4.02,
+     2.225,
+     4.153
+    ],
+    [
+     6.924,
+     1.375,
+     1.336
+    ]
+   ]
+  },
+  "K2-dock-1730-follow:high": {
+   "level": "high",
+   "clock": "17:30",
+   "wx": "clear",
+   "season": 1,
+   "cur": "fish",
+   "walking": false,
+   "inside": false,
+   "walked": 7.5,
+   "at": [
+    3.856,
+    0.7,
+    5.498
+   ],
+   "heading": -1.216,
+   "view": [
+    [
+     -3.884,
+     3.635,
+     3.56
+    ],
+    [
+     3.85,
+     0.855,
+     5.5
+    ]
+   ]
+  },
+  "K2m-dock-1730-medium:high": {
+   "level": "high",
+   "clock": "17:30",
+   "wx": "clear",
+   "season": 1,
+   "cur": "fish",
+   "walking": false,
+   "inside": false,
+   "walked": 7.5,
+   "at": [
+    3.853,
+    0.7,
+    5.499
+   ],
+   "heading": -1.216,
+   "view": [
+    [
+     2.643,
+     1.603,
+     9.337
+    ],
+    [
+     3.53,
+     0.853,
+     5.618
+    ]
+   ]
+  },
+  "K6m-chop-1030-medium:high": {
+   "level": "high",
+   "clock": "10:30",
+   "wx": "clear",
+   "season": 1,
+   "cur": "chop",
+   "walking": false,
+   "inside": false,
+   "walked": 0,
+   "at": [
+    6.9,
+    0.738,
+    -3.1
+   ],
+   "heading": 0,
+   "view": [
+    [
+     9.311,
+     2.26,
+     0.395
+    ],
+    [
+     6.906,
+     1.41,
+     -2.821
+    ]
+   ]
+  },
+  "K0-home-1200:high": {
+   "level": "high",
+   "clock": "12:00",
+   "wx": "clear",
+   "season": 1,
+   "cur": "lunch",
+   "walking": false,
+   "inside": true,
+   "walked": 0,
+   "at": [
+    0.04,
+    1.34,
+    -3.723
+   ],
+   "heading": 0.22,
+   "view": [
+    [
+     -27.639,
+     30.458,
+     40.216
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ]
+  },
+  "K0-home-1930:high": {
+   "level": "high",
+   "clock": "19:30",
+   "wx": "clear",
+   "season": 1,
+   "cur": "cook",
+   "walking": false,
+   "inside": true,
+   "walked": 0,
+   "at": [
+    -1.625,
+    1.34,
+    -3.724
+   ],
+   "heading": -1.351,
+   "view": [
+    [
+     -27.639,
+     30.458,
+     40.216
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ]
+  },
+  "K7m-wards-2100-medium:high": {
+   "level": "high",
+   "clock": "21:00",
+   "wx": "clear",
+   "season": 1,
+   "cur": "wards",
+   "walking": false,
+   "inside": false,
+   "walked": 0,
+   "at": [
+    -7.9,
+    1.089,
+    -0.6
+   ],
+   "heading": 0.6,
+   "view": [
+    [
+     -4.555,
+     2.055,
+     0.684
+    ],
+    [
+     -7.741,
+     1.805,
+     -0.373
+    ]
+   ]
+  },
+  "K3-porch-2200:high": {
+   "level": "high",
+   "clock": "22:00",
+   "wx": "clear",
+   "season": 1,
+   "cur": "sleep",
+   "walking": false,
+   "inside": true,
+   "walked": 0,
+   "at": [
+    -1.327,
+    1.34,
+    -1.792
+   ],
+   "heading": 1.791,
+   "view": [
+    [
+     4.422,
+     3.55,
+     10.305
+    ],
+    [
+     1.337,
+     3.15,
+     -1.199
+    ]
+   ]
+  },
+  "K5-under-2200:high": {
+   "level": "high",
+   "clock": "22:00",
+   "wx": "clear",
+   "season": 1,
+   "cur": "sleep",
+   "walking": false,
+   "inside": true,
+   "walked": 0,
+   "at": [
+    -1.327,
+    1.34,
+    -1.792
+   ],
+   "heading": 1.791,
+   "view": [
+    [
+     -20,
+     -19,
+     28
+    ],
+    [
+     0,
+     -3,
+     0
+    ]
+   ]
+  },
+  "K0-home-2200:high": {
+   "level": "high",
+   "clock": "22:00",
+   "wx": "clear",
+   "season": 1,
+   "cur": "sleep",
+   "walking": false,
+   "inside": true,
+   "walked": 0,
+   "at": [
+    -1.327,
+    1.34,
+    -1.792
+   ],
+   "heading": 1.791,
+   "view": [
+    [
+     -27.639,
+     30.458,
+     40.216
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ]
+  },
+  "K4a-rain-yard-1500:high": {
+   "level": "high",
+   "clock": "15:00",
+   "wx": "rain",
+   "season": 1,
+   "cur": "shelter",
+   "walking": false,
+   "inside": true,
+   "walked": 0,
+   "at": [
+    0.04,
+    1.34,
+    -3.723
+   ],
+   "heading": 0.22,
+   "view": [
+    [
+     2.252,
+     3.15,
+     9.765
+    ],
+    [
+     1.337,
+     3.15,
+     -1.199
+    ]
+   ]
+  },
+  "K4b-rain-inside-1500:high": {
+   "level": "high",
+   "clock": "15:00",
+   "wx": "rain",
+   "season": 1,
+   "cur": "shelter",
+   "walking": false,
+   "inside": true,
+   "walked": 0,
+   "at": [
+    0.04,
+    1.34,
+    -3.723
+   ],
+   "heading": 0.22,
+   "view": [
+    [
+     3,
+     12.45,
+     5.9
+    ],
+    [
+     0.8,
+     2.55,
+     -3.6
+    ]
+   ]
+  },
+  "K0-home-rain-1500:high": {
+   "level": "high",
+   "clock": "15:00",
+   "wx": "rain",
+   "season": 1,
+   "cur": "shelter",
+   "walking": false,
+   "inside": true,
+   "walked": 0,
+   "at": [
+    0.04,
+    1.34,
+    -3.723
+   ],
+   "heading": 0.22,
+   "view": [
+    [
+     -27.639,
+     30.458,
+     40.216
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ]
+  },
+  "K1-garden-0715-follow:low": {
+   "level": "low",
+   "clock": "07:15",
+   "wx": "clear",
+   "season": 1,
+   "cur": "water",
+   "walking": false,
+   "inside": false,
+   "walked": 12.5,
+   "at": [
+    6.906,
+    0.7,
+    1.053
+   ],
+   "heading": 0,
+   "view": [
+    [
+     3.18,
+     3.002,
+     6.53
+    ],
+    [
+     6.942,
+     1.422,
+     1.059
+    ]
+   ]
+  },
+  "K1m-garden-0715-medium:low": {
+   "level": "low",
+   "clock": "07:15",
+   "wx": "clear",
+   "season": 1,
+   "cur": "water",
+   "walking": false,
+   "inside": false,
+   "walked": 12.5,
+   "at": [
+    6.906,
+    0.7,
+    1.053
+   ],
+   "heading": 0,
+   "view": [
+    [
+     4.02,
+     2.225,
+     4.153
+    ],
+    [
+     6.924,
+     1.375,
+     1.336
+    ]
+   ]
+  },
+  "K1m-garden-0715-medium-b:low": {
+   "level": "low",
+   "clock": "07:15",
+   "wx": "clear",
+   "season": 1,
+   "cur": "water",
+   "walking": false,
+   "inside": false,
+   "walked": 12.5,
+   "at": [
+    6.919,
+    0.7,
+    1.055
+   ],
+   "heading": 0,
+   "view": [
+    [
+     4.02,
+     2.225,
+     4.153
+    ],
+    [
+     6.924,
+     1.375,
+     1.336
+    ]
+   ]
+  },
+  "K1m-garden-0715-medium-c:low": {
+   "level": "low",
+   "clock": "07:15",
+   "wx": "clear",
+   "season": 1,
+   "cur": "water",
+   "walking": false,
+   "inside": false,
+   "walked": 12.5,
+   "at": [
+    6.929,
+    0.7,
+    1.057
+   ],
+   "heading": 0,
+   "view": [
+    [
+     4.02,
+     2.225,
+     4.153
+    ],
+    [
+     6.924,
+     1.375,
+     1.336
+    ]
+   ]
+  },
+  "K2-dock-1730-follow:low": {
+   "level": "low",
+   "clock": "17:30",
+   "wx": "clear",
+   "season": 1,
+   "cur": "fish",
+   "walking": false,
+   "inside": false,
+   "walked": 7.5,
+   "at": [
+    3.856,
+    0.7,
+    5.498
+   ],
+   "heading": -1.216,
+   "view": [
+    [
+     -3.884,
+     3.635,
+     3.56
+    ],
+    [
+     3.85,
+     0.855,
+     5.5
+    ]
+   ]
+  },
+  "K2m-dock-1730-medium:low": {
+   "level": "low",
+   "clock": "17:30",
+   "wx": "clear",
+   "season": 1,
+   "cur": "fish",
+   "walking": false,
+   "inside": false,
+   "walked": 7.5,
+   "at": [
+    3.85,
+    0.7,
+    5.5
+   ],
+   "heading": -1.216,
+   "view": [
+    [
+     2.643,
+     1.603,
+     9.337
+    ],
+    [
+     3.53,
+     0.853,
+     5.618
+    ]
+   ]
+  },
+  "K6m-chop-1030-medium:low": {
+   "level": "low",
+   "clock": "10:30",
+   "wx": "clear",
+   "season": 1,
+   "cur": "chop",
+   "walking": false,
+   "inside": false,
+   "walked": 0,
+   "at": [
+    6.9,
+    0.738,
+    -3.1
+   ],
+   "heading": 0,
+   "view": [
+    [
+     9.3,
+     2.326,
+     0.395
+    ],
+    [
+     6.894,
+     1.476,
+     -2.821
+    ]
+   ]
+  },
+  "K0-home-1200:low": {
+   "level": "low",
+   "clock": "12:00",
+   "wx": "clear",
+   "season": 1,
+   "cur": "lunch",
+   "walking": false,
+   "inside": true,
+   "walked": 0,
+   "at": [
+    0.04,
+    1.34,
+    -3.723
+   ],
+   "heading": 0.22,
+   "view": [
+    [
+     -27.639,
+     30.458,
+     40.216
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ]
+  },
+  "K0-home-1930:low": {
+   "level": "low",
+   "clock": "19:30",
+   "wx": "clear",
+   "season": 1,
+   "cur": "cook",
+   "walking": false,
+   "inside": true,
+   "walked": 0,
+   "at": [
+    -1.625,
+    1.34,
+    -3.724
+   ],
+   "heading": -1.351,
+   "view": [
+    [
+     -27.639,
+     30.458,
+     40.216
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ]
+  },
+  "K7m-wards-2100-medium:low": {
+   "level": "low",
+   "clock": "21:00",
+   "wx": "clear",
+   "season": 1,
+   "cur": "wards",
+   "walking": false,
+   "inside": false,
+   "walked": 0,
+   "at": [
+    -7.9,
+    1.089,
+    -0.6
+   ],
+   "heading": 0.6,
+   "view": [
+    [
+     -4.559,
+     2.107,
+     0.686
+    ],
+    [
+     -7.745,
+     1.857,
+     -0.371
+    ]
+   ]
+  },
+  "K3-porch-2200:low": {
+   "level": "low",
+   "clock": "22:00",
+   "wx": "clear",
+   "season": 1,
+   "cur": "sleep",
+   "walking": false,
+   "inside": true,
+   "walked": 0,
+   "at": [
+    -1.327,
+    1.34,
+    -1.792
+   ],
+   "heading": 1.791,
+   "view": [
+    [
+     4.422,
+     3.55,
+     10.305
+    ],
+    [
+     1.337,
+     3.15,
+     -1.199
+    ]
+   ]
+  },
+  "K5-under-2200:low": {
+   "level": "low",
+   "clock": "22:00",
+   "wx": "clear",
+   "season": 1,
+   "cur": "sleep",
+   "walking": false,
+   "inside": true,
+   "walked": 0,
+   "at": [
+    -1.327,
+    1.34,
+    -1.792
+   ],
+   "heading": 1.791,
+   "view": [
+    [
+     -20,
+     -19,
+     28
+    ],
+    [
+     0,
+     -3,
+     0
+    ]
+   ]
+  },
+  "K0-home-2200:low": {
+   "level": "low",
+   "clock": "22:00",
+   "wx": "clear",
+   "season": 1,
+   "cur": "sleep",
+   "walking": false,
+   "inside": true,
+   "walked": 0,
+   "at": [
+    -1.327,
+    1.34,
+    -1.792
+   ],
+   "heading": 1.791,
+   "view": [
+    [
+     -27.639,
+     30.458,
+     40.216
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ]
+  },
+  "K4a-rain-yard-1500:low": {
+   "level": "low",
+   "clock": "15:00",
+   "wx": "rain",
+   "season": 1,
+   "cur": "shelter",
+   "walking": false,
+   "inside": true,
+   "walked": 0,
+   "at": [
+    0.04,
+    1.34,
+    -3.723
+   ],
+   "heading": 0.22,
+   "view": [
+    [
+     2.252,
+     3.15,
+     9.765
+    ],
+    [
+     1.337,
+     3.15,
+     -1.199
+    ]
+   ]
+  },
+  "K4b-rain-inside-1500:low": {
+   "level": "low",
+   "clock": "15:00",
+   "wx": "rain",
+   "season": 1,
+   "cur": "shelter",
+   "walking": false,
+   "inside": true,
+   "walked": 0,
+   "at": [
+    0.04,
+    1.34,
+    -3.723
+   ],
+   "heading": 0.22,
+   "view": [
+    [
+     3,
+     12.45,
+     5.9
+    ],
+    [
+     0.8,
+     2.55,
+     -3.6
+    ]
+   ]
+  },
+  "K0-home-rain-1500:low": {
+   "level": "low",
+   "clock": "15:00",
+   "wx": "rain",
+   "season": 1,
+   "cur": "shelter",
+   "walking": false,
+   "inside": true,
+   "walked": 0,
+   "at": [
+    0.04,
+    1.34,
+    -3.723
+   ],
+   "heading": 0.22,
+   "view": [
+    [
+     -27.639,
+     30.458,
+     40.216
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ]
+  }
+ },
+ "regression": {
+  "check_page": "0 failed",
+  "smoke": {
+   "pass": true,
+   "errors": 0
+  },
+  "flow_test_r3": {
+   "1600": "18/18",
+   "412": "18/18"
+  },
+  "hands_test": {
+   "1600-mouse": "21/21",
+   "412-finger": "21/21"
+  }
+ }
+}

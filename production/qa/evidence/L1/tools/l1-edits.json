@@ -1,0 +1,216 @@
+[
+{
+"line": 880,
+"old": [],
+"new": [
+"",
+"/* ---------- the look (L1): light and air after the art director's four frames ----------",
+"   Garden at 07:15, dock at 17:30, the porch at 22:00, the house seen from the rain. Every light is the island's own (the sun and the sky, the ground's answer to them, the moon,",
+"   the lamps and fires that burn by the hour): none follows the camera and nothing of Tomori glows. The numbers of the pass stand in this one table; __dao.look hands it to the",
+"   console, so a value can be tried while the island runs. Each is a share or a factor on what the hour's light (STOPS) already gives. */",
+"const Look={",
+"  sky:.5,       // Tomori: how much of the sky's light reaches her skin and cloth under her hat's brim (1 = standing on an open lawn). Her toon shader took none of it before.",
+"  bounce:.9,    // Tomori: how much of what the ground throws back up reaches her (the lit lawn under a low sun; by the pond, the water's blue-grey)",
+"  ground:new THREE.Color(.3,.27,.19),water:new THREE.Color(.2,.33,.4),   // what the lawn and the pond give back",
+"  indoors:.35,  // of both, under a roof",
+"  shade:.55,    // Tomori: her toon shader paints what the sun does not reach in a shade tone that is still multiplied by the sun's full colour (a low orange sun made her face",
+"                // and arms a dark orange-brown under the brim). So much of that is kept; the rest of her shade now comes from the sky and the ground, in their colours.",
+"  nightFill:.6, // night: this share of the front fill is taken away, so that what faces the viewer falls into blue and the lit windows carry the picture",
+"  nightEnv:.25, // night: this share of the sky's all-round light is taken away",
+"  under:new THREE.Color(1.1,1.5,3.1),   // night: what comes up from below (the moon on the cloud sea) in place of the day's earth colour: it is the light the island's rock and roots are seen by from underneath",
+"  moon:.3,      // night: the moon stands behind the island (it rims roofs, crowns and the rock); so much is added to it",
+"  porch:6.4,    // night: the porch lamp's strength (it was 3.2): enough to lay light on the porch boards and the first step under it; the porch roof is over it",
+"  window:2.3,   // night: how bright the panes glow (2.4 before), and",
+"  honey:new THREE.Color('#ffa64e'),   // their colour: a shade deeper than before, so that a pane stays honey and does not burn out to cream where no bloom softens it (the low level)",
+"  overTop:.85,  // overcast and rain: the light that casts shadows turns this far from the sun toward straight overhead (the sky is the lamp then), so a roof keeps it off what it covers",
+"  overSky:1.0,  // overcast and rain: strength of that light from above, as a share of the hour's sky light",
+"  overC:new THREE.Color(.62,.76,.95),   // and its colour: the cloud deck's blue-grey",
+"  overEnv:.4,   // overcast and rain: this share of the sky's all-round light is taken away (it reached under every roof alike)",
+"  overBounce:1.9, // overcast and rain: so much more of the light the ground and the walls throw back (it is what a porch ceiling and the wall under it are seen by)",
+"  overWarm:new THREE.Color(1,.84,.66)   // and the colour that light leans to then: wood and earth, not sky",
+"};",
+"U.l1Sky={value:new THREE.Color()};U.l1Gnd={value:new THREE.Color()};U.l1Shade={value:Look.shade};",
+"/** Tomori's toon materials (MToon) are lit by the lights alone; the island's own materials also take the sky all round them. The same light is handed to her as two colours,",
+" *  the sky's from above and the ground's from below, and added where her shader gathers its indirect light. Done once as a model comes in (the shader is compiled then). */",
+"Look.skin=function(vrm){const at='vec3 irradiance = getAmbientLightIrradiance( ambientLightColor );',tone='mix( material.shadeColor, material.diffuseColor, shading )';vrm.scene.traverse(o=>{if(!o.isMesh)return;for(const m of Array.isArray(o.material)?o.material:[o.material]){",
+"  if(!m||m.isOutline||m.userData.l1||!m.uniforms||typeof m.fragmentShader!=='string'||!m.fragmentShader.includes(at))continue;",
+"  m.fragmentShader=m.fragmentShader.replace('uniform vec3 shadeColorFactor;','uniform vec3 shadeColorFactor;\\nuniform vec3 uL1Sky,uL1Gnd;uniform float uL1Shade;').replace(tone,'mix( material.shadeColor * uL1Shade, material.diffuseColor, shading )').replace(at,at+'\\n{vec3 l1n=inverseTransformDirection(normal,viewMatrix);irradiance+=mix(uL1Gnd,uL1Sky,l1n.y*.5+.5);}');",
+"  m.uniforms.uL1Sky=U.l1Sky;m.uniforms.uL1Gnd=U.l1Gnd;m.uniforms.uL1Shade=U.l1Shade;m.userData.l1=true;m.needsUpdate=true}})};",
+"/** Every frame: the two colours for where she stands now. From below comes what the ground answers to the sun and the sky; within a few steps of the dock it is the pond's. */",
+"Look.tomori=function(dt){const S=U.l1Sky.value,G=U.l1Gnd.value,wet=1-sstep(1.2,4.4,Math.hypot(AG.x-N.dockEnd[0],AG.z-N.dockEnd[1])),up=Math.max(0,sun.position.y/55);",
+"  this.roof=damp(this.roof??0,AG.inside?1:0,3,dt);const k=lerp(1,this.indoors,this.roof);",
+"  S.copy(sky0.h).lerp(sky0.z,.4).multiplyScalar(envLvl*1.2);G.copy(sun.color).multiplyScalar(sun.intensity*up/Math.PI).add(S).multiply(this.a.copy(this.ground).lerp(this.water,wet)).multiplyScalar(Math.PI*this.bounce*k);",
+"  S.multiplyScalar(Math.PI*this.sky*k);U.l1Shade.value=this.shade};Look.a=new THREE.Color();Look.up=new V3(.08,1,.14).normalize();Look.m=new THREE.Matrix4();Look.ov=0;Look.lifted=false;Look.earth=new THREE.Color('#6b5a3e');"
+]
+},
+{
+"line": 1943,
+"old": [
+"  const glassM=new THREE.MeshStandardMaterial({color:'#1b2a33',roughness:.08,metalness:.3,emissive:'#ffb35c',emissiveIntensity:0,side:THREE.DoubleSide});anim.glass=glassM;"
+],
+"new": [
+"  const glassM=new THREE.MeshStandardMaterial({color:'#1b2a33',roughness:.08,metalness:.3,emissive:Look.honey,emissiveIntensity:0,side:THREE.DoubleSide});anim.glass=glassM;"
+]
+},
+{
+"line": 2741,
+"old": [
+"  mat.customProgramCacheKey=()=>'house';mat.userData.sheet=1;addSnow(mat);return mat},mat=trim('#ffb35c');anim.arch={trim,colScale:F.colScale,uvScale:F.uvScale}; // the same sheet and recipe serve loadSmall"
+],
+"new": [
+"  mat.customProgramCacheKey=()=>'house';mat.userData.sheet=1;addSnow(mat);return mat},mat=trim(Look.honey);anim.arch={trim,colScale:F.colScale,uvScale:F.uvScale}; // the same sheet and recipe serve loadSmall"
+]
+},
+{
+"line": 2754,
+"old": [],
+"new": [
+"  // L1: with the roof lifted off for the view under an overcast sky, its stand-in is drawn into the shadow map where the roof belongs, not where it hangs: the sky's light from",
+"  // above stays out of the room, which keeps the fire's colour (in sunshine the lifted roof lets the sun in, as before)",
+"  {const rs=A.shadow[1],b0=rs.onBeforeShadow;rs.onBeforeShadow=(r,ob,cam,sc)=>{b0();if(Look.lifted&&sc)ob.modelViewMatrix.multiplyMatrices(sc.matrixWorldInverse,Look.m.multiplyMatrices(lift.parent.matrixWorld,rs.matrix))}}"
+]
+},
+{
+"line": 3422,
+"old": [
+"    const U_=this.u={map:{value:map},uT:U.time,uRain:{value:0},uSnow:{value:0},uPx:{value:.001},uUpY:{value:1},uFogC:{value:new THREE.Color()},uFogN:{value:1e4},uFogF:{value:2e4},uShade:{value:new THREE.Color()}};"
+],
+"new": [
+"    const U_=this.u={map:{value:map},uT:U.time,uRain:{value:0},uSnow:{value:0},uPx:{value:.001},uUpY:{value:1},uFogC:{value:new THREE.Color()},uFogN:{value:1e4},uFogF:{value:2e4},uShade:{value:new THREE.Color()},uDry:{value:new THREE.Vector4()},uDryE:{value:new THREE.Vector4()}};"
+]
+},
+{
+"line": 3424,
+"old": [
+"      vertexShader:`attribute vec3 aPos;attribute vec4 aBox,aCol;attribute vec2 aExt;uniform float uT,uRain,uSnow,uPx,uUpY,uFogN,uFogF;varying vec2 vUv;varying vec4 vCol;varying vec4 vK;"
+],
+"new": [
+"      vertexShader:`attribute vec3 aPos;attribute vec4 aBox,aCol;attribute vec2 aExt;uniform float uT,uRain,uSnow,uPx,uUpY,uFogN,uFogF;uniform vec4 uDry,uDryE;varying vec2 vUv;varying vec4 vCol;varying vec4 vK;"
+]
+},
+{
+"line": 3431,
+"old": [
+"              mv.xyz+=up*(q.y+.5)+side*q.x;c=vec4(.8,.88,.95,(.2+.18*r)*uRain*(1.-.34*nearK)*mix(1.,1.15,shortK));}}"
+],
+"new": [
+"              mv.xyz+=up*(q.y+.5)+side*q.x;vec2 hq=p.xz-uDry.xy;hq=vec2(hq.x*uDry.z-hq.y*uDry.w,hq.x*uDry.w+hq.y*uDry.z);   // L1: the house's floor plan, in its own axes",
+"              float dry=step(abs(hq.x),uDryE.x)*step(uDryE.y,hq.y)*step(hq.y,uDryE.z)*step(p.y,uDryE.w);c=vec4(.8,.88,.95,(.2+.18*r)*uRain*(1.-.34*nearK)*mix(1.,1.15,shortK)*(1.-dry));}}"
+]
+},
+{
+"line": 3542,
+"old": [
+"  const u=A.u,wet=rainK>.02||snowK>.02;u.uRain.value=rainK;u.uSnow.value=snowK;u.uPx.value=px;u.uUpY.value=camera.matrixWorld.elements[5];u.uFogC.value.copy(scene.fog.color);u.uFogN.value=scene.fog.near;u.uFogF.value=scene.fog.far;u.uShade.value.copy(c2);"
+],
+"new": [
+"  const u=A.u,wet=rainK>.02||snowK>.02;u.uDry.value.set(H.x,H.z,H.c,H.s);u.uDryE.value.set(houseOn?HOUSE.hx*HS:0,-HOUSE.hz*HS,HOUSE.porch*HS,H.y+3.5*HS);u.uRain.value=rainK;u.uSnow.value=snowK;u.uPx.value=px;u.uUpY.value=camera.matrixWorld.elements[5];u.uFogC.value.copy(scene.fog.color);u.uFogN.value=scene.fog.near;u.uFogF.value=scene.fog.far;u.uShade.value.copy(c2);"
+]
+},
+{
+"line": 3614,
+"old": [
+"  sun.position.copy(dir).multiplyScalar(55);sun.color.copy(sky0.s);sun.intensity=si;",
+"  bounce.intensity=.34*envLvl;scene.environmentIntensity=envLvl*1.2;fill.intensity=.75*envLvl;fill.color.copy(sky0.s).lerp(sky0.h,.5);"
+],
+"new": [
+"  // L1. Night: the moon (behind the island) is a little stronger, the front fill and the sky's all-round light weaker: roofs, crowns and the rock get an edge, what faces the",
+"  // viewer falls into blue, and the windows and lamps carry the picture. Overcast and rain by day: the sky is the lamp, so the light that casts shadows comes from overhead,",
+"  // in the sky's own grey-blue; a roof keeps it off the porch and the dry ground under it, and the all-round light that used to reach under every roof alike is lowered.",
+"  const nk=clamp(1-sstep(5,6.1,h)+sstep(18.6,20,h)),ov=Look.ov=ovK*(1-nk),skyL=lerp(a[5],b[5],t);if(ov>.001)dir.lerp(Look.up,Look.overTop*ov).normalize();",
+"  sun.position.copy(dir).multiplyScalar(55);sun.color.copy(sky0.s).lerp(Look.overC,Math.min(1,ov*1.1));sun.intensity=si*(1+Look.moon*nk)+Look.overSky*ov*skyL;",
+"  const amb=1-Look.nightEnv*nk;bounce.intensity=.34*envLvl*amb*(1+Look.overBounce*ov);bounce.color.setRGB(1,1,1).lerp(Look.overWarm,Math.min(1,ov*1.1));bounce.groundColor.copy(Look.earth).lerp(Look.under,nk);scene.environmentIntensity=envLvl*1.2*amb*(1-Look.overEnv*ov);fill.intensity=.75*envLvl*(1-Look.nightFill*nk);fill.color.copy(sky0.s).lerp(sky0.h,.5);"
+]
+},
+{
+"line": 4337,
+"old": [],
+"new": [
+"  Look.skin(vrm);   // L1: she takes the sky's light and the ground's as the island does"
+]
+},
+{
+"line": 6611,
+"old": [
+"const Cam={occ:null,sig:'',sa:new THREE.Spherical(),sb:new THREE.Spherical(),a:new V3(),b:new V3(),p:new V3(),q:new V3(),hd:new V3(),greetT:0,back:0,az0:0,hold:0,lostT:0,seeT:0,went:false,own:false,phase:0,done:false,touched:false,down:false,"
+],
+"new": [
+"const Cam={occ:null,sig:'',sa:new THREE.Spherical(),sb:new THREE.Spherical(),a:new V3(),b:new V3(),p:new V3(),q:new V3(),hd:new V3(),greetT:0,back:0,az0:0,hold:0,lostT:0,seeT:0,went:false,own:false,wasIn:false,phase:0,done:false,touched:false,down:false,"
+]
+},
+{
+"line": 6692,
+"old": [
+"  keep(dt){this.hold=Math.max(0,this.hold-dt);if(AG.inside||camGoal||this.down||(this.seeT-=dt)>0)return;this.seeT=.4;this.map();"
+],
+"new": [
+"  keep(dt){this.hold=Math.max(0,this.hold-dt);",
+"    if(!!AG.inside!==this.wasIn){this.wasIn=!!AG.inside;if(AG.inside&&!this.down){camGoal={offset:this.room(),t:1.1};this.lostT=0}}   // L1: she has gone indoors: the view goes up over the lifted roof (it used to stay where it was, behind a wall or the chimney)",
+"    if(AG.inside||camGoal||this.down||(this.seeT-=dt)>0)return;this.seeT=.4;this.map();"
+]
+},
+{
+"line": 6695,
+"old": [],
+"new": [
+"  /** «Đi theo Tomori» indoors: from the front of the house, over where the roof was (the roof lifts off for it), looking down into the room. */",
+"  room(){return new V3(3.3,6.1,5.2)},"
+]
+},
+{
+"line": 7477,
+"old": [
+"$('bFollow').onclick=()=>{follow=!follow;camGoal=null;Cam.hold=0;Cam.lostT=0;Cam.own=false;Cam.went=!!AG.walking;if(follow)Cine.on=false;",
+"  if(follow){let d=Cam.beside();if(!d){d=camera.position.clone().sub(controls.target);d.setLength(Math.min(d.length(),6.2))}camGoal={offset:d,t:1.4}}   // M1: a three-quarter view of her from the side that sees her (indoors, or with no clear side: the view it had, drawn in)"
+],
+"new": [
+"$('bFollow').onclick=()=>{follow=!follow;camGoal=null;Cam.hold=0;Cam.lostT=0;Cam.own=false;Cam.went=!!AG.walking;Cam.wasIn=!!AG.inside;if(follow)Cine.on=false;",
+"  if(follow){let d=AG.inside?Cam.room():Cam.beside();if(!d){d=camera.position.clone().sub(controls.target);d.setLength(Math.min(d.length(),6.2))}camGoal={offset:d,t:1.4}}   // M1: a three-quarter view of her from the side that sees her (indoors, or with no clear side: the view it had, drawn in)"
+]
+},
+{
+"line": 7523,
+"old": [
+"window.__dao={get ev(){return Ev},get crit2(){return Crit2},get place(){return Place},set anchor(v){anchor=v},get deep(){return Deep},get crit(){return Crit},get V(){return V},get P(){return P_},get anim(){return anim},get life(){return Life},get orders(){return Orders},get upg(){return Upg},get grow(){return Grow},craneTest:()=>{const r=Orders.launchCrane();return r?{flying:true,t:Orders.crane?Orders.crane.t:0,duration:5}:(Orders.crane||{flying:false})},ledgerAside:()=>document.body.classList.contains('revealing'),admireTest:z=>{W.visit={z,t:Grow.tier(z),d:W.day};return schedule(hour,false)},revealTest:z=>{Grow.finishReveal(true);const t=Grow.tier(z);GrowArt.apply(z,Math.max(0,t-1));if(!Grow.reveal(z))GrowArt.apply(z)},viewTest:z=>{Grow.view(z);if(!camGoal)return null;return{pos:[camGoal.pos.x,camGoal.pos.y,camGoal.pos.z],target:[camGoal.target.x,camGoal.target.y,camGoal.target.z],inside:!!(Grow.lastView&&Grow.lastView.inside)}},get growArt(){return GrowArt},get market(){return Market},get goals(){return Goals},get away(){return Away},get def(){return Def},get kitchen(){return Kitchen},get hens(){return hens},get world(){return{STREAM,N,TREES,PINES,HOUSE,H,HS,FLOOR,GARDEN,COOP,HENS,RING,CIRCLE,DECK,R,hAt,groundAt,hl,hinv,samp,GW}},setHour:h=>{hour=h;plan(schedule(hour,rainy()),true);applyTime(hour,-1)},get agent(){return AG},setView:(p,t)=>{Cam.phase=0;Cam.back=0;Cam.done=true;camGoal=null;camera.position.set(...p);controls.target.set(...t);controls.update()},get cam(){return Cam},get rules(){return GROW},toggleRoof:v=>{roofManual=v},unload:()=>unloadVRM(false),reload:()=>loadBundled(),W,Cine,newDay,simStart,goto:id=>plan(id,false),loadUrl:async u=>{const r=await fetch(u);await loadVRM(await r.arrayBuffer(),false);return{v0:V.v0,s:V.s,name:V.vrm.meta?.name}},settle:(n=60)=>{for(let i=0;i<n;i++){simT+=.05;stepAgent(.05,simT);stepHens(.05,simT,hour);Magic.tick(.05)}focus=camera.position.distanceTo(controls.target);roofLift=roofManual?1:0;anim.roof.position.set(0,roofLift*4.2,-roofLift*1.7);anim.roof.rotation.x=-roofLift*.3;},"
+],
+"new": [
+"window.__dao={get ev(){return Ev},get crit2(){return Crit2},get place(){return Place},set anchor(v){anchor=v},get deep(){return Deep},get crit(){return Crit},get V(){return V},get P(){return P_},get anim(){return anim},get life(){return Life},get orders(){return Orders},get upg(){return Upg},get grow(){return Grow},craneTest:()=>{const r=Orders.launchCrane();return r?{flying:true,t:Orders.crane?Orders.crane.t:0,duration:5}:(Orders.crane||{flying:false})},ledgerAside:()=>document.body.classList.contains('revealing'),admireTest:z=>{W.visit={z,t:Grow.tier(z),d:W.day};return schedule(hour,false)},revealTest:z=>{Grow.finishReveal(true);const t=Grow.tier(z);GrowArt.apply(z,Math.max(0,t-1));if(!Grow.reveal(z))GrowArt.apply(z)},viewTest:z=>{Grow.view(z);if(!camGoal)return null;return{pos:[camGoal.pos.x,camGoal.pos.y,camGoal.pos.z],target:[camGoal.target.x,camGoal.target.y,camGoal.target.z],inside:!!(Grow.lastView&&Grow.lastView.inside)}},get growArt(){return GrowArt},get market(){return Market},get goals(){return Goals},get away(){return Away},get def(){return Def},get kitchen(){return Kitchen},get hens(){return hens},get world(){return{STREAM,N,TREES,PINES,HOUSE,H,HS,FLOOR,GARDEN,COOP,HENS,RING,CIRCLE,DECK,R,hAt,groundAt,hl,hinv,samp,GW}},setHour:h=>{hour=h;plan(schedule(hour,rainy()),true);applyTime(hour,-1)},get agent(){return AG},setView:(p,t)=>{Cam.phase=0;Cam.back=0;Cam.done=true;camGoal=null;camera.position.set(...p);controls.target.set(...t);controls.update()},get cam(){return Cam},get look(){return Look},get rules(){return GROW},toggleRoof:v=>{roofManual=v},unload:()=>unloadVRM(false),reload:()=>loadBundled(),W,Cine,newDay,simStart,goto:id=>plan(id,false),loadUrl:async u=>{const r=await fetch(u);await loadVRM(await r.arrayBuffer(),false);return{v0:V.v0,s:V.s,name:V.vrm.meta?.name}},settle:(n=60)=>{for(let i=0;i<n;i++){simT+=.05;stepAgent(.05,simT);stepHens(.05,simT,hour);Magic.tick(.05)}focus=camera.position.distanceTo(controls.target);roofLift=roofManual?1:0;anim.roof.position.set(0,roofLift*4.2,-roofLift*1.7);anim.roof.rotation.x=-roofLift*.3;},"
+]
+},
+{
+"line": 8028,
+"old": [
+"  Magic.tick(dt);{const q=sun.position.clone().normalize().transformDirection(camera.matrixWorldInverse);U.hairL.value.copy(q);U.hairC.value.copy(sun.color).multiplyScalar(Math.min(1.1,sun.intensity/3));Magic.pts.material.uniforms.uH.value=innerHeight*pr*.3}"
+],
+"new": [
+"  Magic.tick(dt);{const q=sun.position.clone().normalize().transformDirection(camera.matrixWorldInverse);U.hairL.value.copy(q);Look.tomori(dt);U.hairC.value.copy(sun.color).multiplyScalar(Math.min(1.1,sun.intensity/3));Magic.pts.material.uniforms.uH.value=innerHeight*pr*.3}"
+]
+},
+{
+"line": 8032,
+"old": [
+"  const wantRoof=roofManual||((follow||Cine.on)&&AG.inside);roofLift=damp(roofLift,wantRoof?1:0,3.2,dt);anim.roof.position.set(0,roofLift*4.2,-roofLift*1.7);anim.roof.rotation.x=-roofLift*.3;anim.roof.rotation.z=roofLift*.05;for(const m of anim.roofMeshes)m.castShadow=roofLift<.1;"
+],
+"new": [
+"  const wantRoof=roofManual||((follow||Cine.on)&&AG.inside);roofLift=damp(roofLift,wantRoof?1:0,3.2,dt);anim.roof.position.set(0,roofLift*4.2,-roofLift*1.7);anim.roof.rotation.x=-roofLift*.3;anim.roof.rotation.z=roofLift*.05;Look.lifted=roofLift>=.1&&Look.ov>.3;for(const m of anim.roofMeshes)m.castShadow=roofLift<.1||(Look.lifted&&!!m.userData.proxy);   // L1: under an overcast sky the roof's stand-in goes on casting from its own place while the roof is lifted for the view (see houseArt): the room is lit as it is with its roof on"
+]
+},
+{
+"line": 8045,
+"old": [
+"  anim.glass.emissiveIntensity=damp(anim.glass.emissiveIntensity,win*2.4*Math.max(night,.04)*(houseOn?1:0),3,dt);"
+],
+"new": [
+"  anim.glass.emissiveIntensity=damp(anim.glass.emissiveIntensity,win*Look.window*Math.max(night,.04)*(houseOn?1:0),3,dt);"
+]
+},
+{
+"line": 8047,
+"old": [
+"  const pOn=awake?sstep(.3,.6,night):0;anim.lamp.material.emissiveIntensity=damp(anim.lamp.material.emissiveIntensity,pOn*7*(houseOn?1:0),3,dt);lanternMat.emissiveIntensity=anim.lamp.material.emissiveIntensity;porch.intensity=damp(porch.intensity,pOn*3.2*flick*(houseOn?1:0),3,dt);"
+],
+"new": [
+"  const pOn=awake?sstep(.3,.6,night):0;anim.lamp.material.emissiveIntensity=damp(anim.lamp.material.emissiveIntensity,pOn*7*(houseOn?1:0),3,dt);lanternMat.emissiveIntensity=anim.lamp.material.emissiveIntensity;porch.intensity=damp(porch.intensity,pOn*Look.porch*flick*(houseOn?1:0),3,dt);"
+]
+}
+]
